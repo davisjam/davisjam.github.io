@@ -777,8 +777,8 @@ publications:
     type: journal
     authors: "H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and J.C. Davis"
     title: "SysLLMatic: Large Language Models are Software System Optimizers"
-    venue: "arXiv"
-    year: 2025
+    venue: "Journal of Systems and Software (JSS)"
+    year: 2026
     paper_url: "https://arxiv.org/pdf/2506.01249"
     links:
       paper: "https://arxiv.org/pdf/2506.01249"
