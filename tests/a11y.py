@@ -101,7 +101,24 @@ def main(argv=None) -> int:
     findings, raw = collections.defaultdict(list), []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        try:
+            browser = pw.chromium.launch()
+        except Exception as exc:
+            # The docstring promised this skip and the code never implemented
+            # it: only a MISSING axe-core returned the skip code, while a
+            # missing browser raised and took the push down with a stack trace.
+            # Playwright updating itself leaves the old chromium behind, which
+            # is exactly the "tool absent" case -- a fresh clone, or a machine
+            # that has not run `playwright install`, should not be unable to
+            # push.
+            #
+            # Still a skip, never a pass: main() returns 2, and the pre-push
+            # hook treats 2 as "not run" rather than "clean".
+            if "Executable doesn't exist" in str(exc) or "playwright install" in str(exc):
+                print(f"chromium is not installed -- scan skipped, not failed\n"
+                      f"  python3 -m playwright install chromium")
+                return 2
+            raise
         for label, w, h in VIEWPORTS:
             for url in urls:
                 page = browser.new_page(viewport={"width": w, "height": h})
