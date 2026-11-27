@@ -54,9 +54,11 @@ news:
   text: Paschal defends the PhD. Congrats, Dr. Amusuo! On to Google.
 - year: '2026'
   kind: authored
+  thesis_ref: Singla
   text: Tanmay defends the MSc thesis. Congrats, Master Tanmay!
 - year: '2026'
   kind: authored
+  thesis_ref: Okorafor
   text: Sofia defends the MSc thesis. Congrats, Master Sofia!
 - year: '2026'
   kind: authored

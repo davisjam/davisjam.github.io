@@ -39,7 +39,9 @@ def load():
     pubs = {p["id"]: p for p in r("publications.yaml")["publications"]}
     grants = {g["id"]: g for g in r("funding.yaml")["grants"]}
     awards = {a["id"]: a for cat in r("awards.yaml")["awards"].values() for a in cat}
-    return r("news.yaml")["news"], pubs, grants, awards
+    # Theses are keyed by author surname, which is how news items refer to them.
+    theses = {t["author"]: t for t in r("theses.yaml")["theses"]}
+    return r("news.yaml")["news"], pubs, grants, awards, theses
 
 
 def short_venue(v: str) -> str:
@@ -51,7 +53,21 @@ def short_venue(v: str) -> str:
     return re.sub(r"^Proceedings of the \d+\w*\s*", "", v or "").strip()
 
 
-def render(item: dict, pubs, grants, awards) -> str:
+def render(item: dict, pubs, grants, awards, theses=None) -> str:
+    # thesis_ref names a record in theses.yaml, so the title and the link come
+    # from there rather than being retyped into the news text. Pasting the
+    # Hammer URL here would put it in two records, which is the drift this
+    # project keeps removing.
+    tref = item.get("thesis_ref")
+    if tref:
+        t = (theses or {}).get(tref)
+        if t is None:
+            raise SystemExit(f"news: thesis_ref {tref!r} is not in theses.yaml")
+        title = " ".join(t["title"].split())
+        link = t.get("pdf_url")
+        shown = f"[{title}]({link})" if link else title
+        return " ".join(f'{item.get("text", "").strip()} \u201c{shown}\u201d.'.split())
+
     ref = item.get("ref")
     byline = (item.get("byline") or "").strip()
 
@@ -90,7 +106,7 @@ def main(argv=None) -> int:
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
 
-    news, pubs, grants, awards = load()
+    news, pubs, grants, awards, theses = load()
 
     if args.diff or not args.write:
         changed = 0
@@ -104,7 +120,7 @@ def main(argv=None) -> int:
             changed += 1
             print(f"\n  {it['year']}  ref={it['ref']}")
             print(f"    OLD  {it.get('original', '')[:160]}")
-            print(f"    NEW  {render(it, pubs, grants, awards)[:160]}")
+            print(f"    NEW  {render(it, pubs, grants, awards, theses)[:160]}")
         auth = sum(1 for it in news if not it.get("ref"))
         print(f"\n  {changed} items re-derived from records · {auth} authored, unchanged")
         return 0
@@ -114,7 +130,7 @@ def main(argv=None) -> int:
         # str(): the record carries years both quoted and bare, so grouping on
         # the raw value gives int and str keys that will not sort against each
         # other. Four-digit years sort identically as text.
-        by_year.setdefault(str(it["year"]), []).append(render(it, pubs, grants, awards))
+        by_year.setdefault(str(it["year"]), []).append(render(it, pubs, grants, awards, theses))
     out = ["# Announcements", "",
            "This disorganized list summarizes my research, teaching, and service activities.", "",
            "<!-- GENERATED from davis-web/data/news.yaml by generators/render_news.py.",

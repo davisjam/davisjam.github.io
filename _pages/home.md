@@ -52,8 +52,8 @@ This disorganized list summarizes my research, teaching, and service activities.
 - *[AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification](https://arxiv.org/pdf/2605.10712)* — CCS 2026. Congrats Paschal and the team!
 - *[Context-Aware Trust Verification for Identity-Based Software Signing](https://arxiv.org/pdf/2406.15596v2)* — ASE 2026. Congrats Chinenye!
 - Paschal defends the PhD. Congrats, Dr. Amusuo! On to Google.
-- Tanmay defends the MSc thesis. Congrats, Master Tanmay!
-- Sofia defends the MSc thesis. Congrats, Master Sofia!
+- Tanmay defends the MSc thesis. Congrats, Master Tanmay! “[Rethinking Software Supply Chains in the Age of Generative Systems: A Case Study of Use-Case-Oriented Regeneration](https://hammer.purdue.edu/articles/thesis/RETHINKING_SOFTWARE_SUPPLY_CHAINS_IN_THE_AGE_OF_GENERATIVE_SYSTEMS_A_CASE_STUDY_OF_USE-CASE-ORIENTED_REGENERATION/32118004?file=64075270)”.
+- Sofia defends the MSc thesis. Congrats, Master Sofia! “[From Source to Registry: An Empirical Study of Identity in Open Source Software](https://hammer.purdue.edu/articles/thesis/From_Source_to_Registry_An_Empirical_Study_of_Identity_in_Open_Source_Software/32118109)”.
 - Kelechi passes the preliminary exam. Congrats, PhD Candidate Kalu!
 - Daniel passes the preliminary exam. Congrats, PhD Candidate Lugo!
 - I receive two distinct teaching honors from Purdue: Purdue's 2026 College of Engineering, and University, Faculty Excellence Award for Early Career Teaching. Huzzah!
