@@ -136,7 +136,6 @@ This disorganized list summarizes my research, teaching, and service activities.
 <details class="news-year" markdown="1">
 <summary><h3 class="news-year__label">2024</h3></summary>
 
-- US National Science Foundation funds *Collaborative Research: EAGER: CET: Exploring The Risks and Rewards of Large Language Models in Enabling Energy-Efficient Data Center Software Infrastructure* ([#2343596](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2343596)). Thank you, US taxpayers!
 - *[Fostering Systems Thinking through Engineering Study Abroad Programs](https://www.tandfonline.com/doi/full/10.1080/03043797.2024.2434168)* — EJEE 2024. Congrats to Desen and the RSAP team!
 - At a **Dagstuhl 2024** (regex matching & indexing), I gave a talk on "Regular Expression Denial of Service: Past, Present, and Future".
 - One paper accepted to **ASE'24**: applying LLMs to conduct software failure analysis from news articles. Congrats to Dharun and the team!
@@ -145,7 +144,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 - One paper accepted to **EMSE** on the idea of "Reengineering" of DNNs. Congrats to Wenxin and the author team!
 - Two papers accepted to **ESEM'24** -- a quantification of qualitative claims about hugging face, and exploratory work on GDPR in open-source software. Congrats to (1) Jason, Wenxin, Nick, and George; and (2) Lucas, Huayu, Sahar, Aaron, and Chris!
 - Serving on the **ICSE 2025 PC**.
-- **NSF** funds research on tools for energy-efficient software. Thank you, US taxpayers.
+- **NSF** funds research on tools for energy-efficient software. Thank you, US taxpayers. ([#2343596](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2343596))
 - Dharun is awarded a 2024-2025 **Chateaubriand Fellowship** to conduct part of his dissertation research with Dr. Christophe Cerisara of INRIA (France). Congrats, Dharun!
 - **Rolls Royce** renews support for our research in embedded systems security
 - Serving on the **FSE 2025 PC**.

@@ -360,10 +360,6 @@ news:
     (2) evaluating multi-stream architectures for vision transformer. Congrats to Nick, Purvish, and the team!
     [Preprint 1](https://arxiv.org/pdf/2409.07613), [Preprint 2](https://arxiv.org/pdf/2407.05941)'
 - year: '2024'
-  kind: grant
-  ref: G-10
-  byline: Thank you, US taxpayers!
-- year: '2024'
   kind: publication
   ref: J-6
   byline: Congrats to Desen and the RSAP team!
@@ -401,6 +397,7 @@ news:
 - year: '2024'
   kind: authored
   text: '**NSF** funds research on tools for energy-efficient software. Thank you, US taxpayers.'
+  cites: G-10
 - year: '2024'
   kind: authored
   text: Dharun is awarded a 2024-2025 **Chateaubriand Fellowship** to conduct part of his dissertation research

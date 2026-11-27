@@ -137,6 +137,27 @@ def main(argv=None) -> int:
             if args.show:
                 print(f"  ok  {r:<6} {orig[:76]}")
 
+    # ONE AWARD, ONE ANNOUNCEMENT. A grant can be announced as a projection
+    # (ref:) or in authored prose that cites it (cites:), and doing both lists
+    # the same award twice in the same year. That happened: NSF #2343596 was
+    # announced in James's own words in 2024, and a later pass added a second
+    # generated line for the same grant. The two live in different fields, so
+    # nothing compared them.
+    seen_ref = {it["ref"] for it in news if str(it.get("ref", "")).startswith("G-")}
+    seen_cite = {it["cites"] for it in news if str(it.get("cites", "")).startswith("G-")}
+    for gid in sorted(seen_ref & seen_cite):
+        errors.append(("DUPLICATE-AWARD",
+                       f"{gid} is announced twice: once as a ref projection and "
+                       f"once in prose that cites it -- keep one"))
+    counts: dict[str, int] = {}
+    for it in news:
+        r = str(it.get("ref", ""))
+        if r.startswith("G-"):
+            counts[r] = counts.get(r, 0) + 1
+    for gid, n in sorted(counts.items()):
+        if n > 1:
+            errors.append(("DUPLICATE-AWARD", f"{gid} has {n} projection items -- keep one"))
+
     print(f"\n== news ref consistency ==\n")
     if errors:
         by_kind: dict[str, list[str]] = {}
@@ -150,6 +171,7 @@ def main(argv=None) -> int:
     refd = sum(1 for it in news if it.get("ref") or it.get("refs"))
     print(f"  {refd} refd items · {ok} refs verified against their record · "
           f"{len(errors)} problem(s)")
+
     return 1 if (errors and args.strict) else 0
 
 
