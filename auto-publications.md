@@ -591,6 +591,14 @@ To see them organized approximately by project, see [here](/research).
 
 ### Master's
 
+1. *From Source to Registry: An Empirical Study of Identity in Open Source Software*.  
+ **Okorafor**.  
+ MSc, Electrical & Computer Engineering, Purdue University 2026.  
+ <a href="https://hammer.purdue.edu/articles/thesis/From_Source_to_Registry_An_Empirical_Study_of_Identity_in_Open_Source_Software/32118109" aria-label="PDF: From Source to Registry: An Empirical Study of Identity in Open Source Software"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Rethinking Software Supply Chains in the Age of Generative Systems: A Case Study of Use-Case-Oriented Regeneration*.  
+ **Singla**.  
+ MSc, Electrical & Computer Engineering, Purdue University 2026.  
+ <a href="https://hammer.purdue.edu/articles/thesis/RETHINKING_SOFTWARE_SUPPLY_CHAINS_IN_THE_AGE_OF_GENERATIVE_SYSTEMS_A_CASE_STUDY_OF_USE-CASE-ORIENTED_REGENERATION/32118004?file=64075270" aria-label="PDF: Rethinking Software Supply Chains in the Age of Generative Systems: A Case Study of Use-Case-Oriented Regeneration"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Cross-Select: A Transformer Framework for Pre-Trained Model Recommendation*.  
  **Patil**.  
  MSc, Electrical & Computer Engineering, Purdue University 2025.  

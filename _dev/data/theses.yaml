@@ -27,6 +27,22 @@ theses:
   slides: Jiang-PreTrainedModels-PhD-Final Defense-May2025.pptx
   department: Electrical & Computer Engineering
   institution: Purdue University
+- author: Singla
+  title: "Rethinking Software Supply Chains in the Age of Generative Systems: A Case Study of Use-Case-Oriented Regeneration"
+  degree: MSc
+  year: 2026
+  pdf_url: https://hammer.purdue.edu/articles/thesis/RETHINKING_SOFTWARE_SUPPLY_CHAINS_IN_THE_AGE_OF_GENERATIVE_SYSTEMS_A_CASE_STUDY_OF_USE-CASE-ORIENTED_REGENERATION/32118004?file=64075270
+  department: Electrical & Computer Engineering
+  institution: Purdue University
+- author: Okorafor
+  title: "From Source to Registry: An Empirical Study of Identity in Open Source Software"
+  degree: MSc
+  year: 2026
+  # Article page, not a ?file= link: Hammer lists no downloadable file on this
+  # record, unlike every other thesis here.
+  pdf_url: https://hammer.purdue.edu/articles/thesis/From_Source_to_Registry_An_Empirical_Study_of_Identity_in_Open_Source_Software/32118109
+  department: Electrical & Computer Engineering
+  institution: Purdue University
 - author: Patil
   title: 'Cross-Select: A Transformer Framework for Pre-Trained Model Recommendation'
   degree: MSc

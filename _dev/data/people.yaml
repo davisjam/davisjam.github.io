@@ -116,12 +116,14 @@ alumni_graduate:
   - name: Tanmay Singla
     degree: M.S.
     year: 2026
+    thesis_author: Singla
     area: software-supply-chain
     linkedin: https://www.linkedin.com/in/tanmay-singla/
     next_position: Vulnerability research engineer, Socket
   - name: Sofia Okorafor
     degree: M.S.
     year: 2026
+    thesis_author: Okorafor
     area: software-supply-chain
     linkedin: https://www.linkedin.com/in/sofia-okorafor-b7ba12251/
     next_position: US Navy Cyber
