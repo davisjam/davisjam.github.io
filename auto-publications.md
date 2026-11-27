@@ -474,6 +474,7 @@ To see them organized approximately by project, see [here](/research).
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2508.14796" aria-label="PDF: A Guide to Stakeholder Analysis for Cybersecurity Researchers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.  
+ B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.  
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2503.20579" aria-label="PDF: Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis. https://arxiv.org/pdf/2505.03165. 2025*.  
@@ -484,6 +485,7 @@ To see them organized approximately by project, see [here](/research).
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2509.03711" aria-label="PDF: Reactive Bottom-Up Testing"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions*.  
+ H. Peng, A. Gupte, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, W. Jiang, Y.H. Lu, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  arXiv 2024.  
  <a href="https://arxiv.org/pdf/2410.09241" aria-label="PDF: Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *A Partial Replication of MaskFormer in TensorFlow on TPUs for the TensorFlow Model Garden*.  
@@ -556,8 +558,10 @@ To see them organized approximately by project, see [here](/research).
  W. Maxam and **Davis**.
 1. *Investigating Software Provenance Consistency in the Open Source Publishing Pipeline*.  
  K.G. Kalu and **Davis**.
-1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.
-1. *Towards Scalable and Performance-Aware Code Optimization with LLMs*.
+1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.  
+ B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.
+1. *Towards Scalable and Performance-Aware Code Optimization with LLMs*.  
+ H. Peng, A. Gupte, R. Hasler, K. Läufer, G.K. Thiruvathukal, and **Davis**.
 1. *Optimizing Multi-Agent Collaboration in Software Engineering*.  
  L. Yadava, P. Kumar, Z. Homrich, R. Potta, P. Kapila, and **Davis**.
 1. *Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium (CERIAS’25)*.  

@@ -818,14 +818,25 @@ def patents(e: Engine, m) -> None:
                        f"award field now: {rec['title'][:44]}")
 
     for rec in pubs:
+        if rec.get("omit_from_page"):
+            continue
+        # AUTHORS on every rendered record, whatever its type. Fifteen papers
+        # had no author list -- ConfuGuard and the ASE packet-validation paper
+        # among them -- and the page rendered title and venue with the
+        # authorship line simply absent. The fix then scoped the rule to
+        # conference, journal and workshop, which left four reports and posters
+        # still bare: R-11 sat on the page as a title with no authors until
+        # James spotted it. A type allow-list is the wrong shape, because the
+        # next type added inherits the gap in silence.
+        if not rec.get("authors"):
+            o.fail(f"{rec['id']} ({rec.get('type')}) has no authors -- it "
+                   f"prints as a bare title: {str(rec.get('title'))[:44]}")
+
+        # venue and year stay scoped to peer-reviewed work: a poster or a
+        # technical report legitimately has neither.
         if rec.get("type") not in ("conference", "journal", "workshop"):
             continue
-        # authors alongside venue/year: a peer-reviewed record states WHO, WHERE
-        # and WHEN. Fifteen records had no author list -- ConfuGuard and the ASE
-        # packet-validation paper among them -- and the page rendered title and
-        # venue with the authorship line simply absent. Nothing looked broken,
-        # which is why it survived a full publication-record sync.
-        for field in ("authors", "venue", "year"):
+        for field in ("venue", "year"):
             if not rec.get(field):
                 o.fail(f"{rec['id']} ({rec.get('type')}) has no {field} -- it "
                        f"prints as a bare title: {str(rec.get('title'))[:44]}")

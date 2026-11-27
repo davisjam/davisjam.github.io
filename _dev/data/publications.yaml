@@ -1607,6 +1607,7 @@ publications:
 
   - id: R-11
     type: report
+    authors: "B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and J.C. Davis"
     title: "Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies"
     venue: "arXiv"
     year: 2025
@@ -1632,6 +1633,7 @@ publications:
 
   - id: R-13
     type: report
+    authors: "H. Peng, A. Gupte, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, W. Jiang, Y.H. Lu, K. Läufer, G.K. Thiruvathukal, and J.C. Davis"
     title: "Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions"
     venue: "arXiv"
     year: 2024
@@ -1749,10 +1751,12 @@ publications:
 
   - id: Ps-3
     type: poster
+    authors: "B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and J.C. Davis"
     title: "Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies"
 
   - id: Ps-4
     type: poster
+    authors: "H. Peng, A. Gupte, R. Hasler, K. Läufer, G.K. Thiruvathukal, and J.C. Davis"
     title: "Towards Scalable and Performance-Aware Code Optimization with LLMs"
 
   - id: Ps-5
