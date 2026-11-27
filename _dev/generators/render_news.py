@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import _landmarks
+import _grants
 import _paths
 import _pubrefs
 import pathlib
@@ -88,12 +89,30 @@ def render(item: dict, pubs, grants, awards, theses=None) -> str:
     elif ref in grants:
         g = grants[ref]
         fact = f"{g['sponsor']} funds *{g['title']}*"
-        fact += f" (#{g['number']})." if g.get("number") else "."
+        if g.get("number"):
+            # The award number is the useful handle, so it carries the link to
+            # the sponsor's public notice rather than sitting as bare text.
+            url = _grants.award_url(g)
+            num = f"[#{g['number']}]({url})" if url else f"#{g['number']}"
+            fact += f" ({num})."
+        else:
+            fact += "."
     else:
         # Authored items may name a landmark; ref-based ones are already
         # resolved inside _pubrefs.paper_link. This is the only other path text
         # reaches the page by, so it is the only other place that needs it.
-        return _landmarks.resolve(item.get("text", ""))
+        text = _landmarks.resolve(item.get("text", ""))
+        # An authored item that cites a numbered award shows the number, linked
+        # to the sponsor's public notice. The prose stays as written; only the
+        # citation is appended, and it comes from the funding record rather
+        # than being typed into the sentence -- which is how one of these ended
+        # up with the award URL hardcoded in its text.
+        cited = (grants or {}).get(item.get("cites"))
+        if cited and cited.get("number"):
+            url = _grants.award_url(cited)
+            num = f"[#{cited['number']}]({url})" if url else f"#{cited['number']}"
+            text = f"{text.rstrip()} ({num})"
+        return text
 
     return (fact + " " + byline).strip()
 

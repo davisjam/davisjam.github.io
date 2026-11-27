@@ -24,6 +24,7 @@ import pathlib
 import sys
 import xml.etree.ElementTree as ET
 
+import _grants
 import _paths
 import _pubrefs
 
@@ -158,7 +159,8 @@ def main() -> int:
             o.append("This work has been supported by:\n")
             for g in grants:
                 num = f" (#{g['number']})" if g.get("number") else ""
-                t = f"[{g['title']}]({g['url']})" if g.get("url") else g["title"]
+                _u = _grants.award_url(g)
+                t = f"[{g['title']}]({_u})" if _u else g["title"]
                 o.append(f"- **{g['sponsor']}** — {t}{num}")
             o.append("")
 

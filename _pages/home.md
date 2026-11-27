@@ -47,8 +47,8 @@ This disorganized list summarizes my research, teaching, and service activities.
 - MIT Press offers me a contract for the [MAGE book](https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/index.html). Let's learn how to engineer with agents!
 - *[Software Supply Chains are Dead: Use-Case-Oriented Regeneration](https://arxiv.org/pdf/2607.13021)* — ESEM-ERVR 2026. Congrats Tanmay!
 - *[An Empirical Investigation of Pre-Trained Deep Learning Model Reuse in the Scientific Process](https://arxiv.org/pdf/2603.13584)* — IEEE International eScience Conference (short paper) (eScience) 2026. Congrats to Nicholas, Kamil, Armando, Kevin, George, and the team!
-- US National Science Foundation funds *CAREER: PTM-SEER: Software Engineering Foundations for Re-Using Pre-Trained Neural Models* (#2541917). Thank you, US taxpayers!
-- US National Science Foundation funds *Collaborative Research: SaTC 2.0: RES: AIGIS: Securing the Deep Learning Model Supply Chain* (#2526621). Thank you, US taxpayers!
+- US National Science Foundation funds *CAREER: PTM-SEER: Software Engineering Foundations for Re-Using Pre-Trained Neural Models* ([#2541917](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2541917)). Thank you, US taxpayers!
+- US National Science Foundation funds *Collaborative Research: SaTC 2.0: RES: AIGIS: Securing the Deep Learning Model Supply Chain* ([#2526621](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2526621)). Thank you, US taxpayers!
 - *[AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification](https://arxiv.org/pdf/2605.10712)* — CCS 2026. Congrats Paschal and the team!
 - *[Context-Aware Trust Verification for Identity-Based Software Signing](https://arxiv.org/pdf/2406.15596v2)* — ASE 2026. Congrats Chinenye!
 - Paschal defends the PhD. Congrats, Dr. Amusuo! On to Google.
@@ -69,7 +69,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 - *[LadderSym: A Multimodal Interleaved Transformer for Music Practice Error Detection](https://arxiv.org/pdf/2510.08580)* — ICLR 2026. Congrats to Ben, Purvish, Nick, and the team!
 - *[How Do Agents Perform Code Optimization? An Empirical Study](https://arxiv.org/pdf/2512.21757)* — International Mining Software Repositories Conference -- Mining Challenge track (MSR-MiningChallenge) 2026. Congrats Huiyun!
 - I will be organizing a workshop at ASEE'26 titled "The 'Do More With Less' Cookbook: Using Generative AI to Accelerate your Day-to-Day Work as an Engineering Educator". Look forward to seeing everyone in Charlotte!
-- Intel donates equipment to support my research on the educational use of GenAI, associated with [NSF #2452533](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2452533&HistoricalAwards=false). Thank you, Intel.
+- Intel donates equipment to support my research on the educational use of GenAI. Thank you, Intel. ([#2452533](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2452533))
 - *[Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale](https://arxiv.org/pdf/2506.19899)* — WWW 2026. Congrats Drew!
 
 </details>
@@ -94,7 +94,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 - *[Learning From Software Failures: A Case Study at a National Space Research Center](https://arxiv.org/pdf/2509.06301)* — ICSE 2026. Congratulations Dharun and Tanmay!
 - *[ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusion Attacks Accurately and at Scale](https://arxiv.org/pdf/2502.20528)* — ICSE 2026. Congratulations Wenxin and Berk!
 - Best Artifact Award, CCS (2025). Congrats, Andreas and all!
-- NSF funds a RoRS grant to study security for research software engineering. Thank you, US taxpayers!
+- NSF funds a RoRS grant to study security for research software engineering. Thank you, US taxpayers! ([#2537308](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2537308))
 - Duality Lab publishes a guide to stakeholder analysis for cybersecurity researchers. We hope this helps the security community adapt to new requirements from USENIX and other venues.
 - *[PickleBall: Secure Deserialization of Pickle-based Machine Learning Models](https://arxiv.org/pdf/2508.15987)* — CCS 2025. Congrats to Andreas and the team!
 - Recognized as a Distinguished Reviewer at **USENIX Security 2025**.
@@ -102,8 +102,8 @@ This disorganized list summarizes my research, teaching, and service activities.
 - Serving on the **AAAI 2026 PC**.
 - A poster at IEEE SecDev on LLM jailbreaking. Congrats to the VIP team, led by Mohamed Ahmed and Mohamed Abdelmouty!
 - One paper accepted to **EMSE** on the naming conventions of pre-trained models. Congrats to Wenxin and the author team!
-- NSF funds an RFE grant to study prompt engineering education. Thank you, US taxpayers!
-- NSF funds an OAC Core grant to develop cyberinfrastructure for multi-modal/multi-stream deep learning models. Thank you, US taxpayers!
+- NSF funds an RFE grant to study prompt engineering education. Thank you, US taxpayers! ([#2452533](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2452533))
+- NSF funds an OAC Core grant to develop cyberinfrastructure for multi-modal/multi-stream deep learning models. Thank you, US taxpayers! ([#2504445](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2504445))
 - OpenAI — Cybersecurity Grant Program funds *AutoUP: Automated Unit Proofing*. Thanks, OpenAI, and congrats to Paschal and the team!
 - One paper accepted to **ICSE'26**: An empirical study of "unit proofing" for formal memory safety guarantees. Congrats to Paschal and the team!
 - Paschal and Dharun are named winners in the 2025 Qualcomm Innovation Fellowship competition. Congratulations!
@@ -121,7 +121,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 - Paschal will intern with **Google** this summer. Congrats, Paschal!
 - *[Establishing Provenance Before Coding: Traditional and Next-Gen Software Signing](https://arxiv.org/pdf/2407.03949)* — IEEE Security & Privacy Magazine -- Special Issue 'Secure Software Before Codeing' 2025. Congrats to Taylor, Ethan, and Kelechi!
 - Serving on the **EuroSec 2025 PC**.
-- NSF funds a travel grant to bring US-based students to ICSE 2025. Thank you, US taxpayers!
+- NSF funds a travel grant to bring US-based students to ICSE 2025. Thank you, US taxpayers! ([#2512797](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2512797))
 - *[Engineering Patterns for Trust and Safety on Social Media Platforms: A Case Study of Mastodon and Diaspora](https://davisjam.github.io/files/publications/CramerMaxamDavis-TrustAndSafetyEngineeringInSMPs-JSS2025.pdf)* — JSS 2025. Congrats to Geoff for sharing your MSc thesis with the world (and to co-author Trey)!
 - *[An Industry Interview Study of Software Signing for Supply Chain Security](https://arxiv.org/pdf/2406.08198)* — SECURITY 2025. Congrats to Kelechi and the team!
 - *[ZTD-JAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies](https://arxiv.org/pdf/2310.14117)* — ICSE 2025. Congrats to Paschal and the team!
@@ -136,7 +136,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 <details class="news-year" markdown="1">
 <summary><h3 class="news-year__label">2024</h3></summary>
 
-- US National Science Foundation funds *Collaborative Research: EAGER: CET: Exploring The Risks and Rewards of Large Language Models in Enabling Energy-Efficient Data Center Software Infrastructure* (#2343596). Thank you, US taxpayers!
+- US National Science Foundation funds *Collaborative Research: EAGER: CET: Exploring The Risks and Rewards of Large Language Models in Enabling Energy-Efficient Data Center Software Infrastructure* ([#2343596](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2343596)). Thank you, US taxpayers!
 - *[Fostering Systems Thinking through Engineering Study Abroad Programs](https://www.tandfonline.com/doi/full/10.1080/03043797.2024.2434168)* — EJEE 2024. Congrats to Desen and the RSAP team!
 - At a **Dagstuhl 2024** (regex matching & indexing), I gave a talk on "Regular Expression Denial of Service: Past, Present, and Future".
 - One paper accepted to **ASE'24**: applying LLMs to conduct software failure analysis from news articles. Congrats to Dharun and the team!
@@ -217,7 +217,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 - *[“If security is required”: Engineering and Security Practices for Machine Learning-based IoT Devices](https://davisjam.github.io/files/publications/GopalakrishnaAnandayuvarajDettiBlandRahamanDavis-SWEngSecurityMLOnIoT.pdf)* — SERP4IoT 2022. Congrats Nikhil!
 - Elevated to IEEE Senior Member.
 - Cisco funds research on securing software supply chains
-- NSF funds research on securing software supply chains
+- NSF funds research on securing software supply chains ([#2229703](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2229703))
 - *[An Empirical Study on the Impact of Parameters on Mobile App Energy Usage](https://davisjam.github.io/files/publications/XuDavisHuJindal-AndroidDeepParameters-SANER2022.pdf)* — SANER 2022. Congrats Qiang!
 - Paper on computer vision: **ISLPED 2022**. Congrats Abhinav!
 - Paper on learning from engineering failure: **ASE-NIER 2022**. Congrats Dharun!
@@ -239,9 +239,9 @@ This disorganized list summarizes my research, teaching, and service activities.
 - **Google** funds research on software engineering for machine learning.
 - Purdue funds research on computing education.
 - Serving on the ICSE 2021 PC, Demonstrations track.
-- **NSF** funds research on secure regular expressions.
+- **NSF** funds research on secure regular expressions. ([#2135156](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2135156))
 - *[Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks](https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf)* — ISLPED 2021. Congrats Abhinav!
-- NSF funds research on software engineering for computer vision.
+- NSF funds research on software engineering for computer vision. ([#2107230](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2107230))
 - *[Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis](https://davisjam.github.io/files/publications/KazerouniDavisBasakShafferServantEdwards-JSS21.pdf)* — JSS 2021.
 - VIP Outstanding Team Mentor Award (2021). Thank you.
 - *[An Intercultural Engineering Module for Software Engineers](https://davisjam.github.io/files/publications/HornbrookDavis-InterculturalLearningModule-ACIEE2021.pdf)* — ACIEE 2021. Congrats Nicole!

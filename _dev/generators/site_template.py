@@ -287,7 +287,8 @@ def funding(grants: list[dict]) -> str:
     out = ['<dl class="support">']
     for g in grants:
         num = f" (#{g['number']})" if g.get("number") else ""
-        t = f'<a href="{esc(g["url"])}">{esc(g["title"])}</a>' if g.get("url") else esc(g["title"])
+        _u = _grants.award_url(g)
+        t = f'<a href="{esc(_u)}">{esc(g["title"])}</a>' if _u else esc(g["title"])
         out.append(f"<dt>{esc(g['sponsor'])}</dt><dd>{t}{num}</dd>")
     out.append("</dl>")
     return "\n".join(out)
