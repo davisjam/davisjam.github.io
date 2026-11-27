@@ -62,7 +62,8 @@ research_community:
     - {venue: ICSE, years: [2025, 2026, 2027]}
     - {venue: "ESEC/FSE", short: FSE, years: [2023, 2025]}
     - {venue: USENIX Security, years: [2025, 2026], extra: "Vice Chair 2027"}
-    - {venue: ISSTA, years: [2024, 2025]}
+    - {venue: CCS, years: [2027]}
+    - {venue: ISSTA, years: [2024, 2025, 2027]}
     - {venue: ASE, years: [2021, 2024]}
     - {venue: AAAI, years: [2026, 2027]}
   # Collapsed by default on the page: 2017 subreviewing should not visually

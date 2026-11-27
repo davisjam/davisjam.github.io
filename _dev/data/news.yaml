@@ -1,6 +1,12 @@
 schema_version: 1
 news:
 - year: "2026"
+  kind: authored
+  text: Serving on the **CCS 2027 PC**.
+- year: "2026"
+  kind: authored
+  text: Serving on the **ISSTA 2027 PC**.
+- year: "2026"
   kind: publication
   ref: R-18
   byline: "With Kevin, Ricardo, and Paschal."

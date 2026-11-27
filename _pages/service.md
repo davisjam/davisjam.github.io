@@ -23,7 +23,7 @@ I also build research community locally, organizing peer mentoring and writing g
 
 ## Research community service
 
-Peer review is part of the infrastructure of research. I regularly serve on program committees in software engineering and security, including ICSE, FSE, USENIX Security, ISSTA, ASE, and AAAI, as well as related venues.
+Peer review is part of the infrastructure of research. I regularly serve on program committees in software engineering and security, including ICSE, FSE, USENIX Security, CCS, ISSTA, ASE, and AAAI, as well as related venues.
 
 My reviewing has been recognized with four reviewer awards:
 
