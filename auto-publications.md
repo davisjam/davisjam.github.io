@@ -441,6 +441,10 @@ To see them organized approximately by project, see [here](/research).
  K. Kolyakov, R. Calvo, **Davis**, and P.C. Amusuo.  
  Technical report 2026.  
  <a href="https://davisjam.github.io/files/publications/KolyakovCalvoDavisAmusuo-BoundedModelCheckingInPractice-TechReport2026.pdf" aria-label="PDF: Small Harnesses, Default Checks, Limited Coverage: Bounded Model Checking in Practice"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical Study of Open-Source Pull Requests*.  
+ H. Peng, R. Calvo, K.G. Kalu, and **Davis**.  
+ arXiv 2026.  
+ <a href="https://arxiv.org/pdf/2610.03969" aria-label="PDF: How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical Study of Open-Source Pull Requests"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering*.  
  **Davis**, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis.  
  2026\.  

@@ -46,10 +46,11 @@ publications:
     authors: "J.C. Davis"
     year: 2026
     paper_url: "{{landmark:handbook_pdf}}"
+    # was not_yet_in_cv: CV-42 lists it as "The Software Engineer's Handbook:
+    # A Judgment and Decision-Making Approach".
     # Published openly and not yet in CV-40, so OBL-RECORD-004 would read
     # the record as one ahead of the CV. Declared rather than silently
     # tolerated -- the check still catches an abridged CV.
-    not_yet_in_cv: true
   - id: C-1
     type: conference
     title: "AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification"
@@ -938,7 +939,6 @@ publications:
     # Accepted after CV-40 was published, which still lists this work as the
     # preprint R-1. The CV will renumber the W- series when it catches up; the
     # id here is a key, not a position.
-    not_yet_in_cv: true
   - id: W-1
     type: workshop
     title: "An Empirical Investigation of Pre-Trained Deep Learning Model Reuse in the Scientific Process"
@@ -1471,6 +1471,13 @@ publications:
     year: 2026
     paper_url: "https://davisjam.github.io/files/publications/KolyakovCalvoDavisAmusuo-BoundedModelCheckingInPractice-TechReport2026.pdf"
     not_yet_in_cv: true
+  - id: R-19
+    type: report
+    title: "How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical Study of Open-Source Pull Requests"
+    authors: "H. Peng, R. Calvo, K.G. Kalu, and J.C. Davis"
+    venue: "arXiv"
+    year: 2026
+    paper_url: "https://arxiv.org/pdf/2610.03969"
   - id: R-16
     type: report
     title: "Software Engineering in the Age of Delegation"
