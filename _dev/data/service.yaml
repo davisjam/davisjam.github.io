@@ -65,6 +65,7 @@ research_community:
     - {venue: CCS, years: [2027]}
     - {venue: ISSTA, years: [2024, 2025, 2027]}
     - {venue: ASE, years: [2021, 2024]}
+    - {venue: DSN, years: [2027]}
     - {venue: AAAI, years: [2026, 2027]}
   # Collapsed by default on the page: 2017 subreviewing should not visually
   # compete with a USENIX Security vice chairship.

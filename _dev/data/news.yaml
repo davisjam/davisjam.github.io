@@ -1,5 +1,8 @@
 schema_version: 1
 news:
+- year: "2026"
+  kind: authored
+  text: Serving on the **DSN 2027 PC**.
 - year: '2026'
   kind: authored
   text: Serving on the **CCS 2027 PC**.
