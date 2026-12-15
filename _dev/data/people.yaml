@@ -186,7 +186,9 @@ undergraduate:
       group. At least {authors} have become authors on peer-reviewed papers,
       posters, and other scholarly outputs, alongside {senior_design}
       senior-design projects supervised through these research activities.
-  link: {label: Learn more about undergraduate research and mentoring, url: /teaching/}
+  # Repointed from /teaching/ when the semester reports got their own page:
+  # that page is now the fuller answer to "what do undergraduates do here".
+  link: {label: See the semester reports from our VIP teams, url: /undergraduate-research/}
   # CURRENT teams only. The TensorFlow (F20-F23) and SafeRegex (F20-S21) VIP
   # teams are historical and must not be presented as current -- their terms are
   # in data/courses.yaml.

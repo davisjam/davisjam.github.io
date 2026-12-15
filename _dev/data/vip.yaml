@@ -1,0 +1,131 @@
+# data/vip.yaml -- undergraduate research through VIP@Purdue.
+#
+# Teams are authored here; OUTCOMES are references into publications.yaml by id,
+# so a paper's title, venue and link come from the publication record rather
+# than being retyped. Same rule as everywhere else: one fact, one place.
+#
+# SEMESTER ATTRIBUTION. A team's own semester is on its report. An outcome's is
+# inferred from when the work was done, not when it was published, and the
+# reasoning is recorded per entry so it can be corrected rather than guessed at
+# again.
+schema_version: 1
+
+heading: Undergraduate researchers in my lab
+
+intro:
+  - >-
+    Much of my group's undergraduate research runs through
+    [VIP@Purdue](https://www.purdue.edu/vip/), the Vertically Integrated
+    Projects program. Students join a team for a semester or more, work
+    alongside graduate students on a live research question, and write a
+    report at the end of each term. Teams are vertically integrated by design:
+    a first-year student and a senior work on the same problem, and the senior
+    is usually the one explaining it.
+  - >-
+    The reports below are the students' own. They are posted as submitted,
+    because the point of the programme is that undergraduates do real research
+    and produce real artifacts -- several of these teams carried their work
+    into peer-reviewed publications, listed alongside the semester they grew
+    from.
+
+semesters:
+  - term: Spring 2025
+    teams:
+      - title: Optimizing Application Software for Greater Energy Efficiency using Large Language Models
+        slug: llm-energy
+        students: [Arjun Gupte, Leo Deng, Chien Chou Ho, Rishi Mantri, Michael Setiawan]
+        description: >-
+          Data centres now consume a significant and growing share of global
+          electricity, and AI workloads have sharpened the problem. This team
+          asked whether large language models can optimise ordinary application
+          software for energy rather than speed, which is a different objective
+          and often a conflicting one. They built and measured LLM-driven
+          optimisation passes against real programs, treating measured energy as
+          the ground truth rather than trusting the model's own account of what
+          it had improved.
+        report: VIP-LLMEnergy-Spring2025-report.pdf
+
+      - title: LLM-Based Multi-Agent Collaboration for Software Development
+        slug: llm-agents
+        students: [Parv Kumar, Zach Homrich, Parth Kapila, Rohan Potta, Lavangi Yadava]
+        description: >-
+          Multi-agent frameworks such as AutoGen, CrewAI and MetaGPT assign
+          software tasks across cooperating LLM agents, but coordination between
+          those agents is where they tend to break down. The team studied how
+          these frameworks allocate work, where handoffs lose information, and
+          how the systems cope when requirements change mid-task. The result is
+          an empirical account of where multi-agent collaboration actually helps
+          and where the orchestration overhead costs more than it returns.
+        report: VIP-LLMAgents-Spring2025-report.pdf
+
+      - title: Enhancing PTM Model Recommendation with Hardware Awareness
+        slug: model-recommendation
+        students: [Kyle Massie, Lawrence Smith, Hyeonwoo Heo, Minh Tran, Christopher Xu]
+        description: >-
+          Model zoos such as Hugging Face hold hundreds of thousands of
+          pre-trained models, and picking one is already hard on accuracy alone.
+          This team added the constraint practitioners actually face: the model
+          has to run on specific hardware, within a latency and memory budget.
+          They extended model recommendation to reason about the deployment
+          target, so the suggestion accounts for where the model will run rather
+          than only what it can do.
+        report: VIP-ModelRecommendation-Spring2025-report.pdf
+
+      - title: "Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing Modern Defenses"
+        slug: prompt-jailbreak
+        students: [Mohamed Ahmed, Mohamed Abdelmouty, Alex Park, Gunvanth Kandula]
+        description: >-
+          Jailbreaks against language models split broadly into token-level
+          attacks, which are effective but conspicuous, and prompt-level
+          attacks, which read naturally but are easier to defend. This team
+          combined the two, building hybrid strategies that borrow the strength
+          of each, and tested them against current defences. The work is
+          adversarial by construction: the measure of success is what gets past
+          mitigations that were designed with the older, separate attack classes
+          in mind.
+        report: VIP-PromptJailbreak-Spring2025-report.pdf
+
+      - title: Localizing Errors in ONNX Conversions
+        slug: onnx-conversion
+        students: [Chris Sigmund, Rohan Mudugere, Shrenick Gannamani, Ivan Ni, Lingyu Li, Donhyung Ko]
+        equal_contribution: true
+        description: >-
+          ONNX lets a model move between frameworks, and when that conversion
+          goes wrong the symptom usually appears far from the cause. This team
+          worked on localising conversion errors to the node at which they are
+          introduced, rather than observing only that the converted model
+          misbehaves. They built an automated approach to narrow a failure to
+          its conversion stage, which turns a whole-model discrepancy into a
+          specific, fixable defect.
+        report: VIP-ONNXConversion-Spring2025-report.pdf
+
+    outcomes:
+      - ref: J-3
+        note: >-
+          The energy team's line of work became a journal paper. Arjun Gupte,
+          Chien Chou Ho, Rishi Mantri and Leo Deng are co-authors.
+
+  - term: Fall 2023
+    # PeaTMOSS appeared at MSR 2024 (arXiv February 2024). MSR submissions close
+    # in the preceding autumn, so the work is Fall 2023.
+    outcomes:
+      - ref: C-28
+        note: >-
+          A dataset of pre-trained models and the downstream projects that
+          depend on them, built with substantial undergraduate effort.
+
+  - term: Fall 2022
+    # PTMTorrent appeared at MSR 2023 (arXiv March 2023); same reasoning.
+    outcomes:
+      - ref: W-19
+        note: >-
+          A dataset for mining open-source pre-trained model registries, and
+          the groundwork the later PeaTMOSS dataset built on.
+
+  - term: Spring 2021
+    # Posted to arXiv in July 2021, so the work is that spring.
+    outcomes:
+      - ref: R-15
+        note: >-
+          An experience report on machine-learning reproducibility, written
+          with the TensorFlow Model Garden team at Google.

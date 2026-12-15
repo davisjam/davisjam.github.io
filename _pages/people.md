@@ -101,7 +101,7 @@ Undergraduates are a substantial part of Duality Lab. Students participate throu
 
 Since 2020, 175+ undergraduate researchers have worked with the group. At least 27 have become authors on peer-reviewed papers, posters, and other scholarly outputs, alongside 12 senior-design projects supervised through these research activities.
 
-[Learn more about undergraduate research and mentoring →](/teaching/)
+[See the semester reports from our VIP teams →](/undergraduate-research/)
 
 ### Current VIP team
 

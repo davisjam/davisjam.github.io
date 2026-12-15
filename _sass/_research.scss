@@ -623,3 +623,62 @@
   padding: 0.05em 0.45em;
   white-space: nowrap;
 }
+
+
+/* ------------------------------------------------- undergraduate research (VIP)
+
+   Cards, because each team carries a thumbnail, a roster and a paragraph --
+   more than a list item holds comfortably. auto-fit with a minimum column
+   width means the grid reflows from three columns to one without a media
+   query or a second markup path, so a phone gets the same HTML. */
+.vip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.6rem;
+  margin: 1.4em 0 2em;
+}
+.vip-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 3px;
+  padding: 0.9rem 1rem 1rem;
+  background: #fff;
+}
+/* The thumbnail is a link to the same PDF as the caption below it. It is
+   decorative-adjacent but NOT decorative: it shows which report this is, so it
+   carries real alt text naming the report rather than an empty alt. */
+.vip-card__thumb {
+  display: block;
+  margin: -0.2rem 0 0.8rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fafafa;
+  overflow: hidden;
+}
+.vip-card__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vip-card__title {
+  margin: 0 0 0.3em;
+  font-size: 1.02em;
+  line-height: 1.3;
+}
+.vip-card__roster {
+  margin: 0 0 0.6em;
+  font-size: 0.86em;
+  color: #8E6F3E;          /* Aged Gold: 4.67:1, the only gold that passes AA on type */
+}
+.vip-card__deck {
+  margin: 0 0 0.9em;
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: #4a4a4a;
+}
+/* Pushed to the card's foot so the download sits in the same place on every
+   card regardless of how long the description runs. */
+.vip-card__dl {
+  margin: auto 0 0;
+  font-size: 0.88em;
+}
