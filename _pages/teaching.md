@@ -78,6 +78,8 @@ Twenty-seven undergraduate mentees have become authors — including several lea
 
 I have run undergraduate VIP research teams continuously since Fall 2020. These teams provide a persistent environment in which students at different stages can work together on research and engineering problems over multiple semesters.
 
+Each team writes a report at the end of the term. The [semester reports](/undergraduate-research/) are posted as the students wrote them, alongside the papers several of these teams carried their work into.
+
 Recent and past teams include:
 
 **Software Engineering with Pre-Trained Models**  
