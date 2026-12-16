@@ -638,13 +638,13 @@
    query or a second markup path, so a phone gets the same HTML. */
 .vip-grid {
   display: grid;
-  /* 14rem is arithmetic, not taste. The root is 20px, so 14rem is 280px, and
-     four of those plus three 1.5rem gaps is 1192px -- just inside the 1209px
-     the content column offers on a wide display. At 15rem (300px) four columns
-     need 1272px and it silently settled for three. Below that width auto-fit
-     steps down on its own: three around 1440, two on a tablet, one on a
-     phone. */
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  /* Arithmetic, and it has to be exact. The root is 20px, so the 1.5rem gap is
+     30px, and four tracks need 4w + 90 <= 1209, the width the content column
+     offers on a wide display. w = 280px (14rem) gives 1210 -- over by a single
+     pixel, and auto-fit silently drops to three columns. 13.5rem is 270px:
+     1170, which fits. Below that width auto-fit steps down on its own: three
+     around 1280-1680, two on a tablet, one on a phone. */
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   gap: 1.5rem;
   margin: 1.4em 0 2em;
 }
