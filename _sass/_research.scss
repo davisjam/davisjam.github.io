@@ -20,11 +20,16 @@
 #main { max-width: min(1600px, calc(100vw - 3rem)); }
 .page { padding-right: 1em; }
 
-.page__content > *:not(.research-programs):not(.research-figure):not(.people-current):not(.pub-list):not(.alumni):not(.teaching-stats):not(.table-scroll) {
+.page__content > *:not(.research-programs):not(.research-figure):not(.people-current):not(.pub-list):not(.alumni):not(.teaching-stats):not(.table-scroll):not(.vip-grid) {
   max-width: 48rem;
 }
 .research-figure { width: min(100%, 1100px); }
 .pub-list, .alumni, .people-current { max-width: min(100%, 1200px); }
+/* The card grid is a grid, which this rule's own comment says opts out --
+   it was simply never added to the list, so it sat at the 48rem prose
+   measure and could never reach a third or fourth column however wide
+   the window got. */
+.vip-grid { max-width: min(100%, 1400px); }
 
 /* Research-program pages.
    The page inherits the site's shell, typography and palette; this adds only
