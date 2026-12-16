@@ -69,17 +69,65 @@ The reports below are the students' own. They are posted as submitted, because t
   </div>
 </div>
 
-**Outcome.** [SysLLMatic: Large Language Models are Software System Optimizers](https://arxiv.org/pdf/2506.01249). H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and **Davis**. Journal of Systems and Software (JSS) 2026. The energy team's line of work became a journal paper. Arjun Gupte, Chien Chou Ho, Rishi Mantri and Leo Deng are co-authors.
+<div class="vip-grid" markdown="0">
+  <div class="vip-card vip-card--outcome">
+    <a class="vip-card__thumb" href="https://arxiv.org/pdf/2506.01249">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/outcome-J-3.png"
+           alt="First page of the paper: SysLLMatic: Large Language Models are Software System Optimizers" loading="lazy">
+    </a>
+    <p class="vip-card__kicker">Outcome</p>
+    <h3 class="vip-card__title"><a href="https://arxiv.org/pdf/2506.01249">SysLLMatic: Large Language Models are Software System Optimizers</a></h3>
+    <p class="vip-card__roster">H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and Davis.</p>
+    <p class="vip-card__deck">The energy team's line of work became a journal paper. Arjun Gupte, Chien Chou Ho, Rishi Mantri and Leo Deng are co-authors.</p>
+    <p class="vip-card__dl">Journal of Systems and Software (JSS) 2026</p>
+  </div>
+</div>
 
 ## Fall 2023
 
-**Outcome.** [PeaTMOSS: A Dataset and Initial Analysis of Pre-Trained Models in Open-Source Software](https://arxiv.org/pdf/2402.00699). W. Jiang, J. Yasmin, J. Jones, N. Synovic, J. Kuo, N. Bielanski, Y. Tian, G.K. Thiruvathukal, and **Davis**. Proceedings of the 21st Annual Conference on Mining Software Repositories (MSR) 2024. A dataset of pre-trained models and the downstream projects that depend on them, built with substantial undergraduate effort.
+<div class="vip-grid" markdown="0">
+  <div class="vip-card vip-card--outcome">
+    <a class="vip-card__thumb" href="https://arxiv.org/pdf/2402.00699">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/outcome-C-28.png"
+           alt="First page of the paper: PeaTMOSS: A Dataset and Initial Analysis of Pre-Trained Models in Open-Source Software" loading="lazy">
+    </a>
+    <p class="vip-card__kicker">Outcome</p>
+    <h3 class="vip-card__title"><a href="https://arxiv.org/pdf/2402.00699">PeaTMOSS: A Dataset and Initial Analysis of Pre-Trained Models in Open-Source Software</a></h3>
+    <p class="vip-card__roster">W. Jiang, J. Yasmin, J. Jones, N. Synovic, J. Kuo, N. Bielanski, Y. Tian, G.K. Thiruvathukal, and Davis.</p>
+    <p class="vip-card__deck">A dataset of pre-trained models and the downstream projects that depend on them, built with substantial undergraduate effort.</p>
+    <p class="vip-card__dl">Proceedings of the 21st Annual Conference on Mining Software Repositories (MSR) 2024</p>
+  </div>
+</div>
 
 ## Fall 2022
 
-**Outcome.** [PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages](https://arxiv.org/pdf/2303.08934). W. Jiang*, N. Synovic*, P. Jajal, T.R. Schorlemmer, A. Tewari, B. Pareek, G.K. Thiruvathukal, and **Davis**. Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and Tool Showcase Track (MSR-Data’23) 2023. A dataset for mining open-source pre-trained model registries, and the groundwork the later PeaTMOSS dataset built on.
+<div class="vip-grid" markdown="0">
+  <div class="vip-card vip-card--outcome">
+    <a class="vip-card__thumb" href="https://arxiv.org/pdf/2303.08934">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/outcome-W-19.png"
+           alt="First page of the paper: PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages" loading="lazy">
+    </a>
+    <p class="vip-card__kicker">Outcome</p>
+    <h3 class="vip-card__title"><a href="https://arxiv.org/pdf/2303.08934">PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages</a></h3>
+    <p class="vip-card__roster">W. Jiang*, N. Synovic*, P. Jajal, T.R. Schorlemmer, A. Tewari, B. Pareek, G.K. Thiruvathukal, and Davis.</p>
+    <p class="vip-card__deck">A dataset for mining open-source pre-trained model registries, and the groundwork the later PeaTMOSS dataset built on.</p>
+    <p class="vip-card__dl">Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and Tool Showcase Track (MSR-Data’23) 2023</p>
+  </div>
+</div>
 
 ## Spring 2021
 
-**Outcome.** [An Experience Report on Machine Learning Reproducibility: Guidance for Practitioners and TensorFlow Model Garden Contributors](https://arxiv.org/pdf/2107.00821). V. Banna, A. Chinnakotla, Z. Yan, A. Vegesana, N. Vivek, K. Krishnappa, W. Jiang, Y.H. Lu, G.K. Thiruvathukal, and **Davis**. arXiv 2021. An experience report on machine-learning reproducibility, written with the TensorFlow Model Garden team at Google.
+<div class="vip-grid" markdown="0">
+  <div class="vip-card vip-card--outcome">
+    <a class="vip-card__thumb" href="https://arxiv.org/pdf/2107.00821">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/outcome-R-15.png"
+           alt="First page of the paper: An Experience Report on Machine Learning Reproducibility: Guidance for Practitioners and TensorFlow Model Garden Contributors" loading="lazy">
+    </a>
+    <p class="vip-card__kicker">Outcome</p>
+    <h3 class="vip-card__title"><a href="https://arxiv.org/pdf/2107.00821">An Experience Report on Machine Learning Reproducibility: Guidance for Practitioners and TensorFlow Model Garden Contributors</a></h3>
+    <p class="vip-card__roster">V. Banna, A. Chinnakotla, Z. Yan, A. Vegesana, N. Vivek, K. Krishnappa, W. Jiang, Y.H. Lu, G.K. Thiruvathukal, and Davis.</p>
+    <p class="vip-card__deck">An experience report on machine-learning reproducibility, written with the TensorFlow Model Garden team at Google.</p>
+    <p class="vip-card__dl">arXiv 2021</p>
+  </div>
+</div>
 

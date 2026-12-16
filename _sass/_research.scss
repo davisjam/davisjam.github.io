@@ -633,8 +633,12 @@
    query or a second markup path, so a phone gets the same HTML. */
 .vip-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.6rem;
+  /* 15rem, not 17: at 17 the track maths capped this at two columns on a
+     laptop while a third column's worth of space sat empty beside it. The
+     smaller minimum lets auto-fit take three columns around 1200px and four on
+     a wide display, and still collapses to one on a phone. */
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
   margin: 1.4em 0 2em;
 }
 .vip-card {
@@ -682,3 +686,32 @@
   margin: auto 0 0;
   font-size: 0.88em;
 }
+
+
+/* "Other research" example lists. Real <ul> markup (see
+   generate_umbrella_pages.py) so the bullets are the browser's and a screen
+   reader announces the count; this only tightens the spacing, because the
+   default list rhythm is too loose for two-line citations. */
+.other-works {
+  margin: 0.6em 0 1.2em;
+  padding-left: 1.25em;
+}
+.other-works li {
+  margin-bottom: 0.3em;
+  line-height: 1.45;
+}
+.other-works .venue { color: #4a4a4a; }
+
+
+/* Outcome cards sit in the same grid as team reports but read as a different
+   kind of thing: a published paper rather than a semester artifact. The
+   kicker carries that, so the card needs no other decoration. */
+.vip-card__kicker {
+  margin: 0 0 0.25em;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8E6F3E;
+}
+.vip-card--outcome { background: #fcfbf9; }

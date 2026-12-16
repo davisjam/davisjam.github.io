@@ -79,17 +79,42 @@ author_profile: true
                     '  </div>')
             o.append("</div>\n")
 
-        for out in sem.get("outcomes") or []:
-            rec = pubs.get(out["ref"])
-            if rec is None:
-                raise SystemExit(f"vip.yaml: outcome ref {out['ref']!r} is not a publication id")
-            link = _pubrefs.paper_link(rec)
-            title = " ".join(rec["title"].split())
-            shown = f"[{title}]({link})" if link else title
-            venue = " ".join(str(rec.get("venue") or "").split())
-            where = f"{venue} {rec['year']}." if venue else f"{rec.get('year', '')}."
-            o.append(f"**Outcome.** {shown}. {rec['authors'].replace('J.C. Davis', '**Davis**')}. "
-                     f"{where} {' '.join(str(out.get('note', '')).split())}\n")
+        outs = sem.get("outcomes") or []
+        if outs:
+            # Outcomes render as the SAME card as a team report: an earlier
+            # semester shows only outcomes, and a bare paragraph beside a grid
+            # of cards read as an afterthought rather than the point.
+            o.append('<div class="vip-grid" markdown="0">')
+            for out in outs:
+                rec = pubs.get(out["ref"])
+                if rec is None:
+                    raise SystemExit(
+                        f"vip.yaml: outcome ref {out['ref']!r} is not a publication id")
+                link = _pubrefs.paper_link(rec)
+                title = " ".join(rec["title"].split())
+                venue = " ".join(str(rec.get("venue") or "").split())
+                where = f"{venue} {rec['year']}" if venue else str(rec.get("year", ""))
+                authors = rec["authors"].replace("J.C. Davis", "Davis")
+                thumb = f"outcome-{out['ref']}.png"
+                thumb_path = _paths.SITE / "files/vip/thumbs" / thumb
+                img = ""
+                if thumb_path.exists():
+                    img = (f'    <a class="vip-card__thumb" href="{_esc(link)}">\n'
+                           f'      <img src="{{{{ site.url }}}}{{{{ site.baseurl }}}}'
+                           f'/files/vip/thumbs/{thumb}"\n'
+                           f'           alt="First page of the paper: {_esc(title)}" loading="lazy">\n'
+                           '    </a>\n')
+                head = f'<a href="{_esc(link)}">{_esc(title)}</a>' if link else _esc(title)
+                o.append(
+                    '  <div class="vip-card vip-card--outcome">\n'
+                    f'{img}'
+                    f'    <p class="vip-card__kicker">Outcome</p>\n'
+                    f'    <h3 class="vip-card__title">{head}</h3>\n'
+                    f'    <p class="vip-card__roster">{_esc(authors)}.</p>\n'
+                    f'    <p class="vip-card__deck">{_esc(" ".join(str(out.get("note", "")).split()))}</p>\n'
+                    f'    <p class="vip-card__dl">{_esc(where)}</p>\n'
+                    '  </div>')
+            o.append("</div>\n")
 
     out_path = _paths.SITE / "_pages" / "undergraduate-research.md"
     out_path.write_text("\n".join(o) + "\n")

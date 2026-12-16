@@ -275,14 +275,25 @@ My current research is organized around six programs.
 
     for heading, copy, picks in CLUSTER_COPY.values():
         o.append(f"\n**{heading}.** {copy}\n")
-        o.append('<div class="other-works">')
+        # A <ul>, not a <div> of <a> separated by <br>. The old markup gave no
+        # bullets -- which is what James noticed -- and, less visibly, told a
+        # screen reader nothing: a list of works announces as "list, 3 items"
+        # only if it IS a list. <br> between links is a line break, not a
+        # structure.
+        o.append('<ul class="other-works">')
         for pid in picks:
             p = by_id.get(pid)
             if p is None:
                 raise SystemExit(f"other-research example {pid} not in the record")
-            o.append(cite(p) + "<br>")
-        o.append("</div>")
+            o.append(f"  <li>{cite(p)}</li>")
+        o.append("</ul>")
     o.append("\nThe complete record is on the [Publications](/publications/) page.\n")
+    # Second doorway to the undergraduate page. It was reachable only from
+    # People, which is the wrong single entry point for work that is research
+    # output as much as it is mentoring.
+    o.append("\nUndergraduate researchers contribute across these programs; their "
+             "semester reports and the papers they led are on the "
+             "[undergraduate research](/undergraduate-research/) page.\n")
 
     pats = [p for p in pubs["publications"] if p.get("type") == "patent"]
     pats.sort(key=lambda p: -(p.get("year") or 0))
