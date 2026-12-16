@@ -29,6 +29,23 @@ intro:
     from.
 
 semesters:
+  - term: Fall 2025
+    teams:
+      - title: Discovery and Recommendation of LLM-Based Agents
+        slug: llm-agent-discovery
+        students: [Parv Kumar, Lavangi Yadava, Zach Homrich, Omar Attia, Rohan Potta]
+        description: >-
+          Agent registries have appeared quickly and separately, so the layer
+          meant to make agents discoverable is itself fragmented: finding the
+          right agent for a task means knowing which registry to ask and how it
+          describes capability. This team worked on a standardised discovery
+          layer and recommendation algorithms over it, matching on what an agent
+          can do rather than on where it happens to be listed. They also built
+          benchmarks and metrics for agent selection, so competing discovery
+          mechanisms can be compared rather than argued about. Four of the five
+          carried this forward from the Spring 2025 multi-agent team.
+        report: VIP-LLMAgentDiscovery-Fall2025-report.pdf
+
   - term: Spring 2025
     teams:
       - title: Optimizing Application Software for Greater Energy Efficiency using Large Language Models

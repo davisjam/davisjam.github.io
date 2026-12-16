@@ -14,6 +14,21 @@ Much of my group's undergraduate research runs through [VIP@Purdue](https://www.
 
 The reports below are the students' own. They are posted as submitted, because the point of the programme is that undergraduates do real research and produce real artifacts -- several of these teams carried their work into peer-reviewed publications, listed alongside the semester they grew from.
 
+## Fall 2025
+
+<div class="vip-grid" markdown="0">
+  <div class="vip-card">
+    <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2025/VIP-LLMAgentDiscovery-Fall2025-report.pdf">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/VIP-LLMAgentDiscovery-Fall2025-report.png"
+           alt="First page of the report: Discovery and Recommendation of LLM-Based Agents" loading="lazy">
+    </a>
+    <h3 class="vip-card__title">Discovery and Recommendation of LLM-Based Agents</h3>
+    <p class="vip-card__roster">Parv Kumar, Lavangi Yadava, Zach Homrich, Omar Attia, Rohan Potta.</p>
+    <p class="vip-card__deck">Agent registries have appeared quickly and separately, so the layer meant to make agents discoverable is itself fragmented: finding the right agent for a task means knowing which registry to ask and how it describes capability. This team worked on a standardised discovery layer and recommendation algorithms over it, matching on what an agent can do rather than on where it happens to be listed. They also built benchmarks and metrics for agent selection, so competing discovery mechanisms can be compared rather than argued about. Four of the five carried this forward from the Spring 2025 multi-agent team.</p>
+    <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2025/VIP-LLMAgentDiscovery-Fall2025-report.pdf">Download the report (PDF)</a></p>
+  </div>
+</div>
+
 ## Spring 2025
 
 <div class="vip-grid" markdown="0">

@@ -54,6 +54,10 @@ author_profile: true
 
     for sem in vip["semesters"]:
         o.append(f"## {sem['term']}\n")
+        # Reports live in files/vip/<term-slug>/. Derived, not configured: the
+        # directory was hardcoded while one semester was the only one, and
+        # would have pointed every later term at the wrong place.
+        term_dir = sem["term"].lower().replace(" ", "-")
 
         teams = sem.get("teams") or []
         if teams:
@@ -67,7 +71,7 @@ author_profile: true
                 o.append(
                     '  <div class="vip-card">\n'
                     f'    <a class="vip-card__thumb" href="{{{{ site.url }}}}{{{{ site.baseurl }}}}'
-                    f'/files/vip/spring-2025/{pdf}">\n'
+                    f'/files/vip/{term_dir}/{pdf}">\n'
                     f'      <img src="{{{{ site.url }}}}{{{{ site.baseurl }}}}/files/vip/thumbs/{thumb}"\n'
                     f'           alt="First page of the report: {_esc(t["title"])}" loading="lazy">\n'
                     '    </a>\n'
@@ -75,7 +79,7 @@ author_profile: true
                     f'    <p class="vip-card__roster">{_esc(roster)}.{star}</p>\n'
                     f'    <p class="vip-card__deck">{_esc(" ".join(t["description"].split()))}</p>\n'
                     f'    <p class="vip-card__dl"><a href="{{{{ site.url }}}}{{{{ site.baseurl }}}}'
-                    f'/files/vip/spring-2025/{pdf}">Download the report (PDF)</a></p>\n'
+                    f'/files/vip/{term_dir}/{pdf}">Download the report (PDF)</a></p>\n'
                     '  </div>')
             o.append("</div>\n")
 
