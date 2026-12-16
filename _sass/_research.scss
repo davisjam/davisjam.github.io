@@ -27,13 +27,23 @@
    that reads as a mistake rather than as margin, because nothing explains why
    the text stops where it does.
 
-   54rem is 1080px. That is a long line (~110 characters) and longer than the
-   65-75 typographic ideal; it is a deliberate trade James asked for twice, on
-   the grounds that a column floating in an empty frame reads worse than a long
-   line does. It is capped rather than fluid so the measure does not keep
-   growing on a very wide display. */
+   64rem is 1280px. Measured, not guessed, at three window widths:
+
+     window   measure   right gutter
+     1440px    1036px      70px   (unchanged -- the cap does not bind here)
+     1920px    1280px     204px   (was 404)
+     2400px    1280px     456px   (was 656)
+
+   At 1440 the content column is narrower than the cap, so a laptop sees no
+   change at all; this only affects displays from about 1920 up, which is where
+   the empty frame was.
+
+   ~133 characters is well past the 65-75 ideal and is a deliberate trade. The
+   next step, letting prose fill the column outright, closes the gutter to 70px
+   at 1920 but runs to ~147 characters, which is a harder line to track back
+   from. Capped rather than fluid so the measure stops growing. */
 .page__content > *:not(.research-programs):not(.research-figure):not(.people-current):not(.pub-list):not(.alumni):not(.teaching-stats):not(.table-scroll):not(.vip-grid) {
-  max-width: 54rem;
+  max-width: 64rem;
 }
 .research-figure { width: min(100%, 1100px); }
 .pub-list, .alumni, .people-current { max-width: min(100%, 1200px); }
