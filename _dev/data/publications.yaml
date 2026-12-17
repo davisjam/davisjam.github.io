@@ -1484,7 +1484,7 @@ publications:
     authors: "J.C. Davis, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis"
     venue: "Technical report"
     year: 2026
-    paper_url: "https://davisjam.github.io/files/publications/DavisFranceKazerouniAhmedArinzeDavis-SoftwareEngineeringInTheAgeOfDelegation-TechReport2026.pdf"
+    paper_url: "https://arxiv.org/pdf/2612.25195"
     not_yet_in_cv: true
   - id: R-17
     type: report
