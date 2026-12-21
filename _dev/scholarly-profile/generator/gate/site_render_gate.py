@@ -23,6 +23,7 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
 
 # A generated page declares itself; the banner is also what keeps a
 # hand-maintained page from being silently adopted into the gate.
@@ -73,7 +74,17 @@ def split_blocks(text: str) -> list[tuple[str, object]]:
 
 
 def compare_text(want: str, got: str) -> tuple[list[str], list[str]]:
-    """-> (findings, reorders)."""
+    """-> (findings, reorders).
+
+    Compared in NFC. The site's YAML stores accented names DECOMPOSED --
+    `C` plus U+0327 for Cakar's cedilla -- while the CV extractor emits
+    composed U+00C7. The two are canonically equivalent and render
+    identically; only the bytes differ, on 27 publication entries. Comparing
+    raw bytes would report a faithful re-render as 27 content changes and
+    make the migration look like it had rewritten half the page.
+    """
+    want = unicodedata.normalize("NFC", want)
+    got = unicodedata.normalize("NFC", got)
     wb, gb = split_blocks(want), split_blocks(got)
     findings, reorders = [], []
 
