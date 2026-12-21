@@ -1,0 +1,1304 @@
+venues:
+  2023ase:
+    key: 2023ase
+    names:
+    - Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
+    short: 2023ASE'23
+    sections:
+    - C
+    years:
+      2023:
+        full_name: Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
+        works:
+        - C-30
+        acceptance_rate: '21'
+        acceptance_ratio: 134/629
+  2023cerias:
+    key: 2023cerias
+    names:
+    - 2023 Purdue CERIAS Symposium
+    short: 2023CERIAS'23
+    sections:
+    - Ps
+    years:
+      2023:
+        full_name: 2023 Purdue CERIAS Symposium
+        works:
+        - Ps-11
+        - Ps-12
+  2023computer:
+    key: 2023computer
+    names:
+    - IEEE Computer
+    short: 2023Computer'23
+    sections:
+    - M
+    years:
+      2023:
+        full_name: IEEE Computer
+        works:
+        - M-2
+  2023dsndisrupt:
+    key: 2023dsndisrupt
+    names:
+    - Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems and Networks
+      --- Disrupt track
+    short: 2023DSN-Disrupt'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems
+          and Networks --- Disrupt track
+        works:
+        - W-17
+        acceptance_rate: '47'
+        acceptance_ratio: 17/36
+  2023esecfseivr:
+    key: 2023esecfseivr
+    names:
+    - Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+    short: 2023ESEC/FSE-IVR'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+        works:
+        - W-19
+        acceptance_rate: '48'
+        acceptance_ratio: 13/27
+  2023icse:
+    key: 2023icse
+    names:
+    - Proceedings of the ACM/IEEE 45th International Conference on Software Engineering
+    short: 2023ICSE'23
+    sections:
+    - C
+    years:
+      2023:
+        full_name: Proceedings of the ACM/IEEE 45th International Conference on Software Engineering
+        works:
+        - C-29
+        acceptance_rate: '26'
+        acceptance_ratio: 208/796
+  2023ieeesp:
+    key: 2023ieeesp
+    names:
+    - Proceedings of the 44th IEEE Symposium on Security and Privacy
+    short: 2023IEEE S&P'23
+    sections:
+    - C
+    years:
+      2023:
+        full_name: Proceedings of the 44th IEEE Symposium on Security and Privacy
+        works:
+        - C-31
+        acceptance_rate: '17.1'
+        acceptance_ratio: 196/1,147
+  2023jva:
+    key: 2023jva
+    names:
+    - Proceedings of the IEEE John Vincent Atanasoff Symposium on Modern Computing
+    short: 2023JVA'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the IEEE John Vincent Atanasoff Symposium on Modern Computing
+        works:
+        - W-16
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  2023lcteswip:
+    key: 2023lcteswip
+    names:
+    - Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers, and
+      Tools for Embedded Systems --- Work-In-Progress Track
+    short: 2023LCTES-WIP'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers,
+          and Tools for Embedded Systems --- Work-In-Progress Track
+        works:
+        - W-18
+        acceptance_rate: '40'
+        acceptance_ratio: 14/35
+  2023msrdata:
+    key: 2023msrdata
+    names:
+    - Proceedings of the 20th Annual Conference on Mining Software Repositories --- Data and Tool Showcase
+      Track
+    short: 2023MSR-Data'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 20th Annual Conference on Mining Software Repositories --- Data
+          and Tool Showcase Track
+        works:
+        - W-20
+        acceptance_rate: '54'
+        acceptance_ratio: 23/42
+  2023scored:
+    key: 2023scored
+    names:
+    - Proceedings of the 2nd ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses
+    short: 2023SCORED'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 2nd ACM Workshop on Software Supply Chain Offensive Research and
+          Ecosystem Defenses
+        works:
+        - W-21
+        acceptance_rate: '67'
+        acceptance_ratio: 14/21
+  2023serp4iot:
+    key: 2023serp4iot
+    names:
+    - Proceedings of the 5th International Workshop on Software Engineering Research & Practices for the
+      Internet of Things
+    short: 2023SERP4IoT'23
+    sections:
+    - W
+    years:
+      2023:
+        full_name: Proceedings of the 5th International Workshop on Software Engineering Research & Practices
+          for the Internet of Things
+        works:
+        - W-22
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  '20242024':
+    key: '20242024'
+    names:
+    - https://arxiv.org/pdf/2404.18801
+    - https://arxiv.org/pdf/2410.09241
+    short: '20242024'
+    sections:
+    - R
+    years:
+      2024:
+        full_name: https://arxiv.org/pdf/2410.09241
+        works:
+        - R-14
+        - R-15
+  2024ase:
+    key: 2024ase
+    names:
+    - Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
+    short: 2024ASE'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
+        works:
+        - C-21
+        acceptance_rate: '26'
+        acceptance_ratio: 154/587
+  2024asee:
+    key: 2024asee
+    names:
+    - Proceedings of the 2024 Annual Conference and Exposition of the American Society for Engineering
+      Education
+    short: 2024ASEE'24
+    sections:
+    - W
+    years:
+      2024:
+        full_name: Proceedings of the 2024 Annual Conference and Exposition of the American Society for
+          Engineering Education
+        works:
+        - W-14
+        - W-15
+        acceptance_rate: $$50
+        acceptance_ratio: 12 papers presented
+  2024cerias:
+    key: 2024cerias
+    names:
+    - 2024 Purdue CERIAS Symposium
+    short: 2024CERIAS'24
+    sections:
+    - Ps
+    years:
+      2024:
+        full_name: 2024 Purdue CERIAS Symposium
+        works:
+        - Ps-9
+        - Ps-10
+  2024ejee:
+    key: 2024ejee
+    names:
+    - European Journal of Engineering Education
+    short: 2024EJEE'24
+    sections:
+    - J
+    years:
+      2024:
+        full_name: European Journal of Engineering Education
+        works:
+        - J-6
+  2024emse:
+    key: 2024emse
+    names:
+    - Empirical Software Engineering
+    short: 2024EMSE'24
+    sections:
+    - J
+    years:
+      2024:
+        full_name: Empirical Software Engineering
+        works:
+        - J-7
+  2024esem:
+    key: 2024esem
+    names:
+    - Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement
+    short: 2024ESEM'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering
+          and Measurement
+        works:
+        - C-23
+        - C-24
+        acceptance_rate: '24'
+        acceptance_ratio: 34/139
+  2024fse:
+    key: 2024fse
+    names:
+    - Proceedings of the ACM on Software Engineering (PACMSE), Issue FSE 2024
+    short: 2024FSE'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the ACM on Software Engineering (PACMSE), Issue FSE 2024
+        works:
+        - C-25
+        acceptance_rate: '26'
+        acceptance_ratio: 121/474
+  2024icseposter:
+    key: 2024icseposter
+    names:
+    - Proceedings of the ACM/IEEE 46th International Conference on Software Engineering --- Poster Track
+    short: 2024ICSE-Poster'24
+    sections:
+    - Ps
+    years:
+      2024:
+        full_name: Proceedings of the ACM/IEEE 46th International Conference on Software Engineering ---
+          Poster Track
+        works:
+        - Ps-8
+  2024ieeesp:
+    key: 2024ieeesp
+    names:
+    - Proceedings of the 45th IEEE Symposium on Security and Privacy
+    short: 2024IEEE S&P'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 45th IEEE Symposium on Security and Privacy
+        works:
+        - C-26
+        acceptance_rate: '18'
+        acceptance_ratio: 261/1463
+  2024issta:
+    key: 2024issta
+    names:
+    - Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis
+    short: 2024ISSTA'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and
+          Analysis
+        works:
+        - C-22
+        acceptance_rate: '21'
+        acceptance_ratio: 143/694
+  2024msr:
+    key: 2024msr
+    names:
+    - Proceedings of the 21st Annual Conference on Mining Software Repositories
+    short: 2024MSR'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 21st Annual Conference on Mining Software Repositories
+        works:
+        - C-28
+        acceptance_rate: '29'
+        acceptance_ratio: 42/146
+  2024usenixsecurity:
+    key: 2024usenixsecurity
+    names:
+    - Proceedings of the 33rd USENIX Security Symposium
+    short: 2024USENIX Security'24
+    sections:
+    - C
+    years:
+      2024:
+        full_name: Proceedings of the 33rd USENIX Security Symposium
+        works:
+        - C-27
+        acceptance_rate: '18'
+        acceptance_ratio: 382/2176
+  '20252025':
+    key: '20252025'
+    names:
+    - The Loyola University Chicago Undergraduate Research and Engagement Symposium
+    - https://arxiv.org/pdf/2503.20579
+    - https://arxiv.org/pdf/2505.03165
+    - https://arxiv.org/pdf/2508.14796
+    - https://arxiv.org/pdf/2509.03711
+    short: '20252025'
+    sections:
+    - Ps
+    - R
+    years:
+      2025:
+        full_name: https://arxiv.org/pdf/2509.03711
+        works:
+        - R-10
+        - R-11
+        - R-12
+        - R-13
+        - Ps-7
+  2025aaai:
+    key: 2025aaai
+    names:
+    - Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence
+    short: 2025AAAI'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence
+        works:
+        - C-14
+        acceptance_rate: '23'
+        acceptance_ratio: 3,032/12,957
+  2025asiaccs:
+    key: 2025asiaccs
+    names:
+    - Proceedings of the 20th ACM ASIA Conference on Computer and Communications Security (AsiaCCS) Cycle
+      2
+    short: 2025AsiaCCS'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 20th ACM ASIA Conference on Computer and Communications Security
+          (AsiaCCS) Cycle 2
+        works:
+        - C-18
+        acceptance_rate: '20'
+        acceptance_ratio: 53/269
+  2025ccs:
+    key: 2025ccs
+    names:
+    - Proceedings of the 32nd ACM Conference on Computer and Communications Security
+    short: 2025CCS'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 32nd ACM Conference on Computer and Communications Security
+        works:
+        - C-12
+        acceptance_rate: '13.9'
+        acceptance_ratio: 316/2,278
+  2025cerias:
+    key: 2025cerias
+    names:
+    - 2025 Purdue CERIAS Symposium
+    short: 2025CERIAS'25
+    sections:
+    - Ps
+    years:
+      2025:
+        full_name: 2025 Purdue CERIAS Symposium
+        works:
+        - Ps-6
+  2025emse:
+    key: 2025emse
+    names:
+    - Empirical Software Engineering
+    short: 2025EMSE'25
+    sections:
+    - J
+    years:
+      2025:
+        full_name: Empirical Software Engineering
+        works:
+        - J-4
+  2025gcasr:
+    key: 2025gcasr
+    names:
+    - The 12th Greater Chicago Area Systems Research Workshop
+    short: 2025GCASR'25
+    sections:
+    - Ps
+    years:
+      2025:
+        full_name: The 12th Greater Chicago Area Systems Research Workshop
+        works:
+        - Ps-3
+        - Ps-4
+        - Ps-5
+  2025icse:
+    key: 2025icse
+    names:
+    - Proceedings of the 47th International Conference on Software Engineering
+    short: 2025ICSE'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 47th International Conference on Software Engineering
+        works:
+        - C-13
+        acceptance_rate: '24'
+        acceptance_ratio: 248/1031
+  2025icsenier:
+    key: 2025icsenier
+    names:
+    - Proceedings of the ACM/IEEE 47th International Conference on Software Engineering --- New Ideas
+      and Emerging Results track
+    short: 2025ICSE-NIER'25
+    sections:
+    - W
+    years:
+      2025:
+        full_name: Proceedings of the ACM/IEEE 47th International Conference on Software Engineering ---
+          New Ideas and Emerging Results track
+        works:
+        - W-12
+        acceptance_rate: '26'
+        acceptance_ratio: 25/97
+  2025ieeesecdevposter:
+    key: 2025ieeesecdevposter
+    names:
+    - Poster Session of the IEEE Secure Development Conference
+    short: 2025IEEE SecDev--Poster'25
+    sections:
+    - Ps
+    years:
+      2025:
+        full_name: Poster Session of the IEEE Secure Development Conference
+        works:
+        - Ps-1
+  2025ieeespmagazine:
+    key: 2025ieeespmagazine
+    names:
+    - IEEE Security & Privacy Magazine, special issue ``Secure Software Before Codeing''
+    short: 2025IEEE S&P Magazine'25
+    sections:
+    - M
+    years:
+      2025:
+        full_name: IEEE Security & Privacy Magazine, special issue ``Secure Software Before Codeing''
+        works:
+        - M-1
+  2025issta:
+    key: 2025issta
+    names:
+    - Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis
+    short: 2025ISSTA'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and
+          Analysis
+        works:
+        - C-17
+        acceptance_rate: '21'
+        acceptance_ratio: 115/553
+  2025jss:
+    key: 2025jss
+    names:
+    - Journal of Systems and Software
+    short: 2025JSS'25
+    sections:
+    - J
+    years:
+      2025:
+        full_name: Journal of Systems and Software
+        works:
+        - J-5
+  2025serp4iot:
+    key: 2025serp4iot
+    names:
+    - Proceedings of the 7th International Workshop on Software Engineering Research & Practices for the
+      Internet of Things
+    short: 2025SERP4IoT'25
+    sections:
+    - W
+    years:
+      2025:
+        full_name: Proceedings of the 7th International Workshop on Software Engineering Research & Practices
+          for the Internet of Things
+        works:
+        - W-13
+        acceptance_rate: XX
+        acceptance_ratio: XX
+  2025usenixsecurity:
+    key: 2025usenixsecurity
+    names:
+    - Proceedings of the 34th USENIX Security Symposium
+    short: 2025USENIX Security'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the 34th USENIX Security Symposium
+        works:
+        - C-15
+        - C-16
+        acceptance_rate: '17.1'
+        acceptance_ratio: 407/2,385
+  2025usenixsecurityposter:
+    key: 2025usenixsecurityposter
+    names:
+    - Poster Session of the 34th USENIX Security Symposium
+    short: 2025USENIX Security--Poster'25
+    sections:
+    - Ps
+    years:
+      2025:
+        full_name: Poster Session of the 34th USENIX Security Symposium
+        works:
+        - Ps-2
+  2025wacv:
+    key: 2025wacv
+    names:
+    - Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision
+    short: 2025WACV'25
+    sections:
+    - C
+    years:
+      2025:
+        full_name: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision
+        works:
+        - C-19
+        - C-20
+        acceptance_rate: '37.8'
+        acceptance_ratio: 930/2,458
+  '20262026':
+    key: '20262026'
+    names:
+    - The IEEE/CVF Conference on Computer Vision and Pattern Recognition --- Findings Track
+    - https://arxiv.org/pdf/2603.17133
+    - https://arxiv.org/pdf/2606.00364
+    - https://arxiv.org/pdf/2606.07393
+    - https://arxiv.org/pdf/2607.01087
+    - https://arxiv.org/pdf/2607.01102
+    - https://arxiv.org/pdf/2608.18180
+    - https://arxiv.org/pdf/2609.02591
+    - https://arxiv.org/pdf/2609.29071
+    - https://arxiv.org/pdf/2610.03969
+    short: '20262026'
+    sections:
+    - C
+    - R
+    years:
+      2026:
+        full_name: The IEEE/CVF Conference on Computer Vision and Pattern Recognition --- Findings Track
+        works:
+        - C-5
+        - C-6
+        - R-1
+        - R-2
+        - R-3
+        - R-4
+        - R-5
+        - R-6
+        - R-7
+        - R-8
+        - R-9
+        acceptance_rate: '35.3'
+        acceptance_ratio: (4,090+1,600)/16,092
+  2026ase:
+    key: 2026ase
+    names:
+    - Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering
+    short: 2026ASE'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering
+        works:
+        - C-2
+        acceptance_rate: '21.2'
+        acceptance_ratio: 265/1,236
+  2026asejaws:
+    key: 2026asejaws
+    names:
+    - The Journal Ahead Workshop (co-located with the 2026 Automated Software Engineering Conference).
+    short: 2026ASE-JAWs'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: The Journal Ahead Workshop (co-located with the 2026 Automated Software Engineering
+          Conference).
+        works:
+        - W-1
+        acceptance_rate: '76'
+        acceptance_ratio: 19/25
+  2026ccs:
+    key: 2026ccs
+    names:
+    - Proceedings of the 33rd ACM Conference on Computer and Communications Security
+    short: 2026CCS'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the 33rd ACM Conference on Computer and Communications Security
+        works:
+        - C-1
+  2026emse:
+    key: 2026emse
+    names:
+    - Empirical Software Engineering
+    short: 2026EMSE'26
+    sections:
+    - J
+    years:
+      2026:
+        full_name: Empirical Software Engineering
+        works:
+        - J-1
+        - J-2
+  2026escience:
+    key: 2026escience
+    names:
+    - Proceedings of the 22nd IEEE International eScience Conference (short paper)
+    short: 2026eScience'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: Proceedings of the 22nd IEEE International eScience Conference (short paper)
+        works:
+        - W-2
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  2026esemervr:
+    key: 2026esemervr
+    names:
+    - Proceedings of the 20th International Symposium on Empirical Software Engineering and Measurement
+      -- Emerging Results, Vision, and Reflection Track)
+    short: 2026ESEM-ERVR'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: Proceedings of the 20th International Symposium on Empirical Software Engineering and
+          Measurement -- Emerging Results, Vision, and Reflection Track)
+        works:
+        - W-3
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  2026fseindustry:
+    key: 2026fseindustry
+    names:
+    - Proceedings of the ACM International Conference on the Foundations of Software Engineering (FSE)
+    short: 2026FSE-Industry'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: Proceedings of the ACM International Conference on the Foundations of Software Engineering
+          (FSE)
+        works:
+        - W-4
+        acceptance_rate: '39'
+        acceptance_ratio: 66/171
+  2026iclr:
+    key: 2026iclr
+    names:
+    - Proceedings of the Fourteenth International Conference on Learning Representations
+    short: 2026ICLR'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the Fourteenth International Conference on Learning Representations
+        works:
+        - C-11
+        acceptance_rate: '28'
+        acceptance_ratio: 5,000/18,000
+  2026icse:
+    key: 2026icse
+    names:
+    - Proceedings of the 48th International Conference on Software Engineering
+    short: 2026ICSE'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the 48th International Conference on Software Engineering
+        works:
+        - C-8
+        - C-9
+        - C-10
+        acceptance_rate: '21.8'
+        acceptance_ratio: 321/1,469
+  2026icsejaws:
+    key: 2026icsejaws
+    names:
+    - The First Journal Ahead Workshop (co-located with the 2026 International Conference on Software
+      Engineering)
+    - The First Journal Ahead Workshop (co-located with the 2026 International Conference on Software
+      Engineering). Recommended for journal extension; 30/79 papers.
+    short: 2026ICSE-JAWs'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: The First Journal Ahead Workshop (co-located with the 2026 International Conference
+          on Software Engineering). Recommended for journal extension; 30/79 papers.
+        works:
+        - W-5
+        - W-6
+        - W-7
+        - W-8
+        - W-9
+        - W-10
+  2026jss:
+    key: 2026jss
+    names:
+    - Journal of Systems and Software
+    short: 2026JSS'26
+    sections:
+    - J
+    years:
+      2026:
+        full_name: Journal of Systems and Software
+        works:
+        - J-3
+  2026msrmining:
+    key: 2026msrmining
+    names:
+    - Proceedings of the 23rd International Mining Software Repositories Conference --- Mining Challenge
+      track
+    short: 2026MSR-Mining'26
+    sections:
+    - W
+    years:
+      2026:
+        full_name: Proceedings of the 23rd International Mining Software Repositories Conference --- Mining
+          Challenge track
+        works:
+        - W-11
+        acceptance_rate: '53'
+        acceptance_ratio: 62/116
+  2026usenixsecurity:
+    key: 2026usenixsecurity
+    names:
+    - Proceedings of the 35th USENIX Security Symposium
+    short: 2026USENIX Security'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the 35th USENIX Security Symposium
+        works:
+        - C-3
+        - C-4
+        acceptance_rate: '13.2'
+        acceptance_ratio: 364/2,754
+  2026www:
+    key: 2026www
+    names:
+    - Proceedings of the ACM Web Conference 2026
+    short: 2026WWW'26
+    sections:
+    - C
+    years:
+      2026:
+        full_name: Proceedings of the ACM Web Conference 2026
+        works:
+        - C-7
+        acceptance_rate: '20.1'
+        acceptance_ratio: 676/3,370
+  aciee:
+    key: aciee
+    names:
+    - 2021 Annual Colloquium for International Engineering Education
+    short: ACIEE'21
+    sections:
+    - Ps
+    years:
+      2021:
+        full_name: 2021 Annual Colloquium for International Engineering Education
+        works:
+        - Ps-14
+  ase:
+    key: ase
+    names:
+    - Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
+    short: ASE'19
+    sections:
+    - C
+    years:
+      2019:
+        full_name: Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
+        works:
+        - C-39
+        - C-40
+        acceptance_rate: '21'
+        acceptance_ratio: 91/435
+  asenier:
+    key: asenier
+    names:
+    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering ---
+      New Ideas and Emerging Results track
+    short: ASE-NIER'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering
+          --- New Ideas and Emerging Results track
+        works:
+        - W-25
+        acceptance_rate: '36'
+        acceptance_ratio: 18/50
+  asetooldemonstrations:
+    key: asetooldemonstrations
+    names:
+    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering ---
+      Demonstrations track
+    short: ASE-Tool Demonstrations'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering
+          --- Demonstrations track
+        works:
+        - W-29
+        acceptance_rate: '56'
+        acceptance_ratio: 23/41
+  aspdac:
+    key: aspdac
+    names:
+    - Proceedings of the 27th Asia and South Pacific Design Automation Conference
+    short: ASP-DAC'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 27th Asia and South Pacific Design Automation Conference
+        works:
+        - W-24
+        acceptance_rate: '37'
+        acceptance_ratio: 95/260
+  cerias:
+    key: cerias
+    names:
+    - 2022 Purdue CERIAS Symposium
+    short: CERIAS'22
+    sections:
+    - Ps
+    years:
+      2022:
+        full_name: 2022 Purdue CERIAS Symposium
+        works:
+        - Ps-13
+  cse:
+    key: cse
+    names:
+    - SIAM Conference on Computational Science and Engineering
+    short: CSE'21
+    sections:
+    - Ps
+    years:
+      2021:
+        full_name: SIAM Conference on Computational Science and Engineering
+        works:
+        - Ps-15
+  dicps:
+    key: dicps
+    names:
+    - Proceedings of the 2nd Workshop on Data-Driven and Intelligent Cyber-Physical Systems for Smart
+      Cities (DI-CPS)
+    short: DI-CPS'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 2nd Workshop on Data-Driven and Intelligent Cyber-Physical Systems
+          for Smart Cities (DI-CPS)
+        works:
+        - W-32
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  emse:
+    key: emse
+    names:
+    - Empirical Software Engineering
+    short: EMSE'22
+    sections:
+    - J
+    years:
+      2022:
+        full_name: Empirical Software Engineering
+        works:
+        - J-9
+  esecfse:
+    key: esecfse
+    names:
+    - Proceedings of the 26th ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering
+    - Proceedings of the 27th ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering
+    - Proceedings of the 28th ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering
+    short: ESEC/FSE'20
+    sections:
+    - C
+    years:
+      2020:
+        full_name: Proceedings of the 28th ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering
+        works:
+        - C-37
+        acceptance_rate: '28'
+        acceptance_ratio: 101/360
+      2019:
+        full_name: Proceedings of the 27th ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering
+        works:
+        - C-41
+        acceptance_rate: '24'
+        acceptance_ratio: 97/371
+      2018:
+        full_name: Proceedings of the 26th ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering
+        works:
+        - C-44
+        acceptance_rate: '21'
+        acceptance_ratio: 61/289
+  esecfse21artifact:
+    key: esecfse21artifact
+    names:
+    - Proceedings of the 29th ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering
+    short: ESEC/FSE'21 Artifact
+    sections:
+    - W
+    years:
+      2021:
+        full_name: Proceedings of the 29th ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering
+        works:
+        - W-33
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  esecfseivr:
+    key: esecfseivr
+    names:
+    - Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium on the
+      Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+    short: ESEC/FSE-IVR'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium
+          on the Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+        works:
+        - W-26
+        - W-27
+        acceptance_rate: '25'
+        acceptance_ratio: 7/28
+  eurosec:
+    key: eurosec
+    names:
+    - Proceedings of the 10th European Workshop on Systems Security
+    short: EuroSec'17
+    sections:
+    - W
+    years:
+      2017:
+        full_name: Proceedings of the 10th European Workshop on Systems Security
+        works:
+        - W-37
+        acceptance_rate: '38'
+        acceptance_ratio: 9/24
+  eurosys:
+    key: eurosys
+    names:
+    - Proceedings of the Twelfth European Conference on Computer Systems
+    short: EuroSys'17
+    sections:
+    - C
+    years:
+      2017:
+        full_name: Proceedings of the Twelfth European Conference on Computer Systems
+        works:
+        - C-46
+        acceptance_rate: '21'
+        acceptance_ratio: 41/200
+  frontiers:
+    key: frontiers
+    names:
+    - 'Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2'
+    short: Frontiers'22
+    sections:
+    - J
+    years:
+      2022:
+        full_name: 'Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2'
+        works:
+        - J-8
+  httpsarxivorgabs210700821:
+    key: httpsarxivorgabs210700821
+    names:
+    - https://arxiv.org/abs/2107.00821
+    short: null
+    sections:
+    - R
+    years:
+      2021:
+        full_name: https://arxiv.org/abs/2107.00821
+        works:
+        - R-16
+  icse:
+    key: icse
+    names:
+    - Proceedings of the ACM/IEEE 44th International Conference on Software Engineering
+    short: ICSE'22
+    sections:
+    - C
+    years:
+      2022:
+        full_name: Proceedings of the ACM/IEEE 44th International Conference on Software Engineering
+        works:
+        - C-33
+        acceptance_rate: '26'
+        acceptance_ratio: 197/751
+  icsedree:
+    key: icsedree
+    names:
+    - Proceedings of the 1st International Workshop on Designing and Running Project-Based Courses in
+      Software Engineering Education
+    short: ICSE-DREE'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 1st International Workshop on Designing and Running Project-Based
+          Courses in Software Engineering Education
+        works:
+        - W-31
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  icsoc:
+    key: icsoc
+    names:
+    - Proceedings of the 17th International Conference on Service-Oriented Computing
+    short: ICSOC'19
+    sections:
+    - C
+    years:
+      2019:
+        full_name: Proceedings of the 17th International Conference on Service-Oriented Computing
+        works:
+        - C-42
+        acceptance_rate: '15'
+        acceptance_ratio: 28/183
+  ieeedt:
+    key: ieeedt
+    names:
+    - IEEE Design & Test
+    short: IEEE D&T'22
+    sections:
+    - M
+    years:
+      2022:
+        full_name: IEEE Design & Test
+        works:
+        - M-3
+  ieeesp:
+    key: ieeesp
+    names:
+    - Proceedings of the 42nd IEEE Symposium on Security and Privacy
+    short: IEEE S&P'21
+    sections:
+    - C
+    years:
+      2021:
+        full_name: Proceedings of the 42nd IEEE Symposium on Security and Privacy
+        works:
+        - C-36
+        acceptance_rate: '12'
+        acceptance_ratio: 115/952
+  islped:
+    key: islped
+    names:
+    - Proceedings of the ACM/IEEE International Symposium on Low Power Electronics and Design
+    short: ISLPED'22
+    sections:
+    - C
+    years:
+      2022:
+        full_name: Proceedings of the ACM/IEEE International Symposium on Low Power Electronics and Design
+        works:
+        - C-32
+        acceptance_rate: '24'
+        acceptance_ratio: 23/96
+      2021:
+        full_name: Proceedings of the ACM/IEEE International Symposium on Low Power Electronics and Design
+        works:
+        - C-35
+        acceptance_rate: '26.1'
+        acceptance_ratio: 23/88
+  jiee:
+    key: jiee
+    names:
+    - Journal of International Engineering Education
+    short: JIEE'20
+    sections:
+    - J
+    years:
+      2020:
+        full_name: Journal of International Engineering Education
+        works:
+        - J-11
+  jss:
+    key: jss
+    names:
+    - Journal of Systems and Software
+    short: JSS'21
+    sections:
+    - J
+    years:
+      2021:
+        full_name: Journal of Systems and Software
+        works:
+        - J-10
+  saner:
+    key: saner
+    names:
+    - Proceedings of the 29th IEEE International Conference on Software Analysis, Evolution and Reengineering
+    short: SANER'22
+    sections:
+    - C
+    years:
+      2022:
+        full_name: Proceedings of the 29th IEEE International Conference on Software Analysis, Evolution
+          and Reengineering
+        works:
+        - C-34
+        acceptance_rate: '36'
+        acceptance_ratio: 72/199
+  scored:
+    key: scored
+    names:
+    - Proceedings of the 1st ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses
+    short: SCORED'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 1st ACM Workshop on Software Supply Chain Offensive Research and
+          Ecosystem Defenses
+        works:
+        - W-23
+        - W-28
+        acceptance_rate: '57'
+        acceptance_ratio: 12/21
+  serp4iot:
+    key: serp4iot
+    names:
+    - Proceedings of the 4th International Workshop on Software Engineering Research & Practices for the
+      Internet of Things
+    short: SERP4IoT'22
+    sections:
+    - W
+    years:
+      2022:
+        full_name: Proceedings of the 4th International Workshop on Software Engineering Research & Practices
+          for the Internet of Things
+        works:
+        - W-30
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  sigmod19demo:
+    key: sigmod19demo
+    names:
+    - Proceedings of the 2019 International Conference on Management of Data
+    short: SIGMOD'19 Demo
+    sections:
+    - W
+    years:
+      2019:
+        full_name: Proceedings of the 2019 International Conference on Management of Data
+        works:
+        - W-36
+        acceptance_rate: '?'
+        acceptance_ratio: '?'
+  usenixatc:
+    key: usenixatc
+    names:
+    - 2019 USENIX Annual Technical Conference
+    short: USENIX ATC'19
+    sections:
+    - C
+    years:
+      2019:
+        full_name: 2019 USENIX Annual Technical Conference
+        works:
+        - C-43
+        acceptance_rate: '20'
+        acceptance_ratio: 71/356
+  usenixsecurity:
+    key: usenixsecurity
+    names:
+    - Proceedings of the 27th USENIX Security Symposium
+    short: USENIX Security'18
+    sections:
+    - C
+    years:
+      2018:
+        full_name: Proceedings of the 27th USENIX Security Symposium
+        works:
+        - C-45
+        acceptance_rate: '19'
+        acceptance_ratio: 100/520
+  vldb20industrytrack:
+    key: vldb20industrytrack
+    names:
+    - Proceedings of the 46th International Conference on Very Large Data Bases
+    short: VLDB'20--Industry track
+    sections:
+    - C
+    years:
+      2020:
+        full_name: Proceedings of the 46th International Conference on Very Large Data Bases
+        works:
+        - C-38
+        acceptance_rate: '20.6'
+        acceptance_ratio: 241/1,172
+stat_conflicts: []

@@ -221,12 +221,22 @@ def _parse_block(body: str, prefix: str) -> list[dict]:
             if field == "authors":
                 rec["authors"] = parse_authors(val)
             elif field == "year":
-                # \AnnualReviewHighlight{2026}{CCS'26} -> year + short venue
+                # Recent entries: \AnnualReviewHighlight{2026}{CCS'26}.
+                # Older ones carry ONLY the short tag -- {ICSE'22} -- with no
+                # four-digit year anywhere, so 38 of 139 records (27%) parsed
+                # with year=None until the tag was read as a fallback.
                 inner = re.findall(r"\{([^{}]*)\}", val)
-                nums = [x for x in ([val] + inner) if re.fullmatch(r"\d{4}", x.strip())]
+                cands = [val] + inner
+                nums = [x for x in cands if re.fullmatch(r"\d{4}", x.strip())]
+                tags = [x for x in cands if x.strip() and not re.fullmatch(r"\d{4}", x.strip())]
                 if nums:
                     rec["year"] = int(nums[0])
-                tags = [x for x in inner if not re.fullmatch(r"\d{4}", x.strip())]
+                elif tags:
+                    m2 = re.search(r"['’](\d{2})\b", tags[0])
+                    if m2:
+                        n = int(m2.group(1))
+                        # No publications before 1990; '22 is 2022, '99 is 1999.
+                        rec["year"] = 1900 + n if n >= 90 else 2000 + n
                 if tags:
                     rec["venue_short"] = _clean(tags[0])
             else:
