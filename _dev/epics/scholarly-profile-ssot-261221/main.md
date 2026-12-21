@@ -151,6 +151,11 @@ record→Overleaf push handles everything else. No two-way sync.
 schema; `--include-private`. Its BibTeX becomes a generated export, not a
 source.
 
+**Phase 2b — Venue scheme ingest.** The §H.2 three-piece pipeline. Independent
+of the schema work, so it can run in parallel with Phase 1; it also proves the
+private-overlay and gitignore mechanics on a real case before any publication
+records exist.
+
 **Phase 7 — Remaining record types.** Grants, teaching, service, students,
 talks, awards, patents, venues (with the §H tiering split). `news` is NOT among
 them — it lives in `website/` (G-3).
@@ -253,9 +258,43 @@ The student roster needs its own call: student *names* are public via their
 papers, but a roster labelling who was a graduate vs undergraduate mentee is
 personnel-adjacent. Treated as an open question rather than assumed.
 
-**There is no tiering spreadsheet in the repo.** `config.yaml: ranks:` is the
-only copy; if a Purdue spreadsheet was the source it was transcribed and never
-tracked.
+**The tiering spreadsheet is not in that repo**; `config.yaml: ranks:` is a
+transcription. The source is
+`computer_engineering_tiering-2025.xlsx` (sheet `Tiering`), supplied 261221.
+
+### §H.2 Spreadsheet ingest (automation requirement)
+
+Profiled 261221: **1,766 venue rows**, columns `sort_order | research_group |
+abbreviation | Full Name | default_tier | final_tier | manual_tier |
+manual_author`. `final_tier` (col F) is the ranking: **160 tier-1, 358 tier-2,
+1,248 tier-3** across four research groups. **143 rows carry a `manual_tier`
+override** with an attributed author, and 142 differ from `default_tier` — that
+provenance is worth keeping, because "why is this venue tier 2" is a question
+that gets asked.
+
+Requirement: drop in an updated sheet, re-run, everything works. **Three
+pieces, not one** — because exact-abbreviation matching against the current
+venue list resolves only **21 of 67 (31%)**:
+
+| Miss class | Examples |
+|---|---|
+| Co-located tracks the sheet does not list | ASE-NIER, ASE-Demos, FSE-Artifacts, ICSE-NIER, MSR-Challenge, DSN-Disrupt, CVPR-Findings |
+| Spelling variants | `ESEC/FSE` vs `FSE`, `S&P` vs `SP` |
+| Journals | EMSE, JSS, EJEE, D&T |
+
+1. **Ingest** — pure deterministic `xlsx → profiles/davisjam/venues/private/
+   purdue-2025.yaml`, keyed on the sheet's abbreviation, carrying `final_tier`,
+   `default_tier`, `manual_tier`, `manual_author`, `research_group`. No
+   matching logic lives here; it is a faithful transcription so a new sheet
+   drops straight in.
+2. **Alias map** — hand-maintained, separate file: venue key → sheet row, with
+   an explicit `track_of:` for satellite events, so an ASE-NIER paper inherits
+   ASE's tier *by a stated rule* rather than by string similarity.
+3. **Resolver** — **fails loud on an unmapped venue.** No default, no fuzzy
+   match. A silent 69% fuzzy-match rate would mis-tier papers in a promotion
+   packet, and a wrong tier there is worse than a missing one. Unmapped venues
+   surface as a diff when a new sheet is dropped in, which is the signal that
+   makes the automation trustworthy.
 
 ---
 
