@@ -82,7 +82,14 @@ def render(item: dict, pubs, grants, awards, theses=None) -> str:
         # the record did not reach the news line.
         link = _pubrefs.paper_link(p) or (p.get("links") or {}).get("blog")
         title = f"[{p['title']}]({link})" if link else p["title"]
-        fact = f"*{title}*" + (f" — {where}." if where else ".")
+        if item.get("event") == "accepted" and venue and year:
+            # The news IS the acceptance, so the line says so. The default
+            # "— ICSE 2027." reads as though the paper is already out, and
+            # three ICSE'27 acceptances announced that way were indistinguishable
+            # from the technical reports they had been the week before.
+            fact = f"*{title}* — accepted to {venue}'{str(year)[-2:]}."
+        else:
+            fact = f"*{title}*" + (f" — {where}." if where else ".")
     elif ref in awards:
         a = awards[ref]
         fact = f"{a['title']} ({a['year']})."

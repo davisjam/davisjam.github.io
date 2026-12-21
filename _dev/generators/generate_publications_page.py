@@ -115,7 +115,13 @@ def main() -> int:
     pubs = yaml.safe_load((_paths.DATA / "publications.yaml").read_text())["publications"]
     by_prefix: dict[str, list] = {}
     for p in pubs:
-        by_prefix.setdefault(p["id"].split("-")[0], []).append(p)
+        # The id is the CV's number for the work, and OBL-RECORD-004 counts id
+        # prefixes against the published CV -- so a report that is ACCEPTED to a
+        # conference cannot be renumbered C-N without reading as a CV mismatch.
+        # `section` declares where the page files it; the id keeps saying what
+        # the CV calls it. Three ICSE'27 acceptances sat under "Technical
+        # reports" with a conference venue until this existed.
+        by_prefix.setdefault(p.get("section") or p["id"].split("-")[0], []).append(p)
 
     o = ['---', 'layout: single', 'title: "Publications"', 'permalink: /publications/',
          'author_profile: true', '---', '',

@@ -1479,11 +1479,16 @@ publications:
     year: 2026
     paper_url: "https://arxiv.org/pdf/2610.03969"
   - id: R-16
-    type: report
+    type: conference
+    # Accepted to ICSE-SEET'27. The id stays R-16 because the id IS the CV's
+    # number for this work and OBL-RECORD-004 counts prefixes against the
+    # published CV; `section` moves it to the conference heading on the page
+    # without claiming the CV numbers it C-N.
+    section: C
     title: "Software Engineering in the Age of Delegation"
     authors: "J.C. Davis, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis"
-    venue: "Technical report"
-    year: 2026
+    venue: "Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software Engineering Education and Teaching Track (ICSE-SEET)"
+    year: 2027
     paper_url: "https://arxiv.org/pdf/2612.25195"
     not_yet_in_cv: true
   - id: R-17
@@ -1507,10 +1512,12 @@ publications:
     program_notes:
       mage: "An 8-page condensed statement of the MAGE theory."
   - id: R-2
-    type: report
+    type: conference
+    section: C                       # accepted to ICSE'27; see R-16 on the id
     title: "Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering"
     authors: "J.C. Davis, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis"
-    year: 2026
+    venue: "Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)"
+    year: 2027
     paper_url: "https://arxiv.org/pdf/2607.01087"
     projects: [mage]
     role_in_project:
@@ -1518,10 +1525,15 @@ publications:
     program_notes:
       mage: "The most direct worked case behind MAGE: a study of what happens when agent-produced implementation becomes cheap while specification, validation, exception handling, and engineering judgment remain scarce."
   - id: R-3
-    type: report
-    title: "Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems"
+    type: conference
+    section: C                       # accepted to ICSE'27; see R-16 on the id
+    # Retitled on acceptance. The former title -- "Reproducibility is Not
+    # Enough: Artifact Verifiability in Decentralized-Build Package
+    # Ecosystems" -- is what data/cv-extract.json still holds.
+    title: "Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems"
     authors: "O. Solarin, K. Kalu, J.C. Davis, and P. Amusuo"
-    year: 2026
+    venue: "Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)"
+    year: 2027
     paper_url: "https://arxiv.org/pdf/2608.18180"
     projects: [software-supply-chain]
     role_in_project:

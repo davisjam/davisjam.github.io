@@ -14,6 +14,18 @@ To see them organized approximately by project, see [here](/research).
 
 ## Peer-reviewed conference papers, full and short
 
+1. *Software Engineering in the Age of Delegation*.  
+ **Davis**, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software Engineering Education and Teaching Track (ICSE-SEET) 2027.  
+ <a href="https://arxiv.org/pdf/2612.25195" aria-label="PDF: Software Engineering in the Age of Delegation"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering*.  
+ **Davis**, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
+ <a href="https://arxiv.org/pdf/2607.01087" aria-label="PDF: Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems*.  
+ O. Solarin, K. Kalu, **Davis**, and P. Amusuo.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
+ <a href="https://arxiv.org/pdf/2608.18180" aria-label="PDF: Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification*.  
  P.C. Amusuo, R. Calvo, D. Anandayuvaraj, T. Le Lievre, K. Kolyakov, E. Jorgensen, A. Machiry, and **Davis**.  
  Proceedings of the 33rd ACM Conference on Computer and Communications Security (CCS) 2026.  
@@ -429,10 +441,6 @@ To see them organized approximately by project, see [here](/research).
 
 ## Technical reports
 
-1. *Software Engineering in the Age of Delegation*.  
- **Davis**, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis.  
- Technical report 2026.  
- <a href="https://arxiv.org/pdf/2612.25195" aria-label="PDF: Software Engineering in the Age of Delegation"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Open Source Software, Closed Software Factory*.  
  **Davis**, W. Jiang, N. Synovic, and G.K. Thiruvathukal.  
  Technical report 2026.  
@@ -445,14 +453,6 @@ To see them organized approximately by project, see [here](/research).
  H. Peng, R. Calvo, K.G. Kalu, and **Davis**.  
  arXiv 2026.  
  <a href="https://arxiv.org/pdf/2610.03969" aria-label="PDF: How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical Study of Open-Source Pull Requests"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering*.  
- **Davis**, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis.  
- 2026\.  
- <a href="https://arxiv.org/pdf/2607.01087" aria-label="PDF: Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems*.  
- O. Solarin, K. Kalu, **Davis**, and P. Amusuo.  
- 2026\.  
- <a href="https://arxiv.org/pdf/2608.18180" aria-label="PDF: Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Is US Defense Acquisition Ready to Acquire AI-Enabled Capabilities? Assessing the DoD Software Acquisition Pathway Through a Scenario-Based Policy Analysis*.  
  D. Lugo and **Davis**.  
  2026\.  

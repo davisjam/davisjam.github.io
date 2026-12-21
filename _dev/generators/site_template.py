@@ -37,6 +37,7 @@ width, navigation vocabulary.
 from __future__ import annotations
 
 import html
+import _grants
 import _pubrefs
 
 # Measured from davisjam.github.io, plus the Purdue palette. Every rule below

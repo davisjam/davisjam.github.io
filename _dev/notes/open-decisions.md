@@ -55,3 +55,31 @@ when they go.
 **`data/cv-extract.json` still holds the old `book/index.html` stub** and R-8's
 former title. It is a snapshot of the published CV, so it is left alone
 deliberately -- but it is the one record that disagrees with the others.
+
+## Found while landing the three ICSE'27 acceptances (21 Dec)
+
+**`generators/site_template.py` was raising `NameError: _grants`** on every
+run of `generate_sites.py`, so the six research-programme microsites had not
+regenerated since the NSF-award-link change. One missing import. Fixing it
+dropped the alignment engine from 15 errors to 11: four OBL-LINK-001 "title
+rendered unlinked despite a known url" and the OBL-LINK-002 stale MAGE book
+URL were all stale builds, not real drift.
+
+**The two mage surfaces disagree about W-5 (AgentHub).** The live page
+(`_pages/research-mage.md`, from `generate_research_pages.py`) renders it;
+the deprecated `repos/mage/index.html` (from `generate_sites.py`) does not --
+the two generators select publications differently, and only the first honours
+the section groups in `program-structure.yaml`. Not chased because those repos
+are already queued for deletion; OBL-CROSS-001 clears when they go.
+
+**Ten OBL-STRUCT-002 figure-text errors are pre-existing** on ptm-se and
+software-supply-chain: the section labels the check expects ("REUSE IS
+FAMILIAR, THE ARTIFACT IS NOT" and nine others) are not in the SVGs. Present
+both before and after regeneration, so not a regeneration artifact.
+
+**`data/cv-extract.json` now also holds R-3's former title**,
+"Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build
+Package Ecosystems". The paper was retitled on acceptance to "Ambiguous
+Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four
+Ecosystems". Same deliberate staleness as the entries above: the extract is a
+snapshot of the published CV, which still carries the old title.

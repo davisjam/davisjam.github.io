@@ -1,5 +1,20 @@
 schema_version: 1
 news:
+- year: '2026'
+  kind: publication
+  ref: R-2
+  event: accepted
+  byline: With Paschal, Tanmay, Berk, and Kirsten.
+- year: '2026'
+  kind: publication
+  ref: R-3
+  event: accepted
+  byline: Congrats Oreofe, Kelechi, and Paschal!
+- year: '2026'
+  kind: publication
+  ref: R-16
+  event: accepted
+  byline: With Steve, Ayaan, Ayatallah, Lexy, and Kirsten.
 - year: "2026"
   kind: authored
   text: Serving on the **DSN 2027 PC**.
@@ -13,10 +28,6 @@ news:
   kind: publication
   ref: R-18
   byline: With Kevin, Ricardo, and Paschal.
-- year: '2026'
-  kind: publication
-  ref: R-16
-  byline: With Steve, Ayaan, Ayatallah, Lexy, and Kirsten.
 - year: '2026'
   kind: publication
   ref: R-17
