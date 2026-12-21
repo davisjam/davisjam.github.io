@@ -35,7 +35,7 @@ SIGS: dict[str, list[str]] = {
 
 # Which CV section each kind belongs to, for a reader who wants to find the
 # original. Derived from the surrounding \NewPart heading at extraction time.
-_PART = re.compile(r"\\NewPart\{([^}]*)\}")
+_PART = re.compile(r"\\(NewPart|NewSubPart)\{([^}]*)\}")
 _HIGHLIGHT = re.compile(r"\\AnnualReviewHighlight\{([^{}]*)\}\{([^{}]*)\}")
 
 
@@ -44,16 +44,23 @@ def extract(tex: str) -> list[dict]:
     tex = cv_tex._COMMENT.sub("", tex)
 
     # Where each \NewPart starts, so an entry can name the section it is in.
-    parts = [(m.start(), cv_tex._clean(m.group(1))) for m in _PART.finditer(tex)]
+    parts = [(m.start(), m.group(1), cv_tex._clean(m.group(2)))
+             for m in _PART.finditer(tex)]
 
-    def section_at(pos: int) -> str:
-        name = ""
-        for start, label in parts:
-            if start < pos:
-                name = label
-            else:
+    def section_at(pos: int) -> tuple[str, str]:
+        """-> (part, subpart). The SUBpart is what distinguishes an advisee
+        from a committee membership: both are \\CurrentThesisSupervision under
+        one "Student Advising" part, and treating them alike credited two of
+        James's committee students as his own advisees."""
+        part = sub = ""
+        for start, kind, label in parts:
+            if start >= pos:
                 break
-        return name
+            if kind == "NewPart":
+                part, sub = label, ""
+            else:
+                sub = label
+        return part, sub
 
     out = []
     # These macros are used DIRECTLY in the document body, not inside
@@ -69,7 +76,8 @@ def extract(tex: str) -> list[dict]:
         if got is None:
             continue
         args, _ = got
-        rec = {"kind": kind, "section": section_at(m.start())}
+        part, sub = section_at(m.start())
+        rec = {"kind": kind, "section": part, "subsection": sub}
         for field, val in zip(SIGS[kind], args):
             # \AnnualReviewHighlight{2023}{S23} wraps a year and the label to
             # display. Generic cleaning strips the macro and both braces and

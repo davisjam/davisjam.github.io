@@ -588,10 +588,6 @@ To see them organized approximately by project, see [here](/research).
  **Jiang**.  
  PhD, Electrical & Computer Engineering, Purdue University 2025.  
  <a href="https://hammer.purdue.edu/articles/thesis/_b_TRUSTWORTHY_REUSE_IN_THE_MACHINE_LEARNING_MODEL_SUPPLY_CHAIN_b_/28897502?file=54137378" aria-label="PDF: Trustworthy Reuse in the Machine Learning Model Supply Chain"><i class="fas fa-file-pdf" aria-hidden="true"></i></a> <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/Jiang-PreTrainedModels-PhD-Final%20Defense-May2025.pptx" aria-label="Slides: Trustworthy Reuse in the Machine Learning Model Supply Chain"><i class="fas fa-file-powerpoint" aria-hidden="true"></i></a>
-1. *Tree-Based Unidirectional Neural Networks for Low-Power Computer Vision on Embedded Devices*.  
- **Goel**.  
- PhD, Electrical & Computer Engineering, Purdue University 2022.  
- <a href="https://hammer.purdue.edu/articles/thesis/TREE-BASED_UNIDIRECTIONAL_NEURAL_NETWORKS_FOR_LOW-POWER_COMPUTER_VISION_ON_EMBEDDED_DEVICES/19666107?file=34925199" aria-label="PDF: Tree-Based Unidirectional Neural Networks for Low-Power Computer Vision on Embedded Devices"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *On the Impact and Defeat of Regular Expression Denial of Service*.  
  **Davis**.  
  PhD, Computer Science and Applications, Virginia Tech 2020.  

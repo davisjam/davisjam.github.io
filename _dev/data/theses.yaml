@@ -93,11 +93,3 @@ theses:
   pdf_url: /files/publications/Davis-Dissertation-2020.pdf
   department: Computer Science and Applications
   institution: Virginia Tech
-- author: Goel
-  title: Tree-Based Unidirectional Neural Networks for Low-Power Computer Vision on Embedded
-    Devices
-  degree: PhD
-  year: 2022
-  pdf_url: https://hammer.purdue.edu/articles/thesis/TREE-BASED_UNIDIRECTIONAL_NEURAL_NETWORKS_FOR_LOW-POWER_COMPUTER_VISION_ON_EMBEDDED_DEVICES/19666107?file=34925199
-  department: Electrical & Computer Engineering
-  institution: Purdue University
