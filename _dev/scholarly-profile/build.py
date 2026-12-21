@@ -80,6 +80,8 @@ STAGES = [
            "--site-yaml", str(SITE_DATA / "publications.yaml"),
            "--bib", str(TENURE / "my_papers_full.bib")],
           [SITE_DATA / "publications.yaml"]),
+    Stage("coverage", "coverage floors -- a clean run that lost data is a failure",
+          ["generator/gate/coverage.py"], [HERE / "build/cv-records.json"]),
     Stage("privacy", "confidentiality gate (must pass before publishing)",
           ["generator/gate/no_private_tracked.py", "--repo", str(SITE_REPO)], []),
 ]
