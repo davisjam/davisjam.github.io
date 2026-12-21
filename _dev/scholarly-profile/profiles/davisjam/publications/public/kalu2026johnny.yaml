@@ -13,6 +13,7 @@ authors:
   name: S. Torres-Arias
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 35th USENIX Security Symposium (SECURITY)
 venue: usenixsecurity
 year: 2026
 acceptance_rate: '13.2'

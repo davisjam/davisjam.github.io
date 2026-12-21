@@ -4,6 +4,7 @@ authors_raw: P. Jajal*, N. Eliopoulos*, B.S.H. Chou, G.K. Thiruvathukal, J.C. Da
 _site_id: C-6
 _needs_author_keys: true
 year: 2026
-venue: The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track (CVPR-Findings)
 paper_url: https://arxiv.org/pdf/2506.00299
 slides: JajalEliopoulosChouThiruvathukalDavisLu-DiffusionAlignment-CVPR2026-poster.pdf
+venue_display: The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track
+  (CVPR-Findings)

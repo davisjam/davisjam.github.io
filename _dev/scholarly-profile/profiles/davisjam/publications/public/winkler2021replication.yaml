@@ -13,6 +13,8 @@ authors:
   name: Y.J. Jung
 - person: davis-jc
   name: J.C. Davis
+venue_display: 'Proceedings of the 29th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering: Artifacts Track (ESEC/FSE-Artifacts)'
 venue: esecfse21artifact
 year: 2021
 acceptance_rate: '?'

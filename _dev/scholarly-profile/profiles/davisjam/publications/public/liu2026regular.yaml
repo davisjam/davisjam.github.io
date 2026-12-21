@@ -13,6 +13,7 @@ authors:
   name: J.C. Davis
 - person: lee-d
   name: Dongyoon Lee
+venue_display: Proceedings of the 35th USENIX Security Symposium (USENIX Security)
 venue: usenixsecurity
 year: 2026
 acceptance_rate: '13.2'

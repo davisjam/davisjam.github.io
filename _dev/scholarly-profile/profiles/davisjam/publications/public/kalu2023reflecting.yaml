@@ -11,6 +11,8 @@ authors:
   name: K.A. Robinson
 - person: davis-jc
   name: J.C. Davis
+venue_display: 'Proceedings of the 31st ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering: Ideas, Visions, and Reflections track (ESEC/FSE-IVR)'
 venue: esecfseivr
 year: 2023
 acceptance_rate: '48'

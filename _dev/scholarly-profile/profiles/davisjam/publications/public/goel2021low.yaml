@@ -15,6 +15,7 @@ authors:
   name: Thiruvathukal
 - person: lu-
   name: Lu
+venue_display: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)
 venue: islped
 year: 2021
 acceptance_rate: '26.1'

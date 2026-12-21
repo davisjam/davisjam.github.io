@@ -7,6 +7,7 @@ authors:
   name: A. Thekumparampil
 - person: lee-d
   name: D. Lee
+venue_display: Proceedings of the European Conference on Computer Systems (EuroSys)
 venue: eurosys
 year: 2017
 acceptance_rate: '21'

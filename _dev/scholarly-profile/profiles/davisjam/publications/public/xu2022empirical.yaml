@@ -9,6 +9,8 @@ authors:
   name: Y.C. Hu
 - person: jindal-a
   name: A. Jindal
+venue_display: Proceedings of the 29th IEEE International Conference on Software Analysis, Evolution and
+  Reengineering (SANER)
 venue: saner
 year: 2022
 acceptance_rate: '36'

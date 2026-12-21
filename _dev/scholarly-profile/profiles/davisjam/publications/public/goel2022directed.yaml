@@ -15,6 +15,7 @@ authors:
   name: J.C. Davis
 - person: lu-yh
   name: Y.H. Lu
+venue_display: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)
 venue: islped
 year: 2022
 acceptance_rate: '24'

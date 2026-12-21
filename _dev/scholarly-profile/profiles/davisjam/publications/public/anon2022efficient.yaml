@@ -4,5 +4,5 @@ authors_raw: A. Goel, C. Tung, X. Hu, G.K. Thiruvathukal, J.C. Davis, and Y.H. L
 _site_id: W-23
 _needs_author_keys: true
 year: 2022
-venue: Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC)
 paper_url: https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
+venue_display: Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC)

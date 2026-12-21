@@ -17,6 +17,7 @@ authors:
   name: A. Machiry
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 33rd ACM Conference on Computer and Communications Security (CCS)
 venue: ccs
 year: 2026
 pages: '15'

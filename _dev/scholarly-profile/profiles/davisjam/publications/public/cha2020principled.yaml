@@ -13,6 +13,8 @@ authors:
   name: L. Mandel
 - person: laredo-j
   name: J. Laredo
+venue_display: Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and
+  Symposium on the Foundations of Software Engineering (ESEC/FSE)
 venue: esecfse
 year: 2020
 acceptance_rate: '28'

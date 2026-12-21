@@ -17,6 +17,7 @@ authors:
   name: L. Simon
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the ACM/IEEE 47th International Conference on Software Engineering (ICSE)
 venue: icse
 year: 2025
 acceptance_rate: '24'

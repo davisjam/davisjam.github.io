@@ -4,5 +4,5 @@ authors_raw: J.C. Davis, W. Jiang, N. Synovic, and G.K. Thiruvathukal
 _site_id: R-17
 _needs_author_keys: true
 year: 2026
-venue: Technical report
 paper_url: https://davisjam.github.io/files/publications/DavisJiangSynovicThiruvathukal-OpenSourceClosedSoftwareFactory-TechReport2026.pdf
+venue_display: Technical report

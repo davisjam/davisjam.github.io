@@ -11,6 +11,8 @@ authors:
   name: K.G. Kalu
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 23rd International Mining Software Repositories Conference -- Mining
+  Challenge track (MSR-MiningChallenge)
 venue: msrmining
 year: 2026
 acceptance_rate: '53'

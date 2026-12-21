@@ -12,6 +12,7 @@ authors:
   name: J.C. Davis
 - person: servant-f
   name: F. Servant
+venue_display: Proceedings of the 44th IEEE Symposium on Security and Privacy (S&P)
 venue: ieeesp
 year: 2023
 acceptance_rate: '17.1'

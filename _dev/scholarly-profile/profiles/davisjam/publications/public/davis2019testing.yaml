@@ -9,6 +9,8 @@ authors:
   name: A. Kazerouni
 - person: lee-d
   name: D. Lee
+venue_display: Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 venue: ase
 year: 2019
 acceptance_rate: '21'

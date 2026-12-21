@@ -13,6 +13,7 @@ authors:
   name: J.C. Davis
 - person: staicu-ca
   name: C.A. Staicu
+venue_display: Proceedings of the 20th ACM ASIA Conference on Computer and Communications Security (AsiaCCS)
 venue: asiaccs
 year: 2025
 acceptance_rate: '20'

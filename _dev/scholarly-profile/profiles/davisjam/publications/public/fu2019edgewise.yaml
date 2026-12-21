@@ -9,6 +9,7 @@ authors:
   name: J.C. Davis
 - person: lee-d
   name: D. Lee
+venue_display: Proceedings of the 2019 USENIX Annual Technical Conference (USENIX ATC)
 venue: usenixatc
 year: 2019
 acceptance_rate: '20'

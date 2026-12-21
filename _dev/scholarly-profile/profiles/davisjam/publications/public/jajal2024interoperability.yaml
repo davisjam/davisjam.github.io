@@ -19,6 +19,8 @@ authors:
   name: G.K. Thiruvathukal
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis
+  (ISSTA)
 venue: issta
 year: 2024
 acceptance_rate: '21'

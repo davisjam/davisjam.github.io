@@ -7,6 +7,8 @@ authors:
   name: J.C. Davis
 - person: torresarias-s
   name: S. Torres-Arias
+venue_display: Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 venue: ase
 year: 2026
 acceptance_rate: '21.2'

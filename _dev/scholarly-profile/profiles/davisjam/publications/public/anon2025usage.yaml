@@ -5,5 +5,6 @@ authors_raw: M. Shen, A. Pillai, B.A. Yuan, J.C. Davis, and A. Machiry
 _site_id: C-17
 _needs_author_keys: true
 year: 2025
-venue: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)
 paper_url: https://arxiv.org/pdf/2310.00205
+venue_display: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis
+  (ISSTA)

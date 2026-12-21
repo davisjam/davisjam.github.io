@@ -19,6 +19,7 @@ authors:
   name: G.K. Thiruvathukal
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 21st Annual Conference on Mining Software Repositories (MSR)
 venue: msr
 year: 2024
 acceptance_rate: '29'

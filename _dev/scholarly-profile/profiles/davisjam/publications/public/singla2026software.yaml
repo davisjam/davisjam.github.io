@@ -5,6 +5,8 @@ authors:
   name: T. Singla
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 20th International Symposium on Empirical Software Engineering and Measurement
+  - Emerging Results, Vision, and Reflection Track (ESEM-ERVR)
 venue: esemervr
 year: 2026
 acceptance_rate: '?'

@@ -13,6 +13,8 @@ authors:
   name: O. Chang
 - person: davis-jc
   name: J.C. Davis
+venue_display: ACM International Conference on the Foundations of Software Engineering -- Industry track
+  (FSE-Industry)
 venue: fseindustry
 year: 2026
 acceptance_rate: '39'

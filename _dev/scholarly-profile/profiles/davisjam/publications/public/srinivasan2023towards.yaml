@@ -11,6 +11,8 @@ authors:
   name: J.C. Davis
 - person: machiry-a
   name: A. Machiry
+venue_display: Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems
+  and Networks — Disrupt track (DSN-Disrupt)
 venue: dsndisrupt
 year: 2023
 acceptance_rate: '47'

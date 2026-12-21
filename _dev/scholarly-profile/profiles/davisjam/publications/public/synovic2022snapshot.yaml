@@ -29,6 +29,8 @@ authors:
   name: J.C. Davis
 - person: thiruvathukal-gk
   name: G.K. Thiruvathukal
+venue_display: 'Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering:
+  Demonstrations track (ASE-Demonstrations)'
 venue: asetooldemonstrations
 year: 2022
 acceptance_rate: '56'

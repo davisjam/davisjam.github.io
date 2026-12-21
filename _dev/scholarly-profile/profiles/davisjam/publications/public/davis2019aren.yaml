@@ -12,6 +12,8 @@ authors:
   name: F. Servant
 - person: lee-d
   name: D. Lee
+venue_display: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and
+  Symposium on the Foundations of Software Engineering (ESEC/FSE)
 venue: esecfse
 year: 2019
 acceptance_rate: '24'

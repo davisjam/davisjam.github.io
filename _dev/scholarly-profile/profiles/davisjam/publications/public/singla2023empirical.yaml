@@ -11,6 +11,8 @@ authors:
   name: T.R. Schorlemmer
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 2nd ACM Workshop on Software Supply Chain Offensive Research and Ecosystem
+  Defenses (SCORED)
 venue: scored
 year: 2023
 acceptance_rate: '67'

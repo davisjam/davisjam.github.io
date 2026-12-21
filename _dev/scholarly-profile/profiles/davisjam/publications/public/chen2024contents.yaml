@@ -9,6 +9,7 @@ authors:
   name: J.C. Davis
 - person: rahaman-s
   name: S. Rahaman
+venue_display: Proceedings of the ACM on Software Engineering (PACMSE), Issue FSE 2024 (FSE)
 venue: fse
 year: 2024
 acceptance_rate: '26'

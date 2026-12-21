@@ -13,6 +13,7 @@ authors:
   name: A. Holloway
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE)
 venue: icse
 year: 2026
 acceptance_rate: '21.8'

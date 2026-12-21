@@ -5,6 +5,6 @@ authors_raw: A. Rozema and J.C. Davis
 _site_id: C-7
 _needs_author_keys: true
 year: 2026
-venue: Proceedings of the ACM Web Conference (WWW)
 paper_url: https://arxiv.org/pdf/2506.19899
 slides: RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf
+venue_display: Proceedings of the ACM Web Conference (WWW)

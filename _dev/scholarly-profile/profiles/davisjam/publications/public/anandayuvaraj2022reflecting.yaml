@@ -5,6 +5,8 @@ authors:
   name: D. Anandayuvaraj
 - person: davis-jc
   name: J.C. Davis
+venue_display: 'Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering:
+  New Ideas and Emerging Results track (ASE-NIER)'
 venue: asenier
 year: 2022
 acceptance_rate: '36'

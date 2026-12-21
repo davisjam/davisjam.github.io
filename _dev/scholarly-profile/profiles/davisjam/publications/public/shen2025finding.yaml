@@ -12,6 +12,7 @@ authors:
   name: J.C. Davis
 - person: machiry-a
   name: A. Machiry
+venue_display: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis
 venue: issta
 year: 2025
 acceptance_rate: '21'

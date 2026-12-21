@@ -7,6 +7,8 @@ authors:
   name: J.C. Davis
 - person: machiry-a
   name: A. Machiry
+venue_display: Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers,
+  and Tools for Embedded Systems (LCTES)
 venue: lcteswip
 year: 2023
 acceptance_rate: '40'

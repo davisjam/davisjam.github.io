@@ -11,6 +11,8 @@ authors:
   name: Y. Gur
 - person: bhagwat-d
   name: D. Bhagwat
+venue_display: 'Proceedings of the 46th International Conference on Very Large Databases: Industry track
+  (VLDB-Industry)'
 venue: vldb20industrytrack
 year: 2020
 acceptance_rate: '20.6'

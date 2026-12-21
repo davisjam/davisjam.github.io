@@ -19,6 +19,8 @@ authors:
   name: G.K. Thiruvathukal
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and Tool
+  Showcase Track (MSR-Data’23)
 venue: msrdata
 year: 2023
 acceptance_rate: '54'

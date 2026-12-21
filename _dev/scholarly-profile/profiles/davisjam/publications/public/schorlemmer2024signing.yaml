@@ -17,6 +17,7 @@ authors:
   name: S. Torres-Arias
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 45th IEEE Symposium on Security and Privacy (S&P)
 venue: ieeesp
 year: 2024
 acceptance_rate: '18'

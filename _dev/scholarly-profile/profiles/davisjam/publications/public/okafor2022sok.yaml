@@ -11,6 +11,8 @@ authors:
   name: S. Torres-Arias
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 1st ACM Workshop on Software Supply Chain Offensive Research and Ecosystem
+  Defenses (SCORED)
 venue: scored
 year: 2022
 acceptance_rate: '57'

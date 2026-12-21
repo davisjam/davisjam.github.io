@@ -93,13 +93,17 @@ def main(argv: list[str]) -> int:
 
         # The venue is rendered as the full name for the YEAR of publication,
         # because that is what the proceedings were actually called.
+        # The wording this work cites, where the record has it. Falls back to
+        # the registry's per-year name only when it does not.
+        if rec.get("venue_display"):
+            o["venue"] = rec["venue_display"]
         vk = rec.get("venue")
-        if vk and vk in venues:
+        if not o.get("venue") and vk and vk in venues:
             years = venues[vk].get("years") or {}
             yr = rec.get("year")
             o["venue"] = ((years.get(yr) or {}).get("full_name")
                           or next(iter(venues[vk].get("names") or []), None))
-        elif rec.get("venue_name"):
+        elif not o.get("venue") and rec.get("venue_name"):
             o["venue"] = rec["venue_name"]
 
         for field in ("paper_url", "slides", "award", "links"):

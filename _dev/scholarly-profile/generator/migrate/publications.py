@@ -129,6 +129,19 @@ def main(argv: list[str]) -> int:
         rec["authors"] = authors
 
         if c.get("venue"):
+            # The KEY answers "what did I publish at ICSE"; the DISPLAY string
+            # is how this particular work cites its venue, and the two sources
+            # word it differently -- the CV writes "Proceedings of the 48th
+            # International Conference on Software Engineering", the site
+            # writes the same with "IEEE/ACM" and a "(ICSE)" suffix. Matching
+            # those by similarity is the fuzzy-matching this pipeline refuses
+            # everywhere else, so the wording is stored rather than inferred.
+            # Same decision as author names, for the same reason.
+            # Some TechReportPublicationEntry rows put the arXiv URL in the
+            # venue slot. A URL is a link, not a venue, and rendering it as
+            # one printed "https://arxiv.org/pdf/..." where the venue goes.
+            if not re.match(r"https?://", c["venue"].strip()):
+                rec["venue_display"] = c["venue"]
             vk = venue_by_name.get(norm_title(c["venue"]))
             if vk:
                 rec["venue"] = vk
@@ -142,6 +155,15 @@ def main(argv: list[str]) -> int:
 
         s = by_title.get((norm_title(c["title"]), c["cv_section"]))
         if s:
+            # Each surface keeps its own wording. The site writes
+            # "...Software Engineering (ICSE)" and the CV writes
+            # "...Software Engineering"; the site's goes in venue_display for
+            # the site exporter, the CV's stays in the venue registry's
+            # per-year full_name for the CV exporter. Neither is normalized
+            # into the other, because the difference is editorial, not an
+            # error to be reconciled.
+            if s.get("venue"):
+                rec["venue_display"] = s["venue"]
             # The CV LAGS the site -- that is the premise of this project, not
             # an edge case. Three reports became ICSE'27 papers on the website
             # before the CV caught up, and preferring the CV unconditionally
@@ -158,6 +180,8 @@ def main(argv: list[str]) -> int:
                     else:
                         rec.pop("venue", None)
                         rec["venue_name"] = s["venue"]
+                if s.get("venue"):
+                    rec["venue_display"] = s["venue"]
                 if s.get("type"):
                     rec["type"] = s["type"]
                 rec["_newer_on_site"] = True
@@ -184,9 +208,16 @@ def main(argv: list[str]) -> int:
         rec = {"type": s.get("type", "other"), "title": s["title"],
                "authors_raw": s.get("authors"), "_site_id": s["id"],
                "_needs_author_keys": True}
-        for f in ("year", "venue", "paper_url", "slides", "award", "patent_number"):
+        for f in ("year", "paper_url", "slides", "award", "patent_number"):
             if s.get(f):
                 rec[f] = s[f]
+        # `venue` is a KEY everywhere else in this schema; the site stores a
+        # display STRING there. Writing it straight through produced records
+        # whose venue looked present and resolved to nothing, so the exporter
+        # silently dropped it -- the three ICSE'27 papers rendered with a bare
+        # year and no venue at all.
+        if s.get("venue"):
+            rec["venue_display"] = s["venue"]
         records[make_key({"authors": [], "title": s["title"], "year": s.get("year")}, roster)] = rec
         extra += 1
 

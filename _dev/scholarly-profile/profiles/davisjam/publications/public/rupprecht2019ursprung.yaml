@@ -13,6 +13,8 @@ authors:
   name: D. Tyson
 - person: bhagwat-d
   name: D. Bhagwat
+venue_display: 'Proceedings of the 2019 International Conference on Management of Data: Demonstrations
+  track (SIGMOD-Demonstrations)'
 venue: sigmod19demo
 year: 2019
 acceptance_rate: '?'

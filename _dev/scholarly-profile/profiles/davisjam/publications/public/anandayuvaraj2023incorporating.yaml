@@ -12,6 +12,8 @@ authors:
   name: H. Shandilya
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 5th International Workshop on Software Engineering Research & Practices
+  for the Internet of Things (SERP4IoT)
 venue: serp4iot
 year: 2023
 acceptance_rate: '?'

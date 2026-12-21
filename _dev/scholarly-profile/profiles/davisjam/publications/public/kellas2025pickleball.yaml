@@ -19,6 +19,7 @@ authors:
   name: J.C. Davis
 - person: yang-j
   name: J. Yang
+venue_display: Proceedings of the 32nd ACM Conference on Computer and Communications Security (CCS)
 venue: ccs
 year: 2025
 acceptance_rate: '13.9'

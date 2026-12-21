@@ -6,6 +6,7 @@ authors:
   name: W. Maxam
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 33rd USENIX Security Symposium (SECURITY)
 venue: usenixsecurity
 year: 2024
 acceptance_rate: '18'

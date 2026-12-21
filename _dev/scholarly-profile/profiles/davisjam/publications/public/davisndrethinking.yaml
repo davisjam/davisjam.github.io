@@ -3,6 +3,8 @@ title: Rethinking Regex Engines to Address ReDoS
 authors:
 - person: davis-jc
   name: J.C. Davis
+venue_display: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and
+  Symposium on the Foundations of Software Engineering (ESEC/FSE'19) --- Student research competition.
 year: 2019
 venue_name: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and
   Symposium on the Foundations of Software Engineering (ESEC/FSE'19) --- Student research competition.

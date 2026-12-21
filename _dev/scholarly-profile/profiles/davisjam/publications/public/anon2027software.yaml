@@ -4,6 +4,6 @@ authors_raw: J.C. Davis, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and
 _site_id: R-16
 _needs_author_keys: true
 year: 2027
-venue: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software Engineering
-  Education and Teaching Track (ICSE-SEET)
 paper_url: https://arxiv.org/pdf/2612.25195
+venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software
+  Engineering Education and Teaching Track (ICSE-SEET)
