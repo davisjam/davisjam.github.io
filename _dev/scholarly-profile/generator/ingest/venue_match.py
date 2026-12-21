@@ -7,8 +7,9 @@ ingest's "drop in a new sheet and re-run" promise false -- the transcription
 was reproducible but the matching was not.
 
 Matching is deliberately weak: exact, or exact-after-normalization. No edit
-distance, no token overlap. Measured on the 2025 sheet, weak matching resolves
-25 of 66 venues outright and leaves 41 for a human. A fuzzy matcher would
+distance, no token overlap. On the 2025 sheet it resolves 27 of 66 venues
+outright; a declared TRACK_POLICY disposes of 16 co-located tracks; 23 are
+left for a human. A fuzzy matcher would
 resolve most of the 41 and get an unknown number wrong, and the sheet proves
 the danger is not theoretical: `FSE` is both Fast Software Encryption (tier 3)
 and Foundations of Software Engineering (tier 1), so a plausible-looking match
@@ -33,6 +34,47 @@ _STRIP = re.compile(r"[^A-Z0-9]")
 
 def norm(s: object) -> str:
     return _STRIP.sub("", str(s or "").upper())
+
+
+# How a co-located track relates to its parent venue's tier. Ratified by
+# James 261221; the suffix is matched case-insensitively.
+#
+# The important case is `untiered`: a poster, tools track, demo, mining
+# challenge or work-in-progress IS peer reviewed but does not carry a tier at
+# all -- the CV already files these under a separate heading. Giving them the
+# parent's tier would promote posters to full-conference standing in a
+# promotion packet, and giving them tier 3 would read as a judgment the
+# Purdue sheet never made. "Untiered" is the honest third answer.
+TRACK_POLICY: dict[str, str] = {
+    "NIER": "demote",        # new ideas / emerging results: one tier lower
+    "Data": "demote",
+    "Findings": "same",      # same tier as the parent venue
+    "Poster": "untiered",
+    "Tools": "untiered",
+    "Demo": "untiered",
+    "Demos": "untiered",
+    "Challenge": "untiered",
+    "MiningChallenge": "untiered",
+    "WIP": "untiered",
+    "SRC": "untiered",       # student research competition
+}
+
+# Tracks that are really their own workshop rather than a track of the parent.
+# James's own ranks already call these Workshop.
+TRACK_WORKSHOP = {"JAWS", "DREE", "DISRUPT", "IVR"}
+
+
+def track_disposition(suffix: str) -> tuple[str, str]:
+    """-> (disposition, why). Unknown suffixes stay undecided, not guessed."""
+    if suffix.upper() in TRACK_WORKSHOP:
+        return "workshop", "its own workshop, ranked Workshop in the author's own scheme"
+    for key, disp in TRACK_POLICY.items():
+        if suffix.upper() == key.upper():
+            return disp, {"demote": "one tier below the parent venue",
+                          "same": "carries the parent venue's tier",
+                          "untiered": "peer reviewed, filed under a separate "
+                                      "heading, no tier"}[disp]
+    return "UNDECIDED", "no policy for this track suffix"
 
 
 def build_index(scheme: dict) -> dict[str, list[dict]]:
@@ -94,19 +136,29 @@ def propose(scheme: dict, venues: dict[str, str],
             # A co-located track: `ASE-NIER` where `ASE` is itself listed.
             # Proposed, never assumed -- whether a satellite track inherits
             # its parent's tier is a policy question, not a lookup.
-            base = re.split(r"[-/]", name)[0]
+            parts = re.split(r"[-/]", name)
+            base, suffix = parts[0], (parts[1] if len(parts) > 1 else "")
             parent = idx.get(norm(base), [])
-            if parent and len({r["tier"] for r in parent}) == 1:
-                tracks[name] = {"track_of": base,
-                                "parent_full_name": parent[0]["full_name"],
-                                "parent_tier": parent[0]["tier"],
-                                "inherits_parent_tier": None}
+            if suffix and parent and len({r["tier"] for r in parent}) == 1:
+                ptier = parent[0]["tier"]
+                disp, why = track_disposition(suffix)
+                entry = {"track_of": base, "parent_full_name": parent[0]["full_name"],
+                         "parent_tier": ptier, "disposition": disp, "why": why}
+                if disp == "same":
+                    entry["tier"] = ptier
+                elif disp == "demote":
+                    # Tier 3 is the bottom of the Purdue scale; a track of a
+                    # tier-3 venue cannot be demoted further.
+                    entry["tier"] = min(ptier + 1, 3)
+                elif disp in ("untiered", "workshop"):
+                    entry["tier"] = None
+                tracks[name] = entry
             else:
                 unmatched[name] = {"sheet_full_name": None, "author_rank": venues[name]}
 
     return {"scheme": scheme["scheme"], "source": scheme.get("source"),
             "resolved": resolved,
-            "tracks_PENDING_REVIEW": tracks,
+            "tracks": tracks,
             "unmatched_PENDING_REVIEW": unmatched}
 
 
@@ -149,16 +201,16 @@ def main(argv: list[str]) -> int:
 
     prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
     fresh = propose(scheme, venues, full_names)
-    for section in ("resolved", "tracks_PENDING_REVIEW", "unmatched_PENDING_REVIEW"):
+    for section in ("resolved", "tracks", "unmatched_PENDING_REVIEW"):
         for name, entry in (prior.get(section) or {}).items():
-            decided = entry.get("inherits_parent_tier") is not None or entry.get("sheet_full_name")
+            decided = entry.get("disposition") not in (None, "UNDECIDED") or entry.get("sheet_full_name")
             if decided and name in fresh.get(section, {}):
                 fresh[section][name] = entry
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(yaml.safe_dump(fresh, sort_keys=False, allow_unicode=True, width=100))
     print(f"  {a.out}")
-    for section in ("resolved", "tracks_PENDING_REVIEW", "unmatched_PENDING_REVIEW"):
+    for section in ("resolved", "tracks", "unmatched_PENDING_REVIEW"):
         print(f"    {section:28s} {len(fresh[section])}")
     return 0
 
