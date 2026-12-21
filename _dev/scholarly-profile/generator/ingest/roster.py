@@ -151,6 +151,23 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         p["supervision"] = {"degree": a.get("degree"), "when": a.get("when"),
                             "subsection": a.get("subsection")}
 
+    # The decisive test. If two keys appear as SEPARATE authors on the SAME
+    # paper, they are two people -- nobody is listed twice in one author
+    # list. If they never co-occur, that is consistent with one person whose
+    # name is spelled two ways. This settles cases that name similarity and
+    # paper counts cannot.
+    key_authors: dict[str, set[str]] = collections.defaultdict(set)
+    for r in cv_records:
+        for au in r.get("authors") or []:
+            key_authors[r["cv_id"]].add(key_for(au["name"]))
+    for m in merges:
+        a, b = m["keys"]
+        together = sorted(w for w, ks in key_authors.items() if a in ks and b in ks)
+        if together:
+            m["same_person"] = False
+            m["decided_by"] = (f"co-authors on {len(together)} paper(s) "
+                               f"({', '.join(together[:4])}) -- two different people")
+
     # Corroborate each proposal. A pair where ONE key holds the supervision
     # record and the OTHER holds the papers is a split identity, not two
     # people -- nobody is advised under one spelling and publishes under
