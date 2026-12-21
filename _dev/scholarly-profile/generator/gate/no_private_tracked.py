@@ -58,50 +58,95 @@ def check_tracked(repo: pathlib.Path, root: str) -> list[str]:
     return findings
 
 
-# Tokens worth tracking: long enough to be a real identifier, not a stopword.
-_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9&'/.\-]{5,}")
-_IGNORE = {"research", "abbreviation", "disclosure", "venues", "default", "manual",
-           "author", "full_name", "scheme", "source", "tier", "group", "private",
-           "conference", "international", "proceedings", "symposium", "workshop",
-           "transactions", "journal", "society", "computing", "computer", "science"}
+def _has_key(path: pathlib.Path, key: str) -> bool:
+    """True if `key` appears as a mapping key anywhere in a structured file."""
+    import json as _json
 
-
-def _tokens(path: pathlib.Path) -> set[str]:
+    import yaml as _yaml
     try:
-        text = path.read_text(errors="replace")
-    except OSError:
-        return set()
-    return {t.lower() for t in _TOKEN.findall(text) if t.lower() not in _IGNORE}
+        doc = (_json.loads(path.read_text()) if path.suffix == ".json"
+               else _yaml.safe_load(path.read_text()))
+    except Exception:                          # noqa: BLE001 - unparseable is
+        return False                           # not evidence of a leak
+    stack, want = [doc], key.lower()
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            if any(str(k).lower() == want for k in node):
+                return True
+            stack += list(node.values())
+        elif isinstance(node, list):
+            stack += node
+    return False
 
 
 def check_taint(private_files: list[pathlib.Path],
                 public_files: list[pathlib.Path]) -> list[str]:
+    """Look for private ASSERTIONS in public artifacts, not private words.
+
+    The first version of this compared TOKENS and produced 275 findings, all
+    false. The reason is worth keeping: the private tiering file is a list of
+    1,766 venue names covering all of computer science, so its vocabulary
+    ("validation", "vision", "workshops") is the vocabulary of every paper
+    title. Token overlap carries no signal when the private file's nouns are
+    public nouns.
+
+    What is actually confidential is the ASSOCIATION -- which venue sits at
+    which tier -- and the scheme that produced it. So a leak is:
+
+      (a) a public file naming a private scheme as a key (`purdue:`), or
+      (b) a public file that pairs a venue with that scheme's tier for it.
+
+    Both are structural, so both are checkable without guessing.
+    """
     if not private_files:
         return []
-    public_tokens: set[str] = set()
-    public_by_token: dict[str, list[pathlib.Path]] = collections.defaultdict(list)
-    for p in public_files:
-        for t in _tokens(p):
-            public_tokens.add(t)
-            public_by_token[t].append(p)
 
-    # A token is private-ONLY if no public record mentions it. Tokens shared
-    # with a public source are legitimate: both schemes name the same venues.
-    private_tokens: dict[str, pathlib.Path] = {}
+    schemes: dict[str, dict[str, int]] = {}
     for p in private_files:
-        for t in _tokens(p):
-            private_tokens.setdefault(t, p)
+        if p.suffix not in (".yaml", ".yml"):
+            continue
+        try:
+            import yaml
+            doc = yaml.safe_load(p.read_text()) or {}
+        except Exception:                       # noqa: BLE001 - a malformed
+            continue                            # private file is not a leak
+        if not isinstance(doc, dict) or doc.get("disclosure") != "private":
+            continue
+        name = str(doc.get("scheme") or p.stem)
+        schemes[name] = {
+            str(v.get("abbreviation") or v.get("full_name")): v.get("tier")
+            for v in (doc.get("venues") or []) if v.get("tier") is not None
+        }
 
     findings = []
-    for t, src in sorted(private_tokens.items()):
-        if t in public_tokens:
-            # Shared vocabulary is expected -- report only if the public
-            # mention is in a GENERATED artifact rather than a record, since
-            # that is a fact having escaped into output.
-            leaked = [p for p in public_by_token[t] if "build" in p.parts]
-            if leaked:
-                findings.append(f"TAINT: {t!r} from {src.name} appears in "
-                                f"{leaked[0]}")
+    for pub in public_files:
+        try:
+            text = pub.read_text(errors="replace")
+        except OSError:
+            continue
+        low = text.lower()
+        for scheme, assignments in schemes.items():
+            # A KEY in structured data, not a word in prose. Matching the text
+            # flagged the CV's own extracted text, because the scheme is named
+            # after the institution and "Purdue:" appears throughout a Purdue
+            # CV. Only structured public files can carry a field at all.
+            if pub.suffix in (".yaml", ".yml", ".json") and _has_key(pub, scheme):
+                findings.append(f"TAINT: public file {pub} names the private "
+                                f"scheme {scheme!r} as a field")
+            # The association: a venue near its private tier. re.S matters --
+            # without it `.` stops at the newline, and in YAML the venue and
+            # its tier are always on separate lines, so this silently caught
+            # nothing. The injection test is what surfaced that.
+            for venue, tier in assignments.items():
+                if not venue or len(venue) < 4:
+                    continue
+                pat = re.compile(rf"{re.escape(venue.lower())}.{{0,60}}tier\D{{0,4}}{tier}\b",
+                                 re.S)
+                if pat.search(low):
+                    findings.append(f"TAINT: public file {pub} pairs {venue!r} "
+                                    f"with its {scheme} tier {tier}")
+                    break
     return findings
 
 
