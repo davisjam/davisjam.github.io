@@ -1,0 +1,156 @@
+"""Transcribe the Purdue ECE venue-tiering spreadsheet into a scheme record.
+
+Drop in a newer sheet, re-run, done. That is the whole contract, and it is why
+this file contains NO name-matching logic: it is a faithful transcription of
+what the sheet says. Matching the sheet's venue names against the names used
+in publication records is a separate, hand-maintained concern
+(`venue_aliases.yaml`), resolved by `resolve.py`.
+
+The split exists because matching is where the danger is. Measured 261221
+against the 2025 sheet: exact-abbreviation matching resolves only **21 of 67**
+of the venues in use. The 46 misses are mostly co-located tracks the sheet does
+not list separately (ASE-NIER, FSE-Artifacts, ICSE-NIER, MSR-Challenge,
+DSN-Disrupt, CVPR-Findings), plus spelling variants (`ESEC/FSE` vs `FSE`,
+`S&P` vs `SP`) and journals. A fuzzy matcher would quietly resolve most of
+those and get some of them wrong, and a wrong tier in a promotion packet is
+worse than a missing one -- so the resolver fails loud instead, and a human
+decides each alias once.
+
+OUTPUT IS PURDUE-PRIVATE. It is written under a `private/` directory, which
+is git-ignored recursively and enforced by `gate/no_private_tracked.py`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import sys
+
+import openpyxl
+import yaml
+
+SHEET = "Tiering"
+
+# The sheet's own column order. Keyed by header text, not position, so a
+# column inserted in a future edition does not silently shift the tier.
+WANT = {
+    "sort_order": "sort_order",
+    "research_group": "research_group",
+    "abbreviation": "abbreviation",
+    "Full Name": "full_name",
+    "default_tier": "default_tier",
+    "final_tier": "final_tier",
+    "manual_tier": "manual_tier",
+    "manual_author": "manual_author",
+}
+
+
+def _headers(header_row: tuple) -> dict[str, int]:
+    found = {}
+    for i, h in enumerate(header_row):
+        if isinstance(h, str) and h.strip() in WANT:
+            found[WANT[h.strip()]] = i
+    missing = set(WANT.values()) - set(found)
+    if missing:
+        # Fail loud: a renamed column is exactly the change that would
+        # otherwise produce a plausible-looking file with the wrong tiers in it.
+        raise SystemExit(
+            f"sheet '{SHEET}' is missing expected column(s): {sorted(missing)}\n"
+            f"found headers: {list(header_row)}")
+    return found
+
+
+def extract(xlsx: pathlib.Path) -> dict:
+    # NOT read_only: in read-only mode openpyxl streams, so ws.cell(r, c)
+    # random access is O(rows) per call and 1,766 rows x 8 columns does not
+    # terminate in reasonable time. Iterating rows is the supported shape.
+    wb = openpyxl.load_workbook(xlsx, data_only=True)
+    if SHEET not in wb.sheetnames:
+        raise SystemExit(f"{xlsx} has no sheet '{SHEET}' (has: {wb.sheetnames})")
+    ws = wb[SHEET]
+    rows = ws.iter_rows(values_only=True)
+    col = _headers(next(rows))
+
+    venues, seen = [], {}
+    for r, row in enumerate(rows, start=2):
+        def cell(name):
+            i = col[name]
+            v = row[i] if i < len(row) else None
+            return v.strip() if isinstance(v, str) else v
+
+        abbr, full, final = cell("abbreviation"), cell("full_name"), cell("final_tier")
+        if not abbr and not full:
+            continue
+        if final is None:
+            continue
+        rec = {
+            "abbreviation": abbr,
+            "full_name": full,
+            "tier": int(final),
+            "default_tier": int(cell("default_tier")) if cell("default_tier") is not None else None,
+            "research_group": cell("research_group"),
+        }
+        # 143 rows in the 2025 sheet carry an attributed override. Keeping the
+        # attribution is the difference between answering "why is this venue
+        # tier 2" and guessing at it.
+        if cell("manual_tier") is not None:
+            rec["manual_tier"] = int(cell("manual_tier"))
+            rec["manual_author"] = cell("manual_author")
+        rec["row"] = r
+        venues.append(rec)
+        seen.setdefault((abbr or full or "").upper(), set()).add(rec["tier"])
+
+    # THE ABBREVIATION IS NOT A KEY. Measured on the 2025 sheet: `FSE` is both
+    # Fast Software Encryption (tier 3, Security) and Foundations of Software
+    # Engineering (tier 1, PL/SE); `GI` is both Global Internet Symposium and
+    # Graphics Interface. Resolving `FSE` by abbreviation would have tiered
+    # every FSE paper 3 instead of 1, silently, in a promotion packet.
+    #
+    # Conflicts are REPORTED here, not fatal -- transcription stays faithful so
+    # one typo in a 1,766-row sheet cannot block the pipeline. Strictness lives
+    # in the resolver, which refuses to resolve an ambiguous key.
+    conflicts = [{"key": k, "tiers": sorted(t)} for k, t in sorted(seen.items()) if len(t) > 1]
+
+    return {
+        "scheme": "purdue",
+        "disclosure": "private",
+        "source": xlsx.name,
+        "ambiguous_abbreviations": conflicts,
+        "venues": sorted(venues, key=lambda v: ((v["abbreviation"] or v["full_name"] or "").upper())),
+    }
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("xlsx", type=pathlib.Path)
+    ap.add_argument("--out", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/private/purdue.yaml"))
+    a = ap.parse_args(argv)
+    if not a.xlsx.is_file():
+        raise SystemExit(f"no such file: {a.xlsx}")
+    if "private" not in a.out.parts:
+        # Structural, not advisory. This output is Purdue-private; writing it
+        # anywhere the ignore rules do not cover is how it reaches a public repo.
+        raise SystemExit(f"refusing to write Purdue tiering outside a private/ "
+                         f"directory: {a.out}")
+
+    data = extract(a.xlsx)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
+
+    tiers: dict[int, int] = {}
+    for v in data["venues"]:
+        tiers[v["tier"]] = tiers.get(v["tier"], 0) + 1
+    overrides = sum(1 for v in data["venues"] if "manual_tier" in v)
+    print(f"  {a.xlsx.name} -> {a.out}")
+    print(f"  {len(data['venues'])} venues   tiers " +
+          "  ".join(f"{k}:{tiers[k]}" for k in sorted(tiers)) +
+          f"   {overrides} attributed override(s)")
+    for c in data["ambiguous_abbreviations"]:
+        print(f"  AMBIGUOUS  {c['key']}: tiers {c['tiers']} -- aliases must "
+              f"disambiguate by full name")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

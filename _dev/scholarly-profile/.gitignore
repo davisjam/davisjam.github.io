@@ -1,0 +1,15 @@
+# Confidentiality boundary. Git-ignore is a convenience, not a security
+# boundary -- generator/gate/no_private_tracked.py is the enforcement, and it
+# also rejects files added with `git add -f`.
+#
+# Recursive: every record type's private/ directory, at any depth.
+**/private/
+
+# Private-DERIVED artifacts. A promotion packet built with --include-private
+# must not be able to reach the public repo by sitting outside a private/ dir.
+**/build-private/
+*.private.pdf
+*.private.rtf
+
+# Build output: baselines, rendered CVs, page images.
+build/
