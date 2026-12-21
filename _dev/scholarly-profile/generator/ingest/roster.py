@@ -151,6 +151,28 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         p["supervision"] = {"degree": a.get("degree"), "when": a.get("when"),
                             "subsection": a.get("subsection")}
 
+    # Corroborate each proposal. A pair where ONE key holds the supervision
+    # record and the OTHER holds the papers is a split identity, not two
+    # people -- nobody is advised under one spelling and publishes under
+    # another. That is stronger evidence than the name similarity that
+    # nominated the pair, and it is what a reviewer actually wants to see.
+    for m in merges:
+        a, b = m["keys"]
+        pa, pb = people[a], people[b]
+        notes = []
+        for x, y, xk, yk in ((pa, pb, a, b), (pb, pa, b, a)):
+            if x.get("relationship") and not x.get("works") and y.get("works"):
+                notes.append(f"{xk} holds the supervision record "
+                             f"({x['relationship']}) with no papers; {yk} holds "
+                             f"{len(y['works'])} papers with no relationship")
+        if notes:
+            m["evidence"] = notes
+            m["confidence"] = "split identity -- supervision and papers are under different keys"
+        elif not pa.get("works") or not pb.get("works"):
+            m["confidence"] = "one key has no papers at all"
+        else:
+            m["confidence"] = "both keys have papers -- check these are not two people"
+
     for p in people.values():
         p["spellings"] = sorted(set(p["spellings"]))
         p["works"] = sorted(set(p["works"]))

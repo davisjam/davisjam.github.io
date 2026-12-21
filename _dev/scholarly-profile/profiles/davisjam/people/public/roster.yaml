@@ -2848,6 +2848,7 @@ proposed_merges_PENDING_REVIEW:
     - C-13
     - C-30
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - davis-k
   - davis-ka
@@ -2864,6 +2865,7 @@ proposed_merges_PENDING_REVIEW:
     - W-15
     - R-1
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - okafor-c
   - okafor-cl
@@ -2876,6 +2878,7 @@ proposed_merges_PENDING_REVIEW:
     - W-28
     okafor-cl: []
   same_person: null
+  confidence: one key has no papers at all
 - keys:
   - kalu-k
   - kalu-kg
@@ -2894,6 +2897,7 @@ proposed_merges_PENDING_REVIEW:
     - W-7
     - W-11
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - eliopoulos-n
   - eliopoulos-nj
@@ -2913,6 +2917,7 @@ proposed_merges_PENDING_REVIEW:
     - C-14
     - R-3
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-b
   - chou-bs
@@ -2925,6 +2930,7 @@ proposed_merges_PENDING_REVIEW:
     chou-bs:
     - R-3
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-b
   - chou-bsh
@@ -2940,6 +2946,7 @@ proposed_merges_PENDING_REVIEW:
     - C-11
     - C-14
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-bs
   - chou-bsh
@@ -2955,6 +2962,7 @@ proposed_merges_PENDING_REVIEW:
     - C-11
     - C-14
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - rozema-a
   - rozema-at
@@ -2965,6 +2973,7 @@ proposed_merges_PENDING_REVIEW:
     - C-7
     rozema-at: []
   same_person: null
+  confidence: one key has no papers at all
 - keys:
   - yun-ky
   - yun-kyj
@@ -2978,6 +2987,7 @@ proposed_merges_PENDING_REVIEW:
     - C-11
     - C-14
   same_person: null
+  confidence: both keys have papers -- check these are not two people
 - keys:
   - robinson-k
   - robinson-ka
@@ -2989,6 +2999,7 @@ proposed_merges_PENDING_REVIEW:
     - C-13
     - W-19
   same_person: null
+  confidence: one key has no papers at all
 - keys:
   - ko-k
   - ko-km
@@ -2999,6 +3010,7 @@ proposed_merges_PENDING_REVIEW:
     ko-km:
     - C-26
   same_person: null
+  confidence: one key has no papers at all
 - keys:
   - maxam-w
   - maxam-wp
@@ -3011,6 +3023,7 @@ proposed_merges_PENDING_REVIEW:
     - Ps-13
     maxam-wp: []
   same_person: null
+  confidence: one key has no papers at all
 - keys:
   - solari-av
   - solari-avv
@@ -3023,3 +3036,4 @@ proposed_merges_PENDING_REVIEW:
     solari-avv:
     - W-2
   same_person: null
+  confidence: both keys have papers -- check these are not two people
