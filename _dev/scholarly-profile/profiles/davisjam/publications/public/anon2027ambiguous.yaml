@@ -1,0 +1,8 @@
+type: conference
+title: 'Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems'
+authors_raw: O. Solarin, K. Kalu, J.C. Davis, and P. Amusuo
+_site_id: R-3
+_needs_author_keys: true
+year: 2027
+venue: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
+paper_url: https://arxiv.org/pdf/2608.18180

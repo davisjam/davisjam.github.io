@@ -1,0 +1,18 @@
+type: conference
+title: Improving Reproducibility of Data Science Pipelines through Transparent Provenance Capture
+authors:
+- person: rupprecht-l
+- person: davis-jc
+- person: arnold-c
+- person: gur-y
+- person: bhagwat-d
+venue: vldb20industrytrack
+year: 2020
+acceptance_rate: '20.6'
+acceptance_ratio: 241/1,172
+pages: '15'
+paper_url: https://davisjam.github.io/files/publications/RupprechtDavisArnoldGurBhagwat-Ursprung-VLDB20.pdf
+links:
+  paper: /files/publications/RupprechtDavisArnoldGurBhagwat-Ursprung-VLDB20.pdf
+_site_id: C-38
+_cv_id: C-38

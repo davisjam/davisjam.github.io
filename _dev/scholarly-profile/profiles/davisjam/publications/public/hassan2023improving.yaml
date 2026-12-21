@@ -1,0 +1,21 @@
+type: conference
+title: Improving Developers' Understanding of Regex Denial of Service Tools through Anti-Patterns and
+  Fix Strategies
+authors:
+- person: hassan-sa
+- person: aamir-z
+- person: lee-d
+- person: davis-jc
+- person: servant-f
+venue: ieeesp
+year: 2023
+acceptance_rate: '17.1'
+acceptance_ratio: 196/1,147
+pages: '18'
+paper_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1178&context=ecepubs
+links:
+  artifact: https://doi.org/10.5281/zenodo.7419006
+  video: https://www.youtube.com/watch?v=It8QodA2zd8
+  paper: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1178&context=ecepubs
+_site_id: C-31
+_cv_id: C-31

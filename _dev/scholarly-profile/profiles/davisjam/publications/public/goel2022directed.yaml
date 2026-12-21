@@ -1,0 +1,20 @@
+type: conference
+title: Directed Acyclic Graph-based Neural Networks for Tunable Low-Power Computer Vision
+authors:
+- person: goel-a
+- person: tung-c
+- person: eliopoulos-nj
+- person: hu-x
+- person: thiruvathukal-gk
+- person: davis-jc
+- person: lu-yh
+venue: islped
+year: 2022
+acceptance_rate: '24'
+acceptance_ratio: 23/96
+pages: '6'
+paper_url: https://davisjam.github.io/files/publications/GoelTungEliopoulosHuThiruvathukalDavisLu-DAGHNNs-ISLPED2022.pdf
+links:
+  paper: /files/publications/GoelTungEliopoulosHuThiruvathukalDavisLu-DAGHNNs-ISLPED2022.pdf
+_site_id: C-32
+_cv_id: C-32

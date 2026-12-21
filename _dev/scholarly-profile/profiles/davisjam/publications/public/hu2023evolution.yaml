@@ -1,0 +1,20 @@
+type: magazine
+title: Evolution of Winning Solutions in the 2021 Low-Power Computer Vision Challenge
+authors:
+- person: hu-x
+- person: jiao-z
+- person: kocher-a
+- person: wu-z
+- person: liu-j
+- person: davis-jc
+- person: thiruvathukal-gk
+- person: lu-yh
+venue: computer
+year: 2023
+pages: '6'
+volume: '2023'
+paper_url: https://davisjam.github.io/files/publications/HuJiaoKocherWuLiuDavisThiruvathukalLu-LPCVC-Computer2023.pdf
+links:
+  paper: /files/publications/HuJiaoKocherWuLiuDavisThiruvathukalLu-LPCVC-Computer2023.pdf
+_site_id: M-2
+_cv_id: M-2

@@ -1,0 +1,19 @@
+type: workshop
+title: An Empirical Study on Using Large Language Models to Analyze Software Supply Chain Security Failures
+authors:
+- person: singla-t
+- person: anandayuvaraj-d
+- person: kalu-kg
+- person: schorlemmer-tr
+- person: davis-jc
+venue: scored
+year: 2023
+acceptance_rate: '67'
+acceptance_ratio: 14/21
+pages: '11'
+paper_url: https://davisjam.github.io/files/publications/SinglaAnandayuvarajKaluSchorlemmerDavis-LLMsForSupplyChainFailureAnalysis-SCORED2023.pdf
+links:
+  artifact: https://zenodo.org/record/8365116
+  paper: /files/publications/SinglaAnandayuvarajKaluSchorlemmerDavis-LLMsForSupplyChainFailureAnalysis-SCORED2023.pdf
+_site_id: W-20
+_cv_id: W-21

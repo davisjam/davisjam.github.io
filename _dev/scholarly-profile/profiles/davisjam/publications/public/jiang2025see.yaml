@@ -1,0 +1,19 @@
+type: journal
+title: '``I see models being a whole other thing'''': An Empirical Study of Pre-Trained Model Naming Conventions
+  and A Tool for Enhancing Naming Consistency'
+authors:
+- person: jiang-w
+- person: kim-m
+- person: cheung-c
+- person: kim-h
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: emse
+year: 2025
+pages: '67'
+volume: '2025'
+paper_url: https://arxiv.org/pdf/2310.01642
+links:
+  paper: https://arxiv.org/pdf/2310.01642
+_site_id: J-4
+_cv_id: J-4

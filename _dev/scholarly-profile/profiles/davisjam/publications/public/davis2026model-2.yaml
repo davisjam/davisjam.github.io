@@ -1,0 +1,15 @@
+type: workshop
+title: Model-Based Agentic Software Engineering
+authors:
+- person: davis-jc
+- person: kalu-kg
+- person: peng-h
+- person: patil-pv
+venue: asejaws
+year: 2026
+acceptance_rate: '76'
+acceptance_ratio: 19/25
+pages: '9'
+paper_url: https://arxiv.org/pdf/2608.25174
+_site_id: R-1
+_cv_id: W-1

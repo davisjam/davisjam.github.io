@@ -1,0 +1,20 @@
+type: journal
+title: 'Challenges and Practices of Deep Learning Model Reengineering: A Case Study on Computer Vision'
+authors:
+- person: jiang-w
+- person: banna-v
+- person: vivek-n
+- person: goel-a
+- person: synovic-n
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: emse
+year: 2024
+pages: '63'
+volume: '2024'
+paper_url: https://link.springer.com/article/10.1007/s10664-024-10521-0
+links:
+  artifact: https://github.com/Wenxin-Jiang/EMSE-CVReengineering-Artifact
+  paper: https://link.springer.com/article/10.1007/s10664-024-10521-0
+_site_id: J-7
+_cv_id: J-7

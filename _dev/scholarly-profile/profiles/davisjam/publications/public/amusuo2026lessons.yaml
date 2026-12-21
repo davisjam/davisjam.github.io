@@ -1,0 +1,19 @@
+type: workshop
+title: Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen
+authors:
+- person: amusuo-pc
+- person: liu-d
+- person: mendez-rac
+- person: metzman-j
+- person: chang-o
+- person: davis-jc
+venue: fseindustry
+year: 2026
+acceptance_rate: '39'
+acceptance_ratio: 66/171
+pages: '5'
+paper_url: https://arxiv.org/pdf/2510.02185
+links:
+  paper: https://arxiv.org/pdf/2510.02185
+_site_id: W-3
+_cv_id: W-4

@@ -1,0 +1,19 @@
+type: magazine
+title: Tree-based Unidirectional Neural Networks for Low-Power Computer Vision
+authors:
+- person: goel-a
+- person: tung-c
+- person: eliopoulos-nj
+- person: wang-a
+- person: davis-jc
+- person: thiruvathukal-gk
+- person: lu-yh
+venue: ieeedt
+year: 2022
+pages: '6'
+volume: '2022'
+paper_url: https://ieeexplore.ieee.org/document/9935301
+links:
+  paper: https://ieeexplore.ieee.org/document/9935301
+_site_id: M-3
+_cv_id: M-3

@@ -1,0 +1,23 @@
+type: workshop
+title: Recommending Pre-Trained Models for IoT Devices
+authors:
+- person: patil-pv
+- person: jiang-w
+- person: peng-h
+- person: lugo-d
+- person: kalu-kg
+- person: leblanc-j
+- person: smith-l
+- person: heo-h
+- person: aou-n
+- person: davis-jc
+venue: serp4iot
+year: 2025
+acceptance_rate: XX
+acceptance_ratio: XX
+pages: '5'
+paper_url: https://arxiv.org/pdf/2412.18972
+links:
+  paper: https://arxiv.org/pdf/2412.18972
+_site_id: W-12
+_cv_id: W-13

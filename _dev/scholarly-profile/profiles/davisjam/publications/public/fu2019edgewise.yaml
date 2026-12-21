@@ -1,0 +1,19 @@
+type: conference
+title: 'EdgeWise: A Better Stream Processing Engine for the Edge'
+authors:
+- person: fu-x
+- person: ghaffar-t
+- person: davis-jc
+- person: lee-d
+venue: usenixatc
+year: 2019
+acceptance_rate: '20'
+acceptance_ratio: 71/356
+pages: '17'
+paper_url: https://davisjam.github.io/files/publications/FuGhaffarDavisLee-EdgeWise-ATC19.pdf
+links:
+  artifact: https://github.com/VTLeeLab/EdgeWise-ATC-19
+  blog: https://medium.com/@davisjam/edgewise-a-better-stream-processing-engine-for-the-edge-898cc0d3e5fe
+  paper: /files/publications/FuGhaffarDavisLee-EdgeWise-ATC19.pdf
+_site_id: C-43
+_cv_id: C-43

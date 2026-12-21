@@ -1,0 +1,20 @@
+type: conference
+title: An Empirical Study of GraphQL Schemas
+authors:
+- person: wittern-e
+- person: cha-a
+- person: davis-jc
+- person: baudart-g
+- person: mandel-l
+venue: icsoc
+year: 2019
+acceptance_rate: '15'
+acceptance_ratio: 28/183
+pages: '16'
+paper_url: https://davisjam.github.io/files/publications/WitternChaDavisBaudartMandel-EmpiricalGraphQL-ICSOC19.pdf
+links:
+  video: https://www.youtube.com/watch?v=9-CnPyrtjic&feature=youtu.be
+  blog: https://medium.com/@davisjam/empirical-study-graphql-icsoc19-29038c48da5
+  paper: /files/publications/WitternChaDavisBaudartMandel-EmpiricalGraphQL-ICSOC19.pdf
+_site_id: C-42
+_cv_id: C-42

@@ -1,0 +1,19 @@
+type: workshop
+title: An Exploratory Study on Upper-Level Computing Students’ Use of Large Language Models as Tools in
+  a Semester-Long Project
+authors:
+- person: tanay-ba
+- person: arinze-l
+- person: joshi-s
+- person: davis-ka
+- person: davis-jc
+venue: asee
+year: 2024
+acceptance_rate: $$50
+acceptance_ratio: 12 papers presented
+pages: '27'
+paper_url: https://arxiv.org/pdf/2403.18679
+links:
+  paper: https://arxiv.org/pdf/2403.18679
+_site_id: W-14
+_cv_id: W-15

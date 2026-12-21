@@ -1,0 +1,22 @@
+type: conference
+title: A Principled Approach to GraphQL Query Cost Analysis
+authors:
+- person: cha-a
+- person: wittern-e
+- person: baudart-g
+- person: davis-jc
+- person: mandel-l
+- person: laredo-j
+venue: esecfse
+year: 2020
+acceptance_rate: '28'
+acceptance_ratio: 101/360
+pages: '12'
+award: ACM Distinguished Paper Award
+paper_url: https://davisjam.github.io/files/publications/ChaWitternBaudartDavisMandelLaredo-PrincipledGraphQL-ESECFSE20.pdf
+links:
+  video: https://www.youtube.com/watch?v=gHzgEKeRidk
+  blog: https://medium.com/@davisjam/a-principled-approach-to-graphql-query-cost-analysis-8c7243de42c1
+  paper: /files/publications/ChaWitternBaudartDavisMandelLaredo-PrincipledGraphQL-ESECFSE20.pdf
+_site_id: C-37
+_cv_id: C-37

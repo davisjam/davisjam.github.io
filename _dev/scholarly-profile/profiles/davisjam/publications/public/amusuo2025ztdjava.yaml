@@ -1,0 +1,23 @@
+type: conference
+title: 'ZTDJAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
+authors:
+- person: amusuo-pc
+- person: robinson-ka
+- person: singla-t
+- person: peng-h
+- person: machiry-a
+- person: torresarias-s
+- person: simon-l
+- person: davis-jc
+venue: icse
+year: 2025
+acceptance_rate: '24'
+acceptance_ratio: 248/1031
+pages: '13'
+paper_url: https://arxiv.org/pdf/2310.14117
+links:
+  artifact: https://doi.org/10.5281/zenodo.14436182
+  blog: https://davisjam.medium.com/mitigating-software-supply-chain-vulnerabilities-with-zero-trust-dependencies-06f950497cfe
+  paper: https://arxiv.org/pdf/2310.14117
+_site_id: C-13
+_cv_id: C-13

@@ -1,0 +1,18 @@
+type: workshop
+title: Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency
+authors:
+- person: joshi-s
+- person: mukherjee-p
+- person: davis-ka
+- person: davis-jc
+venue: asee
+year: 2024
+acceptance_rate: $$50
+acceptance_ratio: 12 papers presented
+pages: '31'
+award: Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)
+paper_url: https://arxiv.org/pdf/2404.16632
+links:
+  paper: https://arxiv.org/pdf/2404.16632
+_site_id: W-13
+_cv_id: W-14

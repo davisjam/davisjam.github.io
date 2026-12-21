@@ -1,0 +1,18 @@
+type: conference
+title: 'A Sense of Time for JavaScript and Node.js: First-Class Timeouts as a Cure for Event Handler Poisoning'
+authors:
+- person: davis-jc
+- person: williamson-er
+- person: lee-d
+venue: usenixsecurity
+year: 2018
+acceptance_rate: '19'
+acceptance_ratio: 100/520
+pages: '17'
+paper_url: https://davisjam.github.io/files/publications/DavisWilliamsonLee-SenseOfTime-USENIXSecurity18.pdf
+links:
+  artifact: https://github.com/VTLeeLab/node-cure
+  video: https://www.usenix.org/conference/usenixsecurity18/presentation/davis
+  paper: /files/publications/DavisWilliamsonLee-SenseOfTime-USENIXSecurity18.pdf
+_site_id: C-45
+_cv_id: C-45

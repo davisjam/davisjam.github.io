@@ -1,0 +1,20 @@
+type: conference
+title: Token Turing Machines are Efficient Vision Models
+authors:
+- person: jajal-p
+- person: eliopoulos-nj
+- person: chou-bsh
+- person: thiruvathukal-gk
+- person: davis-jc
+- person: lu-yh
+venue: wacv
+year: 2025
+acceptance_rate: '37.8'
+acceptance_ratio: 930/2,458
+pages: '12'
+paper_url: https://arxiv.org/pdf/2409.07613
+links:
+  artifact: https://github.com/pjjajal/EfficientTTMs
+  paper: https://arxiv.org/pdf/2409.07613
+_site_id: C-20
+_cv_id: C-20

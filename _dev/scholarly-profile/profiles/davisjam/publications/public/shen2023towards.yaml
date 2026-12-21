@@ -1,0 +1,16 @@
+type: workshop
+title: Towards Automated Identification of Layering Violations in Embedded Applications (WIP)
+authors:
+- person: shen-m
+- person: davis-jc
+- person: machiry-a
+venue: lcteswip
+year: 2023
+acceptance_rate: '40'
+acceptance_ratio: 14/35
+pages: '5'
+paper_url: https://davisjam.github.io/files/publications/ShenDavisMachiry-NCMAs-LCTES23.pdf
+links:
+  paper: /files/publications/ShenDavisMachiry-NCMAs-LCTES23.pdf
+_site_id: W-17
+_cv_id: W-18

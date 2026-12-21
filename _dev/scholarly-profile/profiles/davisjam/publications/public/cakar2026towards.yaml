@@ -1,0 +1,14 @@
+type: workshop
+title: Towards the Systematic Testing of Regular Expression Engines
+authors:
+- person: cakar-b
+- person: lee-d
+- person: davis-jc
+venue: icsejaws
+year: 2026
+pages: '9'
+paper_url: https://arxiv.org/pdf/2603.00311
+links:
+  paper: https://arxiv.org/pdf/2603.00311
+_site_id: W-4
+_cv_id: W-5

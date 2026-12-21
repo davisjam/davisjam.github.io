@@ -1,0 +1,14 @@
+type: conference
+title: Context-Aware Trust Verification for Identity-Based Software Signing
+authors:
+- person: okafor-cl
+- person: davis-jc
+- person: torresarias-s
+venue: ase
+year: 2026
+acceptance_rate: '21.2'
+acceptance_ratio: 265/1,236
+pages: '13'
+paper_url: https://arxiv.org/pdf/2406.15596v2
+_site_id: C-2
+_cv_id: C-2

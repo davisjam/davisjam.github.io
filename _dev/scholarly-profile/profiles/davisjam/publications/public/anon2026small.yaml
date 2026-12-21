@@ -1,0 +1,8 @@
+type: report
+title: 'Small Harnesses, Default Checks, Limited Coverage: Bounded Model Checking in Practice'
+authors_raw: K. Kolyakov, R. Calvo, J.C. Davis, and P.C. Amusuo
+_site_id: R-18
+_needs_author_keys: true
+year: 2026
+venue: Technical report
+paper_url: https://davisjam.github.io/files/publications/KolyakovCalvoDavisAmusuo-BoundedModelCheckingInPractice-TechReport2026.pdf

@@ -1,0 +1,19 @@
+type: conference
+title: Using Selective Memoization to Defeat Regular Expression Denial of Service (ReDoS)
+authors:
+- person: davis-jc
+- person: servant-f
+- person: lee-d
+venue: ieeesp
+year: 2021
+acceptance_rate: '12'
+acceptance_ratio: 115/952
+pages: '17'
+paper_url: https://davisjam.github.io/files/publications/DavisServantLee-SelectiveMemo-IEEE-SP21.pdf
+links:
+  artifact: https://doi.org/10.5281/zenodo.4718966
+  video: https://www.youtube.com/channel/UC6pXMS7qre9GZW7A7FVM90Q
+  blog: https://medium.com/@davisjam/using-selective-memoization-to-defeat-regular-expression-denial-of-service-f7acbbd34792
+  paper: /files/publications/DavisServantLee-SelectiveMemo-IEEE-SP21.pdf
+_site_id: C-36
+_cv_id: C-36

@@ -1,0 +1,19 @@
+type: workshop
+title: Reflecting on the use of the Policy-Process-Product Theory in Empirical Software Engineering
+authors:
+- person: kalu-kg
+- person: schorlemmer-tr
+- person: chen-s
+- person: robinson-ka
+- person: davis-jc
+venue: esecfseivr
+year: 2023
+acceptance_rate: '48'
+acceptance_ratio: 13/27
+pages: '5'
+paper_url: https://davisjam.github.io/files/publications/KaluSchorlemmerChenRobinsonKocinareDavis-PPPTheory-FSEIVR2023.pdf
+links:
+  blog: https://davisjam.medium.com/reflecting-on-the-use-of-the-policy-process-product-theory-b95c4957840c
+  paper: /files/publications/KaluSchorlemmerChenRobinsonKocinareDavis-PPPTheory-FSEIVR2023.pdf
+_site_id: W-18
+_cv_id: W-19

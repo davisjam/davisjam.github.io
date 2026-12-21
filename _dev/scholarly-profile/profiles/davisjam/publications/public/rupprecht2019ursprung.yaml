@@ -1,0 +1,19 @@
+type: workshop
+title: 'Ursprung: Provenance for Large-Scale Analytics Environments'
+authors:
+- person: rupprecht-l
+- person: davis-jc
+- person: arnold-c
+- person: lubbock-a
+- person: tyson-d
+- person: bhagwat-d
+venue: sigmod19demo
+year: 2019
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '4'
+paper_url: https://davisjam.github.io/files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf
+links:
+  paper: /files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf
+_site_id: W-35
+_cv_id: W-36

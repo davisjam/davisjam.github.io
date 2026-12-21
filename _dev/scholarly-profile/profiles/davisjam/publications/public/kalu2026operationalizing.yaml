@@ -1,0 +1,17 @@
+type: workshop
+title: Operationalizing Research Software for Supply Chain Security
+authors:
+- person: kalu-kg
+- person: rattan-s
+- person: schorlemmer-tr
+- person: thiruvathukal-gk
+- person: carver-jc
+- person: davis-jc
+venue: icsejaws
+year: 2026
+pages: '5'
+paper_url: https://arxiv.org/pdf/2601.20980
+links:
+  paper: https://arxiv.org/pdf/2601.20980
+_site_id: W-8
+_cv_id: W-9

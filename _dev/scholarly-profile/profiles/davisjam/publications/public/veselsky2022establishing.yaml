@@ -1,0 +1,23 @@
+type: workshop
+title: 'Establishing Trust in Vehicle-to-Vehicle Coordination: A Sensor Fusion Approach'
+authors:
+- person: veselsky-n
+- person: west-j
+- person: ahlgren-i
+- person: goel-a
+- person: jiang-w
+- person: lee-k
+- person: kim-y
+- person: davis-jc
+- person: thiruvathukal-gk
+- person: klingensmith-n
+venue: dicps
+year: 2022
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '6'
+paper_url: https://davisjam.github.io/files/publications/VeselskyWestAhlgrenGoelJiangLeeKimDavisThiruvathukalKlingensmith-V2VTrust-HotMobile.pdf
+links:
+  paper: /files/publications/VeselskyWestAhlgrenGoelJiangLeeKimDavisThiruvathukalKlingensmith-V2VTrust-HotMobile.pdf
+_site_id: W-31
+_cv_id: W-32

@@ -1,0 +1,19 @@
+type: workshop
+title: 'Reusing Deep Learning Models: Challenges and Directions in Software Engineering'
+authors:
+- person: davis-jc
+- person: jajal-p
+- person: jiang-w
+- person: schorlemmer-tr
+- person: synovic-n
+- person: thiruvathukal-gk
+venue: jva
+year: 2023
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '12'
+paper_url: https://davisjam.github.io/files/publications/DavisJajalJiangSchorlemmerSynovicThiruvathukal-DNNReuse-JVA23.pdf
+links:
+  paper: /files/publications/DavisJajalJiangSchorlemmerSynovicThiruvathukal-DNNReuse-JVA23.pdf
+_site_id: W-15
+_cv_id: W-16

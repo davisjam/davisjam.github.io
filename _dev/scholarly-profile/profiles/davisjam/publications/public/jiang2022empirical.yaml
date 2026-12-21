@@ -1,0 +1,23 @@
+type: workshop
+title: An Empirical Study of Artifacts and Security Practices in the Pre-trained Model Supply Chain
+authors:
+- person: jiang-w
+- person: synovic-n
+- person: sethi-r
+- person: indarapu-a
+- person: hyatt-m
+- person: schorlemmer-tr
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: scored
+year: 2022
+acceptance_rate: '57'
+acceptance_ratio: 12/21
+pages: '10'
+paper_url: https://davisjam.github.io/files/publications/JiangSynovicSethiIndarapuHyattSchorlemmerThiruvathukalDavis-PTMSupplyChain-SCORED22.pdf
+links:
+  artifact: https://github.com/PurdueDualityLab/SCORED22-PTMSupplyChain
+  blog: https://davisjam.medium.com/an-empirical-study-of-artifacts-and-security-risks-in-the-pre-trained-model-supply-chain-2c75fd99942b
+  paper: /files/publications/JiangSynovicSethiIndarapuHyattSchorlemmerThiruvathukalDavis-PTMSupplyChain-SCORED22.pdf
+_site_id: W-22
+_cv_id: W-23

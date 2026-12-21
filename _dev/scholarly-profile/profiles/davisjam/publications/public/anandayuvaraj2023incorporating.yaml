@@ -1,0 +1,20 @@
+type: workshop
+title: 'Incorporating Failure Knowledge into Design Decisions for IoT Systems: A Controlled Experiment
+  on Novices'
+authors:
+- person: anandayuvaraj-d
+- person: thulluri-p
+- person: figueroa-j
+- person: shandilya-h
+- person: davis-jc
+venue: serp4iot
+year: 2023
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '5'
+paper_url: https://davisjam.github.io/files/publications/AnandayuvarajThulluriFigueroaShandilyaDavis-FailureKnowledgeAndDesignDecisions-SERP4IoT2023.pdf
+links:
+  blog: https://davisjam.medium.com/incorporating-failure-knowledge-into-design-decisions-for-iot-systems-a-controlled-experiment-825464c55f59
+  paper: /files/publications/AnandayuvarajThulluriFigueroaShandilyaDavis-FailureKnowledgeAndDesignDecisions-SERP4IoT2023.pdf
+_site_id: W-21
+_cv_id: W-22

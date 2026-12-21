@@ -1,0 +1,18 @@
+type: workshop
+title: 'Experience Paper: A First Offering of Software Engineering'
+authors:
+- person: davis-jc
+- person: amusuo-pc
+- person: bushagour-jr
+venue: icsedree
+year: 2022
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '5'
+paper_url: https://davisjam.github.io/files/publications/DavisAmusuoBushagour-ExperienceIn461.pdf
+links:
+  artifact: https://doi.org/10.5281/zenodo.5828087
+  video: https://youtu.be/HeMwfk1Ina0
+  paper: /files/publications/DavisAmusuoBushagour-ExperienceIn461.pdf
+_site_id: W-30
+_cv_id: W-31

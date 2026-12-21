@@ -1,0 +1,20 @@
+type: conference
+title: 'Testing Regex Generalizability And Its Implications: A Large-Scale Many-Language Measurement Study'
+authors:
+- person: davis-jc
+- person: moyer-d
+- person: kazerouni-a
+- person: lee-d
+venue: ase
+year: 2019
+acceptance_rate: '21'
+acceptance_ratio: 91/435
+pages: '13'
+paper_url: https://davisjam.github.io/files/publications/DavisMoyerKazerouniLee-RegexGeneralizability-ASE19.pdf
+links:
+  artifact: https://zenodo.org/record/3424961
+  video: https://www.youtube.com/watch?v=HQq6iXTjk1I
+  blog: https://medium.com/@davisjam/testing-regex-generalizability-and-its-implications-ase19-63da1edadcdb
+  paper: /files/publications/DavisMoyerKazerouniLee-RegexGeneralizability-ASE19.pdf
+_site_id: C-39
+_cv_id: C-39

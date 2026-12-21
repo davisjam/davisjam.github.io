@@ -1,0 +1,17 @@
+type: workshop
+title: Reflecting on Recurring Failures in IoT Development
+authors:
+- person: anandayuvaraj-d
+- person: davis-jc
+venue: asenier
+year: 2022
+acceptance_rate: '36'
+acceptance_ratio: 18/50
+pages: '5'
+paper_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1180&context=ecepubs
+links:
+  artifact: https://tinyurl.com/3h2c85rc
+  blog: https://davisjam.medium.com/reflecting-on-recurring-failures-in-iot-development-68df5b45a837
+  paper: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1180&context=ecepubs
+_site_id: W-24
+_cv_id: W-25

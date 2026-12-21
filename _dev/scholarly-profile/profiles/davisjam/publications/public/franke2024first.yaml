@@ -1,0 +1,15 @@
+type: poster
+title: A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software
+authors:
+- person: franke-l
+- person: liang-h
+- person: brantly-a
+- person: davis-jc
+- person: brown-c
+venue: icseposter
+year: 2024
+paper_url: https://arxiv.org/pdf/2401.14629
+links:
+  paper: https://arxiv.org/pdf/2401.14629
+_site_id: Ps-8
+_cv_id: Ps-8

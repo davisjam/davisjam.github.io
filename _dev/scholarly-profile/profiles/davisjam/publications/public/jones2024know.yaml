@@ -1,0 +1,20 @@
+type: conference
+title: What do we know about Hugging Face? A systematic literature review and quantitative validation
+  of qualitative claims
+authors:
+- person: jones-j
+- person: jiang-w
+- person: synovic-n
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: esem
+year: 2024
+acceptance_rate: '24'
+acceptance_ratio: 34/139
+pages: '12'
+paper_url: https://arxiv.org/pdf/2406.08205
+links:
+  artifact: https://zenodo.org/records/13631840
+  paper: https://arxiv.org/pdf/2406.08205
+_site_id: C-23
+_cv_id: C-23

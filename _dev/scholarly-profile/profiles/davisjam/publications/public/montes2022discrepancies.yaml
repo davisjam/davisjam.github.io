@@ -1,0 +1,19 @@
+type: workshop
+title: 'Discrepancies among Pre-trained Deep Neural Networks: A New Threat to Model Zoo Reliability'
+authors:
+- person: montes-d
+- person: peerapatanapokin-p
+- person: schultz-j
+- person: guo-c
+- person: jiang-w
+- person: davis-jc
+venue: esecfseivr
+year: 2022
+acceptance_rate: '25'
+acceptance_ratio: 7/28
+pages: '5'
+paper_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1181&context=ecepubs
+links:
+  paper: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1181&context=ecepubs
+_site_id: W-25
+_cv_id: W-26

@@ -1,0 +1,61 @@
+type: journal
+title: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits
+authors:
+- person: herbold-s
+- person: trautsch-a
+- person: ledel-b
+- person: aghamohammadi-a
+- person: ghaleb-ta
+- person: chahal-kk
+- person: bossenmaier-t
+- person: nagaria-b
+- person: makedonski-p
+- person: ahmadabadi-mn
+- person: szabados-k
+- person: spieker-h
+- person: madeja-m
+- person: hoy-n
+- person: lenarduzzi-v
+- person: wang-s
+- person: rodriguezperez-g
+- person: colomopalacios-r
+- person: verdecchia-r
+- person: singh-p
+- person: qin-y
+- person: chakroborti-d
+- person: davis-w
+- person: walunj-v
+- person: wu-h
+- person: marcilio-d
+- person: alam-o
+- person: aldaeej-a
+- person: amit-i
+- person: turhan-b
+- person: eismann-s
+- person: wickert-ak
+- person: malavolta-i
+- person: sulir-m
+- person: fard-f
+- person: henley-az
+- person: kourtzanidis-s
+- person: tuzun-e
+- person: treude-c
+- person: shamasbi-sm
+- person: pashchenko-i
+- person: wyrich-m
+- person: davis-jc
+- person: serebrenik-a
+- person: albrecht-e
+- person: aktas-eu
+- person: struber-d
+- person: erbel-j
+venue: emse
+year: 2022
+pages: '55'
+volume: '2022'
+paper_url: https://arxiv.org/pdf/2011.06244
+links:
+  video: https://www.youtube.com/watch?v=JKYkw-nxE8M
+  paper: https://arxiv.org/pdf/2011.06244
+_site_id: J-9
+_cv_id: J-9

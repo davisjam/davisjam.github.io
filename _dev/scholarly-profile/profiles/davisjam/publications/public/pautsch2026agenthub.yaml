@@ -1,0 +1,22 @@
+type: workshop
+title: 'AgentHub: A Registry for Discoverable, Verifiable, and Reproducible AI Agents'
+authors:
+- person: pautsch-e
+  equal_contribution: true
+- person: singla-t
+  equal_contribution: true
+- person: kumar-p
+- person: jiang-w
+- person: peng-h
+- person: hassanshahi-b
+- person: laufer-k
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: icsejaws
+year: 2026
+pages: '9'
+paper_url: https://arxiv.org/pdf/2510.03495
+links:
+  paper: https://arxiv.org/pdf/2510.03495
+_site_id: W-5
+_cv_id: W-6

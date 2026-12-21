@@ -1,0 +1,21 @@
+type: report
+title: 'An Experience Report on Machine Learning Reproducibility: Guidance for Practitioners and TensorFlow
+  Model Garden Contributors'
+authors:
+- person: banna-v
+- person: chinnakotla-a
+- person: yan-z
+- person: vegesana-a
+- person: vivek-n
+- person: krishnappa-k
+- person: jiang-w
+- person: lu-yh
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: httpsarxivorgabs210700821
+year: 2021
+paper_url: https://arxiv.org/pdf/2107.00821
+links:
+  paper: https://arxiv.org/pdf/2107.00821
+_site_id: R-15
+_cv_id: R-16

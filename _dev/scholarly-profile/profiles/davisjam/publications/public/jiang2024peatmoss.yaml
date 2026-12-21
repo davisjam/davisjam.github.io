@@ -1,0 +1,23 @@
+type: conference
+title: 'PeaTMOSS: A Dataset and Initial Analysis of Pre-Trained Models in Open-Source Software'
+authors:
+- person: jiang-w
+- person: yasmin-j
+- person: jones-j
+- person: synovic-n
+- person: kuo-j
+- person: bielanski-n
+- person: tian-y
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: msr
+year: 2024
+acceptance_rate: '29'
+acceptance_ratio: 42/146
+pages: '13'
+paper_url: https://arxiv.org/pdf/2402.00699
+links:
+  artifact: https://github.com/PurdueDualityLab/PeaTMOSS-Artifact
+  paper: https://arxiv.org/pdf/2402.00699
+_site_id: C-28
+_cv_id: C-28

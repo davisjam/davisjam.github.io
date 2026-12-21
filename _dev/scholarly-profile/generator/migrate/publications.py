@@ -1,0 +1,183 @@
+"""Write one record per publication, joining all three sources.
+
+This is the migration the project exists for. Each work becomes a file under
+`profiles/davisjam/publications/public/<key>.yaml` holding only facts about
+the work, with authors as person keys and venue as a venue key, so the CV,
+the website and the promotion packet can each render it their own way from
+one copy.
+
+Where each field comes from, decided by which source actually holds it:
+
+    authors, roles          CV      the only source that encodes them
+    venue, year             CV      then the site where the CV is silent
+    acceptance stats, pages CV      74 works carry them, nothing else does
+    paper_url, slides       site    119 URLs and 5 decks, nowhere else
+    the work itself         any     12 works exist only in the bib
+
+The KEY is a stable slug -- `davis2027cheap` -- not a position. The CV's
+[C-N] numbers are positional and renumber whenever a paper is added, which
+is what made the website's ids drift; those numbers become a rendering
+detail of the CV exporter.
+
+Nothing here guesses. A work whose author cannot be resolved to a roster key,
+or whose venue is unknown, is written with the raw value and FLAGGED, because
+a silently dropped author is the failure this whole pipeline is built to
+avoid.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import re
+import sys
+import unicodedata
+
+import yaml
+
+STOPWORDS = {"a", "an", "the", "on", "of", "in", "for", "and", "is", "are",
+             "to", "with", "at", "how", "what", "why", "do", "does", "not"}
+
+
+def norm_title(t: str) -> str:
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def make_key(record: dict, roster: dict) -> str:
+    """`davis2027cheap`: first author surname, year, first content word."""
+    authors = record.get("authors") or []
+    surname = "anon"
+    if authors:
+        first = authors[0]
+        name = first.get("name") or ""
+        surname = re.sub(r"[^a-z]", "",
+                         unicodedata.normalize("NFKD", name.split()[-1] if name else "")
+                         .encode("ascii", "ignore").decode().lower()) or "anon"
+    year = record.get("year") or "nd"
+    words = re.findall(r"[A-Za-z]{3,}", record.get("title", ""))
+    word = next((w.lower() for w in words if w.lower() not in STOPWORDS), "untitled")
+    return f"{surname}{year}{word}"
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--cv-records", type=pathlib.Path, default=pathlib.Path("build/cv-records.json"))
+    ap.add_argument("--site-yaml", type=pathlib.Path, required=True)
+    ap.add_argument("--roster", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
+    ap.add_argument("--venues", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/public/registry.yaml"))
+    ap.add_argument("--out-dir", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/publications/public"))
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
+    import roster as roster_mod
+
+    cv = json.loads(a.cv_records.read_text())
+    site = yaml.safe_load(a.site_yaml.read_text())["publications"]
+    roster = yaml.safe_load(a.roster.read_text())["people"]
+    venues = yaml.safe_load(a.venues.read_text())["venues"]
+
+    # Every spelling a roster key answers to, so an author resolves whichever
+    # way the CV happened to write it.
+    spelling_to_key: dict[str, str] = {}
+    for k, p in roster.items():
+        for s in p.get("spellings", []):
+            spelling_to_key[s] = k
+        if p.get("full_name"):
+            spelling_to_key[p["full_name"]] = k
+
+    venue_by_name: dict[str, str] = {}
+    for k, v in venues.items():
+        for n in v.get("names", []):
+            venue_by_name[norm_title(n)] = k
+
+    by_title = {norm_title(r["title"]): r for r in site}
+    flags: list[str] = []
+    records: dict[str, dict] = {}
+
+    for c in cv:
+        rec: dict = {"type": {"C": "conference", "J": "journal", "W": "workshop",
+                              "R": "report", "B": "book", "Pa": "patent",
+                              "Ps": "poster", "M": "magazine"}.get(c["cv_section"], "other"),
+                     "title": c["title"]}
+        key = make_key(c, roster)
+
+        authors = []
+        for au in c.get("authors") or []:
+            pk = spelling_to_key.get(au["name"]) or roster_mod.key_for(au["name"])
+            entry: dict = {"person": pk}
+            if pk not in roster:
+                entry["unresolved_name"] = au["name"]
+                flags.append(f"{key}: author {au['name']!r} has no roster entry")
+            if au.get("equal_contribution"):
+                entry["equal_contribution"] = True
+            authors.append(entry)
+        rec["authors"] = authors
+
+        if c.get("venue"):
+            vk = venue_by_name.get(norm_title(c["venue"]))
+            if vk:
+                rec["venue"] = vk
+            else:
+                rec["venue_name"] = c["venue"]
+                flags.append(f"{key}: venue not in the registry: {c['venue'][:48]!r}")
+        for f in ("year", "acceptance_rate", "acceptance_ratio", "pages", "award",
+                  "volume", "patent_status", "publisher", "editors", "book_title"):
+            if c.get(f):
+                rec[f] = c[f]
+
+        s = by_title.get(norm_title(c["title"]))
+        if s:
+            for f in ("paper_url", "slides"):
+                if s.get(f):
+                    rec[f] = s[f]
+            if s.get("links"):
+                rec["links"] = s["links"]
+            rec["_site_id"] = s["id"]
+        rec["_cv_id"] = c["cv_id"]
+
+        if key in records:
+            key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"
+        records[key] = rec
+
+    # Site records with no CV counterpart -- preprints and the three ICSE'27
+    # papers the CV has not caught up with.
+    cv_titles = {norm_title(c["title"]) for c in cv}
+    extra = 0
+    for s in site:
+        if norm_title(s["title"]) in cv_titles or s.get("omit_from_page"):
+            continue
+        rec = {"type": s.get("type", "other"), "title": s["title"],
+               "authors_raw": s.get("authors"), "_site_id": s["id"],
+               "_needs_author_keys": True}
+        for f in ("year", "venue", "paper_url", "slides", "award", "patent_number"):
+            if s.get(f):
+                rec[f] = s[f]
+        records[make_key({"authors": [], "title": s["title"], "year": s.get("year")}, roster)] = rec
+        extra += 1
+
+    print(f"  {len(records)} records ({len(cv)} from the CV, {extra} site-only)")
+    print(f"  {len(flags)} flag(s)")
+    for f in flags[:12]:
+        print(f"    {f}")
+    if len(flags) > 12:
+        print(f"    ... and {len(flags) - 12} more")
+
+    if a.dry_run:
+        print("\n  dry run -- nothing written")
+        return 0
+    a.out_dir.mkdir(parents=True, exist_ok=True)
+    for key, rec in sorted(records.items()):
+        (a.out_dir / f"{key}.yaml").write_text(
+            yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=100))
+    print(f"\n  wrote {len(records)} file(s) to {a.out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

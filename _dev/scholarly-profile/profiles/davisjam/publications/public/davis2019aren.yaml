@@ -1,0 +1,21 @@
+type: conference
+title: Why Aren't Regular Expressions a Lingua Franca? An Empirical Study on the Re-use and Portability
+  of Regular Expressions
+authors:
+- person: davis-jc
+- person: michael-l
+- person: coghlan-c
+- person: servant-f
+- person: lee-d
+venue: esecfse
+year: 2019
+acceptance_rate: '24'
+acceptance_ratio: 97/371
+pages: '12'
+paper_url: https://davisjam.github.io/files/publications/DavisMichaelCoghlanServantLee-LinguaFranca-ESECFSE19.pdf
+links:
+  artifact: https://doi.org/10.5281/zenodo.3257777
+  blog: https://medium.com/@davisjam/why-arent-regexes-a-lingua-franca-esecfse19-a36348df3a2
+  paper: /files/publications/DavisMichaelCoghlanServantLee-LinguaFranca-ESECFSE19.pdf
+_site_id: C-41
+_cv_id: C-41

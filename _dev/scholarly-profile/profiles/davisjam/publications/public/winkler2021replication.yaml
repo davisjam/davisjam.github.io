@@ -1,0 +1,21 @@
+type: workshop
+title: 'A Replication of ``DeepBugs: A Learning Approach to Name-based Bug Detection'''''
+authors:
+- person: winkler-jm
+- person: agarwal-a
+- person: tung-c
+- person: ugalde-dr
+- person: jung-yj
+- person: davis-jc
+venue: esecfse21artifact
+year: 2021
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '1'
+paper_url: https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf
+links:
+  artifact: https://doi.org/10.5281/zenodo.5110820
+  blog: https://davisjam.medium.com/a-partial-replication-of-deepbugs-a-learning-approach-to-name-based-bug-detection-1e35421a69e
+  paper: https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf
+_site_id: W-32
+_cv_id: W-33

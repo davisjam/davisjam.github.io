@@ -1,0 +1,22 @@
+type: conference
+title: 'Regexes are Hard: Decision-making, Difficulties, and Risks in Programming Regular Expressions'
+authors:
+- person: michael-l
+- person: donohue-j
+- person: davis-jc
+- person: lee-d
+- person: servant-f
+venue: ase
+year: 2019
+acceptance_rate: '21'
+acceptance_ratio: 91/435
+pages: '12'
+award: ACM Distinguished Paper Award
+paper_url: https://davisjam.github.io/files/publications/MichaelDonohueDavisLeeServant-RegexesAreHard-ASE19.pdf
+links:
+  artifact: https://zenodo.org/record/3424069
+  video: https://www.youtube.com/watch?v=EWIPCaGfvb0
+  blog: https://medium.com/@davisjam/regexes-are-hard-e7933ae3122d
+  paper: /files/publications/MichaelDonohueDavisLeeServant-RegexesAreHard-ASE19.pdf
+_site_id: C-40
+_cv_id: C-40

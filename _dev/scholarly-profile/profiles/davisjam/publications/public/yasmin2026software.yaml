@@ -1,0 +1,17 @@
+type: journal
+title: 'Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in
+  Open-Source Projects'
+authors:
+- person: yasmin-j
+- person: jiang-w
+- person: davis-jc
+- person: tian-y
+venue: emse
+year: 2026
+pages: '61'
+volume: '2026'
+paper_url: https://arxiv.org/pdf/2509.06085
+links:
+  paper: https://arxiv.org/pdf/2509.06085
+_site_id: J-2
+_cv_id: J-2

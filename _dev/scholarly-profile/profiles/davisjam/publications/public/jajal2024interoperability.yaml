@@ -1,0 +1,23 @@
+type: conference
+title: 'Interoperability in Deep Learning: A User Survey and Failure Analysis of ONNX Model Converters'
+authors:
+- person: jajal-p
+- person: jiang-w
+- person: tewari-a
+- person: kocinare-e
+- person: woo-j
+- person: sarraf-a
+- person: lu-yh
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: issta
+year: 2024
+acceptance_rate: '21'
+acceptance_ratio: 143/694
+pages: '13'
+paper_url: https://arxiv.org/pdf/2303.17708
+links:
+  artifact: https://zenodo.org/records/12667479
+  paper: https://arxiv.org/pdf/2303.17708
+_site_id: C-22
+_cv_id: C-22

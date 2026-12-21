@@ -1,0 +1,17 @@
+type: conference
+title: 'Node.fz: Fuzzing the Server-Side Event-Driven Architecture'
+authors:
+- person: davis-jc
+- person: thekumparampil-a
+- person: lee-d
+venue: eurosys
+year: 2017
+acceptance_rate: '21'
+acceptance_ratio: 41/200
+pages: '16'
+paper_url: https://davisjam.github.io/files/publications/DavisThekumparampilLee-NodeFz-EuroSys17.pdf
+links:
+  artifact: https://github.com/VTLeeLab/NodeFz
+  paper: /files/publications/DavisThekumparampilLee-NodeFz-EuroSys17.pdf
+_site_id: C-46
+_cv_id: C-46

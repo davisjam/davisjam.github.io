@@ -1,0 +1,18 @@
+type: journal
+title: Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis
+authors:
+- person: kazerouni-a
+- person: davis-jc
+- person: basak-a
+- person: shaffer-c
+- person: servant-f
+- person: edwards-s
+venue: jss
+year: 2021
+pages: '22'
+volume: '2021'
+paper_url: https://davisjam.github.io/files/publications/KazerouniDavisBasakShafferServantEdwards-JSS21.pdf
+links:
+  paper: /files/publications/KazerouniDavisBasakShafferServantEdwards-JSS21.pdf
+_site_id: J-10
+_cv_id: J-10

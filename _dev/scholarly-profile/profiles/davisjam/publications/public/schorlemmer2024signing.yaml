@@ -1,0 +1,23 @@
+type: conference
+title: 'Signing in Four Public Software Package Registries: Quantity, Quality, and Influencing Factors'
+authors:
+- person: schorlemmer-tr
+- person: kalu-kg
+- person: chigges-l
+- person: ko-km
+- person: ishgair-eama
+- person: bagchi-s
+- person: torresarias-s
+- person: davis-jc
+venue: ieeesp
+year: 2024
+acceptance_rate: '18'
+acceptance_ratio: 261/1463
+pages: '16'
+paper_url: https://arxiv.org/pdf/2401.14635
+links:
+  artifact: https://github.com/PurdueDualityLab/signature-adoption
+  blog: https://medium.com/@davisjam/signing-in-four-public-software-package-registries-quantity-quality-and-influencing-factors-7af4b416b6db
+  paper: https://arxiv.org/pdf/2401.14635
+_site_id: C-26
+_cv_id: C-26

@@ -1,0 +1,17 @@
+type: magazine
+title: 'Establishing Provenance Before Coding: Traditional and Next-Gen Software Signing'
+authors:
+- person: schorlemmer-tr
+- person: burmane-e
+- person: kalu-kg
+- person: torresarias-s
+- person: davis-jc
+venue: ieeespmagazine
+year: 2025
+pages: '8'
+volume: '2025'
+paper_url: https://arxiv.org/pdf/2407.03949
+links:
+  paper: https://arxiv.org/pdf/2407.03949
+_site_id: M-1
+_cv_id: M-1

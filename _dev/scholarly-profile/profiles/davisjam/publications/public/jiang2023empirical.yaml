@@ -1,0 +1,23 @@
+type: conference
+title: An Empirical Study of Pre-Trained Model Reuse in the Hugging Face Deep Learning Model Registry
+authors:
+- person: jiang-w
+- person: synovic-n
+- person: hyatt-m
+- person: schorlemmer-tr
+- person: sethi-r
+- person: lu-yh
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: icse
+year: 2023
+acceptance_rate: '26'
+acceptance_ratio: 208/796
+pages: '13'
+paper_url: https://arxiv.org/pdf/2303.02552
+links:
+  artifact: https://doi.org/10.5281/zenodo.7555464
+  blog: https://medium.com/@davisjam/an-empirical-study-of-pre-trained-model-reuse-in-the-hugging-face-deep-learning-model-registry-6ccfb0e58809
+  paper: https://arxiv.org/pdf/2303.02552
+_site_id: C-29
+_cv_id: C-29

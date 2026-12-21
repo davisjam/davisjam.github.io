@@ -1,0 +1,18 @@
+type: workshop
+title: Towards Rehosting Embedded Applications as Linux Applications
+authors:
+- person: srinivasan-j
+- person: tanksalkar-sr
+- person: amusuo-pc
+- person: davis-jc
+- person: machiry-a
+venue: dsndisrupt
+year: 2023
+acceptance_rate: '47'
+acceptance_ratio: 17/36
+pages: '5'
+paper_url: https://davisjam.github.io/files/publications/SrinivasanTanksalkarAmusuoDavisMachiry-Rehosting-DSN2023.pdf
+links:
+  paper: /files/publications/SrinivasanTanksalkarAmusuoDavisMachiry-Rehosting-DSN2023.pdf
+_site_id: W-16
+_cv_id: W-17

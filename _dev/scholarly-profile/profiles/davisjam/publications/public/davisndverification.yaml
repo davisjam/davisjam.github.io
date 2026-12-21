@@ -1,0 +1,8 @@
+type: patent
+title: Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots
+authors:
+- person: davis-w
+- person: davis-jc
+patent_status: IBM, U.S. patent 11,176,090 B2. Granted Nov. 16, 2021
+_site_id: Pa-3
+_cv_id: Pa-3

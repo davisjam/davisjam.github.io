@@ -1,0 +1,16 @@
+type: workshop
+title: 'The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture'
+authors:
+- person: davis-jc
+- person: kildow-g
+- person: lee-d
+venue: eurosec
+year: 2017
+acceptance_rate: '38'
+acceptance_ratio: 9/24
+pages: '6'
+paper_url: https://davisjam.github.io/files/publications/DavisKildowLee-EHP-EuroSec17.pdf
+links:
+  paper: /files/publications/DavisKildowLee-EHP-EuroSec17.pdf
+_site_id: W-36
+_cv_id: W-37

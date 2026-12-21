@@ -1,0 +1,16 @@
+type: workshop
+title: 'Beyond Local Code Optimization: Multi-Agent Reasoning for Software System Optimization'
+authors:
+- person: peng-h
+- person: patil-pv
+- person: qiu-az
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: icsejaws
+year: 2026
+pages: '5'
+paper_url: https://arxiv.org/pdf/2603.14703
+links:
+  paper: https://arxiv.org/pdf/2603.14703
+_site_id: W-9
+_cv_id: W-10

@@ -228,7 +228,21 @@ def _parse_block(body: str, prefix: str) -> list[dict]:
                 inner = re.findall(r"\{([^{}]*)\}", val)
                 cands = [val] + inner
                 nums = [x for x in cands if re.fullmatch(r"\d{4}", x.strip())]
-                tags = [x for x in cands if x.strip() and not re.fullmatch(r"\d{4}", x.strip())]
+                # Tags come from the INNER arguments only. `cands[0]` is the
+                # raw argument -- the whole `\AnnualReviewHighlight{2026}{CCS'26}`
+                # -- which is not a 4-digit year, so it sorted into tags first
+                # and cleaned to "2026CCS'26". That year then leaked into 57 of
+                # 88 venue registry keys as `2026ccs`.
+                # Two forms, and both matter. The macro form
+                # \AnnualReviewHighlight{2026}{CCS'26} carries the tag in an
+                # INNER argument -- taking the raw argument there cleaned to
+                # "2026CCS'26" and leaked the year into 57 venue keys. The bare
+                # form is just {ICSE'22} with no inner braces at all, and
+                # restricting to inner arguments lost the year on 26 records,
+                # since the apostrophe-form tag IS the only year they carry.
+                src = inner if inner else [val]
+                tags = [x for x in src if x.strip()
+                        and not re.fullmatch(r"\d{4}", x.strip())]
                 if nums:
                     rec["year"] = int(nums[0])
                 elif tags:

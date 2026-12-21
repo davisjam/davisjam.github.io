@@ -1,0 +1,29 @@
+type: workshop
+title: 'Snapshot Metrics Are Not Enough: Analyzing Software Repositories with Longitudinal Metrics'
+authors:
+- person: synovic-n
+- person: hyatt-m
+- person: sethi-r
+- person: thota-s
+- person: shilpika-
+- person: miller-aj
+- person: jiang-w
+- person: amobi-es
+- person: pinderski-a
+- person: laufer-k
+- person: hayward-nj
+- person: klingensmith-n
+- person: davis-jc
+- person: thiruvathukal-gk
+venue: asetooldemonstrations
+year: 2022
+acceptance_rate: '56'
+acceptance_ratio: 23/41
+pages: '4'
+paper_url: https://davisjam.github.io/files/publications/SynovicHyattSethiThotaShilpikaMillerJiangPinderskiLauferHaywardKlingensmithDavisThiruvathukal-LongitudinalMetrics-ASE22Demo.pdf
+links:
+  artifact: https://github.com/SoftwareSystemsLaboratory/prime
+  video: https://youtu.be/YigEHy3_JCo
+  paper: /files/publications/SynovicHyattSethiThotaShilpikaMillerJiangPinderskiLauferHaywardKlingensmithDavisThiruvathukal-LongitudinalMetrics-ASE22Demo.pdf
+_site_id: W-28
+_cv_id: W-29

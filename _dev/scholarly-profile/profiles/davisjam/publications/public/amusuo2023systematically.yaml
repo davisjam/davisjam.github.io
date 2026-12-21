@@ -1,0 +1,20 @@
+type: conference
+title: Systematically Detecting Packet Validation Vulnerabilities in Embedded Network Stacks
+authors:
+- person: amusuo-pc
+- person: mendez-rac
+- person: xu-z
+- person: machiry-a
+- person: davis-jc
+venue: ase
+year: 2023
+acceptance_rate: '21'
+acceptance_ratio: 134/629
+pages: '13'
+paper_url: https://arxiv.org/pdf/2308.10965
+links:
+  artifact: https://doi.org/10.5281/zenodo.8247917
+  blog: https://davisjam.medium.com/systematically-detecting-packet-validation-vulnerabilities-in-embedded-network-stacks-4a9954ff393d
+  paper: https://arxiv.org/pdf/2308.10965
+_site_id: C-30
+_cv_id: C-30

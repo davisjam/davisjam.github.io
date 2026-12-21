@@ -1,0 +1,22 @@
+type: conference
+title: 'LEMIX: Enabling Testing of Embedded Applications as Linux Applications'
+authors:
+- person: tanksalkar-sr
+- person: muralee-s
+- person: danduri-dmsh
+- person: amusuo-pc
+- person: bianchi-a
+- person: davis-jc
+- person: machiry-a
+venue: usenixsecurity
+year: 2025
+acceptance_rate: '17.1'
+acceptance_ratio: 407/2,385
+pages: '30'
+paper_url: https://arxiv.org/pdf/2503.17588
+links:
+  artifact: https://zenodo.org/records/15611391
+  blog: https://davisjam.medium.com/lemix-enabling-testing-of-embedded-applications-as-linux-applications-895f85131cd8
+  paper: https://arxiv.org/pdf/2503.17588
+_site_id: C-15
+_cv_id: C-15

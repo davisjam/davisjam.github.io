@@ -1,0 +1,15 @@
+type: conference
+title: 'Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded
+  Software (Experience Paper)'
+authors:
+- person: shen-m
+- person: pillai-a
+- person: yuan-ba
+- person: davis-jc
+- person: machiry-a
+venue: issta
+year: 2025
+acceptance_rate: '21'
+acceptance_ratio: 115/553
+pages: '22'
+_cv_id: C-17

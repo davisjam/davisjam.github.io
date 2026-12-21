@@ -1,0 +1,25 @@
+type: workshop
+title: 'PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages'
+authors:
+- person: jiang-w
+  equal_contribution: true
+- person: synovic-n
+  equal_contribution: true
+- person: jajal-p
+- person: schorlemmer-tr
+- person: tewari-a
+- person: pareek-b
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: msrdata
+year: 2023
+acceptance_rate: '54'
+acceptance_ratio: 23/42
+pages: '5'
+paper_url: https://arxiv.org/pdf/2303.08934
+links:
+  artifact: https://doi.org/10.5281/zenodo.7570357
+  blog: https://medium.com/@davisjam/an-empirical-study-of-pre-trained-model-reuse-in-the-hugging-face-deep-learning-model-registry-6ccfb0e58809
+  paper: https://arxiv.org/pdf/2303.08934
+_site_id: W-19
+_cv_id: W-20

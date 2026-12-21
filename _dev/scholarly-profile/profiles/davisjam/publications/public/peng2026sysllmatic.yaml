@@ -1,0 +1,22 @@
+type: journal
+title: 'SysLLMatic: Large Language Models are Software System Optimizers'
+authors:
+- person: peng-h
+- person: gupte-a
+- person: hasler-r
+- person: eliopoulos-nj
+- person: ho-c
+- person: mantri-r
+- person: deng-l
+- person: laufer-k
+- person: thiruvathukal-gk
+- person: davis-jc
+venue: jss
+year: 2026
+pages: '30'
+volume: '2026'
+paper_url: https://arxiv.org/pdf/2506.01249
+links:
+  paper: https://arxiv.org/pdf/2506.01249
+_site_id: J-3
+_cv_id: J-3

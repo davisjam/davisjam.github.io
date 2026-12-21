@@ -1,0 +1,16 @@
+type: journal
+title: 'Engineering Patterns for Trust and Safety on Social Media Platforms: A Case Study of Mastodon
+  and Diaspora'
+authors:
+- person: cramer-g
+- person: maxam-wp
+- person: davis-jc
+venue: jss
+year: 2025
+pages: '22'
+volume: '2025'
+paper_url: https://davisjam.github.io/files/publications/CramerMaxamDavis-TrustAndSafetyEngineeringInSMPs-JSS2025.pdf
+links:
+  paper: /files/publications/CramerMaxamDavis-TrustAndSafetyEngineeringInSMPs-JSS2025.pdf
+_site_id: J-5
+_cv_id: J-5

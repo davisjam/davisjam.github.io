@@ -1,0 +1,21 @@
+type: workshop
+title: '``If security is required'''': Engineering and Security Practices for Machine Learning-based IoT
+  Devices'
+authors:
+- person: gopalakrishna-n
+- person: anandayuvaraj-d
+- person: detti-a
+- person: bland-f
+- person: rahaman-s
+- person: davis-jc
+venue: serp4iot
+year: 2022
+acceptance_rate: '?'
+acceptance_ratio: '?'
+pages: '8'
+paper_url: https://davisjam.github.io/files/publications/GopalakrishnaAnandayuvarajDettiBlandRahamanDavis-SWEngSecurityMLOnIoT.pdf
+links:
+  artifact: https://doi.org/10.5281/zenodo.6383066
+  paper: /files/publications/GopalakrishnaAnandayuvarajDettiBlandRahamanDavis-SWEngSecurityMLOnIoT.pdf
+_site_id: W-29
+_cv_id: W-30

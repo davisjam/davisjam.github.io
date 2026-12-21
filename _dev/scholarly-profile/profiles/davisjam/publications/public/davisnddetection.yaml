@@ -1,0 +1,9 @@
+type: patent
+title: Detection of File Corruption in a Distributed File System
+authors:
+- person: davis-jc
+- person: davis-w
+- person: knop-f
+patent_status: IBM, U.S. patent 10,025,788. Granted Jul. 17, 2018
+_site_id: Pa-8
+_cv_id: Pa-8
