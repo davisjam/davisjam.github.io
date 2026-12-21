@@ -78,7 +78,8 @@ def supervision_relationship(subsection: str) -> str | None:
     return None
 
 
-def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = None) -> dict:
+def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = None,
+          decisions: dict | None = None) -> dict:
     # Every spelling seen, with where it was seen -- so a reviewer deciding a
     # proposed merge can look at the actual papers rather than guess.
     seen: dict[str, dict] = {}
@@ -151,6 +152,14 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         p["supervision"] = {"degree": a.get("degree"), "when": a.get("when"),
                             "subsection": a.get("subsection")}
 
+    # Prior decisions, keyed by the pair. Restored BEFORE the apply step:
+    # build() recomputes proposals from scratch every run, so a confirmation
+    # restored afterwards would arrive too late to merge anything.
+    for m in merges:
+        d = (decisions or {}).get(tuple(sorted(m["keys"])))
+        if d is not None:
+            m.update(d)
+
     # The decisive test. If two keys appear as SEPARATE authors on the SAME
     # paper, they are two people -- nobody is listed twice in one author
     # list. If they never co-occur, that is consistent with one person whose
@@ -190,10 +199,61 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         else:
             m["confidence"] = "both keys have papers -- check these are not two people"
 
+    # Apply confirmed merges. A pair is only collapsed when same_person is
+    # explicitly true -- never on the evidence alone, which can refute a
+    # merge but cannot confirm one. James confirmed all 14 on 261221.
+    confirmed = [m for m in merges if m.get("same_person") is True]
+    if confirmed:
+        # Union-find, because the Chou identity spans three keys and merging
+        # them pairwise in sequence would leave a dangling key behind.
+        parent: dict[str, str] = {}
+
+        def find(x):
+            parent.setdefault(x, x)
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        for m in confirmed:
+            a, b = (find(k) for k in m["keys"])
+            if a != b:
+                # Canonical = the MORE specific spelling (more initials), so
+                # `chou-bsh` wins over `chou-b` and the key keeps its meaning.
+                keep, drop = sorted((a, b), key=lambda k: -len(k.rsplit("-", 1)[1]))
+                parent[drop] = keep
+
+        groups: dict[str, list[str]] = collections.defaultdict(list)
+        for k in list(people):
+            groups[find(k)].append(k)
+        merged: dict[str, dict] = {}
+        for keep, members in groups.items():
+            base = dict(people[keep])
+            base["key"] = keep
+            for other in members:
+                if other == keep:
+                    continue
+                o = people[other]
+                base["spellings"] = list(base.get("spellings", [])) + list(o.get("spellings", []))
+                base["works"] = list(base.get("works", [])) + list(o.get("works", []))
+                base["full_name"] = base.get("full_name") or o.get("full_name")
+                base["relationship"] = base.get("relationship") or o.get("relationship")
+                base["supervision"] = base.get("supervision") or o.get("supervision")
+                if o.get("role") == "self" or not base.get("role"):
+                    base["role"] = o.get("role") or base.get("role")
+                base.setdefault("merged_from", []).append(other)
+            merged[keep] = base
+        people = merged
+
     for p in people.values():
         p["spellings"] = sorted(set(p["spellings"]))
         p["works"] = sorted(set(p["works"]))
         p["role"] = p["role"] or "collaborator"
+        # Merging two people with no relationship writes an explicit None,
+        # which reads as "known to have none" rather than "not recorded".
+        for k in ("relationship", "supervision", "full_name"):
+            if p.get(k) is None:
+                p.pop(k, None)
     return {"people": dict(sorted(people.items())),
             "proposed_merges_PENDING_REVIEW": merges}
 
@@ -212,7 +272,12 @@ def main(argv: list[str]) -> int:
     cfg = yaml.safe_load(a.config.read_text())
     import json as _j
     acts = _j.loads(a.activities.read_text()) if a.activities.is_file() else []
-    data = build(recs, cfg, acts)
+    prior_doc = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    decisions = {tuple(sorted(m["keys"])): {k: m[k] for k in ("same_person", "confirmed_by")
+                                            if k in m}
+                 for m in (prior_doc.get("proposed_merges_PENDING_REVIEW") or [])
+                 if m.get("same_person") is not None}
+    data = build(recs, cfg, acts, decisions)
 
     prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
     decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])

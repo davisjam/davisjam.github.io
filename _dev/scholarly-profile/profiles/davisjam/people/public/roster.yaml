@@ -98,39 +98,36 @@ people:
     role: collaborator
     works:
     - W-29
-  amusuo-p:
-    key: amusuo-p
-    spellings:
-    - P. Amusuo
-    role: mentee
-    works:
-    - C-15
-    - Ps-9
-    - R-1
-    - R-11
-    - R-4
-    - W-17
-    - W-27
-    - W-31
-    - W-4
-    relationship: advisee
-    supervision:
-      degree: PhD
-      when: Graduated 2026
-      subsection: Doctoral Students, as Committee Chair
   amusuo-pc:
     key: amusuo-pc
     spellings:
+    - P. Amusuo
     - P.C. Amusuo
     role: mentee
     works:
     - C-1
     - C-10
     - C-13
+    - C-15
     - C-30
+    - Ps-9
+    - R-1
+    - R-11
+    - R-4
     - W-12
+    - W-17
+    - W-27
+    - W-31
+    - W-4
     - W-8
     full_name: Paschal C. Amusuo
+    relationship: advisee
+    supervision:
+      degree: PhD
+      when: Graduated 2026
+      subsection: Doctoral Students, as Committee Chair
+    merged_from:
+    - amusuo-p
   anand-d:
     key: anand-d
     spellings: []
@@ -434,35 +431,28 @@ people:
     - Ps-15
     - R-16
     full_name: Akhil Chinnakotla
-  chou-b:
-    key: chou-b
+  chou-bsh:
+    key: chou-bsh
     spellings:
     - B. Chou
-    role: collaborator
-    works:
-    - C-20
-  chou-bs:
-    key: chou-bs
-    spellings:
     - B. Shuie-Hal Chou
+    - B.S.H. Chou
     role: collaborator
     works:
+    - C-11
+    - C-14
+    - C-20
+    - C-5
+    - C-6
     - R-3
     relationship: committee
     supervision:
       degree: PhD candidate
       when: Fall 2023--present
       subsection: Doctoral Students, as Committee Member
-  chou-bsh:
-    key: chou-bsh
-    spellings:
-    - B.S.H. Chou
-    role: collaborator
-    works:
-    - C-11
-    - C-14
-    - C-5
-    - C-6
+    merged_from:
+    - chou-b
+    - chou-bs
   christou-n:
     key: christou-n
     spellings:
@@ -673,24 +663,21 @@ people:
     - W-7
     - W-8
     - W-9
-  davis-k:
-    key: davis-k
+  davis-ka:
+    key: davis-ka
     spellings:
     - K. Davis
+    - K.A. Davis
     role: collaborator
     works:
     - J-11
     - J-6
     - J-8
-  davis-ka:
-    key: davis-ka
-    spellings:
-    - K.A. Davis
-    role: collaborator
-    works:
     - R-1
     - W-14
     - W-15
+    merged_from:
+    - davis-k
   davis-w:
     key: davis-w
     spellings:
@@ -782,36 +769,33 @@ people:
     role: collaborator
     works:
     - J-9
-  eliopoulos-n:
-    key: eliopoulos-n
-    spellings:
-    - N. Eliopoulos
-    role: mentee
-    works:
-    - C-19
-    - C-20
-    - C-32
-    - C-6
-    - J-3
-    - M-3
-    - R-14
-    full_name: Nick Eliopoulos
   eliopoulos-nj:
     key: eliopoulos-nj
     spellings:
+    - N. Eliopoulos
     - N. John Eliopoulos
     - N.J. Eliopoulos
     role: mentee
     works:
     - C-11
     - C-14
+    - C-19
+    - C-20
+    - C-32
     - C-5
+    - C-6
+    - J-3
+    - M-3
+    - R-14
     - R-3
     relationship: advisee
     supervision:
       degree: PhD candidate
       when: Fall 2024--present, expected Spring 2027
       subsection: Doctoral Students, as Committee Chair
+    full_name: Nick Eliopoulos
+    merged_from:
+    - eliopoulos-n
   erbel-j:
     key: erbel-j
     spellings:
@@ -1208,42 +1192,39 @@ people:
     role: mentee
     works:
     - W-33
-  kalu-k:
-    key: kalu-k
-    spellings:
-    - K. Kalu
-    role: mentee
-    works:
-    - C-16
-    - M-1
-    - R-11
-    - R-4
-    - R-9
-    - W-1
-    - W-9
   kalu-kg:
     key: kalu-kg
     spellings:
+    - K. Kalu
     - K.G. Kalu
     role: mentee
     works:
+    - C-16
     - C-26
     - C-3
+    - M-1
     - Ps-10
     - Ps-2
     - Ps-6
+    - R-11
     - R-2
+    - R-4
+    - R-9
+    - W-1
     - W-11
     - W-13
     - W-19
     - W-21
     - W-7
+    - W-9
     full_name: Kelechi G. Kalu
     relationship: advisee
     supervision:
       degree: PhD candidate
       when: Spring 2023--present, expected Spring 2027
       subsection: Doctoral Students, as Committee Chair
+    merged_from:
+    - kalu-k
   kandula-g:
     key: kandula-g
     spellings:
@@ -1347,13 +1328,6 @@ people:
     role: collaborator
     works:
     - Pa-8
-  ko-k:
-    key: ko-k
-    spellings: []
-    role: mentee
-    full_name: Kyung Ko
-    works: []
-    note: in the student roster, no CV authorship found
   ko-km:
     key: ko-km
     spellings:
@@ -1361,6 +1335,9 @@ people:
     role: mentee
     works:
     - C-26
+    full_name: Kyung Ko
+    merged_from:
+    - ko-k
   kocher-a:
     key: kocher-a
     spellings:
@@ -1701,27 +1678,24 @@ people:
     full_name: Trey Maxam
     works: []
     note: in the student roster, no CV authorship found
-  maxam-w:
-    key: maxam-w
+  maxam-wp:
+    key: maxam-wp
     spellings:
     - W. Maxam
     role: mentee
+    full_name: William P Maxam III
     works:
     - C-27
     - J-5
     - Ps-13
+    note: in the student roster, no CV authorship found
     relationship: advisee
     supervision:
       degree: MSc
       when: Graduated 2023
       subsection: MSc-Thesis Students, as Committee Chair
-  maxam-wp:
-    key: maxam-wp
-    spellings: []
-    role: mentee
-    full_name: William P Maxam III
-    works: []
-    note: in the student roster, no CV authorship found
+    merged_from:
+    - maxam-w
   mendez-rac:
     key: mendez-rac
     spellings:
@@ -1819,27 +1793,24 @@ people:
     role: collaborator
     works:
     - J-9
-  okafor-c:
-    key: okafor-c
+  okafor-cl:
+    key: okafor-cl
     spellings:
     - C. Okafor
-    role: collaborator
+    role: mentee
+    full_name: Chinenye L. Okafor
     works:
     - C-16
     - C-2
     - W-28
+    note: in the student roster, no CV authorship found
     relationship: committee
     supervision:
       degree: PhD candidate
       when: Fall 2022--present
       subsection: Doctoral Students, as Committee Member
-  okafor-cl:
-    key: okafor-cl
-    spellings: []
-    role: mentee
-    full_name: Chinenye L. Okafor
-    works: []
-    note: in the student roster, no CV authorship found
+    merged_from:
+    - okafor-c
   okodaso-soj:
     key: okodaso-soj
     spellings: []
@@ -2048,13 +2019,6 @@ people:
     role: mentee
     works:
     - R-15
-  robinson-k:
-    key: robinson-k
-    spellings: []
-    role: mentee
-    full_name: Kyle Robinson
-    works: []
-    note: in the student roster, no CV authorship found
   robinson-ka:
     key: robinson-ka
     spellings:
@@ -2063,6 +2027,9 @@ people:
     works:
     - C-13
     - W-19
+    full_name: Kyle Robinson
+    merged_from:
+    - robinson-k
   rodriguezperez-g:
     key: rodriguezperez-g
     spellings:
@@ -2070,25 +2037,22 @@ people:
     role: collaborator
     works:
     - J-9
-  rozema-a:
-    key: rozema-a
+  rozema-at:
+    key: rozema-at
     spellings:
     - A. Rozema
     role: mentee
+    full_name: Andrew T Rozema
     works:
     - C-7
+    note: in the student roster, no CV authorship found
     relationship: advisee
     supervision:
       degree: PhD student
       when: Fall 2024--present, expected Spring 2028
       subsection: Doctoral Students, as Committee Chair
-  rozema-at:
-    key: rozema-at
-    spellings: []
-    role: mentee
-    full_name: Andrew T Rozema
-    works: []
-    note: in the student roster, no CV authorship found
+    merged_from:
+    - rozema-a
   rupprecht-l:
     key: rupprecht-l
     spellings:
@@ -2325,20 +2289,17 @@ people:
     works:
     - W-13
     full_name: Lawrence Smith
-  solari-av:
-    key: solari-av
-    spellings:
-    - A.V. Solari
-    role: collaborator
-    works:
-    - Ps-7
   solari-avv:
     key: solari-avv
     spellings:
+    - A.V. Solari
     - A.V.V. Solari
     role: collaborator
     works:
+    - Ps-7
     - W-2
+    merged_from:
+    - solari-av
   solarin-o:
     key: solarin-o
     spellings:
@@ -2799,21 +2760,18 @@ people:
     role: collaborator
     works:
     - C-17
-  yun-ky:
-    key: yun-ky
-    spellings:
-    - K. Yeon-Ji Yun
-    role: collaborator
-    works:
-    - R-3
   yun-kyj:
     key: yun-kyj
     spellings:
+    - K. Yeon-Ji Yun
     - K.Y.J. Yun
     role: collaborator
     works:
     - C-11
     - C-14
+    - R-3
+    merged_from:
+    - yun-ky
   zahedi-m:
     key: zahedi-m
     spellings:
@@ -2847,7 +2805,7 @@ proposed_merges_PENDING_REVIEW:
     - C-10
     - C-13
     - C-30
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - davis-k
@@ -2864,7 +2822,7 @@ proposed_merges_PENDING_REVIEW:
     - W-14
     - W-15
     - R-1
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - okafor-c
@@ -2877,7 +2835,7 @@ proposed_merges_PENDING_REVIEW:
     - C-16
     - W-28
     okafor-cl: []
-  same_person: null
+  same_person: true
   confidence: one key has no papers at all
 - keys:
   - kalu-k
@@ -2896,7 +2854,7 @@ proposed_merges_PENDING_REVIEW:
     - C-26
     - W-7
     - W-11
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - eliopoulos-n
@@ -2916,7 +2874,7 @@ proposed_merges_PENDING_REVIEW:
     - C-11
     - C-14
     - R-3
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-b
@@ -2929,7 +2887,7 @@ proposed_merges_PENDING_REVIEW:
     - C-20
     chou-bs:
     - R-3
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-b
@@ -2945,7 +2903,7 @@ proposed_merges_PENDING_REVIEW:
     - C-6
     - C-11
     - C-14
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - chou-bs
@@ -2961,7 +2919,7 @@ proposed_merges_PENDING_REVIEW:
     - C-6
     - C-11
     - C-14
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - rozema-a
@@ -2972,7 +2930,7 @@ proposed_merges_PENDING_REVIEW:
     rozema-a:
     - C-7
     rozema-at: []
-  same_person: null
+  same_person: true
   confidence: one key has no papers at all
 - keys:
   - yun-ky
@@ -2986,7 +2944,7 @@ proposed_merges_PENDING_REVIEW:
     yun-kyj:
     - C-11
     - C-14
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
 - keys:
   - robinson-k
@@ -2998,7 +2956,7 @@ proposed_merges_PENDING_REVIEW:
     robinson-ka:
     - C-13
     - W-19
-  same_person: null
+  same_person: true
   confidence: one key has no papers at all
 - keys:
   - ko-k
@@ -3009,7 +2967,7 @@ proposed_merges_PENDING_REVIEW:
     ko-k: []
     ko-km:
     - C-26
-  same_person: null
+  same_person: true
   confidence: one key has no papers at all
 - keys:
   - maxam-w
@@ -3022,7 +2980,7 @@ proposed_merges_PENDING_REVIEW:
     - J-5
     - Ps-13
     maxam-wp: []
-  same_person: null
+  same_person: true
   confidence: one key has no papers at all
 - keys:
   - solari-av
@@ -3035,5 +2993,5 @@ proposed_merges_PENDING_REVIEW:
     - Ps-7
     solari-avv:
     - W-2
-  same_person: null
+  same_person: true
   confidence: both keys have papers -- check these are not two people
