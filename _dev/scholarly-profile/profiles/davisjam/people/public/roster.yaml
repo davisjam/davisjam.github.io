@@ -113,6 +113,11 @@ people:
     - W-27
     - W-31
     - W-4
+    relationship: advisee
+    supervision:
+      degree: PhD
+      when: Graduated 2026
+      subsection: Doctoral Students, as Committee Chair
   amusuo-pc:
     key: amusuo-pc
     spellings:
@@ -147,6 +152,11 @@ people:
     - W-22
     - W-25
     - W-30
+    relationship: advisee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2021--present, expected Fall 2026
+      subsection: Doctoral Students, as Committee Chair
   aou-n:
     key: aou-n
     spellings:
@@ -314,6 +324,11 @@ people:
     - W-5
     - W-8
     full_name: Berk Çakar
+    relationship: advisee
+    supervision:
+      degree: PhD student
+      when: Fall 2024--present, expected Spring 2029
+      subsection: Doctoral Students, as Committee Chair
   calvo-r:
     key: calvo-r
     spellings:
@@ -433,6 +448,11 @@ people:
     role: collaborator
     works:
     - R-3
+    relationship: committee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2023--present
+      subsection: Doctoral Students, as Committee Member
   chou-bsh:
     key: chou-bsh
     spellings:
@@ -482,6 +502,11 @@ people:
     works:
     - J-5
     full_name: Geoffrey Cramer
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2023
+      subsection: MSc-Thesis Students, as Committee Chair
   danduri-dmsh:
     key: danduri-dmsh
     spellings:
@@ -731,6 +756,11 @@ people:
     role: mentee
     works:
     - R-7
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Fall 2026--present, expected Spring 2028
+      subsection: MSc-Thesis Students, as Committee Chair
   durak-b:
     key: durak-b
     spellings:
@@ -777,6 +807,11 @@ people:
     - C-14
     - C-5
     - R-3
+    relationship: advisee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2024--present, expected Spring 2027
+      subsection: Doctoral Students, as Committee Chair
   erbel-j:
     key: erbel-j
     spellings:
@@ -861,6 +896,11 @@ people:
     - R-13
     - W-24
     - W-32
+    relationship: committee
+    supervision:
+      degree: PhD
+      when: Graduated 2022
+      subsection: Doctoral Students, as Committee Member
   golovenchits-m:
     key: golovenchits-m
     spellings:
@@ -1002,6 +1042,11 @@ people:
     - C-35
     - M-2
     - W-24
+    relationship: committee
+    supervision:
+      degree: MSc
+      when: Graduated 2022
+      subsection: MSc-Thesis Students, as Committee Member
   hu-yc:
     key: hu-yc
     spellings:
@@ -1058,6 +1103,11 @@ people:
     - W-16
     - W-20
     full_name: Purvish Jajal
+    relationship: advisee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2022--present, expected Fall 2027
+      subsection: Doctoral Students, as Committee Chair
   james-m:
     key: james-m
     spellings:
@@ -1103,6 +1153,11 @@ people:
     - W-32
     - W-6
     full_name: Wenxin Jiang
+    relationship: advisee
+    supervision:
+      degree: PhD
+      when: Graduated 2025
+      subsection: Doctoral Students, as Committee Chair
   jiao-z:
     key: jiao-z
     spellings:
@@ -1126,6 +1181,11 @@ people:
     - C-23
     - C-28
     full_name: Jason Jones
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2024
+      subsection: MSc-Thesis Students, as Committee Chair
   jorgensen-e:
     key: jorgensen-e
     spellings:
@@ -1179,6 +1239,11 @@ people:
     - W-21
     - W-7
     full_name: Kelechi G. Kalu
+    relationship: advisee
+    supervision:
+      degree: PhD candidate
+      when: Spring 2023--present, expected Spring 2027
+      subsection: Doctoral Students, as Committee Chair
   kandula-g:
     key: kandula-g
     spellings:
@@ -1208,6 +1273,11 @@ people:
     role: collaborator
     works:
     - C-12
+    relationship: committee
+    supervision:
+      degree: PhD candidate
+      when: Spring 2025--present
+      subsection: Doctoral Students, as Committee Member
   kemerlis-v:
     key: kemerlis-v
     spellings:
@@ -1538,6 +1608,11 @@ people:
     - R-5
     - W-13
     full_name: Daniel Lugo
+    relationship: advisee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2024--present, expected Summer 2027
+      subsection: Doctoral Students, as Committee Chair
   lund-a:
     key: lund-a
     spellings:
@@ -1635,6 +1710,11 @@ people:
     - C-27
     - J-5
     - Ps-13
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2023
+      subsection: MSc-Thesis Students, as Committee Chair
   maxam-wp:
     key: maxam-wp
     spellings: []
@@ -1652,6 +1732,11 @@ people:
     - W-11
     - W-4
     full_name: Ricardo Andrés Calvo Méndez
+    relationship: advisee
+    supervision:
+      degree: PhD student
+      when: Fall 2025--present, expected Spring 2030
+      subsection: Doctoral Students, as Committee Chair
   metzman-j:
     key: metzman-j
     spellings:
@@ -1743,6 +1828,11 @@ people:
     - C-16
     - C-2
     - W-28
+    relationship: committee
+    supervision:
+      degree: PhD candidate
+      when: Fall 2022--present
+      subsection: Doctoral Students, as Committee Member
   okafor-cl:
     key: okafor-cl
     spellings: []
@@ -1750,6 +1840,17 @@ people:
     full_name: Chinenye L. Okafor
     works: []
     note: in the student roster, no CV authorship found
+  okodaso-soj:
+    key: okodaso-soj
+    spellings: []
+    role: collaborator
+    full_name: Sammie Oviri Jim Okodaso
+    works: []
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Fall 2025--present, expected Spring 2027
+      subsection: MSc-Thesis Students, as Committee Chair
   okorafor-s:
     key: okorafor-s
     spellings:
@@ -1759,6 +1860,11 @@ people:
     - C-3
     - W-7
     full_name: Sofia Okorafor
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2026
+      subsection: MSc-Thesis Students, as Committee Chair
   ozkan-d:
     key: ozkan-d
     spellings:
@@ -1816,6 +1922,11 @@ people:
     - W-12
     - W-13
     full_name: Parth V. Patil
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2025
+      subsection: MSc-Thesis Students, as Committee Chair
   pautsch-e:
     key: pautsch-e
     spellings:
@@ -1848,6 +1959,11 @@ people:
     - W-13
     - W-6
     full_name: Huiyun Peng
+    relationship: advisee
+    supervision:
+      degree: PhD student
+      when: Fall 2024--present, expected Spring 2029
+      subsection: Doctoral Students, as Committee Chair
   pillai-a:
     key: pillai-a
     spellings:
@@ -1855,6 +1971,11 @@ people:
     role: collaborator
     works:
     - C-17
+    relationship: committee
+    supervision:
+      degree: PhD student
+      when: Fall 2022--present
+      subsection: Doctoral Students, as Committee Member
   pinderski-a:
     key: pinderski-a
     spellings:
@@ -1956,6 +2077,11 @@ people:
     role: mentee
     works:
     - C-7
+    relationship: advisee
+    supervision:
+      degree: PhD student
+      when: Fall 2024--present, expected Spring 2028
+      subsection: Doctoral Students, as Committee Chair
   rozema-at:
     key: rozema-at
     spellings: []
@@ -2011,6 +2137,17 @@ people:
     role: collaborator
     works:
     - Pa-5
+  schorlemmer-t:
+    key: schorlemmer-t
+    spellings: []
+    role: collaborator
+    full_name: Taylor Schorlemmer
+    works: []
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2024
+      subsection: MSc-Thesis Students, as Committee Chair
   schorlemmer-tr:
     key: schorlemmer-tr
     spellings:
@@ -2109,6 +2246,11 @@ people:
     works:
     - C-17
     - W-18
+    relationship: committee
+    supervision:
+      degree: PhD student
+      when: Fall 2021--present
+      subsection: Doctoral Students, as Committee Member
   shilpika-:
     key: shilpika-
     spellings:
@@ -2162,6 +2304,11 @@ people:
     - W-6
     - W-8
     full_name: Tanmay Singla
+    relationship: advisee
+    supervision:
+      degree: MSc
+      when: Graduated 2026
+      subsection: MSc-Thesis Students, as Committee Chair
   sivertsen-t:
     key: sivertsen-t
     spellings:
@@ -2215,6 +2362,11 @@ people:
     works:
     - Ps-9
     - W-17
+    relationship: committee
+    supervision:
+      degree: MSc
+      when: Graduated 2023
+      subsection: MSc-Thesis Students, as Committee Member
   staicu-ca:
     key: staicu-ca
     spellings:
@@ -2275,6 +2427,11 @@ people:
     - C-15
     - Ps-9
     - W-17
+    relationship: committee
+    supervision:
+      degree: PhD student
+      when: Fall 2022--present
+      subsection: Doctoral Students, as Committee Member
   tewari-a:
     key: tewari-a
     spellings:
@@ -2585,6 +2742,11 @@ people:
     role: collaborator
     works:
     - C-34
+    relationship: committee
+    supervision:
+      degree: PhD
+      when: Graduated 2024
+      subsection: Doctoral Students, as Committee Member
   xu-z:
     key: xu-z
     spellings:

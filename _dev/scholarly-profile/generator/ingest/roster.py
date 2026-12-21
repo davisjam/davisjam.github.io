@@ -63,7 +63,22 @@ def key_for(name: str) -> str:
     return (re.sub(r"[^a-z]", "", flat.lower()) + "-" + "".join(initials).lower()) or "unknown"
 
 
-def build(cv_records: list[dict], cfg: dict) -> dict:
+# The CV's supervision section has four subheadings, and the difference
+# between them is NOT cosmetic: committee CHAIR means James advised the
+# student, committee MEMBER means he served on their committee. Conflating
+# them put another advisor's PhD thesis on James's publications page on
+# 261221. The distinction is derived here rather than left to a reader.
+SUPERVISION_ROLE = {"Chair": "advisee", "Member": "committee"}
+
+
+def supervision_relationship(subsection: str) -> str | None:
+    for token, rel in SUPERVISION_ROLE.items():
+        if token.lower() in (subsection or "").lower():
+            return rel
+    return None
+
+
+def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = None) -> dict:
     # Every spelling seen, with where it was seen -- so a reviewer deciding a
     # proposed merge can look at the actual papers rather than guess.
     seen: dict[str, dict] = {}
@@ -118,6 +133,24 @@ def build(cv_records: list[dict], cfg: dict) -> dict:
                                    "works": {a: people[a]["works"][:4], b: people[b]["works"][:4]},
                                    "same_person": None})
 
+    # Supervision relationships, from the CV subheading each entry sits under.
+    for a in (activities or []):
+        if a.get("kind") != "CurrentThesisSupervision":
+            continue
+        rel = supervision_relationship(a.get("subsection", ""))
+        if not rel:
+            continue
+        who = re.sub(r"\(.*?\)", "", a.get("who", ""))
+        who = re.split(r",", who)[0].replace("Dr. ", "").strip()
+        if not who:
+            continue
+        k = key_for(who)
+        p = people.setdefault(k, {"key": k, "spellings": [], "role": None,
+                                  "full_name": who, "works": []})
+        p["relationship"] = rel
+        p["supervision"] = {"degree": a.get("degree"), "when": a.get("when"),
+                            "subsection": a.get("subsection")}
+
     for p in people.values():
         p["spellings"] = sorted(set(p["spellings"]))
         p["works"] = sorted(set(p["works"]))
@@ -130,13 +163,17 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cv-records", type=pathlib.Path, default=pathlib.Path("build/cv-records.json"))
     ap.add_argument("--config", type=pathlib.Path, required=True)
+    ap.add_argument("--activities", type=pathlib.Path,
+                    default=pathlib.Path("build/cv-activities.json"))
     ap.add_argument("--out", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
     a = ap.parse_args(argv)
 
     recs = json.loads(a.cv_records.read_text())
     cfg = yaml.safe_load(a.config.read_text())
-    data = build(recs, cfg)
+    import json as _j
+    acts = _j.loads(a.activities.read_text()) if a.activities.is_file() else []
+    data = build(recs, cfg, acts)
 
     prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
     decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])
@@ -148,6 +185,8 @@ def main(argv: list[str]) -> int:
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
 
+    rels = collections.Counter(p.get("relationship", "-") for p in data["people"].values())
+    print(f"  supervision: " + "  ".join(f"{k}:{v}" for k, v in rels.most_common() if k != "-"))
     roles = collections.Counter(p["role"] for p in data["people"].values())
     print(f"  {a.out}")
     print(f"  {len(data['people'])} people   " + "  ".join(f"{k}:{v}" for k, v in roles.most_common()))
