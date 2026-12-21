@@ -1,7 +1,8 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
-**Status:** dispatch-ready (§G resolved 261221)
-**Dispatch posture:** dispatch-ready
+**Status:** active — Phases 1, 2, 2b landed 261221; Phase 3 blocked on the
+roster merges (§K)
+**Dispatch posture:** blocked-user on §K.3
 **Owner:** James C. Davis
 **Created:** 261221
 
@@ -365,3 +366,82 @@ that this makes the taint check *more* important during the interim, not less:
 `_dev` is excluded from the Jekyll build, so private records would never be
 *served* — but they would be *committed to a public repo* if the ignore rules
 were wrong.
+
+---
+
+## §K State after 261221
+
+### §K.1 What landed
+
+`_dev/scholarly-profile/`, nine pipeline stages, 17s end to end via
+`python3 build.py`:
+
+| stage | output |
+|---|---|
+| `cv` | 139 publication records, 752 author slots (139 self, 266 mentee, 347 collaborator) |
+| `venues` | 88 venues, acceptance stats per venue-year, **no disagreements** |
+| `roster` | 307 people, 14 merges proposed |
+| `grants` | 27 grants, $6,751,133 awarded / $3,483,045 own share |
+| `activities` | 150 mentoring / talk / teaching / award / impact records |
+| `tiering` | 1,766 Purdue venues (PRIVATE) |
+| `aliases` | 27 resolved, 16 tracks by policy, 23 pending |
+| `reconcile` | 170 distinct works across CV / site / bib |
+| `privacy` | confidentiality gate |
+
+Both acceptance gates exist and are injection-tested:
+`generator/gate/cv_render_gate.py` (compile both, compare `pdftotext` text
+plus `pdftoppm` pages — never `.tex`) and `generator/gate/site_render_gate.py`
+(list order allowed per G-1, everything else exact).
+
+### §K.2 Extraction defect log
+
+Seven defects, every one found by checking the DATA rather than the counts.
+In all seven the counts were right or plausible, and the run looked clean.
+Recorded because the pattern is the finding:
+
+| # | Defect | Consequence if unnoticed |
+|---|---|---|
+| 1 | Commented-out `\item`s parsed as live | 3 retired reports resurrected |
+| 2 | `BookEntry`/`BookChapterEntry` put authors first, title third | title and authors swapped on 3 books |
+| 3 | Role regexes used `[^{}]*` | 16 accented names kept literal LaTeX |
+| 4 | Author split on commas only | 11 two-author papers became one author, typed as *self* |
+| 5 | Year read only from `\AnnualReviewHighlight` | 38 of 139 records (27%) had no year |
+| 6 | Grants: 3 macros, brace-wrapped `\item`, triple-rendered | 2 grants found of 27; no award numbers; then 77 |
+| 7 | Activities macros used outside `\item` lists; highlight flattened | 13 records of 150; terms read `2023S23` |
+
+The same discipline applied to the controls themselves. The taint check was
+wrong three times — token comparison gave 275 false positives, scheme-name
+matching flagged the CV's own text because the scheme is the employer's
+name, and the venue-plus-tier check never fired at all because `.` does not
+cross a newline without `re.S`. It passed a tree containing a deliberate
+leak. The site gate likewise failed a pure reorder until a list ITEM was made
+to include its continuation lines.
+
+### §K.3 The one open decision
+
+**14 person-merge proposals, none applied.** Same surname, one initial set a
+prefix of the other: `amusuo-p`/`amusuo-pc`, `davis-k`/`davis-ka`,
+`kalu-k`/`kalu-kg`, `eliopoulos-n`/`-nj`, a three-way
+`chou-b`/`chou-bs`/`chou-bsh`, `yun-ky`/`yun-kyj`, `solari-av`/`-avv`, and
+five where one side has no papers at all because the key came from the
+student roster's full name.
+
+Phase 3 writes records keyed on person, so it bakes these in. Merging two
+people wrongly attributes one person's papers to another in a packet;
+splitting one costs a line in a review list. The costs are not symmetric,
+which is why none are applied.
+
+`davis-k`/`davis-ka` is the one to look at: Kirsten, but `J.C. Davis` and
+`W. Davis` are different people with that surname.
+
+### §K.4 Decisions ratified in conversation
+
+- FSE is **Foundations of Software Engineering** (tier 1, Group 4), not Fast
+  Software Encryption (tier 3). Resolves the venue and five `FSE-*` tracks.
+- `R-12` and `Ps-3` are **not a duplicate**: the arXiv report and the GCASR
+  poster of one work.
+- Track tiers: NIER and Data one lower, Findings the same, everything else
+  **workshop grade**. `MSR-Challenge` ≡ `MSR-MiningChallenge`.
+- The journal rows of the Purdue sheet use ISI-style abbreviations
+  (`EMPIR SOFTW ENG`), so EMSE, JSS and FSE are all present at tier 1,
+  agreeing with the author's own Rank 1.
