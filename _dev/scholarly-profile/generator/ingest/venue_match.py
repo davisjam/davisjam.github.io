@@ -1,0 +1,133 @@
+"""Match the venue names used in records against a tiering scheme's rows.
+
+This is the one place that knows how two spellings of a venue are compared, so
+the alias PROPOSER and the eventual RESOLVER cannot drift apart about it. The
+proposal step was first written as a throwaway script, which quietly made the
+ingest's "drop in a new sheet and re-run" promise false -- the transcription
+was reproducible but the matching was not.
+
+Matching is deliberately weak: exact, or exact-after-normalization. No edit
+distance, no token overlap. Measured on the 2025 sheet, weak matching resolves
+25 of 66 venues outright and leaves 41 for a human. A fuzzy matcher would
+resolve most of the 41 and get an unknown number wrong, and the sheet proves
+the danger is not theoretical: `FSE` is both Fast Software Encryption (tier 3)
+and Foundations of Software Engineering (tier 1), so a plausible-looking match
+can be off by two tiers in a promotion packet.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import pathlib
+import re
+import sys
+
+import yaml
+
+# Venue spellings differ in punctuation and spacing far more than in letters:
+# `S&P` / `SP`, `USENIX Security` / `USENIX-Security`, `D&T` / `D & T`.
+# Stripping non-alphanumerics collapses exactly that class and nothing else.
+_STRIP = re.compile(r"[^A-Z0-9]")
+
+
+def norm(s: object) -> str:
+    return _STRIP.sub("", str(s or "").upper())
+
+
+def build_index(scheme: dict) -> dict[str, list[dict]]:
+    """Normalized spelling -> rows. A key with rows of differing tier is
+    ambiguous and must never be resolved without disambiguation."""
+    idx: dict[str, list[dict]] = collections.defaultdict(list)
+    for v in scheme["venues"]:
+        for field in (v.get("abbreviation"), v.get("full_name")):
+            if field:
+                idx[norm(field)].append(v)
+    return idx
+
+
+def propose(scheme: dict, venues: dict[str, str]) -> dict:
+    """Propose an alias entry per venue. `venues` maps venue name -> the
+    author's own rank, used only to annotate, never to decide."""
+    idx = build_index(scheme)
+    resolved, tracks, unmatched = {}, {}, {}
+
+    for name in sorted(venues):
+        rows = idx.get(norm(name), [])
+        tiers = {r["tier"] for r in rows}
+
+        if len(tiers) == 1:
+            resolved[name] = {"sheet_full_name": rows[0]["full_name"],
+                              "group": rows[0]["research_group"]}
+        elif len(tiers) > 1:
+            # Ambiguous abbreviation. Disambiguate by research group rather
+            # than by tier value -- picking "the better tier" would be
+            # self-serving and would break on a venue that really is tier 3.
+            groups = sorted({str(r["research_group"]) for r in rows})
+            resolved[name] = {
+                "sheet_full_name": None,
+                "AMBIGUOUS": [{"tier": r["tier"], "group": r["research_group"],
+                               "full_name": r["full_name"]} for r in rows],
+                "note": f"pick one by research group: {groups}",
+            }
+        else:
+            # A co-located track: `ASE-NIER` where `ASE` is itself listed.
+            # Proposed, never assumed -- whether a satellite track inherits
+            # its parent's tier is a policy question, not a lookup.
+            base = re.split(r"[-/]", name)[0]
+            parent = idx.get(norm(base), [])
+            if parent and len({r["tier"] for r in parent}) == 1:
+                tracks[name] = {"track_of": base,
+                                "parent_full_name": parent[0]["full_name"],
+                                "parent_tier": parent[0]["tier"],
+                                "inherits_parent_tier": None}
+            else:
+                unmatched[name] = {"sheet_full_name": None, "author_rank": venues[name]}
+
+    return {"scheme": scheme["scheme"], "source": scheme.get("source"),
+            "resolved": resolved,
+            "tracks_PENDING_REVIEW": tracks,
+            "unmatched_PENDING_REVIEW": unmatched}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--scheme", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/private/purdue.yaml"))
+    ap.add_argument("--venues-from-config", type=pathlib.Path,
+                    help="tenure-packet config.yaml, read for its `ranks` venue list")
+    ap.add_argument("--out", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/private/venue_aliases.yaml"))
+    a = ap.parse_args(argv)
+
+    if "private" not in a.out.parts:
+        raise SystemExit(f"refusing to write outside a private/ directory: {a.out}")
+    scheme = yaml.safe_load(a.scheme.read_text())
+
+    if a.venues_from_config:
+        cfg = yaml.safe_load(a.venues_from_config.read_text())
+        venues = {v: rank for rank, lst in (cfg.get("ranks") or {}).items() for v in lst}
+    else:
+        raise SystemExit("--venues-from-config is required until publication "
+                         "records carry structured venues (Phase 1)")
+
+    # Preserve any human decisions already recorded, so re-running on a new
+    # sheet does not discard the review it took an hour to produce.
+    prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    fresh = propose(scheme, venues)
+    for section in ("resolved", "tracks_PENDING_REVIEW", "unmatched_PENDING_REVIEW"):
+        for name, entry in (prior.get(section) or {}).items():
+            decided = entry.get("inherits_parent_tier") is not None or entry.get("sheet_full_name")
+            if decided and name in fresh.get(section, {}):
+                fresh[section][name] = entry
+
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(yaml.safe_dump(fresh, sort_keys=False, allow_unicode=True, width=100))
+    print(f"  {a.out}")
+    for section in ("resolved", "tracks_PENDING_REVIEW", "unmatched_PENDING_REVIEW"):
+        print(f"    {section:28s} {len(fresh[section])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
