@@ -1,6 +1,11 @@
 schema_version: 1
 news:
 - year: '2026'
+  kind: authored
+  text: 'Abstract accepted to the **NPS Acquisition Research Symposium 2027**: *Operationalizing
+    Department of War Instruction 8430.01: A Comparative Analysis of Agentic Software
+    Development Approaches*. Congrats Danny!'
+- year: '2026'
   kind: publication
   ref: R-2
   event: accepted

@@ -38,6 +38,7 @@ This disorganized list summarizes my research, teaching, and service activities.
 <details class="news-year" markdown="1" open>
 <summary><h3 class="news-year__label">2026</h3></summary>
 
+- Abstract accepted to the **NPS Acquisition Research Symposium 2027**: *Operationalizing Department of War Instruction 8430.01: A Comparative Analysis of Agentic Software Development Approaches*. Congrats Danny!
 - *[Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering](https://arxiv.org/pdf/2607.01087)* — accepted to ICSE'27. With Paschal, Tanmay, Berk, and Kirsten.
 - *[Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems](https://arxiv.org/pdf/2608.18180)* — accepted to ICSE'27. Congrats Oreofe, Kelechi, and Paschal!
 - *[Software Engineering in the Age of Delegation](https://arxiv.org/pdf/2612.25195)* — accepted to ICSE-SEET'27. With Steve, Ayaan, Ayatallah, Lexy, and Kirsten.
