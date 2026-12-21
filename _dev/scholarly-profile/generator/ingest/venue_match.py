@@ -46,14 +46,34 @@ def build_index(scheme: dict) -> dict[str, list[dict]]:
     return idx
 
 
-def propose(scheme: dict, venues: dict[str, str]) -> dict:
+def propose(scheme: dict, venues: dict[str, str],
+            full_names: dict[str, list[str]] | None = None) -> dict:
     """Propose an alias entry per venue. `venues` maps venue name -> the
-    author's own rank, used only to annotate, never to decide."""
+    author's own rank, used only to annotate, never to decide.
+    `full_names` maps the same venue name -> the full names it appears under
+    in the publication records.
+
+    Short tags alone are not enough. The Purdue sheet indexes JOURNALS by
+    their ISI-style abbreviation -- `EMPIR SOFTW ENG`, `J SYST SOFTWARE`,
+    `IEEE DES TEST` -- which shares no characters with `EMSE` or `JSS`. All
+    three were reported as absent from a sheet that lists them, until the
+    venue's FULL NAME was tried as well.
+    """
     idx = build_index(scheme)
     resolved, tracks, unmatched = {}, {}, {}
 
     for name in sorted(venues):
         rows = idx.get(norm(name), [])
+        if not rows:
+            # Try every full name this venue publishes under. The ordinal is
+            # already stripped from the sheet side by build_index's keys.
+            for full in (full_names or {}).get(name, []):
+                stripped = re.sub(r"\b(?:the\s+)?\d+(?:st|nd|rd|th)\b\s*", "", full, flags=re.I)
+                stripped = re.sub(r"^(?:proceedings of|the proceedings of)\s+", "",
+                                  stripped, flags=re.I)
+                rows = idx.get(norm(stripped)) or idx.get(norm(full)) or []
+                if rows:
+                    break
         tiers = {r["tier"] for r in rows}
 
         if len(tiers) == 1:
@@ -96,6 +116,9 @@ def main(argv: list[str]) -> int:
                     default=pathlib.Path("profiles/davisjam/venues/private/purdue.yaml"))
     ap.add_argument("--venues-from-config", type=pathlib.Path,
                     help="tenure-packet config.yaml, read for its `ranks` venue list")
+    ap.add_argument("--registry", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/public/registry.yaml"),
+                    help="venue registry, read for the full names each venue publishes under")
     ap.add_argument("--out", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/venues/private/venue_aliases.yaml"))
     a = ap.parse_args(argv)
@@ -113,8 +136,19 @@ def main(argv: list[str]) -> int:
 
     # Preserve any human decisions already recorded, so re-running on a new
     # sheet does not discard the review it took an hour to produce.
+    # Join the author's venue names to the full names the records use, via the
+    # short tag the registry already keys on (`icse`, `emse`).
+    full_names: dict[str, list[str]] = {}
+    if a.registry.is_file():
+        reg = yaml.safe_load(a.registry.read_text())["venues"]
+        by_key = {k: v.get("names", []) for k, v in reg.items()}
+        for name in venues:
+            k = re.sub(r"[^a-z0-9]", "", name.lower())
+            if k in by_key:
+                full_names[name] = by_key[k]
+
     prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
-    fresh = propose(scheme, venues)
+    fresh = propose(scheme, venues, full_names)
     for section in ("resolved", "tracks_PENDING_REVIEW", "unmatched_PENDING_REVIEW"):
         for name, entry in (prior.get(section) or {}).items():
             decided = entry.get("inherits_parent_tier") is not None or entry.get("sheet_full_name")
