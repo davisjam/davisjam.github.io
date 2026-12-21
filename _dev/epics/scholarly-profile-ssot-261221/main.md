@@ -298,6 +298,54 @@ venue list resolves only **21 of 67 (31%)**:
 
 ---
 
+## §J Where the line falls between SSOT and the website layer (261221)
+
+Ratified: a page is one of three things, and most pages are the third.
+
+| Page | Nature |
+|---|---|
+| `/publications/` | **pure SSOT projection** — every element is a fact about a work |
+| `/research/<programme>/` | **website layer** — the six focus areas, their selection, their prose, and which papers they claim are an *argument about* the work, not a property of it |
+| `/research/` | **mixed** — the patent list and paper titles project from SSOT; the six areas do not |
+
+**Consequence, and it is the largest single change to the records.** Today the
+editorial layer lives *inside* the SSOT: 79 of 142 publication records carry
+`program_notes`, and records also carry `projects`, `role_in_project`,
+`cluster`, and `program_titles`. Those are claims about how a paper serves a
+narrative — they change when the narrative is re-argued, and they have no
+meaning to the CV or the promotion packet.
+
+They move to `website/programs/<id>.yaml`, which owns the programme definition
+*and* its membership list (publication keys). The publication record keeps only
+facts about the publication. The CV and the packet then cannot see programme
+prose at all, which is the correct blast radius.
+
+### §J.1 News — accepted with one amendment
+
+The flag should not be `ListInNews`. **News items are events, not properties.**
+One record generates several events on different dates — submitted, accepted,
+published, awarded — so a boolean cannot express which happened, and a single
+record-level date cannot order them. The 261221 session already hit this: the
+three ICSE'27 items needed `event: accepted` to stop reading as though the
+papers were already out.
+
+The existing shape is right and stays: `news.yaml` holds **events** that
+reference SSOT records; the record supplies the facts (title, venue, authors,
+link) and the event supplies the date, the kind, and the byline.
+
+The two real needs underneath the request are better served without a flag:
+
+1. **Chronological usefulness.** Events carry an explicit `date:`, not just
+   `year:` (the current shape). Cheap, and it is the actual fix for an
+   unsorted feed.
+2. **Not forgetting to announce something.** A *check*, not a generator: flag
+   any publication whose acceptance has no corresponding news event. This is
+   the alignment-engine pattern already in use, it catches the omission, and
+   it keeps the byline — which is the only reason a news feed is worth reading.
+   An auto-derived feed would have no voice in it.
+
+---
+
 ## §I Interim home: build it inside `_dev/`, split it out later (G-5b)
 
 The work happens in `_dev/scholarly-profile/` in the site repo, and becomes its
