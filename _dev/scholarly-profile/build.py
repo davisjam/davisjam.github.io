@@ -66,6 +66,8 @@ STAGES = [
            "--funding", str(SITE_DATA / "funding.yaml"),
            "--non-scholar", str(TENURE / "non-scholar-work.yaml")],
           [CV_TEX]),
+    Stage("activities", "mentoring, talks, teaching, awards, impact",
+          ["generator/ingest/activities.py", str(CV_TEX)], [CV_TEX]),
     Stage("tiering", "Purdue venue tiering (PRIVATE output)",
           ["generator/ingest/purdue_tiering.py", str(TIERING_XLSX)],
           [TIERING_XLSX]),
