@@ -167,10 +167,10 @@ To see them organized approximately by project, see [here](/research).
  Q. Xu, **Davis**, Y.C. Hu, and A. Jindal.  
  Proceedings of the 29th IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER) 2022.  
  <a href="https://davisjam.github.io/files/publications/XuDavisHuJindal-AndroidDeepParameters-SANER2022.pdf" aria-label="PDF: An Empirical Study on the Impact of Parameters on Mobile App Energy Usage"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks*.  
+1. *Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks*.  
  A. Goel, C. Tung, X. Hu, H. Wang, **Davis**, Thiruvathukal, and Lu.  
  ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED) 2021.  
- <a href="https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf" aria-label="PDF: Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf" aria-label="PDF: Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Using Selective Memoization to Defeat Regular Expression Denial of Service (ReDoS)*.  
  **Davis**, F. Servant, and D. Lee.  
  IEEE Security & Privacy (S&P) 2021.  

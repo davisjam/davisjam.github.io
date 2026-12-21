@@ -562,7 +562,7 @@ publications:
   - id: C-35
     type: conference
     authors: "A. Goel, C. Tung, X. Hu, H. Wang, J.C. Davis, Thiruvathukal, and Lu"
-    title: "Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks"
+    title: "Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks"
     venue: "ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)"
     year: 2021
     paper_url: "https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf"
