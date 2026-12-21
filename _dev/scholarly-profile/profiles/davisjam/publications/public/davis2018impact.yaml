@@ -3,9 +3,13 @@ title: 'The Impact of Regular Expression Denial of Service (REDOS) in Practice: 
   the Ecosystem Scale'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: coghlan-c
+  name: C. Coghlan
 - person: servant-f
+  name: F. Servant
 - person: lee-d
+  name: D. Lee
 venue: esecfse
 year: 2018
 acceptance_rate: '21'

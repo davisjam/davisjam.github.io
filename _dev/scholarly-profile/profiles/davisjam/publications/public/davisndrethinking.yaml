@@ -2,7 +2,11 @@ type: workshop
 title: Rethinking Regex Engines to Address ReDoS
 authors:
 - person: davis-jc
-venue_name: ACM Student Research Competition, 2019--2020 at ESEC/FSE'19
+  name: J.C. Davis
+year: 2019
+venue_name: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and
+  Symposium on the Foundations of Software Engineering (ESEC/FSE'19) --- Student research competition.
+_newer_on_site: true
 paper_url: https://davisjam.github.io/files/publications/Davis-RethinkingRegexEngines-FSE19-SRC-paper.pdf
 links:
   paper: /files/publications/Davis-RethinkingRegexEngines-FSE19-SRC-paper.pdf

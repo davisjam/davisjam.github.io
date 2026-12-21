@@ -2,11 +2,17 @@ type: workshop
 title: 'Discrepancies among Pre-trained Deep Neural Networks: A New Threat to Model Zoo Reliability'
 authors:
 - person: montes-d
+  name: D. Montes
 - person: peerapatanapokin-p
+  name: P. Peerapatanapokin
 - person: schultz-j
+  name: J. Schultz
 - person: guo-c
+  name: C. Guo
 - person: jiang-w
+  name: W. Jiang
 - person: davis-jc
+  name: J.C. Davis
 venue: esecfseivr
 year: 2022
 acceptance_rate: '25'

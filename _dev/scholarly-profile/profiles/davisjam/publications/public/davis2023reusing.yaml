@@ -2,11 +2,17 @@ type: workshop
 title: 'Reusing Deep Learning Models: Challenges and Directions in Software Engineering'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: jajal-p
+  name: P. Jajal
 - person: jiang-w
+  name: W. Jiang
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: synovic-n
+  name: N. Synovic
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 venue: jva
 year: 2023
 acceptance_rate: '?'

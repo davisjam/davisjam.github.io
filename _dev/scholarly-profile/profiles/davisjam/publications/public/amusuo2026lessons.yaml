@@ -2,11 +2,17 @@ type: workshop
 title: Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen
 authors:
 - person: amusuo-pc
+  name: P. Amusuo
 - person: liu-d
+  name: D. Liu
 - person: mendez-rac
+  name: R.A.C. Méndez
 - person: metzman-j
+  name: J. Metzman
 - person: chang-o
+  name: O. Chang
 - person: davis-jc
+  name: J.C. Davis
 venue: fseindustry
 year: 2026
 acceptance_rate: '39'

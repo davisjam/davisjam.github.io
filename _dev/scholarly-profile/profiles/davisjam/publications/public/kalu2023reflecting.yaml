@@ -2,10 +2,15 @@ type: workshop
 title: Reflecting on the use of the Policy-Process-Product Theory in Empirical Software Engineering
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: chen-s
+  name: S. Chen
 - person: robinson-ka
+  name: K.A. Robinson
 - person: davis-jc
+  name: J.C. Davis
 venue: esecfseivr
 year: 2023
 acceptance_rate: '48'

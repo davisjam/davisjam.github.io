@@ -2,11 +2,15 @@ type: workshop
 title: 'SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties'
 authors:
 - person: okafor-cl
+  name: C. Okafor
   equal_contribution: true
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
   equal_contribution: true
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: scored
 year: 2022
 acceptance_rate: '57'

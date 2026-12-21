@@ -2,12 +2,19 @@ type: journal
 title: 'Challenges and Practices of Deep Learning Model Reengineering: A Case Study on Computer Vision'
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: banna-v
+  name: V. Banna
 - person: vivek-n
+  name: N. Vivek
 - person: goel-a
+  name: A. Goel
 - person: synovic-n
+  name: N. Synovic
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: emse
 year: 2024
 pages: '63'

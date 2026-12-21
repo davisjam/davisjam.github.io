@@ -2,19 +2,33 @@ type: workshop
 title: 'Snapshot Metrics Are Not Enough: Analyzing Software Repositories with Longitudinal Metrics'
 authors:
 - person: synovic-n
+  name: N. Synovic
 - person: hyatt-m
+  name: M. Hyatt
 - person: sethi-r
+  name: R. Sethi
 - person: thota-s
+  name: S. Thota
 - person: shilpika-
+  name: Shilpika
 - person: miller-aj
+  name: A.J. Miller
 - person: jiang-w
+  name: W. Jiang
 - person: amobi-es
+  name: E.S. Amobi
 - person: pinderski-a
+  name: A. Pinderski
 - person: laufer-k
+  name: K. Läufer
 - person: hayward-nj
+  name: N.J. Hayward
 - person: klingensmith-n
+  name: N. Klingensmith
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 venue: asetooldemonstrations
 year: 2022
 acceptance_rate: '56'

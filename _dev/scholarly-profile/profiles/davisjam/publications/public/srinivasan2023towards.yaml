@@ -2,10 +2,15 @@ type: workshop
 title: Towards Rehosting Embedded Applications as Linux Applications
 authors:
 - person: srinivasan-j
+  name: J. Srinivasan
 - person: tanksalkar-sr
+  name: S.R. Tanksalkar
 - person: amusuo-pc
+  name: P. Amusuo
 - person: davis-jc
+  name: J.C. Davis
 - person: machiry-a
+  name: A. Machiry
 venue: dsndisrupt
 year: 2023
 acceptance_rate: '47'

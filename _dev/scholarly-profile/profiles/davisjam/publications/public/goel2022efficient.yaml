@@ -2,11 +2,17 @@ type: workshop
 title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
 authors:
 - person: goel-a
+  name: A. Goel
 - person: tung-c
+  name: C. Tung
 - person: hu-x
+  name: X. Hu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 - person: lu-yh
+  name: Y.H. Lu
 venue: aspdac
 year: 2022
 acceptance_rate: '37'

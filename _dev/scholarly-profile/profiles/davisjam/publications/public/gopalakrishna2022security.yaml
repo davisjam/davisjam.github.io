@@ -3,11 +3,17 @@ title: '``If security is required'''': Engineering and Security Practices for Ma
   Devices'
 authors:
 - person: gopalakrishna-n
+  name: N. Gopalakrishna
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: detti-a
+  name: A. Detti
 - person: bland-f
+  name: F. Bland
 - person: rahaman-s
+  name: S. Rahaman
 - person: davis-jc
+  name: J.C. Davis
 venue: serp4iot
 year: 2022
 acceptance_rate: '?'

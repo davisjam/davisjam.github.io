@@ -2,12 +2,17 @@ type: conference
 title: 'SoK: A Literature and Engineering Review of Regular Expression Denial of Service'
 authors:
 - person: bhuiyan-mhm
+  name: M.H.M. Bhuiyan
   equal_contribution: true
 - person: cakar-b
+  name: B. Çakar
   equal_contribution: true
 - person: burmane-e
+  name: E. Burmane
 - person: davis-jc
+  name: J.C. Davis
 - person: staicu-ca
+  name: C.A. Staicu
 venue: asiaccs
 year: 2025
 acceptance_rate: '20'

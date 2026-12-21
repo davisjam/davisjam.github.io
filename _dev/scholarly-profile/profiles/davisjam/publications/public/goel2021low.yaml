@@ -2,12 +2,19 @@ type: conference
 title: Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks
 authors:
 - person: goel-a
+  name: A. Goel
 - person: tung-c
+  name: C. Tung
 - person: hu-x
+  name: X. Hu
 - person: wang-h
+  name: H. Wang
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-
+  name: Thiruvathukal
 - person: lu-
+  name: Lu
 venue: islped
 year: 2021
 acceptance_rate: '26.1'

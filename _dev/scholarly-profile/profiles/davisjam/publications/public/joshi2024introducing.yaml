@@ -2,9 +2,13 @@ type: workshop
 title: Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency
 authors:
 - person: joshi-s
+  name: S. Joshi
 - person: mukherjee-p
+  name: P. Mukherjee
 - person: davis-ka
+  name: K.A. Davis
 - person: davis-jc
+  name: J.C. Davis
 venue: asee
 year: 2024
 acceptance_rate: $$50

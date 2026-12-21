@@ -3,7 +3,9 @@ title: 'Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing
   in the NIST Phish Scale'
 authors:
 - person: rozema-at
+  name: A. Rozema
 - person: davis-jc
+  name: J.C. Davis
 venue: www
 year: 2026
 acceptance_rate: '20.1'

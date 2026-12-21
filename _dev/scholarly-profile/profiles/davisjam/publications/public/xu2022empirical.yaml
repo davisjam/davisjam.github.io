@@ -2,9 +2,13 @@ type: conference
 title: An Empirical Study on the Impact of Parameters on Mobile App Energy Usage
 authors:
 - person: xu-q
+  name: Q. Xu
 - person: davis-jc
+  name: J.C. Davis
 - person: hu-yc
+  name: Y.C. Hu
 - person: jindal-a
+  name: A. Jindal
 venue: saner
 year: 2022
 acceptance_rate: '36'

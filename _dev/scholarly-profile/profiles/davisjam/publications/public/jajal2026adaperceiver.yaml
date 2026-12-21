@@ -2,11 +2,17 @@ type: conference
 title: 'AdaPerceiver: Transformers with Adaptive Width, Depth, and Tokens'
 authors:
 - person: jajal-p
+  name: P. Jajal
 - person: eliopoulos-nj
+  name: N.J. Eliopoulos
 - person: chou-bsh
+  name: B.S.H. Chou
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: lu-yh
+  name: Y.H. Lu
 - person: davis-jc
+  name: J.C. Davis
 venue: theieeecvfconferenceoncomputervisionandpatternre
 year: 2026
 acceptance_rate: '35.3'

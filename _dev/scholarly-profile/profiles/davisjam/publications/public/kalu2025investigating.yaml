@@ -2,7 +2,9 @@ type: poster
 title: Investigating Software Provenance Consistency in the Open Source Publishing Pipeline
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: davis-jc
+  name: J.C. Davis
 venue: usenixsecurityposter
 year: 2025
 _site_id: Ps-2

@@ -2,10 +2,15 @@ type: workshop
 title: 'A Unit Proofing Framework for Code-level Verification: A Research Agenda'
 authors:
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: patil-pv
+  name: P.V. Patil
 - person: cochell-o
+  name: O. Cochell
 - person: lievre-tl
+  name: T. Le Lievre
 - person: davis-jc
+  name: J.C. Davis
 venue: icsenier
 year: 2025
 acceptance_rate: '26'

@@ -2,15 +2,25 @@ type: workshop
 title: 'Establishing Trust in Vehicle-to-Vehicle Coordination: A Sensor Fusion Approach'
 authors:
 - person: veselsky-n
+  name: N. Veselsky
 - person: west-j
+  name: J. West
 - person: ahlgren-i
+  name: I. Ahlgren
 - person: goel-a
+  name: A. Goel
 - person: jiang-w
+  name: W. Jiang
 - person: lee-k
+  name: K. Lee
 - person: kim-y
+  name: Y. Kim
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: klingensmith-n
+  name: N. Klingensmith
 venue: dicps
 year: 2022
 acceptance_rate: '?'

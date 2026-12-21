@@ -2,8 +2,11 @@ type: poster
 title: Trustworthy Re-use of Pre-trained Neural Networks
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: davis-jc
+  name: J.C. Davis
 venue: cerias
 year: 2023
 _cv_id: Ps-12

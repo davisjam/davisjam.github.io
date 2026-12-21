@@ -2,10 +2,15 @@ type: report
 title: Reactive Bottom-Up Testing
 authors:
 - person: muralee-s
+  name: S. Muralee
 - person: cherupattamoolayil-s
+  name: S. Cherupattamoolayil
 - person: davis-jc
+  name: J.C. Davis
 - person: bianchi-a
+  name: A. Bianchi
 - person: machiry-a
+  name: A. Machiry
 venue: httpsarxivorgpdf250903711
 year: 2025
 paper_url: https://arxiv.org/pdf/2509.03711

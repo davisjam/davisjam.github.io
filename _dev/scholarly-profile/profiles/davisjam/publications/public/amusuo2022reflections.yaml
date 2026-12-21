@@ -2,10 +2,15 @@ type: workshop
 title: Reflections on Software Failure Analysis
 authors:
 - person: amusuo-pc
+  name: P. Amusuo
 - person: sharma-a
+  name: A. Sharma
 - person: rao-sr
+  name: S.R. Rao
 - person: vincent-a
+  name: A. Vincent
 - person: davis-jc
+  name: J.C. Davis
 venue: esecfseivr
 year: 2022
 acceptance_rate: '25'

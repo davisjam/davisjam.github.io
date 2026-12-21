@@ -2,8 +2,11 @@ type: conference
 title: Using Selective Memoization to Defeat Regular Expression Denial of Service (ReDoS)
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: servant-f
+  name: F. Servant
 - person: lee-d
+  name: D. Lee
 venue: ieeesp
 year: 2021
 acceptance_rate: '12'

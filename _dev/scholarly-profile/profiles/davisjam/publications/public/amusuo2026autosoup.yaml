@@ -2,13 +2,21 @@ type: conference
 title: 'AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification'
 authors:
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: calvo-r
+  name: R. Calvo
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: lievre-tl
+  name: T. Le Lievre
 - person: kolyakov-k
+  name: K. Kolyakov
 - person: jorgensen-e
+  name: E. Jorgensen
 - person: machiry-a
+  name: A. Machiry
 - person: davis-jc
+  name: J.C. Davis
 venue: ccs
 year: 2026
 pages: '15'

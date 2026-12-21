@@ -2,10 +2,15 @@ type: conference
 title: An Empirical Study of GraphQL Schemas
 authors:
 - person: wittern-e
+  name: E. Wittern
 - person: cha-a
+  name: A. Cha
 - person: davis-jc
+  name: J.C. Davis
 - person: baudart-g
+  name: G. Baudart
 - person: mandel-l
+  name: L. Mandel
 venue: icsoc
 year: 2019
 acceptance_rate: '15'

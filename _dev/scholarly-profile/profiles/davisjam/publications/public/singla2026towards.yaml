@@ -2,9 +2,13 @@ type: workshop
 title: Towards a Benchmark for Dependency Decision-Making
 authors:
 - person: singla-t
+  name: T. Singla
 - person: cakar-b
+  name: B. Çakar
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: davis-jc
+  name: J.C. Davis
 venue: icsejaws
 year: 2026
 pages: '5'

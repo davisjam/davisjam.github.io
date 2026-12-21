@@ -2,11 +2,17 @@ type: workshop
 title: 'Ursprung: Provenance for Large-Scale Analytics Environments'
 authors:
 - person: rupprecht-l
+  name: L. Rupprecht
 - person: davis-jc
+  name: J.C. Davis
 - person: arnold-c
+  name: C. Arnold
 - person: lubbock-a
+  name: A. Lubbock
 - person: tyson-d
+  name: D. Tyson
 - person: bhagwat-d
+  name: D. Bhagwat
 venue: sigmod19demo
 year: 2019
 acceptance_rate: '?'

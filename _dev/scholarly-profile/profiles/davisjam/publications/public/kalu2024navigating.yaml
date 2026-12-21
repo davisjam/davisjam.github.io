@@ -2,8 +2,11 @@ type: poster
 title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing'
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: cerias
 year: 2024
 _cv_id: Ps-10

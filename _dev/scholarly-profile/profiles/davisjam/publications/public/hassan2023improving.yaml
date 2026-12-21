@@ -3,10 +3,15 @@ title: Improving Developers' Understanding of Regex Denial of Service Tools thro
   Fix Strategies
 authors:
 - person: hassan-sa
+  name: S.A. Hassan
 - person: aamir-z
+  name: Z. Aamir
 - person: lee-d
+  name: D. Lee
 - person: davis-jc
+  name: J.C. Davis
 - person: servant-f
+  name: F. Servant
 venue: ieeesp
 year: 2023
 acceptance_rate: '17.1'

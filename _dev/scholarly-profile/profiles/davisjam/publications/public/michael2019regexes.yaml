@@ -2,10 +2,15 @@ type: conference
 title: 'Regexes are Hard: Decision-making, Difficulties, and Risks in Programming Regular Expressions'
 authors:
 - person: michael-l
+  name: L. Michael
 - person: donohue-j
+  name: J. Donohue
 - person: davis-jc
+  name: J.C. Davis
 - person: lee-d
+  name: D. Lee
 - person: servant-f
+  name: F. Servant
 venue: ase
 year: 2019
 acceptance_rate: '21'

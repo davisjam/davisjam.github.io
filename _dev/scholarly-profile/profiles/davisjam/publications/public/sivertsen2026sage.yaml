@@ -2,8 +2,11 @@ type: report
 title: 'SAGE: Structured Agentic Graph Editing for Software Diagrams'
 authors:
 - person: sivertsen-t
+  name: T. Sivertsen
 - person: singh-n
+  name: N. Singh
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf260701102
 year: 2026
 paper_url: https://arxiv.org/pdf/2607.01102

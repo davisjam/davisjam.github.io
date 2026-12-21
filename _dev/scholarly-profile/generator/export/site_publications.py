@@ -1,0 +1,137 @@
+"""Render the website's publication data FROM the records.
+
+Deliberately an ADAPTER, not a new renderer. It emits the same
+`publications.yaml` shape the existing site generator already consumes, and
+that generator runs unchanged.
+
+The reason is that Phase 4 asks one question -- do the records carry
+everything the site needs? -- and re-implementing the markdown formatting
+would answer a different and much noisier one. The existing renderer handles
+escaping a lone equal-contribution asterisk, escaping a leading "NNNN." that
+Markdown would read as a list marker, accessible labels on icon-only links,
+and distinguishing a poster from a deck by filename. Rewriting all that
+would mean re-finding every bug it already fixed.
+
+So the test is clean: adapt, re-run the real generator, and diff the page.
+A difference is then a MIGRATION defect, never a formatting one.
+
+The id matters as much as the content. The site sections and sorts by id
+prefix, so `_site_id` is carried through -- the records' own keys are stable
+slugs and deliberately say nothing about section or order.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import pathlib
+import sys
+
+import yaml
+
+# The site's `type` vocabulary, which is not quite the records'.
+TYPE_OUT = {"conference": "conference", "journal": "journal",
+            "workshop": "workshop", "magazine": "magazine", "report": "report",
+            "book": "book", "patent": "patent", "poster": "poster"}
+
+
+def author_string(rec: dict) -> str | None:
+    """`A, B, and C` -- the site's convention, from the credited names."""
+    if rec.get("authors_raw"):
+        return rec["authors_raw"]
+    names = [a.get("name") for a in (rec.get("authors") or []) if a.get("name")]
+    marked = []
+    for a in (rec.get("authors") or []):
+        n = a.get("name")
+        if not n:
+            continue
+        # A LONE asterisk is the equal-contribution marker the site stores
+        # inline; the renderer escapes it. Re-emit it where the record says so.
+        marked.append(n + "*" if a.get("equal_contribution") else n)
+    names = marked or names
+    if not names:
+        return None
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + f", and {names[-1]}"
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--records", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/publications/public"))
+    ap.add_argument("--venues", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/public/registry.yaml"))
+    ap.add_argument("--reference", type=pathlib.Path, required=True,
+                    help="today's publications.yaml, for the fields not yet migrated")
+    ap.add_argument("--out", type=pathlib.Path, required=True)
+    a = ap.parse_args(argv)
+
+    venues = yaml.safe_load(a.venues.read_text())["venues"]
+    ref = yaml.safe_load(a.reference.read_text())
+    ref_by_id = {r["id"]: r for r in ref["publications"]}
+
+    out = []
+    seen_ids = set()
+    for f in sorted(a.records.glob("*.yaml")):
+        rec = yaml.safe_load(f.read_text())
+        sid = rec.get("_site_id")
+        if not sid:
+            continue                       # CV-only work; not on the site yet
+        seen_ids.add(sid)
+        src = ref_by_id.get(sid, {})
+
+        o: dict = {"id": sid, "type": TYPE_OUT.get(rec.get("type"), rec.get("type")),
+                   "title": rec["title"]}
+        au = author_string(rec)
+        if au:
+            o["authors"] = au
+        if rec.get("year"):
+            o["year"] = rec["year"]
+
+        # The venue is rendered as the full name for the YEAR of publication,
+        # because that is what the proceedings were actually called.
+        vk = rec.get("venue")
+        if vk and vk in venues:
+            years = venues[vk].get("years") or {}
+            yr = rec.get("year")
+            o["venue"] = ((years.get(yr) or {}).get("full_name")
+                          or next(iter(venues[vk].get("names") or []), None))
+        elif rec.get("venue_name"):
+            o["venue"] = rec["venue_name"]
+
+        for field in ("paper_url", "slides", "award", "links"):
+            if rec.get(field):
+                o[field] = rec[field]
+
+        # Fields the records do not model yet. Carried from the reference so
+        # the diff isolates what the MIGRATION changed, rather than drowning
+        # it in everything not yet migrated.
+        for field in ("patent_number", "application_number", "omit_from_page",
+                      "not_yet_in_cv", "section", "projects", "role_in_project",
+                      "program_notes", "program_titles", "cluster", "awards",
+                      "candidates"):
+            if src.get(field) is not None:
+                o[field] = src[field]
+        out.append(o)
+
+    missing = [r["id"] for r in ref["publications"] if r["id"] not in seen_ids]
+    print(f"  {len(out)} records adapted; {len(missing)} site record(s) not "
+          f"represented: {missing or 'none'}")
+    for sid in missing:
+        out.append(ref_by_id[sid])
+
+    order = {r["id"]: i for i, r in enumerate(ref["publications"])}
+    out.sort(key=lambda r: order.get(r["id"], 10_000))
+    doc = {"schema_version": ref.get("schema_version", 1), "publications": out}
+    if ref.get("candidates") is not None:
+        doc["candidates"] = ref["candidates"]
+    a.out.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120))
+    print(f"  wrote {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

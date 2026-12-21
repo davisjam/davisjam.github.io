@@ -2,14 +2,23 @@ type: conference
 title: 'A Musician''s Muse: Detecting Performance Errors with Transformers'
 authors:
 - person: chou-bsh
+  name: B.S.H. Chou
 - person: jajal-p
+  name: P. Jajal
 - person: eliopoulos-nj
+  name: N.J. Eliopoulos
 - person: nadolsky-t
+  name: T. Nadolsky
 - person: yang-cy
+  name: C.Y. Yang
 - person: ravi-n
+  name: N. Ravi
 - person: davis-jc
+  name: J.C. Davis
 - person: yun-kyj
+  name: K.Y.J. Yun
 - person: lu-yh
+  name: Y.H. Lu
 venue: aaai
 year: 2025
 acceptance_rate: '23'

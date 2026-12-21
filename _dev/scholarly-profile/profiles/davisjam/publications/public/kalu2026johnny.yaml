@@ -2,11 +2,17 @@ type: conference
 title: 'Why Johnny Adopts Identity-Based Software Signing: A Usability Case Study of Sigstore'
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: okorafor-s
+  name: S. Okorafor
 - person: singla-t
+  name: T. Singla
 - person: chen-s
+  name: S. Chen
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: usenixsecurity
 year: 2026
 acceptance_rate: '13.2'

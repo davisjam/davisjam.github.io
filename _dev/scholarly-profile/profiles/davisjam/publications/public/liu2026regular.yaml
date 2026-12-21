@@ -2,11 +2,17 @@ type: conference
 title: Regular Expression Denial of Service Induced by Backreferences
 authors:
 - person: liu-y
+  name: Y. Liu
 - person: cakar-b
+  name: B. Çakar
 - person: agrawal-a
+  name: A. Agrawal
 - person: seo-m
+  name: M. Seo
 - person: davis-jc
+  name: J.C. Davis
 - person: lee-d
+  name: Dongyoon Lee
 venue: usenixsecurity
 year: 2026
 acceptance_rate: '13.2'

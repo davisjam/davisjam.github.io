@@ -2,7 +2,12 @@ type: patent
 title: Determining a validity of an event emitter based on a rule
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: davis-w
+  name: W. Davis
 patent_status: IBM, US Patent 11,875,185 B2. Granted Jan. 16, 2024
+year: 2024
+venue_name: US patent, held by IBM
+_newer_on_site: true
 _site_id: Pa-2
 _cv_id: Pa-2

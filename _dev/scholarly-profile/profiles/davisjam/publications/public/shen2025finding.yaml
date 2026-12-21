@@ -3,10 +3,15 @@ title: 'Finding 709 Defects in 258 Projects: An Experience Report on Applying Co
   Software (Experience Paper)'
 authors:
 - person: shen-m
+  name: M. Shen
 - person: pillai-a
+  name: A. Pillai
 - person: yuan-ba
+  name: B.A. Yuan
 - person: davis-jc
+  name: J.C. Davis
 - person: machiry-a
+  name: A. Machiry
 venue: issta
 year: 2025
 acceptance_rate: '21'

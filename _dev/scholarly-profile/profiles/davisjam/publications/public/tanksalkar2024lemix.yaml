@@ -2,11 +2,17 @@ type: poster
 title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection'
 authors:
 - person: tanksalkar-sr
+  name: S.R. Tanksalkar
 - person: srinivasan-j
+  name: J. Srinivasan
 - person: danduri-s
+  name: S. Danduri
 - person: amusuo-pc
+  name: P. Amusuo
 - person: davis-jc
+  name: J.C. Davis
 - person: machiry-a
+  name: A. Machiry
 venue: cerias
 year: 2024
 award: 'Award: Best Poster --- 1st-place'

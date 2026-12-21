@@ -2,11 +2,17 @@ type: poster
 title: Towards Scalable and Performance-Aware Code Optimization with LLMs
 authors:
 - person: peng-h
+  name: H. Peng
 - person: gupte-a
+  name: A. Gupte
 - person: hasler-r
+  name: R. Hasler
 - person: laufer-k
+  name: K. Läufer
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: gcasr
 year: 2025
 _site_id: Ps-4

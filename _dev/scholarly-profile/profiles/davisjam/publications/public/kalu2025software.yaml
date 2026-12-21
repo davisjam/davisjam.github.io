@@ -2,8 +2,11 @@ type: poster
 title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability'
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: cerias
 year: 2025
 award: 'Award: Best Poster --- 1st-place'

@@ -2,11 +2,17 @@ type: conference
 title: A Principled Approach to GraphQL Query Cost Analysis
 authors:
 - person: cha-a
+  name: A. Cha
 - person: wittern-e
+  name: E. Wittern
 - person: baudart-g
+  name: G. Baudart
 - person: davis-jc
+  name: J.C. Davis
 - person: mandel-l
+  name: L. Mandel
 - person: laredo-j
+  name: J. Laredo
 venue: esecfse
 year: 2020
 acceptance_rate: '28'

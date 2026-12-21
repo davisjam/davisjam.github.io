@@ -2,8 +2,11 @@ type: workshop
 title: 'Experience Paper: A First Offering of Software Engineering'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: amusuo-pc
+  name: P. Amusuo
 - person: bushagour-jr
+  name: J.R. Bushagour
 venue: icsedree
 year: 2022
 acceptance_rate: '?'

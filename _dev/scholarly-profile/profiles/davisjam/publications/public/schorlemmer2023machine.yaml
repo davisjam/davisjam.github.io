@@ -2,8 +2,11 @@ type: poster
 title: Machine Learning Supply Chain Security
 authors:
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: jiang-w
+  name: W. Jiang
 - person: davis-jc
+  name: J.C. Davis
 venue: cerias
 year: 2023
 award: 'Award: Best Poster --- 2nd-place'

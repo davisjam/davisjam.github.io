@@ -2,10 +2,15 @@ type: conference
 title: An Industry Interview Study of Software Signing for Supply Chain Security
 authors:
 - person: kalu-kg
+  name: K. Kalu
 - person: singla-t
+  name: T. Singla
 - person: okafor-cl
+  name: C. Okafor
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: usenixsecurity
 year: 2025
 acceptance_rate: '17.1'

@@ -2,12 +2,19 @@ type: conference
 title: 'LEMIX: Enabling Testing of Embedded Applications as Linux Applications'
 authors:
 - person: tanksalkar-sr
+  name: S.R. Tanksalkar
 - person: muralee-s
+  name: S. Muralee
 - person: danduri-dmsh
+  name: D.M.S.H. Danduri
 - person: amusuo-pc
+  name: P. Amusuo
 - person: bianchi-a
+  name: A. Bianchi
 - person: davis-jc
+  name: J.C. Davis
 - person: machiry-a
+  name: A. Machiry
 venue: usenixsecurity
 year: 2025
 acceptance_rate: '17.1'

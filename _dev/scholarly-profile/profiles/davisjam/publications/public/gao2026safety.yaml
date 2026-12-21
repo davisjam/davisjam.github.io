@@ -2,11 +2,17 @@ type: journal
 title: 'AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges'
 authors:
 - person: gao-h
+  name: H. Gao
 - person: zahedi-m
+  name: M. Zahedi
 - person: jiang-w
+  name: W. Jiang
 - person: lin-hy
+  name: H.Y. Lin
 - person: davis-jc
+  name: J.C. Davis
 - person: treude-c
+  name: C. Treude
 venue: emse
 year: 2026
 pages: '44'

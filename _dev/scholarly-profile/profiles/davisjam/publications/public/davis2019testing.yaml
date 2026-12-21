@@ -2,9 +2,13 @@ type: conference
 title: 'Testing Regex Generalizability And Its Implications: A Large-Scale Many-Language Measurement Study'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: moyer-d
+  name: D. Moyer
 - person: kazerouni-a
+  name: A. Kazerouni
 - person: lee-d
+  name: D. Lee
 venue: ase
 year: 2019
 acceptance_rate: '21'

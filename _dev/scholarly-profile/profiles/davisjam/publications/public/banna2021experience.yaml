@@ -3,15 +3,25 @@ title: 'An Experience Report on Machine Learning Reproducibility: Guidance for P
   Model Garden Contributors'
 authors:
 - person: banna-v
+  name: V. Banna
 - person: chinnakotla-a
+  name: A. Chinnakotla
 - person: yan-z
+  name: Z. Yan
 - person: vegesana-a
+  name: A. Vegesana
 - person: vivek-n
+  name: N. Vivek
 - person: krishnappa-k
+  name: K. Krishnappa
 - person: jiang-w
+  name: W. Jiang
 - person: lu-yh
+  name: Y.H. Lu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgabs210700821
 year: 2021
 paper_url: https://arxiv.org/pdf/2107.00821

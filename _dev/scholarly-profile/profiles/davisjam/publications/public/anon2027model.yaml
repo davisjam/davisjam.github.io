@@ -1,0 +1,8 @@
+type: book
+title: Model-Based Agentic Software Engineering
+authors_raw: J.C. Davis
+_site_id: B-1
+_needs_author_keys: true
+year: 2027
+venue: Under contract with MIT Press, expected
+paper_url: '{{landmark:book_pdf}}'

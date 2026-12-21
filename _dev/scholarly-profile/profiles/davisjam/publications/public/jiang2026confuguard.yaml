@@ -3,9 +3,13 @@ title: 'ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusi
   and at Scale'
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: cakar-b
+  name: B. Çakar
 - person: lysenko-m
+  name: M. Lysenko
 - person: davis-jc
+  name: J.C. Davis
 venue: icse
 year: 2026
 acceptance_rate: '21.8'

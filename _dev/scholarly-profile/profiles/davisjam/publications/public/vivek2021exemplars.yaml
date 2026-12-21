@@ -2,13 +2,21 @@ type: poster
 title: 'Exemplars for Machine Learning: Towards Software Engineering & Reproducibility'
 authors:
 - person: vivek-n
+  name: N. Vivek
 - person: chinnakotla-a
+  name: A. Chinnakotla
 - person: banna-v
+  name: V. Banna
 - person: vegesana-a
+  name: A. Vegesana
 - person: yan-z
+  name: Z. Yan
 - person: davis-jc
+  name: J.C. Davis
 - person: lu-yh
+  name: Y.H. Lu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 venue: cse
 year: 2021
 _site_id: Ps-15

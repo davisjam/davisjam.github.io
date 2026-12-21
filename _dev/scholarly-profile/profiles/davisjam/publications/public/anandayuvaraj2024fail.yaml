@@ -2,9 +2,13 @@ type: conference
 title: 'FAIL: Analyzing Software Failures from the News Using LLMs'
 authors:
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: campbell-m
+  name: M. Campbell
 - person: tewari-a
+  name: A. Tewari
 - person: davis-jc
+  name: J.C. Davis
 venue: ase
 year: 2024
 acceptance_rate: '26'

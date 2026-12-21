@@ -2,12 +2,19 @@ type: workshop
 title: 'ARMS: A Vision for Actor Reputation Metric Systems in the Open-Source Software Supply Chain'
 authors:
 - person: kalu-kg
+  name: K.G. Kalu
 - person: okorafor-s
+  name: S. Okorafor
 - person: durak-b
+  name: B. Durak
 - person: laine-k
+  name: K. Laine
 - person: moreno-rc
+  name: R.C. Moreno
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: icsejaws
 year: 2026
 pages: '9'

@@ -2,13 +2,19 @@ type: conference
 title: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms
 authors:
 - person: jajal-p
+  name: P. Jajal
   equal_contribution: true
 - person: eliopoulos-nj
+  name: N. Eliopoulos
   equal_contribution: true
 - person: chou-bsh
+  name: B.S.H. Chou
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 - person: lu-yh
+  name: Y.H. Lu
 venue: theieeecvfconferenceoncomputervisionandpatternre
 year: 2026
 acceptance_rate: '35.3'

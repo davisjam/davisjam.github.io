@@ -2,12 +2,21 @@ type: report
 title: Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies
 authors:
 - person: cakar-b
+  name: B. Çakar
 - person: sale-c
+  name: C. Sale
 - person: chen-s
+  name: S. Chen
 - person: burmane-e
+  name: E. Burmane
 - person: lee-d
+  name: D. Lee
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf250320579
 year: 2025
-_site_id: Ps-3
+paper_url: https://arxiv.org/pdf/2503.20579
+links:
+  paper: https://arxiv.org/pdf/2503.20579
+_site_id: R-11
 _cv_id: R-12

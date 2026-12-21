@@ -2,13 +2,21 @@ type: workshop
 title: An Empirical Study of Artifacts and Security Practices in the Pre-trained Model Supply Chain
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: synovic-n
+  name: N. Synovic
 - person: sethi-r
+  name: R. Sethi
 - person: indarapu-a
+  name: A. Indarapu
 - person: hyatt-m
+  name: M. Hyatt
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: scored
 year: 2022
 acceptance_rate: '57'

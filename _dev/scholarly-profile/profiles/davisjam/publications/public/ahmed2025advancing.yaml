@@ -2,11 +2,17 @@ type: poster
 title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities'
 authors:
 - person: ahmed-m
+  name: M. Ahmed
 - person: abdelmouty-m
+  name: M. Abdelmouty
 - person: kim-m
+  name: M. Kim
 - person: kandula-g
+  name: G. Kandula
 - person: park-a
+  name: A. Park
 - person: davis-jc
+  name: J.C. Davis
 venue: ieeesecdevposter
 year: 2025
 _cv_id: Ps-1

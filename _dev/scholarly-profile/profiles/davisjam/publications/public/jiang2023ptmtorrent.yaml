@@ -2,15 +2,23 @@ type: workshop
 title: 'PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages'
 authors:
 - person: jiang-w
+  name: W. Jiang
   equal_contribution: true
 - person: synovic-n
+  name: N. Synovic
   equal_contribution: true
 - person: jajal-p
+  name: P. Jajal
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: tewari-a
+  name: A. Tewari
 - person: pareek-b
+  name: B. Pareek
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: msrdata
 year: 2023
 acceptance_rate: '54'

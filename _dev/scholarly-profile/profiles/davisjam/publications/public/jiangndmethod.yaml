@@ -2,10 +2,18 @@ type: patent
 title: A method for identifying naming mismatches in neural networks based on their architectural properties
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: cheung-c
+  name: C. Cheung
 - person: kim-h
+  name: H. Kim
 - person: kim-m
+  name: M. Kim
 - person: davis-jc
+  name: J.C. Davis
 patent_status: Purdue University, U.S. provisional patent application 63/813,549. Filed May 28, 20252025
+year: 2025
+venue_name: US provisional patent application, held by Purdue University
+_newer_on_site: true
 _site_id: Pa-1
 _cv_id: Pa-1

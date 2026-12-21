@@ -2,12 +2,19 @@ type: conference
 title: 'LadderSym: A Multimodal Interleaved Transformer for Music Practice Error Detection'
 authors:
 - person: chou-bsh
+  name: B.S.H. Chou
 - person: jajal-p
+  name: P. Jajal
 - person: eliopoulos-nj
+  name: N.J. Eliopoulos
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: yun-kyj
+  name: K.Y.J. Yun
 - person: lu-yh
+  name: Y.H. Lu
 venue: iclr
 year: 2026
 acceptance_rate: '28'

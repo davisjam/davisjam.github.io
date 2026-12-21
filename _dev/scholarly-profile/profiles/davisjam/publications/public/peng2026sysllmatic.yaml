@@ -2,15 +2,25 @@ type: journal
 title: 'SysLLMatic: Large Language Models are Software System Optimizers'
 authors:
 - person: peng-h
+  name: H. Peng
 - person: gupte-a
+  name: A. Gupte
 - person: hasler-r
+  name: R. Hasler
 - person: eliopoulos-nj
+  name: N. Eliopoulos
 - person: ho-c
+  name: C. Ho
 - person: mantri-r
+  name: R. Mantri
 - person: deng-l
+  name: L. Deng
 - person: laufer-k
+  name: K. Läufer
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: jss
 year: 2026
 pages: '30'

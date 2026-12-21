@@ -2,13 +2,21 @@ type: conference
 title: An Empirical Study of Pre-Trained Model Reuse in the Hugging Face Deep Learning Model Registry
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: synovic-n
+  name: N. Synovic
 - person: hyatt-m
+  name: M. Hyatt
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: sethi-r
+  name: R. Sethi
 - person: lu-yh
+  name: Y.H. Lu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: icse
 year: 2023
 acceptance_rate: '26'

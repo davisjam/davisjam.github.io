@@ -2,10 +2,15 @@ type: report
 title: A Longitudinal Study of Usability in Identity-Based Software Signing
 authors:
 - person: kalu-kg
+  name: K. Kalu
 - person: tran-h
+  name: H. Tran
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: jeong-s
+  name: S. Jeong
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf260317133
 year: 2026
 _cv_id: R-9

@@ -2,9 +2,13 @@ type: conference
 title: 'EdgeWise: A Better Stream Processing Engine for the Edge'
 authors:
 - person: fu-x
+  name: X. Fu
 - person: ghaffar-t
+  name: T. Ghaffar
 - person: davis-jc
+  name: J.C. Davis
 - person: lee-d
+  name: D. Lee
 venue: usenixatc
 year: 2019
 acceptance_rate: '20'

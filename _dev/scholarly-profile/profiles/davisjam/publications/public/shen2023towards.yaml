@@ -2,8 +2,11 @@ type: workshop
 title: Towards Automated Identification of Layering Violations in Embedded Applications (WIP)
 authors:
 - person: shen-m
+  name: M. Shen
 - person: davis-jc
+  name: J.C. Davis
 - person: machiry-a
+  name: A. Machiry
 venue: lcteswip
 year: 2023
 acceptance_rate: '40'

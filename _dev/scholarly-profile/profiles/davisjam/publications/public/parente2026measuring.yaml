@@ -2,7 +2,9 @@ type: report
 title: 'Measuring Delivery Consistency in Practice: A DORA Extension from a Multi-Platform Release Setting'
 authors:
 - person: parente-l
+  name: L. Parente
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf260600364
 year: 2026
 paper_url: https://arxiv.org/pdf/2606.00364

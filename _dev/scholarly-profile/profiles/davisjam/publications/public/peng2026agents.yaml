@@ -2,10 +2,15 @@ type: workshop
 title: How Do Agents Perform Code Optimization? An Empirical Study
 authors:
 - person: peng-h
+  name: H. Peng
 - person: zhong-a
+  name: A. Zhong
 - person: mendez-rac
+  name: R.A.C. Méndez
 - person: kalu-kg
+  name: K.G. Kalu
 - person: davis-jc
+  name: J.C. Davis
 venue: msrmining
 year: 2026
 acceptance_rate: '53'

@@ -2,8 +2,11 @@ type: conference
 title: 'A Sense of Time for JavaScript and Node.js: First-Class Timeouts as a Cure for Event Handler Poisoning'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: williamson-er
+  name: E.R. Williamson
 - person: lee-d
+  name: D. Lee
 venue: usenixsecurity
 year: 2018
 acceptance_rate: '19'

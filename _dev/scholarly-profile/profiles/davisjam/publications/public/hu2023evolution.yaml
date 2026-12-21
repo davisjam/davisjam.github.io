@@ -2,13 +2,21 @@ type: magazine
 title: Evolution of Winning Solutions in the 2021 Low-Power Computer Vision Challenge
 authors:
 - person: hu-x
+  name: X. Hu
 - person: jiao-z
+  name: Z. Jiao
 - person: kocher-a
+  name: A. Kocher
 - person: wu-z
+  name: Z. Wu
 - person: liu-j
+  name: J. Liu
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: lu-yh
+  name: Y.H. Lu
 venue: computer
 year: 2023
 pages: '6'

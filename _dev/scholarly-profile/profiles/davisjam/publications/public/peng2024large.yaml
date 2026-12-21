@@ -2,16 +2,27 @@ type: report
 title: 'Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions'
 authors:
 - person: peng-h
+  name: H. Peng
 - person: gupte-a
+  name: A. Gupte
 - person: eliopoulos-nj
+  name: N. Eliopoulos
 - person: ho-c
+  name: C. Ho
 - person: mantri-r
+  name: R. Mantri
 - person: deng-l
+  name: L. Deng
 - person: jiang-w
+  name: W. Jiang
 - person: lu-yh
+  name: Y.H. Lu
 - person: laufer-k
+  name: K. Läufer
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf241009241
 year: 2024
 paper_url: https://arxiv.org/pdf/2410.09241

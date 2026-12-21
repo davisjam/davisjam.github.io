@@ -2,10 +2,15 @@ type: report
 title: A Guide to Stakeholder Analysis for Cybersecurity Researchers
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: chen-s
+  name: S. Chen
 - person: peng-h
+  name: H. Peng
 - person: amusuo-pc
+  name: P. Amusuo
 - person: kalu-kg
+  name: K. Kalu
 venue: httpsarxivorgpdf250814796
 year: 2025
 paper_url: https://arxiv.org/pdf/2508.14796

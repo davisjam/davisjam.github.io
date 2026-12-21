@@ -2,11 +2,17 @@ type: workshop
 title: An Empirical Investigation of Pre-Trained Deep Learning Model Reuse in the Scientific Process
 authors:
 - person: synovic-n
+  name: N. Synovic
 - person: ryzka-k
+  name: K. Ryzka
 - person: solari-avv
+  name: A.V.V. Solari
 - person: lyons-k
+  name: K. Lyons
 - person: davis-jc
+  name: J.C. Davis
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 venue: escience
 year: 2026
 acceptance_rate: '?'

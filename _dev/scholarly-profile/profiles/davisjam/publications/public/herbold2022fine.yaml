@@ -2,53 +2,101 @@ type: journal
 title: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits
 authors:
 - person: herbold-s
+  name: S. Herbold
 - person: trautsch-a
+  name: A. Trautsch
 - person: ledel-b
+  name: B. Ledel
 - person: aghamohammadi-a
+  name: A. Aghamohammadi
 - person: ghaleb-ta
+  name: T.A. Ghaleb
 - person: chahal-kk
+  name: K.K. Chahal
 - person: bossenmaier-t
+  name: T. Bossenmaier
 - person: nagaria-b
+  name: B. Nagaria
 - person: makedonski-p
+  name: P. Makedonski
 - person: ahmadabadi-mn
+  name: M.N. Ahmadabadi
 - person: szabados-k
+  name: K. Szabados
 - person: spieker-h
+  name: H. Spieker
 - person: madeja-m
+  name: M. Madeja
 - person: hoy-n
+  name: N. Hoy
 - person: lenarduzzi-v
+  name: V. Lenarduzzi
 - person: wang-s
+  name: S. Wang
 - person: rodriguezperez-g
+  name: G. Rodriguez-Perez
 - person: colomopalacios-r
+  name: R. Colomo-Palacios
 - person: verdecchia-r
+  name: R. Verdecchia
 - person: singh-p
+  name: P. Singh
 - person: qin-y
+  name: Y. Qin
 - person: chakroborti-d
+  name: D. Chakroborti
 - person: davis-w
+  name: W. Davis
 - person: walunj-v
+  name: V. Walunj
 - person: wu-h
+  name: H. Wu
 - person: marcilio-d
+  name: D. Marcilio
 - person: alam-o
+  name: O. Alam
 - person: aldaeej-a
+  name: A. Aldaeej
 - person: amit-i
+  name: I. Amit
 - person: turhan-b
+  name: B. Turhan
 - person: eismann-s
+  name: S. Eismann
 - person: wickert-ak
+  name: A.K. Wickert
 - person: malavolta-i
+  name: I. Malavolta
 - person: sulir-m
+  name: M. Sulir
 - person: fard-f
+  name: F. Fard
 - person: henley-az
+  name: A.Z. Henley
 - person: kourtzanidis-s
+  name: S. Kourtzanidis
 - person: tuzun-e
+  name: E. Tüzün
 - person: treude-c
+  name: C. Treude
 - person: shamasbi-sm
+  name: S.M. Shamasbi
 - person: pashchenko-i
+  name: I. Pashchenko
 - person: wyrich-m
+  name: M. Wyrich
 - person: davis-jc
+  name: J.C. Davis
 - person: serebrenik-a
+  name: A. Serebrenik
 - person: albrecht-e
+  name: E. Albrecht
 - person: aktas-eu
+  name: E.U. Aktas
 - person: struber-d
+  name: D. Strüber
 - person: erbel-j
+  name: J. Erbel
 venue: emse
 year: 2022
 pages: '55'

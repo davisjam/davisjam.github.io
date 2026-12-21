@@ -2,14 +2,23 @@ type: conference
 title: 'Interoperability in Deep Learning: A User Survey and Failure Analysis of ONNX Model Converters'
 authors:
 - person: jajal-p
+  name: P. Jajal
 - person: jiang-w
+  name: W. Jiang
 - person: tewari-a
+  name: A. Tewari
 - person: kocinare-e
+  name: E. Kocinare
 - person: woo-j
+  name: J. Woo
 - person: sarraf-a
+  name: A. Sarraf
 - person: lu-yh
+  name: Y.H. Lu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: issta
 year: 2024
 acceptance_rate: '21'

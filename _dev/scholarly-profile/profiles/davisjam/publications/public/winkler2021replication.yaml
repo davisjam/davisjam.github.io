@@ -2,11 +2,17 @@ type: workshop
 title: 'A Replication of ``DeepBugs: A Learning Approach to Name-based Bug Detection'''''
 authors:
 - person: winkler-jm
+  name: J.M. Winkler
 - person: agarwal-a
+  name: A. Agarwal
 - person: tung-c
+  name: C. Tung
 - person: ugalde-dr
+  name: D.R. Ugalde
 - person: jung-yj
+  name: Y.J. Jung
 - person: davis-jc
+  name: J.C. Davis
 venue: esecfse21artifact
 year: 2021
 acceptance_rate: '?'

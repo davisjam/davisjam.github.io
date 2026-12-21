@@ -2,10 +2,15 @@ type: conference
 title: Systematically Detecting Packet Validation Vulnerabilities in Embedded Network Stacks
 authors:
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: mendez-rac
+  name: R.A.C. Méndez
 - person: xu-z
+  name: Z. Xu
 - person: machiry-a
+  name: A. Machiry
 - person: davis-jc
+  name: J.C. Davis
 venue: ase
 year: 2023
 acceptance_rate: '21'

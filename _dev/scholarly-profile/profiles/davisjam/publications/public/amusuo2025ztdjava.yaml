@@ -2,13 +2,21 @@ type: conference
 title: 'ZTDJAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
 authors:
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: robinson-ka
+  name: K.A. Robinson
 - person: singla-t
+  name: T. Singla
 - person: peng-h
+  name: H. Peng
 - person: machiry-a
+  name: A. Machiry
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: simon-l
+  name: L. Simon
 - person: davis-jc
+  name: J.C. Davis
 venue: icse
 year: 2025
 acceptance_rate: '24'

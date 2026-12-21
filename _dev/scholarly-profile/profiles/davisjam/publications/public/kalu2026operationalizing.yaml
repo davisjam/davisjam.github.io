@@ -2,11 +2,17 @@ type: workshop
 title: Operationalizing Research Software for Supply Chain Security
 authors:
 - person: kalu-kg
+  name: K. Kalu
 - person: rattan-s
+  name: S. Rattan
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: carver-jc
+  name: J.C. Carver
 - person: davis-jc
+  name: J.C. Davis
 venue: icsejaws
 year: 2026
 pages: '5'

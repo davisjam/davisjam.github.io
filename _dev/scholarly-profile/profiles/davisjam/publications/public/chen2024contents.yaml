@@ -2,9 +2,13 @@ type: conference
 title: On the Contents and Utility of IoT Cybersecurity Guidelines
 authors:
 - person: chen-j
+  name: J. Chen
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: davis-jc
+  name: J.C. Davis
 - person: rahaman-s
+  name: S. Rahaman
 venue: fse
 year: 2024
 acceptance_rate: '26'

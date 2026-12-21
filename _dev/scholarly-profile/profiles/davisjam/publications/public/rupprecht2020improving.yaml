@@ -2,10 +2,15 @@ type: conference
 title: Improving Reproducibility of Data Science Pipelines through Transparent Provenance Capture
 authors:
 - person: rupprecht-l
+  name: L. Rupprecht
 - person: davis-jc
+  name: J.C. Davis
 - person: arnold-c
+  name: C. Arnold
 - person: gur-y
+  name: Y. Gur
 - person: bhagwat-d
+  name: D. Bhagwat
 venue: vldb20industrytrack
 year: 2020
 acceptance_rate: '20.6'

@@ -2,11 +2,17 @@ type: journal
 title: Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis
 authors:
 - person: kazerouni-a
+  name: A. Kazerouni
 - person: davis-jc
+  name: J.C. Davis
 - person: basak-a
+  name: A. Basak
 - person: shaffer-c
+  name: C. Shaffer
 - person: servant-f
+  name: F. Servant
 - person: edwards-s
+  name: S. Edwards
 venue: jss
 year: 2021
 pages: '22'

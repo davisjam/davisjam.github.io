@@ -3,11 +3,17 @@ title: Do Unit Proofs Work? An Empirical Study of Compositional Bounded Model Ch
   Verification
 authors:
 - person: amusuo-pc
+  name: P.C. Amusuo
 - person: cochell-o
+  name: O. Cochell
 - person: lievre-tl
+  name: T. Le Lievre
 - person: patil-pv
+  name: P.V. Patil
 - person: machiry-a
+  name: A. Machiry
 - person: davis-jc
+  name: J.C. Davis
 venue: icse
 year: 2026
 acceptance_rate: '21.8'

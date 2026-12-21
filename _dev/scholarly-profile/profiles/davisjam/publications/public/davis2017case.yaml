@@ -2,8 +2,11 @@ type: workshop
 title: 'The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture'
 authors:
 - person: davis-jc
+  name: J.C. Davis
 - person: kildow-g
+  name: G. Kildow
 - person: lee-d
+  name: D. Lee
 venue: eurosec
 year: 2017
 acceptance_rate: '38'

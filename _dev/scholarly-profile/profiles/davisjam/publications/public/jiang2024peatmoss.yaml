@@ -2,14 +2,23 @@ type: conference
 title: 'PeaTMOSS: A Dataset and Initial Analysis of Pre-Trained Models in Open-Source Software'
 authors:
 - person: jiang-w
+  name: W. Jiang
 - person: yasmin-j
+  name: J. Yasmin
 - person: jones-j
+  name: J. Jones
 - person: synovic-n
+  name: N. Synovic
 - person: kuo-j
+  name: J. Kuo
 - person: bielanski-n
+  name: N. Bielanski
 - person: tian-y
+  name: Y. Tian
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 venue: msr
 year: 2024
 acceptance_rate: '29'

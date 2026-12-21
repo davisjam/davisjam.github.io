@@ -3,11 +3,17 @@ title: 'Pruning One More Token is Enough: Leveraging Latency-Workload Non-Linear
   on the Edge'
 authors:
 - person: eliopoulos-nj
+  name: N. Eliopoulos
 - person: jajal-p
+  name: P. Jajal
 - person: davis-jc
+  name: J.C. Davis
 - person: liu-g
+  name: G. Liu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: lu-yh
+  name: Y.H. Lu
 venue: wacv
 year: 2025
 acceptance_rate: '37.8'

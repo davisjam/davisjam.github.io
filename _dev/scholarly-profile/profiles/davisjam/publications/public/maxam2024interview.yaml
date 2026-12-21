@@ -3,7 +3,9 @@ title: An Interview Study on Third-Party Cyber Threat Hunting Processes in the U
   Security
 authors:
 - person: maxam-wp
+  name: W. Maxam
 - person: davis-jc
+  name: J.C. Davis
 venue: usenixsecurity
 year: 2024
 acceptance_rate: '18'

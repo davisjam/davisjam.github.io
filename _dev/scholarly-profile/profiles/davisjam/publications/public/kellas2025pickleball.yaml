@@ -2,14 +2,23 @@ type: conference
 title: 'PickleBall: Secure Deserialization of Pickle-based Machine Learning Models'
 authors:
 - person: kellas-a
+  name: A. Kellas
 - person: christou-n
+  name: N. Christou
 - person: jiang-w
+  name: W. Jiang
 - person: li-p
+  name: P. Li
 - person: simon-l
+  name: L. Simon
 - person: david-y
+  name: Y. David
 - person: kemerlis-v
+  name: V. Kemerlis
 - person: davis-jc
+  name: J.C. Davis
 - person: yang-j
+  name: J. Yang
 venue: ccs
 year: 2025
 acceptance_rate: '13.9'

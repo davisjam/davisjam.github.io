@@ -2,11 +2,17 @@ type: conference
 title: 'Learning From Software Failures: A Case Study at a National Space Research Center'
 authors:
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: singla-t
+  name: T. Singla
 - person: hammadeh-z
+  name: Z. Hammadeh
 - person: lund-a
+  name: A. Lund
 - person: holloway-a
+  name: A. Holloway
 - person: davis-jc
+  name: J.C. Davis
 venue: icse
 year: 2026
 acceptance_rate: '21.8'

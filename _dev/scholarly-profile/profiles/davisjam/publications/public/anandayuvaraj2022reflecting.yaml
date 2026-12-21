@@ -2,7 +2,9 @@ type: workshop
 title: Reflecting on Recurring Failures in IoT Development
 authors:
 - person: anandayuvaraj-d
+  name: D. Anandayuvaraj
 - person: davis-jc
+  name: J.C. Davis
 venue: asenier
 year: 2022
 acceptance_rate: '36'

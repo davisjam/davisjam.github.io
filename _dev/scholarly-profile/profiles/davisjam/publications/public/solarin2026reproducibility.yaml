@@ -2,9 +2,13 @@ type: report
 title: 'Reproducibility is Not Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems'
 authors:
 - person: solarin-o
+  name: O. Solarin
 - person: kalu-kg
+  name: K. Kalu
 - person: davis-jc
+  name: J.C. Davis
 - person: amusuo-pc
+  name: P. Amusuo
 venue: httpsarxivorgpdf260818180
 year: 2026
 _cv_id: R-4

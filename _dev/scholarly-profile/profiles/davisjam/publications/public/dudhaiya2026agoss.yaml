@@ -2,9 +2,13 @@ type: report
 title: 'AgOSS: A Dataset and Multi-Layer Characterization of Open-Source Agricultural Software'
 authors:
 - person: dudhaiya-v
+  name: V. Dudhaiya
 - person: golovenchits-m
+  name: M. Golovenchits
 - person: bannerjee-a
+  name: A. Bannerjee
 - person: davis-jc
+  name: J.C. Davis
 venue: httpsarxivorgpdf260902591
 year: 2026
 paper_url: https://arxiv.org/pdf/2609.02591

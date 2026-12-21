@@ -2,7 +2,9 @@ type: workshop
 title: 'Software Supply Chains are Dead: Use-Case-Oriented Regeneration'
 authors:
 - person: singla-t
+  name: T. Singla
 - person: davis-jc
+  name: J.C. Davis
 venue: esemervr
 year: 2026
 acceptance_rate: '?'

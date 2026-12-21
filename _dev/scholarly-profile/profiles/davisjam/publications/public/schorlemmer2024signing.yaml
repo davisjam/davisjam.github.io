@@ -2,13 +2,21 @@ type: conference
 title: 'Signing in Four Public Software Package Registries: Quantity, Quality, and Influencing Factors'
 authors:
 - person: schorlemmer-tr
+  name: T.R. Schorlemmer
 - person: kalu-kg
+  name: K.G. Kalu
 - person: chigges-l
+  name: L. Chigges
 - person: ko-km
+  name: K.M. Ko
 - person: ishgair-eama
+  name: E.A.M.A. Ishgair
 - person: bagchi-s
+  name: S. Bagchi
 - person: torresarias-s
+  name: S. Torres-Arias
 - person: davis-jc
+  name: J.C. Davis
 venue: ieeesp
 year: 2024
 acceptance_rate: '18'

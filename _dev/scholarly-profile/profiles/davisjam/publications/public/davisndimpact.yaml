@@ -2,6 +2,9 @@ type: workshop
 title: On the Impact and Defeat of Regex DoS
 authors:
 - person: davis-jc
-venue_name: ACM Student Research Competition, 2019--2020 Grand Finals
+  name: J.C. Davis
+year: 2020
+venue_name: ACM Student Research Competition (Grand Finals)
+_newer_on_site: true
 _site_id: W-33
 _cv_id: W-34

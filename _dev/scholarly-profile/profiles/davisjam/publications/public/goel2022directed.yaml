@@ -2,12 +2,19 @@ type: conference
 title: Directed Acyclic Graph-based Neural Networks for Tunable Low-Power Computer Vision
 authors:
 - person: goel-a
+  name: A. Goel
 - person: tung-c
+  name: C. Tung
 - person: eliopoulos-nj
+  name: N. Eliopoulos
 - person: hu-x
+  name: X. Hu
 - person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 - person: davis-jc
+  name: J.C. Davis
 - person: lu-yh
+  name: Y.H. Lu
 venue: islped
 year: 2022
 acceptance_rate: '24'

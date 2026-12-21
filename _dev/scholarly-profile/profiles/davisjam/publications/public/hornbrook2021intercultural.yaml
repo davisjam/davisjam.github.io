@@ -2,7 +2,9 @@ type: poster
 title: An Intercultural Engineering Module for Software Engineers
 authors:
 - person: hornbrook-n
+  name: N. Hornbrook
 - person: davis-jc
+  name: J.C. Davis
 venue: aciee
 year: 2021
 paper_url: https://davisjam.github.io/files/publications/HornbrookDavis-InterculturalLearningModule-ACIEE2021.pdf

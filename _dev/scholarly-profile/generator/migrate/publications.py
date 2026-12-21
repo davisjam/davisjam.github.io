@@ -96,7 +96,11 @@ def main(argv: list[str]) -> int:
         for n in v.get("names", []):
             venue_by_name[norm_title(n)] = k
 
-    by_title = {norm_title(r["title"]): r for r in site}
+    # Keyed on (title, section) because one WORK can legitimately appear
+    # twice: "Is Reuse All You Need?" is both a technical report (R-12) and a
+    # poster (Ps-3) with the same title. Title alone gave both CV records the
+    # same site id, so one of them silently overwrote the other downstream.
+    by_title = {(norm_title(r["title"]), r["id"].split("-")[0]): r for r in site}
     flags: list[str] = []
     records: dict[str, dict] = {}
 
@@ -110,7 +114,12 @@ def main(argv: list[str]) -> int:
         authors = []
         for au in c.get("authors") or []:
             pk = spelling_to_key.get(au["name"]) or roster_mod.key_for(au["name"])
-            entry: dict = {"person": pk}
+            # The spelling used ON THIS WORK, kept alongside the key. It is
+            # a fact about the publication, not about the person: the CV
+            # credits "P. Amusuo" on some papers and "P.C. Amusuo" on others,
+            # and a rendering cannot invent which one a given paper used.
+            # Without it the exporter has keys and no names.
+            entry: dict = {"person": pk, "name": au["name"]}
             if pk not in roster:
                 entry["unresolved_name"] = au["name"]
                 flags.append(f"{key}: author {au['name']!r} has no roster entry")
@@ -131,8 +140,27 @@ def main(argv: list[str]) -> int:
             if c.get(f):
                 rec[f] = c[f]
 
-        s = by_title.get(norm_title(c["title"]))
+        s = by_title.get((norm_title(c["title"]), c["cv_section"]))
         if s:
+            # The CV LAGS the site -- that is the premise of this project, not
+            # an edge case. Three reports became ICSE'27 papers on the website
+            # before the CV caught up, and preferring the CV unconditionally
+            # demoted them back to technical reports. So where the two
+            # disagree, the source with the LATER year wins; it is the one
+            # that has seen the acceptance.
+            if s.get("year") and (not c.get("year") or s["year"] > c["year"]):
+                rec["year"] = s["year"]
+                if s.get("venue"):
+                    vk = venue_by_name.get(norm_title(s["venue"]))
+                    rec.pop("venue_name", None)
+                    if vk:
+                        rec["venue"] = vk
+                    else:
+                        rec.pop("venue", None)
+                        rec["venue_name"] = s["venue"]
+                if s.get("type"):
+                    rec["type"] = s["type"]
+                rec["_newer_on_site"] = True
             for f in ("paper_url", "slides"):
                 if s.get(f):
                     rec[f] = s[f]
@@ -147,10 +175,11 @@ def main(argv: list[str]) -> int:
 
     # Site records with no CV counterpart -- preprints and the three ICSE'27
     # papers the CV has not caught up with.
-    cv_titles = {norm_title(c["title"]) for c in cv}
+    cv_titles = {(norm_title(c["title"]), c["cv_section"]) for c in cv}
     extra = 0
     for s in site:
-        if norm_title(s["title"]) in cv_titles or s.get("omit_from_page"):
+        if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
+                or s.get("omit_from_page"):
             continue
         rec = {"type": s.get("type", "other"), "title": s["title"],
                "authors_raw": s.get("authors"), "_site_id": s["id"],
