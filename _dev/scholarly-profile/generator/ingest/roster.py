@@ -1,0 +1,163 @@
+"""Build the person roster: one identity per human, many spellings.
+
+Author roles are the reason the whole schema exists -- the CV underlines
+mentees, the website bolds only Davis, the promotion packet wants superscript
+G/U -- and all three need to agree on WHO each author is. That cannot be done
+on name strings: the CV alone spells the same person `K. Davis` and
+`K.A. Davis`, while `J.C. Davis` and `W. Davis` are different people with the
+same surname.
+
+So each author slot points at a person key, and this builds the key set.
+
+Two sources, spelled differently on purpose:
+  CV `.tex`            initials form   `P.C. Amusuo`
+  tenure config.yaml   full names      `Paschal C. Amusuo`
+joined on surname plus initials.
+
+NOTHING IS MERGED AUTOMATICALLY when it is uncertain. A near-match --
+`K. Davis` against `K.A. Davis` -- is PROPOSED for review, never collapsed.
+Silently merging two people would attribute one person's papers to another in
+a promotion packet; silently splitting one person costs a line in a review
+list. The costs are not symmetric.
+
+Mentee status comes from the CV, where it is already public (underlined in a
+published PDF). The graduate/undergraduate split lives only in the private
+overlay: it is the packet's concern, and it is personnel detail the CV does
+not disclose.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import re
+import sys
+import unicodedata
+
+import yaml
+
+_SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def split_name(name: str) -> tuple[list[str], str]:
+    """-> (initials, surname). Handles `P.C. Amusuo` and `Paschal C. Amusuo`."""
+    parts = [p for p in re.split(r"\s+", name.strip()) if p]
+    while parts and parts[-1].lower().strip(".") in _SUFFIX:
+        parts.pop()
+    if not parts:
+        return [], ""
+    surname = parts[-1]
+    initials: list[str] = []
+    for p in parts[:-1]:
+        # `P.C.` is two initials in one token; `Paschal` is one.
+        initials += [c.upper() for c in re.findall(r"[A-Za-z]", p)] if "." in p \
+            else [p[0].upper()]
+    return initials, surname
+
+
+def key_for(name: str) -> str:
+    initials, surname = split_name(name)
+    flat = unicodedata.normalize("NFKD", surname).encode("ascii", "ignore").decode()
+    return (re.sub(r"[^a-z]", "", flat.lower()) + "-" + "".join(initials).lower()) or "unknown"
+
+
+def build(cv_records: list[dict], cfg: dict) -> dict:
+    # Every spelling seen, with where it was seen -- so a reviewer deciding a
+    # proposed merge can look at the actual papers rather than guess.
+    seen: dict[str, dict] = {}
+    for r in cv_records:
+        for a in r.get("authors") or []:
+            e = seen.setdefault(a["name"], {"spelling": a["name"], "roles": set(), "works": []})
+            if a.get("role"):
+                e["roles"].add(a["role"])
+            e["works"].append(r["cv_id"])
+
+    people: dict[str, dict] = {}
+    for spelling, info in seen.items():
+        k = key_for(spelling)
+        p = people.setdefault(k, {"key": k, "spellings": [], "role": None, "works": []})
+        p["spellings"].append(spelling)
+        p["works"] += info["works"]
+        for role in info["roles"]:
+            # self wins over mentee: Davis is never his own mentee.
+            if role == "self" or p["role"] is None:
+                p["role"] = role
+
+    # Full names from the tenure roster, joined on the same key.
+    for group, names in (cfg.get("students") or {}).items():
+        for full in names:
+            k = key_for(full)
+            if k in people:
+                people[k].setdefault("full_name", full)
+            else:
+                people[k] = {"key": k, "spellings": [], "role": "mentee",
+                             "full_name": full, "works": [],
+                             "note": "in the student roster, no CV authorship found"}
+    for full in cfg.get("advisors") or []:
+        # The tenure config stores advisors "Surname, First".
+        norm = " ".join(reversed([x.strip() for x in full.split(",")])) if "," in full else full
+        people.setdefault(key_for(norm), {"key": key_for(norm), "spellings": [],
+                                          "role": "advisor", "full_name": norm, "works": []})
+
+    # Proposed merges: same surname, one initial set a prefix of the other.
+    # `K. Davis` / `K.A. Davis` lands here. `J.C. Davis` / `W. Davis` does not.
+    by_surname: dict[str, list[str]] = collections.defaultdict(list)
+    for k in people:
+        by_surname[k.rsplit("-", 1)[0]].append(k)
+    merges = []
+    for surname, keys in by_surname.items():
+        for i, a in enumerate(sorted(keys)):
+            for b in sorted(keys)[i + 1:]:
+                ia, ib = a.rsplit("-", 1)[1], b.rsplit("-", 1)[1]
+                if ia and ib and (ia.startswith(ib) or ib.startswith(ia)):
+                    merges.append({"keys": [a, b],
+                                   "spellings": sorted(set(people[a]["spellings"]
+                                                           + people[b]["spellings"])),
+                                   "works": {a: people[a]["works"][:4], b: people[b]["works"][:4]},
+                                   "same_person": None})
+
+    for p in people.values():
+        p["spellings"] = sorted(set(p["spellings"]))
+        p["works"] = sorted(set(p["works"]))
+        p["role"] = p["role"] or "collaborator"
+    return {"people": dict(sorted(people.items())),
+            "proposed_merges_PENDING_REVIEW": merges}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--cv-records", type=pathlib.Path, default=pathlib.Path("build/cv-records.json"))
+    ap.add_argument("--config", type=pathlib.Path, required=True)
+    ap.add_argument("--out", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
+    a = ap.parse_args(argv)
+
+    recs = json.loads(a.cv_records.read_text())
+    cfg = yaml.safe_load(a.config.read_text())
+    data = build(recs, cfg)
+
+    prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])
+               if m.get("same_person") is not None}
+    for m in data["proposed_merges_PENDING_REVIEW"]:
+        if tuple(m["keys"]) in decided:
+            m["same_person"] = decided[tuple(m["keys"])]["same_person"]
+
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
+
+    roles = collections.Counter(p["role"] for p in data["people"].values())
+    print(f"  {a.out}")
+    print(f"  {len(data['people'])} people   " + "  ".join(f"{k}:{v}" for k, v in roles.most_common()))
+    print(f"  {sum(1 for p in data['people'].values() if len(p['spellings']) > 1)} with multiple spellings")
+    pend = [m for m in data["proposed_merges_PENDING_REVIEW"] if m["same_person"] is None]
+    print(f"  {len(pend)} proposed merge(s) pending review:")
+    for m in pend[:12]:
+        print(f"    {m['keys'][0]:18s} vs {m['keys'][1]:18s}  {m['spellings']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,2863 @@
+people:
+  aamir-z:
+    key: aamir-z
+    spellings:
+    - Z. Aamir
+    role: collaborator
+    works:
+    - C-31
+  abdelmouty-m:
+    key: abdelmouty-m
+    spellings:
+    - M. Abdelmouty
+    role: mentee
+    works:
+    - Ps-1
+  agarwal-a:
+    key: agarwal-a
+    spellings:
+    - A. Agarwal
+    role: mentee
+    works:
+    - W-33
+  aghamohammadi-a:
+    key: aghamohammadi-a
+    spellings:
+    - A. Aghamohammadi
+    role: collaborator
+    works:
+    - J-9
+  agrawal-a:
+    key: agrawal-a
+    spellings:
+    - A. Agrawal
+    role: collaborator
+    works:
+    - C-4
+  ahlgren-i:
+    key: ahlgren-i
+    spellings:
+    - I. Ahlgren
+    role: collaborator
+    works:
+    - W-32
+  ahmadabadi-mn:
+    key: ahmadabadi-mn
+    spellings:
+    - M.N. Ahmadabadi
+    role: collaborator
+    works:
+    - J-9
+  ahmed-m:
+    key: ahmed-m
+    spellings:
+    - M. Ahmed
+    role: mentee
+    works:
+    - Ps-1
+    full_name: Mohammed Ahmed
+  aktas-eu:
+    key: aktas-eu
+    spellings:
+    - E.U. Aktas
+    role: collaborator
+    works:
+    - J-9
+  alam-o:
+    key: alam-o
+    spellings:
+    - O. Alam
+    role: collaborator
+    works:
+    - J-9
+  albrecht-e:
+    key: albrecht-e
+    spellings:
+    - E. Albrecht
+    role: collaborator
+    works:
+    - J-9
+  aldaeej-a:
+    key: aldaeej-a
+    spellings:
+    - A. Aldaeej
+    role: collaborator
+    works:
+    - J-9
+  amit-i:
+    key: amit-i
+    spellings:
+    - I. Amit
+    role: collaborator
+    works:
+    - J-9
+  amobi-es:
+    key: amobi-es
+    spellings:
+    - E.S. Amobi
+    role: collaborator
+    works:
+    - W-29
+  amusuo-p:
+    key: amusuo-p
+    spellings:
+    - P. Amusuo
+    role: mentee
+    works:
+    - C-15
+    - Ps-9
+    - R-1
+    - R-11
+    - R-4
+    - W-17
+    - W-27
+    - W-31
+    - W-4
+  amusuo-pc:
+    key: amusuo-pc
+    spellings:
+    - P.C. Amusuo
+    role: mentee
+    works:
+    - C-1
+    - C-10
+    - C-13
+    - C-30
+    - W-12
+    - W-8
+    full_name: Paschal C. Amusuo
+  anand-d:
+    key: anand-d
+    spellings: []
+    role: mentee
+    full_name: Dharun Anand
+    works: []
+    note: in the student roster, no CV authorship found
+  anandayuvaraj-d:
+    key: anandayuvaraj-d
+    spellings:
+    - D. Anandayuvaraj
+    role: mentee
+    works:
+    - C-1
+    - C-21
+    - C-25
+    - C-9
+    - W-21
+    - W-22
+    - W-25
+    - W-30
+  aou-n:
+    key: aou-n
+    spellings:
+    - N. Aou
+    role: mentee
+    works:
+    - W-13
+    full_name: Nathanael Aou
+  arinze-l:
+    key: arinze-l
+    spellings:
+    - L. Arinze
+    role: mentee
+    works:
+    - W-15
+  arnold-c:
+    key: arnold-c
+    spellings:
+    - C. Arnold
+    role: collaborator
+    works:
+    - C-38
+    - Pa-5
+    - W-36
+  bagchi-s:
+    key: bagchi-s
+    spellings:
+    - S. Bagchi
+    role: collaborator
+    works:
+    - C-26
+  banna-v:
+    key: banna-v
+    spellings:
+    - V. Banna
+    role: mentee
+    works:
+    - J-7
+    - Ps-15
+    - R-16
+    full_name: Vishnu Banna
+  bannerjee-a:
+    key: bannerjee-a
+    spellings:
+    - A. Bannerjee
+    role: mentee
+    works:
+    - R-7
+  barlas-e:
+    key: barlas-e
+    spellings:
+    - E. Barlas
+    role: mentee
+    works:
+    - C-33
+    full_name: Efe Barlas
+  basak-a:
+    key: basak-a
+    spellings:
+    - A. Basak
+    role: collaborator
+    works:
+    - J-10
+  baudart-g:
+    key: baudart-g
+    spellings:
+    - G. Baudart
+    role: collaborator
+    works:
+    - C-37
+    - C-42
+  bhagwat-d:
+    key: bhagwat-d
+    spellings:
+    - D. Bhagwat
+    role: collaborator
+    works:
+    - C-38
+    - Pa-5
+    - W-36
+  bhuiyan-mhm:
+    key: bhuiyan-mhm
+    spellings:
+    - M.H.M. Bhuiyan
+    role: collaborator
+    works:
+    - C-18
+  bianchi-a:
+    key: bianchi-a
+    spellings:
+    - A. Bianchi
+    role: collaborator
+    works:
+    - C-15
+    - R-10
+  bielanski-n:
+    key: bielanski-n
+    spellings:
+    - N. Bielanski
+    role: mentee
+    works:
+    - C-28
+    full_name: Nathaniel Bielanski
+  bland-f:
+    key: bland-f
+    spellings:
+    - F. Bland
+    role: mentee
+    works:
+    - W-30
+  bossenmaier-t:
+    key: bossenmaier-t
+    spellings:
+    - T. Bossenmaier
+    role: collaborator
+    works:
+    - J-9
+  brantly-a:
+    key: brantly-a
+    spellings:
+    - A. Brantly
+    role: collaborator
+    works:
+    - C-24
+    - Ps-8
+  brown-c:
+    key: brown-c
+    spellings:
+    - C. Brown
+    role: collaborator
+    works:
+    - C-24
+    - Ps-8
+  burmane-e:
+    key: burmane-e
+    spellings:
+    - E. Burmane
+    role: mentee
+    works:
+    - C-18
+    - M-1
+    - Ps-3
+    - R-12
+    full_name: Ethan Burmane
+  bushagour-jr:
+    key: bushagour-jr
+    spellings:
+    - J.R. Bushagour
+    role: collaborator
+    works:
+    - W-31
+    full_name: Joseph R Bushagour
+  cakar-b:
+    key: cakar-b
+    spellings:
+    - B. Çakar
+    role: mentee
+    works:
+    - C-18
+    - C-4
+    - C-8
+    - Ps-3
+    - R-1
+    - R-12
+    - W-5
+    - W-8
+    full_name: Berk Çakar
+  calvo-r:
+    key: calvo-r
+    spellings:
+    - R. Calvo
+    role: mentee
+    works:
+    - C-1
+    - R-2
+    full_name: Ricardo Calvo
+  campbell-m:
+    key: campbell-m
+    spellings:
+    - M. Campbell
+    role: mentee
+    works:
+    - C-21
+    full_name: Matthew Campbell
+  carver-jc:
+    key: carver-jc
+    spellings:
+    - J.C. Carver
+    role: collaborator
+    works:
+    - W-9
+  cha-a:
+    key: cha-a
+    spellings:
+    - A. Cha
+    role: collaborator
+    works:
+    - C-37
+    - C-42
+  chahal-kk:
+    key: chahal-kk
+    spellings:
+    - K.K. Chahal
+    role: collaborator
+    works:
+    - J-9
+  chakroborti-d:
+    key: chakroborti-d
+    spellings:
+    - D. Chakroborti
+    role: collaborator
+    works:
+    - J-9
+  chang-o:
+    key: chang-o
+    spellings:
+    - O. Chang
+    role: collaborator
+    works:
+    - W-4
+  chen-j:
+    key: chen-j
+    spellings:
+    - J. Chen
+    role: collaborator
+    works:
+    - C-25
+  chen-s:
+    key: chen-s
+    spellings:
+    - S. Chen
+    role: mentee
+    works:
+    - C-3
+    - Ps-3
+    - R-11
+    - R-12
+    - W-19
+    full_name: Sophie Chen
+  cherupattamoolayil-s:
+    key: cherupattamoolayil-s
+    spellings:
+    - S. Cherupattamoolayil
+    role: collaborator
+    works:
+    - R-10
+  cheung-c:
+    key: cheung-c
+    spellings:
+    - C. Cheung
+    role: mentee
+    works:
+    - J-4
+    - Pa-1
+    full_name: Chingwo Cheung
+  chigges-l:
+    key: chigges-l
+    spellings:
+    - L. Chigges
+    role: mentee
+    works:
+    - C-26
+    full_name: Luke Chigges
+  chinnakotla-a:
+    key: chinnakotla-a
+    spellings:
+    - A. Chinnakotla
+    role: mentee
+    works:
+    - Ps-15
+    - R-16
+    full_name: Akhil Chinnakotla
+  chou-b:
+    key: chou-b
+    spellings:
+    - B. Chou
+    role: collaborator
+    works:
+    - C-20
+  chou-bs:
+    key: chou-bs
+    spellings:
+    - B. Shuie-Hal Chou
+    role: collaborator
+    works:
+    - R-3
+  chou-bsh:
+    key: chou-bsh
+    spellings:
+    - B.S.H. Chou
+    role: collaborator
+    works:
+    - C-11
+    - C-14
+    - C-5
+    - C-6
+  christou-n:
+    key: christou-n
+    spellings:
+    - N. Christou
+    role: collaborator
+    works:
+    - C-12
+  cochell-o:
+    key: cochell-o
+    spellings:
+    - O. Cochell
+    role: mentee
+    works:
+    - C-10
+    - W-12
+    full_name: Owen Cochell
+  coghlan-c:
+    key: coghlan-c
+    spellings:
+    - C. Coghlan
+    role: collaborator
+    works:
+    - C-41
+    - C-44
+  colomopalacios-r:
+    key: colomopalacios-r
+    spellings:
+    - R. Colomo-Palacios
+    role: collaborator
+    works:
+    - J-9
+  cramer-g:
+    key: cramer-g
+    spellings:
+    - G. Cramer
+    role: mentee
+    works:
+    - J-5
+    full_name: Geoffrey Cramer
+  danduri-dmsh:
+    key: danduri-dmsh
+    spellings:
+    - D.M.S.H. Danduri
+    role: collaborator
+    works:
+    - C-15
+  danduri-s:
+    key: danduri-s
+    spellings:
+    - S. Danduri
+    role: collaborator
+    works:
+    - Ps-9
+  david-y:
+    key: david-y
+    spellings:
+    - Y. David
+    role: collaborator
+    works:
+    - C-12
+  davis-jc:
+    key: davis-jc
+    spellings:
+    - J.C. Davis
+    role: self
+    works:
+    - B-1
+    - B-2
+    - B-3
+    - C-1
+    - C-10
+    - C-11
+    - C-12
+    - C-13
+    - C-14
+    - C-15
+    - C-16
+    - C-17
+    - C-18
+    - C-19
+    - C-2
+    - C-20
+    - C-21
+    - C-22
+    - C-23
+    - C-24
+    - C-25
+    - C-26
+    - C-27
+    - C-28
+    - C-29
+    - C-3
+    - C-30
+    - C-31
+    - C-32
+    - C-33
+    - C-34
+    - C-35
+    - C-36
+    - C-37
+    - C-38
+    - C-39
+    - C-4
+    - C-40
+    - C-41
+    - C-42
+    - C-43
+    - C-44
+    - C-45
+    - C-46
+    - C-5
+    - C-6
+    - C-7
+    - C-8
+    - C-9
+    - J-1
+    - J-10
+    - J-11
+    - J-2
+    - J-3
+    - J-4
+    - J-5
+    - J-6
+    - J-7
+    - J-8
+    - J-9
+    - M-1
+    - M-2
+    - M-3
+    - Pa-1
+    - Pa-2
+    - Pa-3
+    - Pa-4
+    - Pa-5
+    - Pa-6
+    - Pa-7
+    - Pa-8
+    - Ps-1
+    - Ps-10
+    - Ps-11
+    - Ps-12
+    - Ps-13
+    - Ps-14
+    - Ps-15
+    - Ps-2
+    - Ps-3
+    - Ps-4
+    - Ps-5
+    - Ps-6
+    - Ps-7
+    - Ps-8
+    - Ps-9
+    - R-1
+    - R-10
+    - R-11
+    - R-12
+    - R-13
+    - R-14
+    - R-15
+    - R-16
+    - R-2
+    - R-3
+    - R-4
+    - R-5
+    - R-6
+    - R-7
+    - R-8
+    - R-9
+    - W-1
+    - W-10
+    - W-11
+    - W-12
+    - W-13
+    - W-14
+    - W-15
+    - W-16
+    - W-17
+    - W-18
+    - W-19
+    - W-2
+    - W-20
+    - W-21
+    - W-22
+    - W-23
+    - W-24
+    - W-25
+    - W-26
+    - W-27
+    - W-28
+    - W-29
+    - W-3
+    - W-30
+    - W-31
+    - W-32
+    - W-33
+    - W-34
+    - W-35
+    - W-36
+    - W-37
+    - W-4
+    - W-5
+    - W-6
+    - W-7
+    - W-8
+    - W-9
+  davis-k:
+    key: davis-k
+    spellings:
+    - K. Davis
+    role: collaborator
+    works:
+    - J-11
+    - J-6
+    - J-8
+  davis-ka:
+    key: davis-ka
+    spellings:
+    - K.A. Davis
+    role: collaborator
+    works:
+    - R-1
+    - W-14
+    - W-15
+  davis-w:
+    key: davis-w
+    spellings:
+    - W. Davis
+    role: collaborator
+    works:
+    - J-9
+    - Pa-2
+    - Pa-3
+    - Pa-4
+    - Pa-6
+    - Pa-7
+    - Pa-8
+  deng-l:
+    key: deng-l
+    spellings:
+    - L. Deng
+    role: mentee
+    works:
+    - J-3
+    - R-14
+  deters-j:
+    key: deters-j
+    spellings:
+    - J. Deters
+    role: collaborator
+    works:
+    - J-6
+    - J-8
+  detti-a:
+    key: detti-a
+    spellings:
+    - A. Detti
+    role: mentee
+    works:
+    - W-30
+  dong-hw:
+    key: dong-hw
+    spellings:
+    - H.-W. Dong
+    role: collaborator
+    works:
+    - R-3
+  donohue-j:
+    key: donohue-j
+    spellings:
+    - J. Donohue
+    role: collaborator
+    works:
+    - C-40
+  du-x:
+    key: du-x
+    spellings:
+    - X. Du
+    role: mentee
+    works:
+    - C-33
+    full_name: Xin Du
+  dudhaiya-v:
+    key: dudhaiya-v
+    spellings:
+    - V. Dudhaiya
+    role: mentee
+    works:
+    - R-7
+  durak-b:
+    key: durak-b
+    spellings:
+    - B. Durak
+    role: collaborator
+    works:
+    - W-7
+  edwards-s:
+    key: edwards-s
+    spellings:
+    - S. Edwards
+    role: collaborator
+    works:
+    - J-10
+  eismann-s:
+    key: eismann-s
+    spellings:
+    - S. Eismann
+    role: collaborator
+    works:
+    - J-9
+  eliopoulos-n:
+    key: eliopoulos-n
+    spellings:
+    - N. Eliopoulos
+    role: mentee
+    works:
+    - C-19
+    - C-20
+    - C-32
+    - C-6
+    - J-3
+    - M-3
+    - R-14
+    full_name: Nick Eliopoulos
+  eliopoulos-nj:
+    key: eliopoulos-nj
+    spellings:
+    - N. John Eliopoulos
+    - N.J. Eliopoulos
+    role: mentee
+    works:
+    - C-11
+    - C-14
+    - C-5
+    - R-3
+  erbel-j:
+    key: erbel-j
+    spellings:
+    - J. Erbel
+    role: collaborator
+    works:
+    - J-9
+  fard-f:
+    key: fard-f
+    spellings:
+    - F. Fard
+    role: collaborator
+    works:
+    - J-9
+  farzanehpour-s:
+    key: farzanehpour-s
+    spellings:
+    - S. Farzanehpour
+    role: collaborator
+    works:
+    - C-24
+  figueroa-j:
+    key: figueroa-j
+    spellings:
+    - J. Figueroa
+    role: mentee
+    works:
+    - W-22
+  franke-l:
+    key: franke-l
+    spellings:
+    - L. Franke
+    role: collaborator
+    works:
+    - C-24
+    - Ps-8
+  fu-x:
+    key: fu-x
+    spellings:
+    - X. Fu
+    role: collaborator
+    works:
+    - C-43
+  gao-h:
+    key: gao-h
+    spellings:
+    - H. Gao
+    role: collaborator
+    works:
+    - J-1
+  ghaffar-t:
+    key: ghaffar-t
+    spellings:
+    - T. Ghaffar
+    role: collaborator
+    works:
+    - C-43
+  ghaleb-ta:
+    key: ghaleb-ta
+    spellings:
+    - T.A. Ghaleb
+    role: collaborator
+    works:
+    - J-9
+  ghera-z:
+    key: ghera-z
+    spellings: []
+    role: mentee
+    full_name: Zach Ghera
+    works: []
+    note: in the student roster, no CV authorship found
+  goel-a:
+    key: goel-a
+    spellings:
+    - A. Goel
+    role: collaborator
+    works:
+    - C-32
+    - C-35
+    - J-7
+    - M-3
+    - R-13
+    - W-24
+    - W-32
+  golovenchits-m:
+    key: golovenchits-m
+    spellings:
+    - M. Golovenchits
+    role: mentee
+    works:
+    - R-7
+  gopalakrishna-n:
+    key: gopalakrishna-n
+    spellings:
+    - N. Gopalakrishna
+    role: mentee
+    works:
+    - W-30
+  guo-c:
+    key: guo-c
+    spellings:
+    - C. Guo
+    role: mentee
+    works:
+    - W-26
+  gupte-a:
+    key: gupte-a
+    spellings:
+    - A. Gupte
+    role: mentee
+    works:
+    - J-3
+    - Ps-4
+    - R-14
+  gur-y:
+    key: gur-y
+    spellings:
+    - Y. Gur
+    role: collaborator
+    works:
+    - C-38
+  hammadeh-z:
+    key: hammadeh-z
+    spellings:
+    - Z. Hammadeh
+    role: collaborator
+    works:
+    - C-9
+  hasler-r:
+    key: hasler-r
+    spellings:
+    - R. Hasler
+    role: mentee
+    works:
+    - J-3
+    - Ps-4
+  hassan-sa:
+    key: hassan-sa
+    spellings:
+    - S.A. Hassan
+    role: collaborator
+    works:
+    - C-31
+  hassanshahi-b:
+    key: hassanshahi-b
+    spellings:
+    - B. Hassanshahi
+    role: collaborator
+    works:
+    - W-6
+  hayward-nj:
+    key: hayward-nj
+    spellings:
+    - N.J. Hayward
+    role: collaborator
+    works:
+    - W-29
+  henley-az:
+    key: henley-az
+    spellings:
+    - A.Z. Henley
+    role: collaborator
+    works:
+    - J-9
+  heo-h:
+    key: heo-h
+    spellings:
+    - H. Heo
+    role: mentee
+    works:
+    - W-13
+    full_name: Hyeonwoo Heo
+  herbold-s:
+    key: herbold-s
+    spellings:
+    - S. Herbold
+    role: collaborator
+    works:
+    - J-9
+  ho-c:
+    key: ho-c
+    spellings:
+    - C. Ho
+    role: mentee
+    works:
+    - J-3
+    - R-14
+  holloway-a:
+    key: holloway-a
+    spellings:
+    - A. Holloway
+    role: collaborator
+    works:
+    - C-9
+  homrich-z:
+    key: homrich-z
+    spellings:
+    - Z. Homrich
+    role: mentee
+    works:
+    - Ps-5
+  hornbrook-n:
+    key: hornbrook-n
+    spellings:
+    - N. Hornbrook
+    role: mentee
+    works:
+    - Ps-14
+  hoy-n:
+    key: hoy-n
+    spellings:
+    - N. Hoy
+    role: collaborator
+    works:
+    - J-9
+  hu-x:
+    key: hu-x
+    spellings:
+    - X. Hu
+    role: collaborator
+    works:
+    - C-32
+    - C-35
+    - M-2
+    - W-24
+  hu-yc:
+    key: hu-yc
+    spellings:
+    - Y.C. Hu
+    role: collaborator
+    works:
+    - C-34
+  hyatt-m:
+    key: hyatt-m
+    spellings:
+    - M. Hyatt
+    role: mentee
+    works:
+    - C-29
+    - W-23
+    - W-29
+    full_name: Matt Hyatt
+  indarapu-a:
+    key: indarapu-a
+    spellings:
+    - A. Indarapu
+    role: mentee
+    works:
+    - W-23
+    full_name: Aryan Indarapu
+  ishgair-:
+    key: ishgair-
+    spellings: []
+    role: mentee
+    full_name: Ishgair
+    works: []
+    note: in the student roster, no CV authorship found
+  ishgair-eama:
+    key: ishgair-eama
+    spellings:
+    - E.A.M.A. Ishgair
+    role: collaborator
+    works:
+    - C-26
+  jajal-p:
+    key: jajal-p
+    spellings:
+    - P. Jajal
+    role: mentee
+    works:
+    - C-11
+    - C-14
+    - C-19
+    - C-20
+    - C-22
+    - C-5
+    - C-6
+    - R-3
+    - W-16
+    - W-20
+    full_name: Purvish Jajal
+  james-m:
+    key: james-m
+    spellings:
+    - M. James
+    role: collaborator
+    works:
+    - J-11
+  jeong-s:
+    key: jeong-s
+    spellings:
+    - S. Jeong
+    role: collaborator
+    works:
+    - R-9
+  jiang-w:
+    key: jiang-w
+    spellings:
+    - W. Jiang
+    role: mentee
+    works:
+    - C-12
+    - C-22
+    - C-23
+    - C-28
+    - C-29
+    - C-8
+    - J-1
+    - J-2
+    - J-4
+    - J-7
+    - Pa-1
+    - Ps-11
+    - Ps-12
+    - R-14
+    - R-15
+    - R-16
+    - W-13
+    - W-16
+    - W-20
+    - W-23
+    - W-26
+    - W-29
+    - W-32
+    - W-6
+    full_name: Wenxin Jiang
+  jiao-z:
+    key: jiao-z
+    spellings:
+    - Z. Jiao
+    role: collaborator
+    works:
+    - M-2
+  jindal-a:
+    key: jindal-a
+    spellings:
+    - A. Jindal
+    role: collaborator
+    works:
+    - C-34
+  jones-j:
+    key: jones-j
+    spellings:
+    - J. Jones
+    role: mentee
+    works:
+    - C-23
+    - C-28
+    full_name: Jason Jones
+  jorgensen-e:
+    key: jorgensen-e
+    spellings:
+    - E. Jorgensen
+    role: mentee
+    works:
+    - C-1
+  joshi-s:
+    key: joshi-s
+    spellings:
+    - S. Joshi
+    role: mentee
+    works:
+    - W-14
+    - W-15
+  jung-yj:
+    key: jung-yj
+    spellings:
+    - Y.J. Jung
+    role: mentee
+    works:
+    - W-33
+  kalu-k:
+    key: kalu-k
+    spellings:
+    - K. Kalu
+    role: mentee
+    works:
+    - C-16
+    - M-1
+    - R-11
+    - R-4
+    - R-9
+    - W-1
+    - W-9
+  kalu-kg:
+    key: kalu-kg
+    spellings:
+    - K.G. Kalu
+    role: mentee
+    works:
+    - C-26
+    - C-3
+    - Ps-10
+    - Ps-2
+    - Ps-6
+    - R-2
+    - W-11
+    - W-13
+    - W-19
+    - W-21
+    - W-7
+    full_name: Kelechi G. Kalu
+  kandula-g:
+    key: kandula-g
+    spellings:
+    - G. Kandula
+    role: mentee
+    works:
+    - Ps-1
+  kapila-p:
+    key: kapila-p
+    spellings:
+    - P. Kapila
+    role: mentee
+    works:
+    - Ps-5
+  kazerouni-a:
+    key: kazerouni-a
+    spellings:
+    - A. Kazerouni
+    role: collaborator
+    works:
+    - C-39
+    - J-10
+  kellas-a:
+    key: kellas-a
+    spellings:
+    - A. Kellas
+    role: collaborator
+    works:
+    - C-12
+  kemerlis-v:
+    key: kemerlis-v
+    spellings:
+    - V. Kemerlis
+    role: collaborator
+    works:
+    - C-12
+  kildow-g:
+    key: kildow-g
+    spellings:
+    - G. Kildow
+    role: collaborator
+    works:
+    - W-37
+  kim-h:
+    key: kim-h
+    spellings:
+    - H. Kim
+    role: mentee
+    works:
+    - J-4
+    - Pa-1
+    full_name: Heesoo Kim
+  kim-m:
+    key: kim-m
+    spellings:
+    - M. Kim
+    role: mentee
+    works:
+    - J-4
+    - Pa-1
+    - Ps-1
+    full_name: Mingyu Kim
+  kim-y:
+    key: kim-y
+    spellings:
+    - Y. Kim
+    role: collaborator
+    works:
+    - W-32
+  klingensmith-n:
+    key: klingensmith-n
+    spellings:
+    - N. Klingensmith
+    role: collaborator
+    works:
+    - W-29
+    - W-32
+  kloosterman-a:
+    key: kloosterman-a
+    spellings: []
+    role: mentee
+    full_name: Andrew Kloosterman
+    works: []
+    note: in the student roster, no CV authorship found
+  knight-d:
+    key: knight-d
+    spellings:
+    - D. Knight
+    role: collaborator
+    works:
+    - J-11
+  knop-f:
+    key: knop-f
+    spellings:
+    - F. Knop
+    role: collaborator
+    works:
+    - Pa-8
+  ko-k:
+    key: ko-k
+    spellings: []
+    role: mentee
+    full_name: Kyung Ko
+    works: []
+    note: in the student roster, no CV authorship found
+  ko-km:
+    key: ko-km
+    spellings:
+    - K.M. Ko
+    role: mentee
+    works:
+    - C-26
+  kocher-a:
+    key: kocher-a
+    spellings:
+    - A. Kocher
+    role: collaborator
+    works:
+    - M-2
+  kocinare-e:
+    key: kocinare-e
+    spellings:
+    - E. Kocinare
+    role: mentee
+    works:
+    - C-22
+    full_name: Erik Kocinare
+  kolyakov-k:
+    key: kolyakov-k
+    spellings:
+    - K. Kolyakov
+    role: mentee
+    works:
+    - C-1
+  kourtzanidis-s:
+    key: kourtzanidis-s
+    spellings:
+    - S. Kourtzanidis
+    role: collaborator
+    works:
+    - J-9
+  krishnappa-k:
+    key: krishnappa-k
+    spellings:
+    - K. Krishnappa
+    role: mentee
+    works:
+    - R-16
+  kumar-p:
+    key: kumar-p
+    spellings:
+    - P. Kumar
+    role: mentee
+    works:
+    - Ps-5
+    - W-6
+  kuo-j:
+    key: kuo-j
+    spellings:
+    - J. Kuo
+    role: mentee
+    works:
+    - C-28
+    full_name: Jiashen Kuo
+  laine-k:
+    key: laine-k
+    spellings:
+    - K. Laine
+    role: collaborator
+    works:
+    - W-7
+  laredo-j:
+    key: laredo-j
+    spellings:
+    - J. Laredo
+    role: collaborator
+    works:
+    - C-37
+  laufer-k:
+    key: laufer-k
+    spellings:
+    - K. Läufer
+    role: collaborator
+    works:
+    - J-3
+    - Ps-4
+    - R-14
+    - W-29
+    - W-6
+  leblanc-j:
+    key: leblanc-j
+    spellings:
+    - J. LeBlanc
+    role: mentee
+    works:
+    - W-13
+    full_name: Josh LeBlanc
+  ledel-b:
+    key: ledel-b
+    spellings:
+    - B. Ledel
+    role: collaborator
+    works:
+    - J-9
+  lee-d:
+    key: lee-d
+    spellings:
+    - D. Lee
+    - Dongyoon Lee
+    role: collaborator
+    works:
+    - C-31
+    - C-36
+    - C-39
+    - C-4
+    - C-40
+    - C-41
+    - C-43
+    - C-44
+    - C-45
+    - C-46
+    - Ps-3
+    - R-12
+    - W-37
+    - W-5
+  lee-k:
+    key: lee-k
+    spellings:
+    - K. Lee
+    role: collaborator
+    works:
+    - W-32
+  lenarduzzi-v:
+    key: lenarduzzi-v
+    spellings:
+    - V. Lenarduzzi
+    role: collaborator
+    works:
+    - J-9
+  li-d:
+    key: li-d
+    spellings: []
+    role: mentee
+    full_name: David Li
+    works: []
+    note: in the student roster, no CV authorship found
+  li-p:
+    key: li-p
+    spellings:
+    - P. Li
+    role: collaborator
+    works:
+    - C-12
+  liang-h:
+    key: liang-h
+    spellings:
+    - H. Liang
+    role: collaborator
+    works:
+    - C-24
+    - Ps-8
+  lievre-tl:
+    key: lievre-tl
+    spellings:
+    - T. Le Lievre
+    role: mentee
+    works:
+    - C-1
+    - C-10
+    - W-12
+    full_name: Taylor Le Lievre
+  lin-hy:
+    key: lin-hy
+    spellings:
+    - H.Y. Lin
+    role: collaborator
+    works:
+    - J-1
+  liu-a:
+    key: liu-a
+    spellings: []
+    role: mentee
+    full_name: Allen Liu
+    works: []
+    note: in the student roster, no CV authorship found
+  liu-d:
+    key: liu-d
+    spellings:
+    - D. Liu
+    role: collaborator
+    works:
+    - W-4
+  liu-g:
+    key: liu-g
+    spellings:
+    - G. Liu
+    role: collaborator
+    works:
+    - C-19
+  liu-j:
+    key: liu-j
+    spellings:
+    - J. Liu
+    role: collaborator
+    works:
+    - M-2
+  liu-y:
+    key: liu-y
+    spellings:
+    - Y. Liu
+    role: collaborator
+    works:
+    - C-4
+  lu-:
+    key: lu-
+    spellings:
+    - Lu
+    role: collaborator
+    works:
+    - C-35
+  lu-yh:
+    key: lu-yh
+    spellings:
+    - Y.-H. Lu
+    - Y.H. Lu
+    role: collaborator
+    works:
+    - C-11
+    - C-14
+    - C-19
+    - C-20
+    - C-22
+    - C-29
+    - C-32
+    - C-5
+    - C-6
+    - M-2
+    - M-3
+    - Ps-15
+    - R-14
+    - R-16
+    - R-3
+    - W-24
+  lubbock-a:
+    key: lubbock-a
+    spellings:
+    - A. Lubbock
+    role: collaborator
+    works:
+    - W-36
+  lugo-d:
+    key: lugo-d
+    spellings:
+    - D. Lugo
+    role: mentee
+    works:
+    - R-5
+    - W-13
+    full_name: Daniel Lugo
+  lund-a:
+    key: lund-a
+    spellings:
+    - A. Lund
+    role: collaborator
+    works:
+    - C-9
+  lyons-k:
+    key: lyons-k
+    spellings:
+    - K. Lyons
+    role: collaborator
+    works:
+    - W-2
+  lysenko-m:
+    key: lysenko-m
+    spellings:
+    - M. Lysenko
+    role: collaborator
+    works:
+    - C-8
+  machiry-a:
+    key: machiry-a
+    spellings:
+    - A. Machiry
+    role: collaborator
+    works:
+    - C-1
+    - C-10
+    - C-13
+    - C-15
+    - C-17
+    - C-30
+    - Ps-9
+    - R-10
+    - W-17
+    - W-18
+  madeja-m:
+    key: madeja-m
+    spellings:
+    - M. Madeja
+    role: collaborator
+    works:
+    - J-9
+  makedonski-p:
+    key: makedonski-p
+    spellings:
+    - P. Makedonski
+    role: collaborator
+    works:
+    - J-9
+  malavolta-i:
+    key: malavolta-i
+    spellings:
+    - I. Malavolta
+    role: collaborator
+    works:
+    - J-9
+  mandel-l:
+    key: mandel-l
+    spellings:
+    - L. Mandel
+    role: collaborator
+    works:
+    - C-37
+    - C-42
+  mantri-r:
+    key: mantri-r
+    spellings:
+    - R. Mantri
+    role: mentee
+    works:
+    - J-3
+    - R-14
+  marcilio-d:
+    key: marcilio-d
+    spellings:
+    - D. Marcilio
+    role: collaborator
+    works:
+    - J-9
+  maxam-t:
+    key: maxam-t
+    spellings: []
+    role: mentee
+    full_name: Trey Maxam
+    works: []
+    note: in the student roster, no CV authorship found
+  maxam-w:
+    key: maxam-w
+    spellings:
+    - W. Maxam
+    role: mentee
+    works:
+    - C-27
+    - J-5
+    - Ps-13
+  maxam-wp:
+    key: maxam-wp
+    spellings: []
+    role: mentee
+    full_name: William P Maxam III
+    works: []
+    note: in the student roster, no CV authorship found
+  mendez-rac:
+    key: mendez-rac
+    spellings:
+    - R.A.C. Méndez
+    role: mentee
+    works:
+    - C-30
+    - W-11
+    - W-4
+    full_name: Ricardo Andrés Calvo Méndez
+  metzman-j:
+    key: metzman-j
+    spellings:
+    - J. Metzman
+    role: collaborator
+    works:
+    - W-4
+  michael-l:
+    key: michael-l
+    spellings:
+    - L. Michael
+    role: collaborator
+    works:
+    - C-40
+    - C-41
+  miller-aj:
+    key: miller-aj
+    spellings:
+    - A.J. Miller
+    role: collaborator
+    works:
+    - W-29
+  montes-d:
+    key: montes-d
+    spellings:
+    - D. Montes
+    role: mentee
+    works:
+    - W-26
+    full_name: Diego Montes
+  moreno-rc:
+    key: moreno-rc
+    spellings:
+    - R.C. Moreno
+    role: collaborator
+    works:
+    - W-7
+  moyer-d:
+    key: moyer-d
+    spellings:
+    - D. Moyer
+    role: collaborator
+    works:
+    - C-39
+  mukherjee-p:
+    key: mukherjee-p
+    spellings:
+    - P. Mukherjee
+    role: mentee
+    works:
+    - W-14
+  muralee-s:
+    key: muralee-s
+    spellings:
+    - S. Muralee
+    role: collaborator
+    works:
+    - C-15
+    - R-10
+  murzi-h:
+    key: murzi-h
+    spellings:
+    - H. Murzi
+    role: collaborator
+    works:
+    - J-11
+    - J-6
+    - J-8
+  nadolsky-t:
+    key: nadolsky-t
+    spellings:
+    - T. Nadolsky
+    role: collaborator
+    works:
+    - C-14
+  nagaria-b:
+    key: nagaria-b
+    spellings:
+    - B. Nagaria
+    role: collaborator
+    works:
+    - J-9
+  okafor-c:
+    key: okafor-c
+    spellings:
+    - C. Okafor
+    role: collaborator
+    works:
+    - C-16
+    - C-2
+    - W-28
+  okafor-cl:
+    key: okafor-cl
+    spellings: []
+    role: mentee
+    full_name: Chinenye L. Okafor
+    works: []
+    note: in the student roster, no CV authorship found
+  okorafor-s:
+    key: okorafor-s
+    spellings:
+    - S. Okorafor
+    role: mentee
+    works:
+    - C-3
+    - W-7
+    full_name: Sofia Okorafor
+  ozkan-d:
+    key: ozkan-d
+    spellings:
+    - D. Özkan
+    role: collaborator
+    works:
+    - J-11
+    - J-6
+    - J-8
+  pareek-b:
+    key: pareek-b
+    spellings:
+    - B. Pareek
+    role: mentee
+    works:
+    - W-20
+    full_name: Bhavesh Pareek
+  parente-l:
+    key: parente-l
+    spellings:
+    - L. Parente
+    role: mentee
+    works:
+    - R-6
+  park-a:
+    key: park-a
+    spellings:
+    - A. Park
+    role: mentee
+    works:
+    - Ps-1
+  pashchenko-i:
+    key: pashchenko-i
+    spellings:
+    - I. Pashchenko
+    role: collaborator
+    works:
+    - J-9
+  patel-f:
+    key: patel-f
+    spellings: []
+    role: mentee
+    full_name: Feny Patel
+    works: []
+    note: in the student roster, no CV authorship found
+  patil-pv:
+    key: patil-pv
+    spellings:
+    - P.V. Patil
+    role: mentee
+    works:
+    - C-10
+    - W-1
+    - W-10
+    - W-12
+    - W-13
+    full_name: Parth V. Patil
+  pautsch-e:
+    key: pautsch-e
+    spellings:
+    - E. Pautsch
+    role: collaborator
+    works:
+    - W-6
+  peerapatanapokin-p:
+    key: peerapatanapokin-p
+    spellings:
+    - P. Peerapatanapokin
+    role: mentee
+    works:
+    - W-26
+  peng-h:
+    key: peng-h
+    spellings:
+    - H. Peng
+    role: mentee
+    works:
+    - C-13
+    - J-3
+    - Ps-4
+    - R-11
+    - R-14
+    - R-2
+    - W-1
+    - W-10
+    - W-11
+    - W-13
+    - W-6
+    full_name: Huiyun Peng
+  pillai-a:
+    key: pillai-a
+    spellings:
+    - A. Pillai
+    role: collaborator
+    works:
+    - C-17
+  pinderski-a:
+    key: pinderski-a
+    spellings:
+    - A. Pinderski
+    role: collaborator
+    works:
+    - W-29
+  potta-r:
+    key: potta-r
+    spellings:
+    - R. Potta
+    role: mentee
+    works:
+    - Ps-5
+  purohit-v:
+    key: purohit-v
+    spellings:
+    - V. Purohit
+    role: mentee
+    works:
+    - R-15
+  qin-y:
+    key: qin-y
+    spellings:
+    - Y. Qin
+    role: collaborator
+    works:
+    - J-9
+  qiu-az:
+    key: qiu-az
+    spellings:
+    - A.Z. Qiu
+    role: mentee
+    works:
+    - W-10
+  rahaman-s:
+    key: rahaman-s
+    spellings:
+    - S. Rahaman
+    role: collaborator
+    works:
+    - C-25
+    - W-30
+  rao-sr:
+    key: rao-sr
+    spellings:
+    - S.R. Rao
+    role: mentee
+    works:
+    - W-27
+  rattan-s:
+    key: rattan-s
+    spellings:
+    - S. Rattan
+    role: mentee
+    works:
+    - W-9
+  ravi-n:
+    key: ravi-n
+    spellings:
+    - N. Ravi
+    role: mentee
+    works:
+    - C-14
+    - R-13
+  ravikiran-ar:
+    key: ravikiran-ar
+    spellings:
+    - A.R. Ravikiran
+    role: mentee
+    works:
+    - R-15
+  robinson-k:
+    key: robinson-k
+    spellings: []
+    role: mentee
+    full_name: Kyle Robinson
+    works: []
+    note: in the student roster, no CV authorship found
+  robinson-ka:
+    key: robinson-ka
+    spellings:
+    - K.A. Robinson
+    role: mentee
+    works:
+    - C-13
+    - W-19
+  rodriguezperez-g:
+    key: rodriguezperez-g
+    spellings:
+    - G. Rodriguez-Perez
+    role: collaborator
+    works:
+    - J-9
+  rozema-a:
+    key: rozema-a
+    spellings:
+    - A. Rozema
+    role: mentee
+    works:
+    - C-7
+  rozema-at:
+    key: rozema-at
+    spellings: []
+    role: mentee
+    full_name: Andrew T Rozema
+    works: []
+    note: in the student roster, no CV authorship found
+  rupprecht-l:
+    key: rupprecht-l
+    spellings:
+    - L. Rupprecht
+    role: collaborator
+    works:
+    - C-38
+    - Pa-5
+    - W-36
+  ryzka-k:
+    key: ryzka-k
+    spellings:
+    - K. Ryzka
+    role: collaborator
+    works:
+    - Ps-7
+    - W-2
+  sale-c:
+    key: sale-c
+    spellings:
+    - C. Sale
+    role: mentee
+    works:
+    - Ps-3
+    - R-12
+    full_name: Charlie Sale
+  sameh-m:
+    key: sameh-m
+    spellings: []
+    role: mentee
+    full_name: Mohammed Sameh
+    works: []
+    note: in the student roster, no CV authorship found
+  sarraf-a:
+    key: sarraf-a
+    spellings:
+    - A. Sarraf
+    role: mentee
+    works:
+    - C-22
+    full_name: Anusha Sarraf
+  sawdon-w:
+    key: sawdon-w
+    spellings:
+    - W. Sawdon
+    role: collaborator
+    works:
+    - Pa-5
+  schorlemmer-tr:
+    key: schorlemmer-tr
+    spellings:
+    - T.R. Schorlemmer
+    role: mentee
+    works:
+    - C-26
+    - C-29
+    - M-1
+    - Ps-11
+    - Ps-12
+    - W-16
+    - W-19
+    - W-20
+    - W-21
+    - W-23
+    - W-28
+    - W-9
+    full_name: Taylor R. Schorlemmer
+  schultz-j:
+    key: schultz-j
+    spellings:
+    - J. Schultz
+    role: mentee
+    works:
+    - W-26
+  seo-m:
+    key: seo-m
+    spellings:
+    - M. Seo
+    role: collaborator
+    works:
+    - C-4
+  serebrenik-a:
+    key: serebrenik-a
+    spellings:
+    - A. Serebrenik
+    role: collaborator
+    works:
+    - J-9
+  servant-f:
+    key: servant-f
+    spellings:
+    - F. Servant
+    role: collaborator
+    works:
+    - C-31
+    - C-36
+    - C-40
+    - C-41
+    - C-44
+    - J-10
+  sethi-r:
+    key: sethi-r
+    spellings:
+    - R. Sethi
+    role: collaborator
+    works:
+    - C-29
+    - W-23
+    - W-29
+    full_name: Rohan Sethi
+  shaffer-c:
+    key: shaffer-c
+    spellings:
+    - C. Shaffer
+    role: collaborator
+    works:
+    - J-10
+  shamasbi-sm:
+    key: shamasbi-sm
+    spellings:
+    - S.M. Shamasbi
+    role: collaborator
+    works:
+    - J-9
+  shandilya-h:
+    key: shandilya-h
+    spellings:
+    - H. Shandilya
+    role: mentee
+    works:
+    - W-22
+  sharma-a:
+    key: sharma-a
+    spellings:
+    - A. Sharma
+    role: mentee
+    works:
+    - W-27
+  shen-m:
+    key: shen-m
+    spellings:
+    - M. Shen
+    role: collaborator
+    works:
+    - C-17
+    - W-18
+  shilpika-:
+    key: shilpika-
+    spellings:
+    - Shilpika
+    role: collaborator
+    works:
+    - W-29
+  simon-l:
+    key: simon-l
+    spellings:
+    - L. Simon
+    role: collaborator
+    works:
+    - C-12
+    - C-13
+  singh-a:
+    key: singh-a
+    spellings: []
+    role: mentee
+    full_name: Ananya Singh
+    works: []
+    note: in the student roster, no CV authorship found
+  singh-n:
+    key: singh-n
+    spellings:
+    - N. Singh
+    role: mentee
+    works:
+    - R-8
+    full_name: Neal Singh
+  singh-p:
+    key: singh-p
+    spellings:
+    - P. Singh
+    role: collaborator
+    works:
+    - J-9
+  singla-t:
+    key: singla-t
+    spellings:
+    - T. Singla
+    role: mentee
+    works:
+    - C-13
+    - C-16
+    - C-3
+    - C-9
+    - R-1
+    - W-21
+    - W-3
+    - W-6
+    - W-8
+    full_name: Tanmay Singla
+  sivertsen-t:
+    key: sivertsen-t
+    spellings:
+    - T. Sivertsen
+    role: mentee
+    works:
+    - R-8
+    full_name: Tyler Sivertsen
+  smith-l:
+    key: smith-l
+    spellings:
+    - L. Smith
+    role: mentee
+    works:
+    - W-13
+    full_name: Lawrence Smith
+  solari-av:
+    key: solari-av
+    spellings:
+    - A.V. Solari
+    role: collaborator
+    works:
+    - Ps-7
+  solari-avv:
+    key: solari-avv
+    spellings:
+    - A.V.V. Solari
+    role: collaborator
+    works:
+    - W-2
+  solarin-o:
+    key: solarin-o
+    spellings:
+    - O. Solarin
+    role: mentee
+    works:
+    - R-4
+    full_name: Oreofe Solarin
+  spieker-h:
+    key: spieker-h
+    spellings:
+    - H. Spieker
+    role: collaborator
+    works:
+    - J-9
+  srinivasan-j:
+    key: srinivasan-j
+    spellings:
+    - J. Srinivasan
+    role: mentee
+    works:
+    - Ps-9
+    - W-17
+  staicu-ca:
+    key: staicu-ca
+    spellings:
+    - C.A. Staicu
+    role: collaborator
+    works:
+    - C-18
+  struber-d:
+    key: struber-d
+    spellings:
+    - D. Strüber
+    role: collaborator
+    works:
+    - J-9
+  sulir-m:
+    key: sulir-m
+    spellings:
+    - M. Sulir
+    role: collaborator
+    works:
+    - J-9
+  synovic-n:
+    key: synovic-n
+    spellings:
+    - N. Synovic
+    role: collaborator
+    works:
+    - C-23
+    - C-28
+    - C-29
+    - J-7
+    - Ps-7
+    - W-16
+    - W-2
+    - W-20
+    - W-23
+    - W-29
+  szabados-k:
+    key: szabados-k
+    spellings:
+    - K. Szabados
+    role: collaborator
+    works:
+    - J-9
+  tanay-ba:
+    key: tanay-ba
+    spellings:
+    - B.A. Tanay
+    role: mentee
+    works:
+    - W-15
+  tanksalkar-sr:
+    key: tanksalkar-sr
+    spellings:
+    - S.R. Tanksalkar
+    role: collaborator
+    works:
+    - C-15
+    - Ps-9
+    - W-17
+  tewari-a:
+    key: tewari-a
+    spellings:
+    - A. Tewari
+    role: mentee
+    works:
+    - C-21
+    - C-22
+    - W-20
+    full_name: Arav Tewari
+  thekumparampil-a:
+    key: thekumparampil-a
+    spellings:
+    - A. Thekumparampil
+    role: collaborator
+    works:
+    - C-46
+  thiruvathukal-:
+    key: thiruvathukal-
+    spellings:
+    - Thiruvathukal
+    role: collaborator
+    works:
+    - C-35
+  thiruvathukal-gk:
+    key: thiruvathukal-gk
+    spellings:
+    - G.K. Thiruvathukal
+    role: collaborator
+    works:
+    - C-11
+    - C-19
+    - C-20
+    - C-22
+    - C-23
+    - C-28
+    - C-29
+    - C-32
+    - C-5
+    - C-6
+    - J-3
+    - J-4
+    - J-7
+    - M-2
+    - M-3
+    - Ps-15
+    - Ps-4
+    - Ps-7
+    - R-13
+    - R-14
+    - R-16
+    - R-3
+    - W-10
+    - W-16
+    - W-2
+    - W-20
+    - W-23
+    - W-24
+    - W-29
+    - W-32
+    - W-6
+    - W-9
+  thota-s:
+    key: thota-s
+    spellings:
+    - S. Thota
+    role: collaborator
+    works:
+    - W-29
+  thulluri-p:
+    key: thulluri-p
+    spellings:
+    - P. Thulluri
+    role: mentee
+    works:
+    - W-22
+  tian-y:
+    key: tian-y
+    spellings:
+    - Y. Tian
+    role: collaborator
+    works:
+    - C-28
+    - J-2
+  torresarias-s:
+    key: torresarias-s
+    spellings:
+    - S. Torres-Arias
+    role: collaborator
+    works:
+    - C-13
+    - C-16
+    - C-2
+    - C-26
+    - C-3
+    - M-1
+    - Ps-10
+    - Ps-6
+    - R-9
+    - W-28
+    - W-7
+  tran-h:
+    key: tran-h
+    spellings:
+    - H. Tran
+    role: collaborator
+    works:
+    - R-9
+  trautsch-a:
+    key: trautsch-a
+    spellings:
+    - A. Trautsch
+    role: collaborator
+    works:
+    - J-9
+  treude-c:
+    key: treude-c
+    spellings:
+    - C. Treude
+    role: collaborator
+    works:
+    - J-1
+    - J-9
+  tung-c:
+    key: tung-c
+    spellings:
+    - C. Tung
+    role: mentee
+    works:
+    - C-32
+    - C-35
+    - M-3
+    - W-24
+    - W-33
+  turhan-b:
+    key: turhan-b
+    spellings:
+    - B. Turhan
+    role: collaborator
+    works:
+    - J-9
+  tuzun-e:
+    key: tuzun-e
+    spellings:
+    - E. Tüzün
+    role: collaborator
+    works:
+    - J-9
+  tyson-d:
+    key: tyson-d
+    spellings:
+    - D. Tyson
+    role: collaborator
+    works:
+    - W-36
+  ugalde-dr:
+    key: ugalde-dr
+    spellings:
+    - D.R. Ugalde
+    role: mentee
+    works:
+    - W-33
+  vegesana-a:
+    key: vegesana-a
+    spellings:
+    - A. Vegesana
+    role: mentee
+    works:
+    - Ps-15
+    - R-16
+    full_name: Anirudh Vegesana
+  verdecchia-r:
+    key: verdecchia-r
+    spellings:
+    - R. Verdecchia
+    role: collaborator
+    works:
+    - J-9
+  veselsky-n:
+    key: veselsky-n
+    spellings:
+    - N. Veselsky
+    role: collaborator
+    works:
+    - W-32
+  vincent-a:
+    key: vincent-a
+    spellings:
+    - A. Vincent
+    role: mentee
+    works:
+    - W-27
+    full_name: Abbey Vincent
+  vivek-n:
+    key: vivek-n
+    spellings:
+    - N. Vivek
+    role: mentee
+    works:
+    - J-7
+    - Ps-15
+    - R-16
+    full_name: Naveen Vivek
+  walunj-v:
+    key: walunj-v
+    spellings:
+    - V. Walunj
+    role: collaborator
+    works:
+    - J-9
+  wang-a:
+    key: wang-a
+    spellings:
+    - A. Wang
+    role: collaborator
+    works:
+    - M-3
+  wang-h:
+    key: wang-h
+    spellings:
+    - H. Wang
+    role: collaborator
+    works:
+    - C-35
+  wang-s:
+    key: wang-s
+    spellings:
+    - S. Wang
+    role: collaborator
+    works:
+    - J-9
+  west-j:
+    key: west-j
+    spellings:
+    - J. West
+    role: collaborator
+    works:
+    - W-32
+  wickert-ak:
+    key: wickert-ak
+    spellings:
+    - A.K. Wickert
+    role: collaborator
+    works:
+    - J-9
+  williams-e:
+    key: williams-e
+    spellings: []
+    role: mentee
+    full_name: Evan Williams
+    works: []
+    note: in the student roster, no CV authorship found
+  williamson-er:
+    key: williamson-er
+    spellings:
+    - E.R. Williamson
+    role: collaborator
+    works:
+    - C-45
+  winkler-jm:
+    key: winkler-jm
+    spellings:
+    - J.M. Winkler
+    role: mentee
+    works:
+    - W-33
+  wittern-e:
+    key: wittern-e
+    spellings:
+    - E. Wittern
+    role: collaborator
+    works:
+    - C-37
+    - C-42
+  woo-j:
+    key: woo-j
+    spellings:
+    - J. Woo
+    role: mentee
+    works:
+    - C-22
+    full_name: Joseph Woo
+  wu-h:
+    key: wu-h
+    spellings:
+    - H. Wu
+    role: collaborator
+    works:
+    - J-9
+  wu-z:
+    key: wu-z
+    spellings:
+    - Z. Wu
+    role: collaborator
+    works:
+    - M-2
+  wyrich-m:
+    key: wyrich-m
+    spellings:
+    - M. Wyrich
+    role: collaborator
+    works:
+    - J-9
+  xu-q:
+    key: xu-q
+    spellings:
+    - Q. Xu
+    role: collaborator
+    works:
+    - C-34
+  xu-z:
+    key: xu-z
+    spellings:
+    - Z. Xu
+    role: mentee
+    works:
+    - C-30
+    full_name: Zhongwei Xu
+  yadava-l:
+    key: yadava-l
+    spellings:
+    - L. Yadava
+    role: mentee
+    works:
+    - Ps-5
+  yan-z:
+    key: yan-z
+    spellings:
+    - Z. Yan
+    role: mentee
+    works:
+    - Ps-15
+    - R-16
+  yang-cy:
+    key: yang-cy
+    spellings:
+    - C.Y. Yang
+    role: collaborator
+    works:
+    - C-14
+  yang-j:
+    key: yang-j
+    spellings:
+    - J. Yang
+    role: collaborator
+    works:
+    - C-12
+  yasmin-j:
+    key: yasmin-j
+    spellings:
+    - J. Yasmin
+    role: collaborator
+    works:
+    - C-28
+    - J-2
+  yuan-ba:
+    key: yuan-ba
+    spellings:
+    - B.A. Yuan
+    role: collaborator
+    works:
+    - C-17
+  yun-ky:
+    key: yun-ky
+    spellings:
+    - K. Yeon-Ji Yun
+    role: collaborator
+    works:
+    - R-3
+  yun-kyj:
+    key: yun-kyj
+    spellings:
+    - K.Y.J. Yun
+    role: collaborator
+    works:
+    - C-11
+    - C-14
+  zahedi-m:
+    key: zahedi-m
+    spellings:
+    - M. Zahedi
+    role: collaborator
+    works:
+    - J-1
+  zhong-a:
+    key: zhong-a
+    spellings:
+    - A. Zhong
+    role: mentee
+    works:
+    - W-11
+    full_name: Antonio Zhong
+proposed_merges_PENDING_REVIEW:
+- keys:
+  - amusuo-p
+  - amusuo-pc
+  spellings:
+  - P. Amusuo
+  - P.C. Amusuo
+  works:
+    amusuo-p:
+    - C-15
+    - W-4
+    - W-17
+    - W-27
+    amusuo-pc:
+    - C-1
+    - C-10
+    - C-13
+    - C-30
+  same_person: null
+- keys:
+  - davis-k
+  - davis-ka
+  spellings:
+  - K. Davis
+  - K.A. Davis
+  works:
+    davis-k:
+    - J-6
+    - J-8
+    - J-11
+    davis-ka:
+    - W-14
+    - W-15
+    - R-1
+  same_person: null
+- keys:
+  - okafor-c
+  - okafor-cl
+  spellings:
+  - C. Okafor
+  works:
+    okafor-c:
+    - C-2
+    - C-16
+    - W-28
+    okafor-cl: []
+  same_person: null
+- keys:
+  - kalu-k
+  - kalu-kg
+  spellings:
+  - K. Kalu
+  - K.G. Kalu
+  works:
+    kalu-k:
+    - C-16
+    - M-1
+    - W-1
+    - W-9
+    kalu-kg:
+    - C-3
+    - C-26
+    - W-7
+    - W-11
+  same_person: null
+- keys:
+  - eliopoulos-n
+  - eliopoulos-nj
+  spellings:
+  - N. Eliopoulos
+  - N. John Eliopoulos
+  - N.J. Eliopoulos
+  works:
+    eliopoulos-n:
+    - C-6
+    - C-19
+    - C-20
+    - C-32
+    eliopoulos-nj:
+    - C-5
+    - C-11
+    - C-14
+    - R-3
+  same_person: null
+- keys:
+  - chou-b
+  - chou-bs
+  spellings:
+  - B. Chou
+  - B. Shuie-Hal Chou
+  works:
+    chou-b:
+    - C-20
+    chou-bs:
+    - R-3
+  same_person: null
+- keys:
+  - chou-b
+  - chou-bsh
+  spellings:
+  - B. Chou
+  - B.S.H. Chou
+  works:
+    chou-b:
+    - C-20
+    chou-bsh:
+    - C-5
+    - C-6
+    - C-11
+    - C-14
+  same_person: null
+- keys:
+  - chou-bs
+  - chou-bsh
+  spellings:
+  - B. Shuie-Hal Chou
+  - B.S.H. Chou
+  works:
+    chou-bs:
+    - R-3
+    chou-bsh:
+    - C-5
+    - C-6
+    - C-11
+    - C-14
+  same_person: null
+- keys:
+  - rozema-a
+  - rozema-at
+  spellings:
+  - A. Rozema
+  works:
+    rozema-a:
+    - C-7
+    rozema-at: []
+  same_person: null
+- keys:
+  - yun-ky
+  - yun-kyj
+  spellings:
+  - K. Yeon-Ji Yun
+  - K.Y.J. Yun
+  works:
+    yun-ky:
+    - R-3
+    yun-kyj:
+    - C-11
+    - C-14
+  same_person: null
+- keys:
+  - robinson-k
+  - robinson-ka
+  spellings:
+  - K.A. Robinson
+  works:
+    robinson-k: []
+    robinson-ka:
+    - C-13
+    - W-19
+  same_person: null
+- keys:
+  - ko-k
+  - ko-km
+  spellings:
+  - K.M. Ko
+  works:
+    ko-k: []
+    ko-km:
+    - C-26
+  same_person: null
+- keys:
+  - maxam-w
+  - maxam-wp
+  spellings:
+  - W. Maxam
+  works:
+    maxam-w:
+    - C-27
+    - J-5
+    - Ps-13
+    maxam-wp: []
+  same_person: null
+- keys:
+  - solari-av
+  - solari-avv
+  spellings:
+  - A.V. Solari
+  - A.V.V. Solari
+  works:
+    solari-av:
+    - Ps-7
+    solari-avv:
+    - W-2
+  same_person: null
