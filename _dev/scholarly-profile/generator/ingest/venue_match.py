@@ -37,31 +37,40 @@ def norm(s: object) -> str:
 
 
 # How a co-located track relates to its parent venue's tier. Ratified by
-# James 261221; the suffix is matched case-insensitively.
+# James 261221.
 #
-# The important case is `untiered`: a poster, tools track, demo, mining
-# challenge or work-in-progress IS peer reviewed but does not carry a tier at
-# all -- the CV already files these under a separate heading. Giving them the
-# parent's tier would promote posters to full-conference standing in a
-# promotion packet, and giving them tier 3 would read as a judgment the
-# Purdue sheet never made. "Untiered" is the honest third answer.
+# NIER and Data sit one tier below the parent; Findings carries the parent's
+# tier. Everything else -- posters, tools tracks, demos, mining challenges,
+# work-in-progress, student research competitions -- is WORKSHOP grade:
+# peer reviewed, but not carrying the parent conference's standing. An
+# earlier draft gave these a separate "untiered" disposition; James collapsed
+# it into workshop, which is the category his own ranks already use.
 TRACK_POLICY: dict[str, str] = {
     "NIER": "demote",        # new ideas / emerging results: one tier lower
     "Data": "demote",
     "Findings": "same",      # same tier as the parent venue
-    "Poster": "untiered",
-    "Tools": "untiered",
-    "Demo": "untiered",
-    "Demos": "untiered",
-    "Challenge": "untiered",
-    "MiningChallenge": "untiered",
-    "WIP": "untiered",
-    "SRC": "untiered",       # student research competition
+    "Poster": "workshop",
+    "Tools": "workshop",
+    "Demo": "workshop",
+    "Demos": "workshop",
+    "Challenge": "workshop",
+    "MiningChallenge": "workshop",
+    "WIP": "workshop",
+    "SRC": "workshop",
 }
 
-# Tracks that are really their own workshop rather than a track of the parent.
-# James's own ranks already call these Workshop.
+# Tracks that are their own workshop rather than a track of the parent.
 TRACK_WORKSHOP = {"JAWS", "DREE", "DISRUPT", "IVR"}
+
+# Different spellings of ONE track. MSR's mining challenge appears as both
+# MSR-Challenge and MSR-MiningChallenge; they are the same venue, so they
+# must resolve to the same key or a paper's venue depends on which spelling
+# the record happened to use.
+TRACK_ALIASES: dict[str, str] = {
+    "MSR-MININGCHALLENGE": "MSR-Challenge",
+    "SIGMOD-DEMOS": "SIGMOD-Demo",
+    "FSE-ARTIFACTS": "FSE-Artifact",
+}
 
 
 def track_disposition(suffix: str) -> tuple[str, str]:
@@ -72,8 +81,8 @@ def track_disposition(suffix: str) -> tuple[str, str]:
         if suffix.upper() == key.upper():
             return disp, {"demote": "one tier below the parent venue",
                           "same": "carries the parent venue's tier",
-                          "untiered": "peer reviewed, filed under a separate "
-                                      "heading, no tier"}[disp]
+                          "workshop": "workshop grade: peer reviewed, does not "
+                                      "carry the parent conference's standing"}[disp]
     return "UNDECIDED", "no policy for this track suffix"
 
 
@@ -136,7 +145,8 @@ def propose(scheme: dict, venues: dict[str, str],
             # A co-located track: `ASE-NIER` where `ASE` is itself listed.
             # Proposed, never assumed -- whether a satellite track inherits
             # its parent's tier is a policy question, not a lookup.
-            parts = re.split(r"[-/]", name)
+            canonical = TRACK_ALIASES.get(name.upper(), name)
+            parts = re.split(r"[-/]", canonical)
             base, suffix = parts[0], (parts[1] if len(parts) > 1 else "")
             parent = idx.get(norm(base), [])
             if suffix and parent and len({r["tier"] for r in parent}) == 1:
@@ -144,6 +154,8 @@ def propose(scheme: dict, venues: dict[str, str],
                 disp, why = track_disposition(suffix)
                 entry = {"track_of": base, "parent_full_name": parent[0]["full_name"],
                          "parent_tier": ptier, "disposition": disp, "why": why}
+                if canonical != name:
+                    entry["same_venue_as"] = canonical
                 if disp == "same":
                     entry["tier"] = ptier
                 elif disp == "demote":

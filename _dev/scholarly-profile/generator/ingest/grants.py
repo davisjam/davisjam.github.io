@@ -1,0 +1,163 @@
+"""Extract grant records from the CV and reconcile them against the other two
+sources.
+
+The CV packs four facts into one macro argument:
+
+    \\GrantEntry{NSF #2526621: Collaborative Research: SaTC 2.0: ...}
+               {PI}{US National Science Foundation}
+               {\\AnnualReviewHighlight{2026}{2026--2030}. $410,000.}
+
+so the sponsor prefix and award number live inside the title string, and the
+period and dollar amount live inside the fourth. Splitting them out is the
+point: an award number that exists only inside a title cannot be linked to
+the sponsor's public notice, which is why the website had to re-derive NSF
+URLs separately.
+
+The three sources disagree in shape, not only in content:
+    CV                    one list, role as a field
+    funding.yaml          website records, with project tags
+    non-scholar-work.yaml PI / co-PI / gifts / internal as SEPARATE lists
+
+so a grant's role is a field in two of them and a list membership in the
+third. Reconciliation reports per-source presence rather than merging.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import re
+import sys
+
+import yaml
+
+# "NSF #2526621: Collaborative Research: ..." -- sponsor acronym, award
+# number, then the real title. The colon after the number is the separator;
+# later colons belong to the title and must survive.
+_PREFIX = re.compile(r"^\s*([A-Za-z][A-Za-z0-9/&.\- ]{1,24}?)\s*"
+                     r"(?:\#|No\.?\s*)\s*([A-Za-z0-9\-]+)\s*:\s*(.+)$", re.S)
+_AMOUNT = re.compile(r"\$\s*([\d,]+(?:\.\d+)?)")
+_PERIOD = re.compile(r"(\d{4})\s*(?:--|–|-|to)\s*(\d{4})")
+_YEAR = re.compile(r"\b(\d{4})\b")
+
+
+def parse_grant(title: str, role: str, sponsor: str, when: str) -> dict:
+    rec: dict = {"role": " ".join(role.split()), "sponsor": " ".join(sponsor.split())}
+    m = _PREFIX.match(title)
+    if m:
+        rec["sponsor_short"] = m.group(1).strip()
+        rec["number"] = m.group(2).strip()
+        rec["title"] = " ".join(m.group(3).split())
+    else:
+        rec["title"] = " ".join(title.split())
+    a = _AMOUNT.search(when)
+    if a:
+        rec["amount_usd"] = int(float(a.group(1).replace(",", "")))
+    p = _PERIOD.search(when)
+    if p:
+        rec["start_year"], rec["end_year"] = int(p.group(1)), int(p.group(2))
+    elif (y := _YEAR.search(when)):
+        rec["start_year"] = int(y.group(1))
+    return rec
+
+
+# The CV has THREE grant macros, not one, and the two that matter carry the
+# money split that nothing else records. `\item {\Macro` (brace-wrapped) is
+# also used, and 20 of the 26 \GrantEntry uses are commented out -- matching
+# only `\item \GrantEntry` found 2 live grants out of ~45.
+GRANT_SIGS: dict[str, list[str]] = {
+    # title, role, sponsor, period, total, my share, other personnel
+    "SingleInstitutionGrant": ["title", "role", "sponsor", "when",
+                               "total_usd", "my_share_usd", "personnel"],
+    # title, role, sponsor, period, total, Purdue share, my share, personnel
+    "MultiInstitutionGrant": ["title", "role", "sponsor", "when", "total_usd",
+                              "institution_share_usd", "my_share_usd", "personnel"],
+    "GrantEntry": ["title", "role", "sponsor", "when"],
+}
+
+
+def _money(v: str) -> int | None:
+    m = re.search(r"([\d,]+)", v or "")
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
+    import cv_tex
+    tex = cv_tex._COMMENT.sub("", tex)
+    out = []
+    pat = re.compile(r"\\item\s*\{?\s*\\(" + "|".join(GRANT_SIGS) + r")\b")
+    for m in pat.finditer(tex):
+        sig = GRANT_SIGS[m.group(1)]
+        got = cv_tex._args_at(tex, m.end(), len(sig))
+        if got is None:
+            continue
+        args, _ = got
+        raw = dict(zip(sig, args))
+        rec = parse_grant(cv_tex._clean(raw["title"]), raw["role"],
+                          raw["sponsor"], cv_tex._clean(raw.get("when", "")))
+        rec["macro"] = m.group(1)
+        for field in ("total_usd", "institution_share_usd", "my_share_usd"):
+            if raw.get(field) and (v := _money(raw[field])) is not None:
+                rec[field] = v
+        if raw.get("personnel"):
+            rec["personnel"] = cv_tex._clean(raw["personnel"])
+        out.append(rec)
+
+    # The CV renders its grant list THREE times behind \\ifAnnualReview
+    # conditionals, so every grant is parsed once per block. Dedupe on the
+    # award number where there is one, else the title.
+    seen, unique = set(), []
+    for g in out:
+        k = g.get("number") or g["title"].lower()
+        if k in seen:
+            continue
+        seen.add(k)
+        unique.append(g)
+    return unique
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("tex", type=pathlib.Path)
+    ap.add_argument("--funding", type=pathlib.Path, help="website funding.yaml")
+    ap.add_argument("--non-scholar", type=pathlib.Path, help="tenure non-scholar-work.yaml")
+    ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("build/cv-grants.json"))
+    a = ap.parse_args(argv)
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+
+    cv = from_cv(a.tex.read_text())
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(cv, indent=1, ensure_ascii=False))
+
+    numbered = [g for g in cv if g.get("number")]
+    print(f"  {len(cv)} grants from {a.tex.name}   {len(numbered)} with an award number")
+    print(f"  roles: {dict(collections.Counter(g['role'] for g in cv))}")
+    import collections as _c
+    print(f"  macros: {dict(_c.Counter(g['macro'] for g in cv))}")
+    tot = sum(g.get("total_usd", 0) for g in cv)
+    mine = sum(g.get("my_share_usd", 0) for g in cv)
+    print(f"  total awarded ${tot:,}   my share ${mine:,}  "
+          f"({sum(1 for g in cv if 'my_share_usd' in g)} of {len(cv)} record a share)")
+
+    if a.funding:
+        site = yaml.safe_load(a.funding.read_text())["grants"]
+        snum = {str(g.get("number")) for g in site if g.get("number")}
+        cnum = {g["number"] for g in numbered}
+        print(f"\n  website funding.yaml: {len(site)} grants, {len(snum)} numbered")
+        print(f"    in CV only:      {sorted(cnum - snum)}")
+        print(f"    in website only: {sorted(snum - cnum)}")
+    if a.non_scholar:
+        ns = yaml.safe_load(a.non_scholar.read_text())
+        buckets = {k: len(ns.get(k) or []) for k in
+                   ("grants_as_pi", "grants_as_co_pi", "gifts", "internal_grants")}
+        print(f"\n  tenure non-scholar-work.yaml: {buckets}  "
+              f"total {sum(buckets.values())}")
+        print(f"    role is a LIST MEMBERSHIP there and a FIELD in the CV; "
+              f"the schema makes it a field.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
