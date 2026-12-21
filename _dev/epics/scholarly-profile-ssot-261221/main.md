@@ -206,20 +206,75 @@ forkable-product goal were abandoned.
 
 ## §H Venue tiering — a second confidentiality boundary
 
-Purdue's venue tiering is **Purdue-private**. The *schema* for tiering and a
-*worked example* are public; the real tier assignments are not.
+Purdue's venue tiering is **Purdue-private**. The *schema* and *worked
+examples* are public; the real tier assignments are not.
+
+A venue therefore carries tier assignments from **several named schemes**, each
+with its own disclosure status, rather than one `tier` field:
 
 - `schema/venue-tiering.yaml` — public: the shape.
-- `profiles/example/venues/public/tiering.yaml` — public: a demonstration
-  built from **CSrankings**' openly published venue list, so a forker has
-  something real to read.
-- `profiles/davisjam/venues/private/tiering.yaml` — the actual assignments.
+- `profiles/example/venues/public/core2026.yaml` — public. **CORE2026 is the
+  scheme the CV cites** ("these venues are CORE2026 rank A or A*"), so it is
+  both a worked example and a production input.
+- `profiles/example/venues/public/csrankings.yaml` — public: a second example,
+  from CSrankings' openly published venue list, so the schema is exercised by
+  more than one scheme before anyone forks it.
+- `profiles/davisjam/venues/private/purdue.yaml` — the Purdue assignments.
 
-This is the first real case of the §2 Phase 2 rule that public publishing
-cannot load private records: the CV's conference section carries a footnote
-asserting CORE2026 rank A/A*, which is a *public* claim about a public ranking
-and stays public. Anything sourced from the Purdue tier list does not.
+Exporters name the scheme they consume. The CV consumes `core2026` (public);
+the promotion packet consumes `purdue` (private, so a packet built with it is a
+private-derived artifact per §2 Phase 2).
 
-It is also the first case where the taint check earns its keep — a tier
-assignment is a short string that would be easy to paste into a public venue
-record without noticing.
+**This is the first case where the taint check earns its keep** — a tier
+assignment is a short string, trivially pasted into a public venue record
+without noticing.
+
+### §H.1 FINDING (261221): the Purdue tiering is already published
+
+`database/config.yaml` is tracked in `davisjam/purdue-tenure-packet-generator`,
+which is **public**, and is live on `raw.githubusercontent.com`. Verified
+261221:
+
+```
+ranks:    Rank 1: 20 · Rank 2: 11 · Rank 3: 7 · Workshop: 25 · Magazine: 4
+students: G: 23 names · U: 49 names
+```
+
+Exposure is small (0 forks, 0 stars) but the data is publicly readable and
+indexable. Not a Phase-2 concern — an open item now. Options, cheapest first:
+
+1. Move `ranks:` into a gitignored private overlay and delete it from the
+   tracked file going forward. Leaves it in history.
+2. As (1), plus purge from history (`git filter-repo`) and force-push. Viable
+   precisely because there are no forks.
+3. Make the repo private until the split lands.
+
+The student roster needs its own call: student *names* are public via their
+papers, but a roster labelling who was a graduate vs undergraduate mentee is
+personnel-adjacent. Treated as an open question rather than assumed.
+
+**There is no tiering spreadsheet in the repo.** `config.yaml: ranks:` is the
+only copy; if a Purdue spreadsheet was the source it was transcribed and never
+tracked.
+
+---
+
+## §I Interim home: build it inside `_dev/`, split it out later (G-5b)
+
+The work happens in `_dev/scholarly-profile/` in the site repo, and becomes its
+own repo later via `git subtree split --prefix=_dev/scholarly-profile`. This is
+sound because `_dev` is already in Jekyll's `exclude:` list, so nothing in it is
+ever served, and the split carries only that subtree's history — the new repo
+sheds the 618 MB of `node_modules` history rather than inheriting it.
+
+**One constraint, load-bearing from the first commit:** everything must live
+under that single directory, or the split stops being one command. The known
+exception is CI — GitHub Actions must sit at `.github/workflows/` in the repo
+root, so the interim workflow lives there and is rewritten at migration. That
+is the whole cost of deferring.
+
+Private records stay gitignored inside a public repo exactly as planned. Note
+that this makes the taint check *more* important during the interim, not less:
+`_dev` is excluded from the Jekyll build, so private records would never be
+*served* — but they would be *committed to a public repo* if the ignore rules
+were wrong.
