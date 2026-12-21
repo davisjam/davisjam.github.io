@@ -1,7 +1,7 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
-**Status:** blocked-user (Phase 1 dispatch gated on the §G calls below)
-**Dispatch posture:** dispatch-ready once §G is answered
+**Status:** dispatch-ready (§G resolved 261221)
+**Dispatch posture:** dispatch-ready
 **Owner:** James C. Davis
 **Created:** 261221
 
@@ -139,7 +139,9 @@ per-record decision log. Port the 57 obligations.
 **Phase 4 — Website exporter.** Byte-identical gate against the current
 generated pages, then GitHub Actions deploys from the monorepo.
 
-**Phase 5 — CV exporter.** The `.tex` is partitioned into GENERATED blocks
+**Phase 5 — CV exporter.** Gate: the rendered CV is `diff`-clean against today's
+(G-1). Macro selection is derived from populated fields (G-2). The `.tex` is
+partitioned into GENERATED blocks
 (publications, grants, students, service — overwritten every build) and
 AUTHORED blocks (biosketch, research statement — never touched). Overleaf stays
 editable for the prose that has no record representation, and one-way
@@ -150,37 +152,74 @@ schema; `--include-private`. Its BibTeX becomes a generated export, not a
 source.
 
 **Phase 7 — Remaining record types.** Grants, teaching, service, students,
-news, talks, awards, patents.
+talks, awards, patents, venues (with the §H tiering split). `news` is NOT among
+them — it lives in `website/` (G-3).
 
 **Phase 8 — Decommission.** Delete `davis-web`, `data/cv-extract.json`, the
 `_dev/` mirror, the `section:` field, `not_yet_in_cv`, and the six deprecated
-research microsite repos.
+research microsite repos. `davisjam.github.io` is reduced to generated output
+plus its theme — the authoring source leaves with `_dev/` (G-5).
 
 ---
 
-## §G Open questions for the user
+## §G Resolved 261221
 
-**G-1 — Does the CV's visual output change?** Rendering the CV from records
-means the exporter emits the macro calls. Byte-identical output is achievable
-but constrains the schema to whatever the current macros express. Cheaper and
-more honest: accept small formatting differences and gate on *content* parity.
-Which?
+**G-1 — RATIFIED: the CV's rendered output must not change without approval.**
+The Phase 5 gate is therefore a `diff`-clean render, not content parity. Any
+visual change is a separate, approved decision.
 
-**G-2 — Acceptance rates and page counts.** The CV carries them (`21.8`,
-`321/1,469`, `13`); the site does not. They are real scholarly facts and belong
-in the records. Several carry `% TODO: possibly inaccurate` comments in the
-`.tex`. Migrate as-is and flag, or verify during migration?
+**G-2 — RATIFIED: acceptance rates and page counts migrate into the model.**
+The CV currently expresses "no acceptance statistics available" by *switching
+macro* (`\PeerReviewedConferenceEntry` vs
+`\PeerReviewedConferenceEntryNoAcceptanceStats`, 59 and 19 uses). Under SSOT
+the exporter owns that choice: **macro selection is derived from which fields
+are populated**, so the absence of a stat is a property of the record rather
+than a hand-made call at the call site. Collapsing the two macros into one with
+optional arguments is permitted *if* the rendered output is unchanged — that
+edits the `.tex` source, not the PDF, and so does not engage G-1.
 
-**G-3 — Where does the news feed live?** It is the one record type with no CV
-or packet consumer — it exists only for the website. Keep it in the profile
-(uniform) or in `website/` (honest about its single consumer)?
+**G-3 — RATIFIED: `news` lives in `website/`.** The CV and the promotion packet
+are long-term documents with no notion of news; the feed has exactly one
+consumer and the layout should say so.
 
-**G-4 — Private-by-default for unpublished work?** Your lifecycle diagram has
-records moving `private/ → public/` on acceptance. That is clean, but the site
-currently announces acceptances the day they happen and lists technical reports
-and preprints — all public well before any packet. Confirm that `private/`
-means *confidential* (evaluations, internal budgets, personnel) rather than
-*unpublished*, or the website loses its news feed.
+**G-4 — RATIFIED: `private/` means "do not publicly disclose."** Not
+"unpublished." Preprints, technical reports and acceptance announcements stay
+public, so the news feed is unaffected.
 
-**G-5 — Repo name and public timing.** `scholarly-profile`? And public from the
-first commit, or private until the migration is done and the records are clean?
+**G-5 — RESOLVED: a new repo; `davisjam.github.io` becomes a deploy target.**
+Measured 261221: **6,955 of 7,537 tracked files in the site repo are vendored
+`node_modules`** (92%) and `.git` is 618 MB. Two further reasons:
+
+1. **Forkability.** A GitHub *user site* repo must be named `<user>.github.io`.
+   Nobody can fork `davisjam.github.io` and get a working site without renaming,
+   which defeats the open-source goal.
+2. **Symmetry.** With the site repo demoted to a destination, both publication
+   targets behave identically: the monorepo pushes generated site output to
+   `davisjam.github.io` exactly as it pushes generated CV sections to Overleaf.
+   Neither destination authors anything.
+
+Cost is one extra push step in CI. The `_dev/` arrangement already proves the
+in-site-repo pattern works, so reuse would be less work today — but only if the
+forkable-product goal were abandoned.
+
+---
+
+## §H Venue tiering — a second confidentiality boundary
+
+Purdue's venue tiering is **Purdue-private**. The *schema* for tiering and a
+*worked example* are public; the real tier assignments are not.
+
+- `schema/venue-tiering.yaml` — public: the shape.
+- `profiles/example/venues/public/tiering.yaml` — public: a demonstration
+  built from **CSrankings**' openly published venue list, so a forker has
+  something real to read.
+- `profiles/davisjam/venues/private/tiering.yaml` — the actual assignments.
+
+This is the first real case of the §2 Phase 2 rule that public publishing
+cannot load private records: the CV's conference section carries a footnote
+asserting CORE2026 rank A/A*, which is a *public* claim about a public ranking
+and stays public. Anything sourced from the Purdue tier list does not.
+
+It is also the first case where the taint check earns its keep — a tier
+assignment is a short string that would be easy to paste into a public venue
+record without noticing.
