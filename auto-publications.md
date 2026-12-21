@@ -258,7 +258,7 @@ To see them organized approximately by project, see [here](/research).
  IEEE Computer 2023.  
  <a href="https://davisjam.github.io/files/publications/HuJiaoKocherWuLiuDavisThiruvathukalLu-LPCVC-Computer2023.pdf" aria-label="PDF: Evolution of Winning Solutions in the 2021 Low-Power Computer Vision Challenge"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives*.  
- K. Davis, J. Deters, D. Ozkan, **Davis**, and H. Murzi.  
+ K. Davis, J. Deters, D. Özkan, **Davis**, and H. Murzi.  
  Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2 (Frontiers) 2022.  
  <a href="https://doi.org/10.36366/frontiers.v34i2.654" aria-label="PDF: Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Tree-based Unidirectional Neural Networks for Low-Power Computer Vision*.  
@@ -504,34 +504,34 @@ To see them organized approximately by project, see [here](/research).
 <h2 id="us-patents">US patents</h2>
 
 1. *A method for identifying naming mismatches in neural networks based on their architectural properties*.  
- Jiang, Cheung, Kim, Kim, **Davis**.  
+ W. Jiang, C. Cheung, H. Kim, M. Kim, and **Davis**.  
  US provisional patent application, held by Purdue University 2025.
 1. *Determining a validity of an event emitter based on a rule*.  
- **Davis**, Davis.  
+ **Davis** and W. Davis.  
  US patent, held by IBM 2024.  
  <a href="https://patents.google.com/patent/US11875185B2/en" aria-label="PDF: Determining a validity of an event emitter based on a rule"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots*.  
- Davis, **Davis**.  
+ W. Davis and **Davis**.  
  US patent, held by IBM 2021.  
  <a href="https://patents.google.com/patent/US11176090B2/en" aria-label="PDF: Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)*.  
- **Davis**, Davis.  
+ **Davis** and W. Davis.  
  US patent, held by IBM 2021.  
  <a href="https://patents.google.com/patent/US11023341B2/en" aria-label="PDF: Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Performing hierarchical provenance collection*.  
- **Davis**, Rupprecht, Bhagwat, Arnold, Sawdon.  
+ **Davis**, L. Rupprecht, D. Bhagwat, C. Arnold, and W. Sawdon.  
  US patent, held by IBM 2021.  
  <a href="https://patents.google.com/patent/US10891174B1/en" aria-label="PDF: Performing hierarchical provenance collection"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *File metadata verification in a distributed file system*.  
- **Davis**, Davis.  
+ **Davis** and W. Davis.  
  US patent, held by IBM 2020.  
  <a href="https://patents.google.com/patent/US10678755B2/en" aria-label="PDF: File metadata verification in a distributed file system"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Testing of lock managers in computing environments*.  
- Davis, **Davis**.  
+ W. Davis and **Davis**.  
  US patent, held by IBM 2018.  
  <a href="https://patents.google.com/patent/US10061777B1/en" aria-label="PDF: Testing of lock managers in computing environments"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Detection of file corruption in a distributed file system*.  
- **Davis**, Davis, Knop.  
+ **Davis**, W. Davis, and F. Knop.  
  US patent, held by IBM 2018.  
  <a href="https://patents.google.com/patent/US10025788B2/en" aria-label="PDF: Detection of file corruption in a distributed file system"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 

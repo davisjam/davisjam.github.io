@@ -844,7 +844,7 @@ publications:
   - id: J-8
     type: journal
     title: "Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives"
-    authors: "K. Davis, J. Deters, D. Ozkan, J.C. Davis, and H. Murzi"
+    authors: "K. Davis, J. Deters, D. Özkan, J.C. Davis, and H. Murzi"
     venue: "Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2 (Frontiers)"
     year: 2022
     paper_url: https://doi.org/10.36366/frontiers.v34i2.654
@@ -1694,7 +1694,7 @@ publications:
   - id: Pa-1
     type: patent
     title: "A method for identifying naming mismatches in neural networks based on their architectural properties"
-    authors: "Jiang, Cheung, Kim, Kim, **Davis**"
+    authors: "W. Jiang, C. Cheung, H. Kim, M. Kim, and J.C. Davis"
     venue: "US provisional patent application, held by Purdue University"
     year: 2025
     application_number: "63/813,549"
@@ -1707,49 +1707,49 @@ publications:
   - id: Pa-2
     type: patent
     title: "Determining a validity of an event emitter based on a rule"
-    authors: "**Davis**, Davis"
+    authors: "J.C. Davis and W. Davis"
     venue: "US patent, held by IBM"
     year: 2024
     patent_number: US11875185B2
   - id: Pa-3
     type: patent
     title: "Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots"
-    authors: "Davis, **Davis**"
+    authors: "W. Davis and J.C. Davis"
     venue: "US patent, held by IBM"
     year: 2021
     patent_number: US11176090B2
   - id: Pa-4
     type: patent
     title: "Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)"
-    authors: "**Davis**, Davis"
+    authors: "J.C. Davis and W. Davis"
     venue: "US patent, held by IBM"
     year: 2021
     patent_number: US11023341B2
   - id: Pa-5
     type: patent
     title: "Performing hierarchical provenance collection"
-    authors: "**Davis**, Rupprecht, Bhagwat, Arnold, Sawdon"
+    authors: "J.C. Davis, L. Rupprecht, D. Bhagwat, C. Arnold, and W. Sawdon"
     venue: "US patent, held by IBM"
     year: 2021
     patent_number: US10891174B1
   - id: Pa-6
     type: patent
     title: "File metadata verification in a distributed file system"
-    authors: "**Davis**, Davis"
+    authors: "J.C. Davis and W. Davis"
     venue: "US patent, held by IBM"
     year: 2020
     patent_number: US10678755B2
   - id: Pa-7
     type: patent
     title: "Testing of lock managers in computing environments"
-    authors: "Davis, **Davis**"
+    authors: "W. Davis and J.C. Davis"
     venue: "US patent, held by IBM"
     year: 2018
     patent_number: US10061777B1
   - id: Pa-8
     type: patent
     title: "Detection of file corruption in a distributed file system"
-    authors: "**Davis**, Davis, Knop"
+    authors: "J.C. Davis, W. Davis, and F. Knop"
     venue: "US patent, held by IBM"
     year: 2018
     patent_number: US10025788B2
