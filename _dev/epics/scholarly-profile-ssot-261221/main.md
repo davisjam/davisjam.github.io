@@ -728,9 +728,12 @@ and the entry counts were both fine.
 
 ### §P.3 Open
 
-1. **ISSTA'27 PC service is missing from the CV** (it has ISSTA 2024;
-   DSN'27 and CCS'27 are both present). Found by checking today's news
-   against the CV — and the case for migrating service records.
+1. ~~ISSTA'27 missing from the CV~~ **— WRONG, retracted.** The entry
+   reads `2024, 2025, 2027`; a PC-service line lists MULTIPLE years in one
+   field and my check captured only the first. All three of the day's news
+   items are in the CV: ISSTA'27, CCS'27, DSN'27. Worth keeping as a
+   reminder that a regex over a multi-value field reports a confident,
+   specific, wrong answer.
 2. **13 packet entries** short a venue acronym or arXiv id; four reports
    have no url at all.
 3. **Phase 7 remainder** — service and teaching still read authored YAML.
