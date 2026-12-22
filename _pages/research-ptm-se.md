@@ -75,6 +75,6 @@ This work has been supported by:
 
 - **US National Science Foundation** — [CAREER: PTM-SEER: Software Engineering Foundations for Re-Using Pre-Trained Neural Models](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2541917) (#2541917)
 - **US National Science Foundation** — [Collaborative Research: SaTC 2.0: RES: AIGIS: Securing the Deep Learning Model Supply Chain](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2526621) (#2526621)
-- **Cisco** — Trustworthy Re-use of Pre-Trained Neural Networks
+- **Contract with Cisco** — Trustworthy Re-use of Pre-Trained Neural Networks
 - **Google, LLC** — Unrestricted Gift: Machine Learning Reproducibility
 - **Google, LLC** — Unrestricted Gift: Research on Machine Learning Reproducibility

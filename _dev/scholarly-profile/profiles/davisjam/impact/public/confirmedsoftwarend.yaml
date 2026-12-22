@@ -1,0 +1,9 @@
+key: confirmedsoftwarend
+section: Research Translation and Impact
+subsection: Software Defects and Vulnerabilities
+title: 1,098 confirmed software defects and vulnerabilities discovered
+detail: Findings span major software infrastructure and open-source ecosystems, including Python, Node.js, Django,
+  FreeRTOS, Zephyr, Contiki-NG, RIOT, NuttX, Pacman, npm packages, STM32 drivers, and hundreds of open-source embedded
+  projects. Affected projects and services include ones maintained by Microsoft, Amazon, GitHub, and the Apache
+  Foundation.
+type: impact

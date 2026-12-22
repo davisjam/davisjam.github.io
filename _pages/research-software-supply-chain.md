@@ -74,4 +74,4 @@ This work has been supported by:
 - **Socket, Inc.** — Unrestricted Gift: Typosquat Detection in Open-Source Ecosystems
 - **Google, LLC** — Unrestricted Gift: Improving OSS Supply Chain Security by Promoting Software Signing
 - **US National Science Foundation** — [POSE: Phase I: Scoping An Open-Source Ecosystem Around Proactive Software Supply Chain Monitoring](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2229703) (#2229703)
-- **Cisco** — Monitor and manage security risks in software supply chains with Sigstore
+- **Contract with Cisco** — Monitor and manage security risks in software supply chains with Sigstore

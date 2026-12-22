@@ -60,7 +60,10 @@ def main(argv: list[str]) -> int:
 
     for c in cv:
         rec = {k: v for k, v in c.items() if k != "macro"}
-        s = by_number.get(str(rec.get("number", ""))) or by_title.get(norm_title(rec.get("title")))
+        s = (by_number.get(str(rec.get("number", "")))
+             or by_title.get(norm_title(rec.get("title")))
+             # "Intel: Gift of Laptops..." vs the site's "Gift of Laptops...".
+             or by_title.get(norm_title(str(rec.get("title", "")).partition(":")[2])))
         if s:
             matched_site.add(s["id"])
             rec["_site_id"] = s["id"]
@@ -69,6 +72,30 @@ def main(argv: list[str]) -> int:
                     rec[f] = s[f]
         else:
             flags.append(f"{rec.get('number') or rec.get('title','')[:40]}: no website counterpart")
+        # Education-vs-research is a fact about what the grant FUNDS, and
+        # the website lists them separately. Keyword-detected from the title
+        # and sponsor, which is reliable here because education grants in
+        # this record say so -- "Curriculum", "Engineering Education",
+        # "Educational Research", "Teaching".
+        # A gift-in-kind records the KIND where the sponsor belongs -- "Gift in
+        # Kind (Equipment)" -- and names the actual funder in the title:
+        # "Intel: Gift of Laptops...". The funder is what a sidebar should
+        # credit, so it is promoted out of the title.
+        if re.match(r"(?i)gift in kind", str(rec.get("sponsor", ""))):
+            head, sep, tail = str(rec.get("title", "")).partition(":")
+            if sep and tail.strip() and len(head) < 24:
+                rec["gift_kind"] = rec["sponsor"]
+                rec["sponsor"] = head.strip()
+                rec["title"] = " ".join(tail.split())
+
+        blob = f"{rec.get('title','')} {rec.get('sponsor','')}".lower()
+        if any(w in blob for w in ("curricul", "engineering education",
+                                   "educational", "teaching", "pedagog",
+                                   "study abroad", "intercultural")):
+            rec["category"] = "education"
+        else:
+            rec["category"] = "research"
+
         key = make_key(rec)
         if key in records:
             key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"

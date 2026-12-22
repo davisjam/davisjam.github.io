@@ -4,15 +4,21 @@ heading: Research supported by
 sponsors:
   - name: "National Science Foundation"
     awards: 10
-  - name: "Rolls-Royce"
+  - name: "Contract with Rolls Royce"
     awards: 4
-  - name: "Cisco"
+  - name: "Contract with Cisco"
     awards: 3
   - name: "Google"
     awards: 3
+  - name: "ECE Agile Reform of Curriculum program, enabled by Elmore Family gift"
+    awards: 1
   - name: "Intel"
     awards: 1
-  - name: "OpenAI"
+  - name: "Office of the Provost, through the program ``AI in teaching and learning grants''"
+    awards: 1
+  - name: "OpenAI --- Cybersecurity Grant Program"
+    awards: 1
+  - name: "Purdue University VEIL Program"
     awards: 1
   - name: "Qualcomm"
     awards: 1

@@ -1,0 +1,7 @@
+key: ajvnd
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: AJV
+detail: Contributed a security defense to the widely used AJV JSON-schema validation library, which is used downstream
+  by organizations including Microsoft and Mozilla.
+type: impact

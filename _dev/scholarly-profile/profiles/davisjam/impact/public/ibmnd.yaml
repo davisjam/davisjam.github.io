@@ -1,0 +1,6 @@
+key: ibmnd
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: IBM
+detail: GraphQL query cost analysis is incorporated into IBM API Connect's DataPower API Gateway.
+type: impact

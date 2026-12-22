@@ -1,0 +1,7 @@
+key: socketnd
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: Socket
+detail: A research system is deployed in production at Socket, Inc., where it has identified more than 600 malicious
+  packages across major software package registries.
+type: impact

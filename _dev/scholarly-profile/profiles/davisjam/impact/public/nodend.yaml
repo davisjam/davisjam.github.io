@@ -1,0 +1,7 @@
+key: nodend
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: Node.js
+detail: Research findings led to a security-guidance article on the Node.js website, security notes in documentation
+  for several critical APIs, and a patch to the fs.readFile API.
+type: impact

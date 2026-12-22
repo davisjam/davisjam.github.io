@@ -1,0 +1,7 @@
+key: mitrend
+section: Research Translation and Impact
+subsection: Public Dissemination
+title: MITRE
+detail: Research papers are cited by MITRE as further reading for CWE-1333, “Inefficient Regular Expression Complexity”
+  (ReDoS).
+type: impact

@@ -1,0 +1,7 @@
+key: googleossnd
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: Google OSS-Fuzz-Gen
+detail: Findings from research on LLM-assisted fuzzing were incorporated into Google's OSS-Fuzz-Gen to reduce false
+  positives.
+type: impact

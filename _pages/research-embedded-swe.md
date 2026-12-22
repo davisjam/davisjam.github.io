@@ -56,9 +56,9 @@ A found defect is weaker than a guaranteed absence. The current thrust asks whet
 
 This work has been supported by:
 
-- **Rolls-Royce** — Securing Software Implementations through System Fuzz Testing and Modular Formal Methods
+- **Contract with Rolls Royce** — Securing Software Implementations through System Fuzz Testing and Modular Formal Methods
 - **Qualcomm, Inc.** — Qualcomm Innovation Fellowship
-- **OpenAI — Cybersecurity Grant Program** — AutoUP: Automated Unit Proofing
-- **Rolls-Royce** — Facilitating Effective Dynamic Analysis of Embedded Software
-- **Rolls-Royce** — Dynamic Security Analysis of Embedded Software Systems
-- **Rolls-Royce** — Dynamic Analysis of Embedded Firmware
+- **OpenAI --- Cybersecurity Grant Program** — AutoUP: Automated Unit Proofing
+- **Contract with Rolls Royce** — Facilitating Effective Dynamic Analysis of Embedded Software
+- **Contract with Rolls Royce** — Dynamic Security Analysis of Embedded Software Systems
+- **Contract with Rolls Royce** — Dynamic Analysis of Embedded Firmware

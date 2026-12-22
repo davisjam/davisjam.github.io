@@ -1,0 +1,6 @@
+key: awscbmcnd
+section: Research Translation and Impact
+subsection: Industry and Open-Source Adoption
+title: AWS CBMC
+detail: AWS changed defaults in its CBMC bounded-model-checking tool to expose latent vulnerabilities.
+type: impact
