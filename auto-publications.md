@@ -61,11 +61,11 @@ To see them organized approximately by project, see [here](/research).
  The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track (CVPR-Findings) 2026.  
  <a href="https://arxiv.org/pdf/2506.00299" aria-label="PDF: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
  <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/JajalEliopoulosChouThiruvathukalDavisLu-DiffusionAlignment-CVPR2026-poster.pdf" aria-label="Poster: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms"><i class="fas fa-file-image" aria-hidden="true"></i></a>
-1. *Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale*.  
+1. *Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale*.  
  A. Rozema and **Davis**.  
  Proceedings of the ACM Web Conference (WWW) 2026.  
- <a href="https://arxiv.org/pdf/2506.19899" aria-label="PDF: Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
- <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf" aria-label="Poster: Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-image" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2506.19899" aria-label="PDF: Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf" aria-label="Poster: Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-image" aria-hidden="true"></i></a>
 1. *ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusion Attacks Accurately and at Scale*.  
  W. Jiang, B. Çakar, M. Lysenko, and **Davis**.  
  Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE) 2026.  
@@ -430,10 +430,10 @@ To see them organized approximately by project, see [here](/research).
 
 ## Books
 
-1. *Model-Based Agentic Software Engineering*.  
+1. *Model-Based Agentic Engineering*.  
  **Davis**.  
  Under contract with MIT Press, expected 2027.  
- <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/mage-book.pdf" aria-label="PDF: Model-Based Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://davisjam.github.io/model-based-agentic-software-engineering/book/mage-book/mage-book.pdf" aria-label="PDF: Model-Based Agentic Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Software Engineering Handbook*.  
  **Davis**.  
  2026\.  

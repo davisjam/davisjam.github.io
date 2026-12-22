@@ -38,7 +38,7 @@ Analysis cannot begin until the software can be executed and inspected away from
 Once analysis is affordable, the question becomes what it finds when pointed at many real projects rather than one.
 
 <ul class="pub-list">
-  <li><span class="pub-title"><a href="https://arxiv.org/pdf/2310.00205">Usage and Effectiveness of Static Analysis in Open-Source Embedded Software: CodeQL Finds Hundreds of Defects</a></span><br><span class="venue">ISSTA &middot; 2025</span><br><span class="note">Applied static analysis across many open-source embedded projects and found hundreds of defects, showing that analysis at ecosystem scale is affordable and that projects were not already doing it.</span></li>
+  <li><span class="pub-title"><a href="https://arxiv.org/pdf/2310.00205">Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded Software (Experience Paper)</a></span><br><span class="venue">ISSTA &middot; 2025</span><br><span class="note">Applied static analysis across many open-source embedded projects and found hundreds of defects, showing that analysis at ecosystem scale is affordable and that projects were not already doing it.</span></li>
   <li><span class="pub-title"><a href="https://arxiv.org/pdf/2510.02185">Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen</a></span><br><span class="venue">FSE-Industry &middot; 2026</span><br><span class="note">False positives are what make automated fuzz-driver generation unusable in practice; this reports what reducing them took inside Google's OSS-Fuzz-Gen.</span></li>
 </ul>
 
