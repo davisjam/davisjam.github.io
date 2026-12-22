@@ -10,6 +10,7 @@ venue_name: Proceedings of the 27th ACM Joint Meeting on European Software Engin
   Symposium on the Foundations of Software Engineering (ESEC/FSE'19) --- Student research competition.
 _newer_on_site: true
 paper_url: https://davisjam.github.io/files/publications/Davis-RethinkingRegexEngines-FSE19-SRC-paper.pdf
+award: Second place, ACM Student Research Competition Grand Finals
 links:
   paper: /files/publications/Davis-RethinkingRegexEngines-FSE19-SRC-paper.pdf
 _site_id: W-34

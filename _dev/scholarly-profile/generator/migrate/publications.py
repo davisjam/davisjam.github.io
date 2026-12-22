@@ -208,6 +208,14 @@ def main(argv: list[str]) -> int:
             for f in ("paper_url", "slides"):
                 if s.get(f):
                     rec[f] = s[f]
+            # The site records facts the CV has not absorbed yet -- W-34's
+            # Grand Finals placement was added to the website today and the
+            # CV does not carry it. Take the site's value only where the CV
+            # has NONE, so a richer CV value is never overwritten by a
+            # shorter site one.
+            for f in ("award", "year", "patent_number"):
+                if s.get(f) and not rec.get(f):
+                    rec[f] = s[f]
             if s.get("links"):
                 rec["links"] = s["links"]
             rec["_site_id"] = s["id"]
@@ -244,7 +252,7 @@ def main(argv: list[str]) -> int:
                "authors": slots, "_site_id": s["id"]}
         if not slots and s.get("authors"):
             rec["authors_raw"] = s["authors"]
-        for f in ("year", "paper_url", "slides", "award", "patent_number"):
+        for f in ("year", "paper_url", "slides", "award", "patent_number", "links"):
             if s.get(f):
                 rec[f] = s[f]
         # `venue` is a KEY everywhere else in this schema; the site stores a
