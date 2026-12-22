@@ -25,6 +25,9 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
 import roster as roster_mod               # noqa: E402  (path set above)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
+
 
 # CV macro -> the record type it becomes, and the directory it lands in.
 KIND = {
@@ -37,13 +40,12 @@ KIND = {
     "ShortMentoringEntry": ("mentoring", "supervision"),
 }
 
-STOP = {"a", "an", "the", "of", "for", "and", "in", "to", "on", "with", "at"}
 
 
 def make_key(rec: dict, kind: str) -> str:
     base = rec.get("who") or rec.get("course") or rec.get("title") or rec.get("award") or kind
-    words = re.findall(r"[A-Za-z]{3,}", str(base))
-    lead = "".join(w.lower() for w in words[:2] if w.lower() not in STOP)[:24] or kind
+    words = [w for w in re.findall(r"[A-Za-z]{3,}", str(base)) if w.lower() not in STOPWORDS]
+    lead = slug("".join(words[:2])) or kind
     yr = re.search(r"\b(20\d{2})\b", str(rec.get("year") or rec.get("when") or ""))
     return f"{lead}{yr.group(1) if yr else 'nd'}"
 

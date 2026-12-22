@@ -39,25 +39,17 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _titles import norm_title            # noqa: E402  (path set above)
+from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
 
-STOPWORDS = {"a", "an", "the", "on", "of", "in", "for", "and", "is", "are",
-             "to", "with", "at", "how", "what", "why", "do", "does", "not"}
+
 
 
 def make_key(record: dict, roster: dict) -> str:
     """`davis2027cheap`: first author surname, year, first content word."""
     authors = record.get("authors") or []
-    surname = "anon"
-    if authors:
-        first = authors[0]
-        name = first.get("name") or ""
-        surname = re.sub(r"[^a-z]", "",
-                         unicodedata.normalize("NFKD", name.split()[-1] if name else "")
-                         .encode("ascii", "ignore").decode().lower()) or "anon"
-    year = record.get("year") or "nd"
-    words = re.findall(r"[A-Za-z]{3,}", record.get("title", ""))
-    word = next((w.lower() for w in words if w.lower() not in STOPWORDS), "untitled")
-    return f"{surname}{year}{word}"
+    name = (authors[0].get("name") or "") if authors else ""
+    surname = slug(name.split()[-1] if name.split() else "")
+    return compose(surname, record.get("year"), record.get("title"))
 
 
 def main(argv: list[str]) -> int:

@@ -27,18 +27,15 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _titles import norm_title            # noqa: E402  (path set above)
+from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
 
-STOP = {"a", "an", "the", "of", "for", "and", "in", "to", "on", "with"}
+
 
 
 def make_key(rec: dict) -> str:
     """`nsf2026aigis` -- sponsor, start year, first content word."""
-    sponsor = re.sub(r"[^a-z0-9]", "", str(rec.get("sponsor_short") or
-                                           rec.get("sponsor") or "x").lower())[:12]
-    year = rec.get("start_year") or "nd"
-    words = re.findall(r"[A-Za-z]{3,}", str(rec.get("title") or ""))
-    word = next((w.lower() for w in words if w.lower() not in STOP), "grant")
-    return f"{sponsor}{year}{word}"
+    return compose(slug(rec.get("sponsor_short") or rec.get("sponsor"), 12),
+                   rec.get("start_year"), rec.get("title"), default="grant")
 
 
 def main(argv: list[str]) -> int:
