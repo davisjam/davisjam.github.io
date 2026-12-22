@@ -14,15 +14,9 @@ authors:
   name: J.C. Davis
 - person: treude-c
   name: C. Treude
-venue_display: arXiv
+venue_display: Empirical Software Engineering
 venue: emse
 year: 2026
 pages: '44'
 volume: '2026'
-paper_url: https://arxiv.org/pdf/2503.19444
-links:
-  paper: https://arxiv.org/pdf/2503.19444
-_site_id: J-1
 _cv_id: J-1
-eprint: '2503.19444'
-eprint_archive: arXiv

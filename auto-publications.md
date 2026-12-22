@@ -221,14 +221,14 @@ To see them organized approximately by project, see [here](/research).
 
 ## Peer-reviewed journal and magazine papers
 
+1. *AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges*.  
+ H. Gao, M. Zahedi, W. Jiang, H.Y. Lin, **Davis**, and C. Treude.  
+ Empirical Software Engineering (EMSE) 2027.  
+ <a href="https://arxiv.org/pdf/2503.19444" aria-label="PDF: AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SysLLMatic: Large Language Models are Software System Optimizers*.  
  H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  Journal of Systems and Software (JSS) 2026.  
  <a href="https://arxiv.org/pdf/2506.01249" aria-label="PDF: SysLLMatic: Large Language Models are Software System Optimizers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges*.  
- H. Gao, M. Zahedi, W. Jiang, H.Y. Lin, **Davis**, and C. Treude.  
- arXiv 2025.  
- <a href="https://arxiv.org/pdf/2503.19444" aria-label="PDF: AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects*.  
  J. Yasmin, W. Jiang, **Davis**, and Y. Tian.  
  arXiv 2025.  
@@ -261,6 +261,10 @@ To see them organized approximately by project, see [here](/research).
  K. Davis, J. Deters, D. Özkan, **Davis**, and H. Murzi.  
  Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2 (Frontiers) 2022.  
  <a href="https://doi.org/10.36366/frontiers.v34i2.654" aria-label="PDF: Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits*.  
+ S. Herbold, A. Trautsch, B. Ledel, A. Aghamohammadi, T.A. Ghaleb, K.K. Chahal, T. Bossenmaier, B. Nagaria, P. Makedonski, M.N. Ahmadabadi, K. Szabados, H. Spieker, M. Madeja, N. Hoy, V. Lenarduzzi, S. Wang, G. Rodriguez-Perez, R. Colomo-Palacios, R. Verdecchia, P. Singh, Y. Qin, D. Chakroborti, W. Davis, V. Walunj, H. Wu, D. Marcilio, O. Alam, A. Aldaeej, I. Amit, B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude, S.M. Shamasbi, I. Pashchenko, M. Wyrich, **Davis**, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel.  
+ Empirical Software Engineering (EMSE) 2022.  
+ <a href="https://arxiv.org/pdf/2011.06244" aria-label="PDF: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Tree-based Unidirectional Neural Networks for Low-Power Computer Vision*.  
  A. Goel, C. Tung, N. Eliopoulos, A. Wang, **Davis**, G.K. Thiruvathukal, and Y.H. Lu.  
  IEEE Design & Test 2022.  
@@ -269,10 +273,6 @@ To see them organized approximately by project, see [here](/research).
  A. Kazerouni, **Davis**, A. Basak, C. Shaffer, F. Servant, and S. Edwards.  
  Journal of Systems and Software (JSS) 2021.  
  <a href="https://davisjam.github.io/files/publications/KazerouniDavisBasakShafferServantEdwards-JSS21.pdf" aria-label="PDF: Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits*.  
- S. Herbold, A. Trautsch, B. Ledel, A. Aghamohammadi, T.A. Ghaleb, K.K. Chahal, T. Bossenmaier, B. Nagaria, P. Makedonski, M.N. Ahmadabadi, K. Szabados, H. Spieker, M. Madeja, N. Hoy, V. Lenarduzzi, S. Wang, G. Rodriguez-Perez, R. Colomo-Palacios, R. Verdecchia, P. Singh, Y. Qin, D. Chakroborti, W. Davis, V. Walunj, H. Wu, D. Marcilio, O. Alam, A. Aldaeej, I. Amit, B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude, S.M. Shamasbi, I. Pashchenko, M. Wyrich, **Davis**, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel.  
- Empirical Software Engineering (EMSE) (also presented at ICSE'22-JournalFirst) 2021.  
- <a href="https://arxiv.org/pdf/2011.06244" aria-label="PDF: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Expectations and Experiences of Short-Term Study Abroad Leadership Teams*.  
  D. Özkan, K. Davis, **Davis**, M. James, H. Murzi, and D. Knight.  
  Journal of International Engineering Education (JIEE) 2020.  
@@ -551,7 +551,7 @@ To see them organized approximately by project, see [here](/research).
  <a href="https://davisjam.github.io/files/publications/HornbrookDavis-InterculturalLearningModule-ACIEE2021.pdf" aria-label="PDF: An Intercultural Engineering Module for Software Engineers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Exemplars for Machine Learning: Towards Software Engineering & Reproducibility*.  
  N. Vivek, A. Chinnakotla, V. Banna, A. Vegesana, Z. Yan, **Davis**, Y.H. Lu, and G.K. Thiruvathukal.  
- SIAM Conference on Computational Science and Engineering (CSE) 2020.
+ SIAM Conference on Computational Science and Engineering (CSE) 2021.
 1. *Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
  K.G. Kalu, S. Torres-Arias, and **Davis**.
 1. *Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  

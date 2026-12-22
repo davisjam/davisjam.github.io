@@ -80,7 +80,10 @@ def author_tex(rec: dict, roster: dict) -> str:
 
 def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
     """One `\\item \\Macro{...}` line, macro chosen by populated fields."""
-    title = tex_escape(rec.get("title"))
+    # A record may carry a TeX-specific rendering the plain title cannot
+    # express -- C-13 is "ZTD" with a subscript "JAVA", which flattens to
+    # "ZTD-JAVA" in plain text. Emitted verbatim: it is already LaTeX.
+    title = rec["title_tex"] if rec.get("title_tex") else tex_escape(rec.get("title"))
     authors = author_tex(rec, roster)
     sec = SECTION_OF.get(rec.get("type"), "R")
 

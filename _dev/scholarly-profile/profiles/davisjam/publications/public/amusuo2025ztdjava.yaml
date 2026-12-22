@@ -33,3 +33,7 @@ _site_id: C-13
 _cv_id: C-13
 eprint: '2310.14117'
 eprint_archive: arXiv
+title_tex: 'ZTD$_{JAVA}$: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
+why: James confirmed 261221 that the LaTeX subscript is the correct rendering. So the CV keeps ZTD$_{JAVA}$
+  and the website gets the plain-text ZTD-JAVA -- the same work, two surfaces, like venue wording. My
+  earlier ruling took the site's form for BOTH, which would have dropped the subscript from the CV.
