@@ -48,6 +48,13 @@ people:
     role: collaborator
     works:
     - J-9
+  ahmed-amm:
+    key: ahmed-amm
+    spellings:
+    - A.M.M. Ahmed
+    role: collaborator
+    works: []
+    note: from the website; not yet in the CV
   ahmed-m:
     key: ahmed-m
     spellings:
@@ -824,6 +831,13 @@ people:
     role: mentee
     works:
     - W-22
+  france-s:
+    key: france-s
+    spellings:
+    - S. France
+    role: collaborator
+    works: []
+    note: from the website; not yet in the CV
   franke-l:
     key: franke-l
     spellings:
@@ -1247,6 +1261,13 @@ people:
     works:
     - C-39
     - J-10
+  kazerouni-am:
+    key: kazerouni-am
+    spellings:
+    - A.M. Kazerouni
+    role: collaborator
+    works: []
+    note: from the website; not yet in the CV
   kellas-a:
     key: kellas-a
     spellings:
@@ -2981,6 +3002,19 @@ proposed_merges_PENDING_REVIEW:
     - Ps-13
     maxam-wp: []
   same_person: true
+  confidence: one key has no papers at all
+- keys:
+  - kazerouni-a
+  - kazerouni-am
+  spellings:
+  - A. Kazerouni
+  - A.M. Kazerouni
+  works:
+    kazerouni-a:
+    - C-39
+    - J-10
+    kazerouni-am: []
+  same_person: null
   confidence: one key has no papers at all
 - keys:
   - solari-av

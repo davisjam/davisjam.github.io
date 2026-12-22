@@ -168,9 +168,24 @@ def main(argv: list[str]) -> int:
         items = "\n".join(entry_tex(r, venues, roster) for r in by_section[prefix])
         return f"{head}\n{items}\n{tail}"
 
+    # Guard the page-count clause. Every conference macro prints "#N~pages."
+    # unconditionally, so a record with no page count -- the three ICSE'27
+    # papers, which are accepted but not yet paginated -- rendered a bare
+    # "pages." Output is byte-identical where a page count exists; the clause
+    # simply disappears where it does not. James sanctioned the exporter
+    # owning the macros (261221).
+    guarded = 0
+    def guard(m: re.Match) -> str:
+        nonlocal guarded
+        guarded += 1
+        return (r"\ifx\relax" + m.group(1) + r"\relax\else " +
+                m.group(1) + r"~pages.\fi")
+    text, guarded_n = re.subn(r"(#\d)~pages\.", guard, text)
+
     out = SECTION_RE.sub(replace, text)
     a.out.write_text(out)
     print(f"  {rewritten} publication block(s) regenerated, {kept} left authored")
+    print(f"  {guarded_n} page-count clause(s) guarded against an empty value")
     print(f"  wrote {a.out}  ({len(out.splitlines())} lines, was {len(text.splitlines())})")
     for sec, rs in sorted(by_section.items()):
         print(f"    [{sec}-N] {len(rs)} entries")

@@ -79,7 +79,7 @@ def supervision_relationship(subsection: str) -> str | None:
 
 
 def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = None,
-          decisions: dict | None = None) -> dict:
+          decisions: dict | None = None, site_authors: list[str] | None = None) -> dict:
     # Every spelling seen, with where it was seen -- so a reviewer deciding a
     # proposed merge can look at the actual papers rather than guess.
     seen: dict[str, dict] = {}
@@ -100,6 +100,15 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
             # self wins over mentee: Davis is never his own mentee.
             if role == "self" or p["role"] is None:
                 p["role"] = role
+
+    # Authors who appear ONLY on the website. The roster was built from the
+    # CV and the tenure config, so a co-author on a paper the CV has not
+    # caught up with had no entry at all -- three on the ICSE-SEET paper.
+    for nm in (site_authors or []):
+        k = key_for(nm)
+        if k not in people:
+            people[k] = {"key": k, "spellings": [nm], "role": None, "works": [],
+                         "note": "from the website; not yet in the CV"}
 
     # Full names from the tenure roster, joined on the same key.
     for group, names in (cfg.get("students") or {}).items():
@@ -264,6 +273,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--config", type=pathlib.Path, required=True)
     ap.add_argument("--activities", type=pathlib.Path,
                     default=pathlib.Path("build/cv-activities.json"))
+    ap.add_argument("--site-yaml", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
     a = ap.parse_args(argv)
@@ -277,7 +287,14 @@ def main(argv: list[str]) -> int:
                                             if k in m}
                  for m in (prior_doc.get("proposed_merges_PENDING_REVIEW") or [])
                  if m.get("same_person") is not None}
-    data = build(recs, cfg, acts, decisions)
+    site_names: list[str] = []
+    if a.site_yaml and a.site_yaml.is_file():
+        for r in yaml.safe_load(a.site_yaml.read_text())["publications"]:
+            for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", str(r.get("authors") or "")):
+                nm = nm.replace("**", "").strip().rstrip("*")
+                if nm:
+                    site_names.append(nm)
+    data = build(recs, cfg, acts, decisions, site_names)
 
     prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
     decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])
