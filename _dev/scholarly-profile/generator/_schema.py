@@ -177,6 +177,28 @@ class Venue(TypedDict, total=False):
     years: dict[int, VenueYear]
 
 
+class OmitEntry(TypedDict, total=False):
+    """One editorial omission, keyed by record key."""
+    key: RecordKey
+    why: str
+
+
+class RetiredEntry(TypedDict, total=False):
+    """One website row retired because a peer-reviewed version supersedes it.
+
+    Keyed by SITE id, legitimately: the row is not derived from a record, so
+    nothing can renumber it. Anything here is a row the SSOT does not own.
+    """
+    id: SiteId
+    why: str
+
+
+class EditorialOverlay(TypedDict, total=False):
+    schema_version: int
+    omit: list[OmitEntry]
+    retired_site_ids: list[RetiredEntry]
+
+
 # Fields no record of a given type may omit. Shape is `total=False` because the
 # YAML is hand-editable; these are the claims the exporters actually rely on,
 # enforced against the live tree rather than by the checker.
@@ -243,3 +265,13 @@ def load_records(directory: pathlib.Path) -> list[Publication]:
     filesystem.
     """
     return [load_publication(f) for f in sorted(directory.glob("*.yaml"))]
+
+
+def load_overlay(path: pathlib.Path) -> EditorialOverlay:
+    """The editorial overlay -- deliberate omissions and retirements.
+
+    A missing file is a HARD failure at the call site rather than an empty
+    default: silently publishing works someone chose to hide is the exact
+    failure this file prevents.
+    """
+    return cast("EditorialOverlay", load_mapping(path))
