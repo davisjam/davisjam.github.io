@@ -28,17 +28,26 @@ from typing import Any, Literal, TypedDict
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import VenueKey, load_mapping, load_venue_registry   # noqa: E402  (path set above)
+from _schema import (TieringScheme, TieringVenue, VenueKey,  # noqa: E402  (path set above)
+                     load_mapping, load_tiering_scheme, load_venue_registry)
 
 # A tiering scheme document -- `profiles/*/venues/private/*.yaml` -- is one of
 # the four deliberately schemaless surfaces of `docs/type-system-design.md`
 # §2: three unrelated documents share that filename pattern (the Purdue sheet
 # transcription, the author's own ranks, and this tool's own output), so the
-# top level is a union nobody can honestly name. Its `venues:` ROWS do have a
-# shape, declared as `TieringVenue` by `ingest/purdue_tiering.py`, and the
-# `Any` that flows out of this alias into `build_index` is the same decision
-# rather than a second one.
-SchemeDocument = dict[str, Any]
+# document SET is a union nobody can honestly name.
+#
+# But `--scheme` defaults to `purdue.yaml` specifically, and THAT document is
+# written one stage earlier by our own `ingest/purdue_tiering.py` with a
+# declared shape. Reading our own output as `Any` is the omission §2 exists to
+# prevent, not the decision it sanctions -- so the scheme is `TieringScheme`
+# and `load_tiering_scheme` validates the keys rather than assuming them,
+# because the three private documents are NOT interchangeable.
+#
+# This is the one place the distinction pays for itself: `tier` is the field
+# separating FSE as Fast Software Encryption (3) from FSE as Foundations of
+# Software Engineering (1), and a silently-wrong tier there is off by two in a
+# promotion packet.
 
 # Venue spellings differ in punctuation and spacing far more than in letters:
 # `S&P` / `SP`, `USENIX Security` / `USENIX-Security`, `D&T` / `D & T`.
@@ -151,14 +160,13 @@ def track_disposition(suffix: str) -> tuple[TrackDisposition, str]:
     return "UNDECIDED", "no policy for this track suffix"
 
 
-def build_index(scheme: SchemeDocument) -> dict[str, list[Any]]:
+def build_index(scheme: TieringScheme) -> dict[str, list[TieringVenue]]:
     """Normalized spelling -> rows. A key with rows of differing tier is
     ambiguous and must never be resolved without disambiguation.
 
-    The rows are `Any` for the reason `SchemeDocument` is: they come out of a
-    document §2 declares schemaless.
+    Rows are `TieringVenue` -- the shape purdue_tiering.py writes.
     """
-    idx: dict[str, list[Any]] = collections.defaultdict(list)
+    idx: dict[str, list[TieringVenue]] = collections.defaultdict(list)
     for v in scheme["venues"]:
         for field in (v.get("abbreviation"), v.get("full_name")):
             if field:
@@ -166,7 +174,7 @@ def build_index(scheme: SchemeDocument) -> dict[str, list[Any]]:
     return idx
 
 
-def propose(scheme: SchemeDocument, venues: dict[str, str],
+def propose(scheme: TieringScheme, venues: dict[str, str],
             full_names: dict[str, list[str]] | None = None) -> AliasDocument:
     """Propose an alias entry per venue. `venues` maps venue name -> the
     author's own rank, used only to annotate, never to decide.
@@ -262,7 +270,7 @@ def main(argv: list[str]) -> int:
 
     if "private" not in a.out.parts:
         raise SystemExit(f"refusing to write outside a private/ directory: {a.out}")
-    scheme = load_mapping(a.scheme)
+    scheme = load_tiering_scheme(a.scheme)
 
     if a.venues_from_config:
         # The tenure packet's own `config.yaml` -- another repo's schema, and

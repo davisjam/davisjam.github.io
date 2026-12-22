@@ -726,3 +726,92 @@ def as_publication_type(value: object, where: str) -> PublicationType:
         f"PublicationType in generator/_schema.py AND to SECTION_OF in "
         f"generator/export/cv_tex.py -- the CV exporter files an unmapped "
         f"type under reports without complaining.")
+
+
+# --------------------------------------------------------------------------
+# venue tiering -- produced by ingest/purdue_tiering.py, consumed by
+# ingest/venue_match.py
+# --------------------------------------------------------------------------
+#
+# These live HERE rather than in the producer because two modules share them,
+# and because `_schema` is the shapes module. They are plain TypedDicts with no
+# openpyxl dependency, so the consumer pays nothing at runtime for importing
+# them -- which is why the TYPE_CHECKING-only import first considered for this
+# is unnecessary.
+#
+# WHY THIS IS TYPED AT ALL, when §2 rules the private scheme docs schemaless:
+# §2's row conflated two different things. There are three files under
+# `venues/private/` and they ARE unrelated -- `davis-ranks.yaml` has
+# ranks/overrides, `venue_aliases.yaml` has resolved/tracks/unmatched -- so the
+# DOCUMENT SET is genuinely a union. But `venue_match.py --scheme` defaults to
+# `purdue.yaml` specifically, which OUR OWN purdue_tiering.py writes one stage
+# earlier with a declared shape. Reading our own output as `Any` is the
+# omission §2 exists to prevent, not the decision it sanctions.
+#
+# And it is the one surface where `Any` costs something concrete: `tier` is the
+# value that distinguishes FSE as Fast Software Encryption (3) from FSE as
+# Foundations of Software Engineering (1). A silently-wrong tier there is off
+# by two in a promotion packet, which is the documented catastrophic failure
+# this pipeline is built around.
+
+class AmbiguousAbbreviation(TypedDict):
+    """One abbreviation the sheet gives more than one tier."""
+
+    key: str
+    tiers: list[int]
+
+
+class VenueOverride(TypedDict, total=False):
+    # Absent, not null, on the rows without an attributed override -- so the
+    # emitted YAML keeps "no override" distinct from "overridden to the same
+    # tier", which is the question the attribution exists to answer.
+    manual_tier: int
+    manual_author: str | None
+
+
+class VenueTranscription(TypedDict):
+    abbreviation: str | None
+    full_name: str | None
+    tier: int
+    default_tier: int | None
+    research_group: str | None
+    row: int
+
+
+class TieringVenue(VenueTranscription, VenueOverride):
+    """One transcribed sheet row.
+
+    Split across two bases so the override pair can be genuinely optional
+    without `NotRequired[]`, while `tier` and `row` stay required -- the
+    transcription loop writes both unconditionally and a reader should not
+    have to guard them.
+    """
+
+
+class TieringScheme(TypedDict):
+    scheme: str
+    disclosure: str
+    source: str
+    ambiguous_abbreviations: list[AmbiguousAbbreviation]
+    venues: list[TieringVenue]
+
+
+def load_tiering_scheme(path: pathlib.Path) -> TieringScheme:
+    """A tiering scheme document, validated rather than asserted.
+
+    `--scheme` is a PARAMETER, so a caller can point it at any of the three
+    private documents. Declaring the return type without checking would be a
+    claim about the default rather than about the file in hand, so the keys are
+    verified and a mismatch fails loud -- naming the file, because "wrong
+    scheme document" is otherwise indistinguishable from "scheme with no
+    venues", and the second is silent.
+    """
+    doc = load_mapping(path)
+    missing = [k for k in ("scheme", "venues") if k not in doc]
+    if missing:
+        raise SystemExit(
+            f"{path}: not a tiering scheme document -- missing {missing}. "
+            f"The scheme documents under venues/private/ are NOT "
+            f"interchangeable: davis-ranks.yaml carries ranks/overrides and "
+            f"venue_aliases.yaml carries resolved/tracks.")
+    return cast("TieringScheme", doc)

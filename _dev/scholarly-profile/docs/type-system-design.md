@@ -220,9 +220,32 @@ version of typing it:
 | surface | why it stays `Any` |
 |---|---|
 | the tenure `config.yaml` (`$TENURE/config.yaml`) | another repo's schema; we read `students`, `advisors`, `venues` out of it and nothing guarantees the rest |
-| `profiles/*/venues/private/*.yaml` scheme docs | 3 files, 11 distinct top-level keys, 1–3 occurrences each — a union of three unrelated documents sharing a filename pattern |
+| `profiles/*/venues/private/*.yaml` — the document SET | 3 files, 11 distinct top-level keys — `davis-ranks.yaml` carries ranks/overrides, `venue_aliases.yaml` carries resolved/tracks/unmatched. Genuinely unrelated documents sharing a filename pattern |
 | `ingest/venue_match.py`'s prior-decisions file (its own `--out`, re-read) | a human-edited decision log whose shape is "whatever a reviewer wrote last" |
 | `tools/typecheck.py`'s `pyright --outputjson` parse | pyright's schema, not ours; see §6 |
+
+> **AMENDED 261222, on a finding from dispatch G7a.** The row above originally
+> covered the private scheme documents wholesale, and that conflated two
+> different things. The document SET is a union, as stated. But
+> `venue_match.py --scheme` defaults to **`purdue.yaml` specifically**, which
+> our own `ingest/purdue_tiering.py` writes one stage earlier with a declared
+> shape. Reading our own output as `Any` is the omission §2 exists to prevent,
+> not the decision it sanctions.
+>
+> So `TieringScheme` / `TieringVenue` / `VenueTranscription` / `VenueOverride`
+> moved into `_schema.py` — plain TypedDicts with no openpyxl dependency, so
+> the consumer pays nothing at runtime and the `TYPE_CHECKING`-only import
+> G7a proposed is unnecessary — and `load_tiering_scheme()` VALIDATES the keys
+> rather than asserting them, because the three documents are not
+> interchangeable and "wrong scheme file" would otherwise be
+> indistinguishable from "scheme with no venues".
+>
+> This was the one sanctioned `Any` that cost something concrete: `tier` is the
+> field separating FSE as *Fast Software Encryption* (3) from FSE as
+> *Foundations of Software Engineering* (1) — and the tiering stage reports
+> exactly that ambiguity on every run. Two underscore-prefixed shapes were
+> renamed public in the move, for the reason G1 gave: a symbol two modules
+> import is not private.
 
 These four keep `dict[str, Any]` **with an inline comment naming this section**
 — so the next reader can tell a decision from an omission.

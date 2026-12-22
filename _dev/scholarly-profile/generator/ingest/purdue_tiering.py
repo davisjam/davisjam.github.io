@@ -28,6 +28,10 @@ import sys
 from typing import TypedDict
 
 import openpyxl
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import (AmbiguousAbbreviation, TieringScheme,  # noqa: E402  (path set above)
+                     TieringVenue, VenueOverride, VenueTranscription)
 import yaml
 
 SHEET = "Tiering"
@@ -46,46 +50,6 @@ WANT = {
 }
 
 
-class AmbiguousAbbreviation(TypedDict):
-    """One abbreviation the sheet gives more than one tier."""
-
-    key: str
-    tiers: list[int]
-
-
-class _VenueOverride(TypedDict, total=False):
-    # Absent, not null, on the rows without an attributed override -- so the
-    # emitted YAML keeps "no override" distinct from "overridden to the same
-    # tier", which is the question the attribution exists to answer.
-    manual_tier: int
-    manual_author: str | None
-
-
-class _VenueTranscription(TypedDict):
-    abbreviation: str | None
-    full_name: str | None
-    tier: int
-    default_tier: int | None
-    research_group: str | None
-    row: int
-
-
-class TieringVenue(_VenueTranscription, _VenueOverride):
-    """One transcribed sheet row.
-
-    Split across two bases so the override pair can be genuinely optional
-    without `NotRequired[]`, while `tier` and `row` stay required -- the
-    transcription loop writes both unconditionally and a reader should not
-    have to guard them.
-    """
-
-
-class TieringScheme(TypedDict):
-    scheme: str
-    disclosure: str
-    source: str
-    ambiguous_abbreviations: list[AmbiguousAbbreviation]
-    venues: list[TieringVenue]
 
 
 def _raw(row: tuple[object, ...], i: int) -> object:
@@ -174,7 +138,7 @@ def extract(xlsx: pathlib.Path) -> TieringScheme:
         # attribution is the difference between answering "why is this venue
         # tier 2" and guessing at it.
         manual = number("manual_tier")
-        override: _VenueOverride = {}
+        override: VenueOverride = {}
         if manual is not None:
             override = {"manual_tier": manual, "manual_author": text("manual_author")}
         # Literal order is the emitted YAML's key order; `row` stays last.
