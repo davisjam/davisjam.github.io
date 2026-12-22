@@ -10,17 +10,13 @@ sponsors:
     awards: 3
   - name: "Google"
     awards: 3
-  - name: "ECE Agile Reform of Curriculum program, enabled by Elmore Family gift"
-    awards: 1
   - name: "Intel"
     awards: 1
-  - name: "Office of the Provost, through the program ``AI in teaching and learning grants''"
-    awards: 1
-  - name: "OpenAI --- Cybersecurity Grant Program"
-    awards: 1
-  - name: "Purdue University VEIL Program"
+  - name: "OpenAI"
     awards: 1
   - name: "Qualcomm"
     awards: 1
   - name: "Socket"
     awards: 1
+  - name: "Various Purdue-internal grants"
+    awards: 3

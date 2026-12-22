@@ -175,8 +175,12 @@ def main(argv: list[str]) -> int:
         if s is None and ct in aliases:
             s = next((r for r in site if norm_title(r["title"]) == aliases[ct]), None)
             if s is not None:
-                # The confirmed canonical title is the site's.
-                rec["title"] = s["title"]
+                # The site sometimes folds the VENUE into the title --
+                # "Machine Learning Supply Chain Security. 2023 Purdue CERIAS
+                # Symposium (CERIAS'23)". The CV keeps them separate, which
+                # is the right shape, so the SHORTER title wins.
+                if len(s["title"]) <= len(rec["title"]):
+                    rec["title"] = s["title"]
         if s:
             # Each surface keeps its own wording. The site writes
             # "...Software Engineering (ICSE)" and the CV writes

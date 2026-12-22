@@ -35,8 +35,12 @@ SECTION_RE = re.compile(r"(\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\
                         r"(.*?)(\\end\{enumerate\})", re.S)
 
 # Record type -> the CV section it belongs in.
+# A chapter sits in the BOOKS section -- the CV already has
+# \BookChapterEntry there. Falling through to the report default put
+# "Epilogue: The Computer Engineer as Tool-User" among the technical reports.
 SECTION_OF = {"conference": "C", "journal": "J", "workshop": "W", "report": "R",
-              "book": "B", "patent": "Pa", "poster": "Ps", "magazine": "M"}
+              "book": "B", "chapter": "B", "patent": "Pa", "poster": "Ps",
+              "magazine": "M"}
 
 
 def tex_escape(s: str) -> str:
@@ -141,6 +145,13 @@ def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
         tail = "{" + tex_escape(rec["award"]) + "}" if rec.get("award") else ""
         return (r"\item " + "\\" + macro + "{" + title + "}{" + authors + "}{" + venue +
                 "}{" + yr + "}" + tail)
+    if rec.get("type") == "chapter":
+        return (r"\item \BookChapterEntry{" + authors + "}{" + yr + "}{" + title +
+                "}{" + tex_escape(rec.get("editors") or "") + "}{" +
+                tex_escape(rec.get("book_title") or "") + "}{" +
+                tex_escape(rec.get("edition") or "") + "}{" +
+                tex_escape(rec.get("page_range") or rec.get("pages") or "") + "}{" +
+                tex_escape(rec.get("publisher") or "") + "}")
     return (r"\item \BookEntry{" + authors + "}{" + yr + "}{" + title + "}{" +
             tex_escape(rec.get("pages") or "") + "}{" +
             tex_escape(rec.get("note") or "") + "}{" + tex_escape(rec.get("url") or "") + "}")

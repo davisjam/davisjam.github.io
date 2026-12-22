@@ -142,7 +142,8 @@ _ACCENT = {"'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302",
            "v": "\u030c", "u": "\u0306", "H": "\u030b", "k": "\u0328"}
 # Both spellings LaTeX allows: \c{C} and {\"u}.
 _ACC_RE = re.compile(r"\{?\\([\"'`^~=.cvuHk])\s*\{?([A-Za-z])\}?\}?")
-_TEX = [(re.compile(r"``([^`']*)''"), "\u201c\\1\u201d"),
+_TEX = [(re.compile(r"---"), "\u2014"), (re.compile(r"(?<=\d)--(?=\d)"), "\u2013"),
+        (re.compile(r"``([^`']*)''"), "\u201c\\1\u201d"),
         (re.compile(r"`([^`']*)'"), "\u2018\\1\u2019"),
         (re.compile(r"\\([&#%$_])"), r"\1"), (re.compile(r"~"), " "),
         (re.compile(r"\\\$"), "$"), (re.compile(r"\$_\{?([A-Za-z]+)\}?\$"), r"\1"),

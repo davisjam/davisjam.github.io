@@ -97,7 +97,7 @@ grants:
   projects:
   - software-supply-chain
 - id: G-9
-  sponsor: OpenAI --- Cybersecurity Grant Program
+  sponsor: OpenAI — Cybersecurity Grant Program
   title: 'AutoUP: Automated Unit Proofing'
   role: PI
   start: 2025
@@ -255,7 +255,7 @@ grants:
   end: 2022
   category: education
 - id: IG-2
-  sponsor: Office of the Provost, through the program ``AI in teaching and learning grants''
+  sponsor: Office of the Provost, through the program “AI in teaching and learning grants”
   title: Exploring the Impact and the Use of Generative Models in Computer Engineering Education
   role: Co-PI
   start: 2023

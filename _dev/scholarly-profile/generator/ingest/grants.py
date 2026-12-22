@@ -107,8 +107,13 @@ def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
             continue
         args, _ = got
         raw = dict(zip(sig, args))
-        rec = parse_grant(cv_tex._clean(raw["title"]), raw["role"],
-                          raw["sponsor"], cv_tex._clean(raw.get("when", "")))
+        # Every field goes through _clean, not just the title. The SPONSOR
+        # was passed raw, so "OpenAI --- Cybersecurity Grant Program" kept
+        # LaTeX's triple-dash all the way into the website's funders rail --
+        # and missed its display-name mapping, because the key no longer
+        # matched what the map expected.
+        rec = parse_grant(cv_tex._clean(raw["title"]), cv_tex._clean(raw["role"]),
+                          cv_tex._clean(raw["sponsor"]), cv_tex._clean(raw.get("when", "")))
         rec["macro"] = m.group(1)
         for field in ("total_usd", "institution_share_usd", "my_share_usd"):
             if raw.get(field) and (v := _money(raw[field])) is not None:

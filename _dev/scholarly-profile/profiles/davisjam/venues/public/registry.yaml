@@ -95,15 +95,15 @@ venues:
   asenier:
     key: asenier
     names:
-    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering ---
-      New Ideas and Emerging Results track
+    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering — New
+      Ideas and Emerging Results track
     short: ASE-NIER'22
     sections:
     - W
     years:
       2022:
         full_name: Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering
-          --- New Ideas and Emerging Results track
+          — New Ideas and Emerging Results track
         works:
         - W-25
         acceptance_rate: '36'
@@ -111,15 +111,15 @@ venues:
   asetooldemonstrations:
     key: asetooldemonstrations
     names:
-    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering ---
-      Demonstrations track
+    - Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering — Demonstrations
+      track
     short: ASE-Tool Demonstrations'22
     sections:
     - W
     years:
       2022:
         full_name: Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering
-          --- Demonstrations track
+          — Demonstrations track
         works:
         - W-29
         acceptance_rate: '56'
@@ -246,14 +246,14 @@ venues:
     key: dsndisrupt
     names:
     - Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems and Networks
-      --- Disrupt track
+      — Disrupt track
     short: DSN-Disrupt'23
     sections:
     - W
     years:
       2023:
         full_name: Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems
-          and Networks --- Disrupt track
+          and Networks — Disrupt track
         works:
         - W-17
         acceptance_rate: '47'
@@ -363,23 +363,23 @@ venues:
     key: esecfseivr
     names:
     - Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium on the
-      Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+      Foundations of Software Engineering — Ideas, Visions, and Reflections track
     - Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the
-      Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+      Foundations of Software Engineering — Ideas, Visions, and Reflections track
     short: ESEC/FSE-IVR'23
     sections:
     - W
     years:
       2023:
         full_name: Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium
-          on the Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+          on the Foundations of Software Engineering — Ideas, Visions, and Reflections track
         works:
         - W-19
         acceptance_rate: '48'
         acceptance_ratio: 13/27
       2022:
         full_name: Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium
-          on the Foundations of Software Engineering --- Ideas, Visions, and Reflections track
+          on the Foundations of Software Engineering — Ideas, Visions, and Reflections track
         works:
         - W-26
         - W-27
@@ -783,14 +783,14 @@ venues:
   icsenier:
     key: icsenier
     names:
-    - Proceedings of the ACM/IEEE 47th International Conference on Software Engineering --- New Ideas
-      and Emerging Results track
+    - Proceedings of the ACM/IEEE 47th International Conference on Software Engineering — New Ideas and
+      Emerging Results track
     short: ICSE-NIER'25
     sections:
     - W
     years:
       2025:
-        full_name: Proceedings of the ACM/IEEE 47th International Conference on Software Engineering ---
+        full_name: Proceedings of the ACM/IEEE 47th International Conference on Software Engineering —
           New Ideas and Emerging Results track
         works:
         - W-12
@@ -799,13 +799,13 @@ venues:
   icseposter:
     key: icseposter
     names:
-    - Proceedings of the ACM/IEEE 46th International Conference on Software Engineering --- Poster Track
+    - Proceedings of the ACM/IEEE 46th International Conference on Software Engineering — Poster Track
     short: ICSE-Poster'24
     sections:
     - Ps
     years:
       2024:
-        full_name: Proceedings of the ACM/IEEE 46th International Conference on Software Engineering ---
+        full_name: Proceedings of the ACM/IEEE 46th International Conference on Software Engineering —
           Poster Track
         works:
         - Ps-8
@@ -980,14 +980,14 @@ venues:
     key: lcteswip
     names:
     - Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers, and
-      Tools for Embedded Systems --- Work-In-Progress Track
+      Tools for Embedded Systems — Work-In-Progress Track
     short: LCTES-WIP'23
     sections:
     - W
     years:
       2023:
         full_name: Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages, Compilers,
-          and Tools for Embedded Systems --- Work-In-Progress Track
+          and Tools for Embedded Systems — Work-In-Progress Track
         works:
         - W-18
         acceptance_rate: '40'
@@ -1009,15 +1009,15 @@ venues:
   msrdata:
     key: msrdata
     names:
-    - Proceedings of the 20th Annual Conference on Mining Software Repositories --- Data and Tool Showcase
+    - Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and Tool Showcase
       Track
     short: MSR-Data'23
     sections:
     - W
     years:
       2023:
-        full_name: Proceedings of the 20th Annual Conference on Mining Software Repositories --- Data
-          and Tool Showcase Track
+        full_name: Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and
+          Tool Showcase Track
         works:
         - W-20
         acceptance_rate: '54'
@@ -1025,14 +1025,14 @@ venues:
   msrmining:
     key: msrmining
     names:
-    - Proceedings of the 23rd International Mining Software Repositories Conference --- Mining Challenge
+    - Proceedings of the 23rd International Mining Software Repositories Conference — Mining Challenge
       track
     short: MSR-Mining'26
     sections:
     - W
     years:
       2026:
-        full_name: Proceedings of the 23rd International Mining Software Repositories Conference --- Mining
+        full_name: Proceedings of the 23rd International Mining Software Repositories Conference — Mining
           Challenge track
         works:
         - W-11
@@ -1128,13 +1128,13 @@ venues:
   theieeecvfconferenceoncomputervisionandpatternre:
     key: theieeecvfconferenceoncomputervisionandpatternre
     names:
-    - The IEEE/CVF Conference on Computer Vision and Pattern Recognition --- Findings Track
+    - The IEEE/CVF Conference on Computer Vision and Pattern Recognition — Findings Track
     short: null
     sections:
     - C
     years:
       2026:
-        full_name: The IEEE/CVF Conference on Computer Vision and Pattern Recognition --- Findings Track
+        full_name: The IEEE/CVF Conference on Computer Vision and Pattern Recognition — Findings Track
         works:
         - C-5
         - C-6
