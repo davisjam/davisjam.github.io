@@ -624,3 +624,60 @@ that permanently.
    Title Case ruling. Worth a glance.
 4. **Phase 7** — grants, teaching, service, students, talks, awards.
    **Phase 8** — delete `davis-web` and the deprecated microsites.
+
+
+---
+
+## §O Phase 7 part 1: grants and activities (261221, late)
+
+### §O.1 Funding is cut over and LIVE
+
+`data/funding.yaml` is GENERATED from `profiles/davisjam/grants/public/`
+(27 records). Three grants James had never added to the website appear
+simply by being recorded -- `IG-1` ECE curriculum reform, `IG-2` a Provost
+GenAI award, `IG-3` the VEIL intercultural programme.
+
+Grants carry `category: education | research` (5 / 22) so the site can list
+educational funding separately. **Intel is credited in the funders rail**:
+its grant recorded the KIND where the sponsor belongs ("Gift in Kind
+(Equipment)") and named the real funder in the title, so the rail had been
+crediting a category rather than a company.
+
+Amounts stay OUT of the website deliberately -- the records hold the total,
+institution share and own share; publishing them is a decision.
+
+### §O.2 Activity records
+
+150 records across `talks/` (34), `awards/` (31), `supervision/` (60),
+`teaching/` (12) and `impact/` (13). Supervision carries the
+chair-vs-member relationship from the CV subheading -- 20 advisee, 10
+committee -- because losing it is what put another advisor's thesis on the
+publications page.
+
+These have NO website counterpart to join against; the site's teaching and
+service pages are authored prose. One-way migration.
+
+### §O.3 Bugs the alignment engine caught
+
+Every one of these was found by a check, not by reading:
+
+- Grants with no CV start year LOST the website's, leaving five with no
+  date -- any date-ordered view mis-sorts or drops them (OBL-FUND-004).
+- "Intel: Gift of Laptops..." did not join to the site's "Gift of
+  Laptops...", duplicating one award as two.
+- Internal Purdue grants took external `G-` ids. The CV numbers them `IG-`
+  and OBL-RECORD-004 counts PREFIXES, so the external total inflated.
+- The CV prefixes a sponsor onto a grant title when there is no award
+  number ("Rolls Royce: Securing..."); the site stores it without. Ten
+  grants looked unmatched.
+
+### §O.4 Open
+
+1. **The Overleaf push.** Needs James's sign-off: the generated CV grows
+   26 -> 27 pages because the records carry work the CV does not.
+2. **13 packet entries** short a venue acronym or arXiv id; four are reports
+   with NO url (`solarin2026reproducibility`, `kalu2026longitudinal`,
+   `chou2026separate`, `ravi2025improving`).
+3. **Phase 7 remainder** -- service and teaching pages still read authored
+   YAML rather than records.
+4. **Phase 8** -- delete `davis-web` and the six deprecated microsites.
