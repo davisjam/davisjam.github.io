@@ -21,7 +21,10 @@ year: 2021
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '1'
-venue_short: ESEC/FSE'21 Artifact
+venue_short: ESEC/FSE
+venue_track: ' Artifact'
+venue_display_site: 'Proceedings of the 29th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering: Artifacts Track (ESEC/FSE-Artifacts)'
 paper_url: https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.5110820

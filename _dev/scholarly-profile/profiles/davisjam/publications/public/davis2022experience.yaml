@@ -15,7 +15,9 @@ year: 2022
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '5'
-venue_short: ICSE-DREE'22
+venue_short: ICSE-DREE
+venue_display_site: Proceedings of the 1st International Workshop on Designing and Running Project-Based
+  Courses in Software Engineering Education (DREE)
 paper_url: https://davisjam.github.io/files/publications/DavisAmusuoBushagour-ExperienceIn461.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.5828087

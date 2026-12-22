@@ -16,6 +16,7 @@ authors:
 venue_display: arXiv
 venue: arxiv
 year: 2026
+venue_display_site: arXiv
 paper_url: https://arxiv.org/pdf/2603.17133
 links:
   paper: https://arxiv.org/pdf/2603.17133

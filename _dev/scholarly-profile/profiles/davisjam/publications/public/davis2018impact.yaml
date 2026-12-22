@@ -19,7 +19,9 @@ acceptance_rate: '21'
 acceptance_ratio: 61/289
 pages: '11'
 award: ACM Distinguished Paper Award
-venue_short: ESEC/FSE'18
+venue_short: ESEC/FSE
+venue_display_site: Proceedings of the 26th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering (ESEC/FSE)
 paper_url: https://davisjam.github.io/files/publications/DavisCoghlanServantLee-EcosystemREDOS-ESECFSE18.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.1294300

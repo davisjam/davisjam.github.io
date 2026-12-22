@@ -20,7 +20,8 @@ year: 2026
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '6'
-venue_short: eScience'26
+venue_short: eScience
+venue_display_site: Proceedings of the 22nd IEEE International eScience Conference (short paper) (eScience)
 paper_url: https://arxiv.org/pdf/2603.13584
 _site_id: W-1
 _cv_id: W-4

@@ -37,7 +37,9 @@ year: 2022
 acceptance_rate: '56'
 acceptance_ratio: 23/41
 pages: '4'
-venue_short: ASE-Tool Demonstrations'22
+venue_short: ASE-Tool Demonstrations
+venue_display_site: 'Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering:
+  Demonstrations track (ASE-Demonstrations)'
 paper_url: https://davisjam.github.io/files/publications/SynovicHyattSethiThotaShilpikaMillerJiangPinderskiLauferHaywardKlingensmithDavisThiruvathukal-LongitudinalMetrics-ASE22Demo.pdf
 links:
   artifact: https://github.com/SoftwareSystemsLaboratory/prime

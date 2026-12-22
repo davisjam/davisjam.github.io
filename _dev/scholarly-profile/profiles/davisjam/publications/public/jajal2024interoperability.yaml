@@ -27,7 +27,9 @@ year: 2024
 acceptance_rate: '21'
 acceptance_ratio: 143/694
 pages: '13'
-venue_short: ISSTA'24
+venue_short: ISSTA
+venue_display_site: Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and
+  Analysis (ISSTA)
 paper_url: https://arxiv.org/pdf/2303.17708
 links:
   artifact: https://zenodo.org/records/12667479

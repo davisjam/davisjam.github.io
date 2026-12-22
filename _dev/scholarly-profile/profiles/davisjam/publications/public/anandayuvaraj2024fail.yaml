@@ -17,7 +17,9 @@ year: 2024
 acceptance_rate: '26'
 acceptance_ratio: 154/587
 pages: '13'
-venue_short: ASE'24
+venue_short: ASE
+venue_display_site: Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 paper_url: https://arxiv.org/pdf/2406.08221
 links:
   artifact: https://github.com/PurdueDualityLab/ASE24-FAIL-FailureAnalysisInvestigationWithLLMs

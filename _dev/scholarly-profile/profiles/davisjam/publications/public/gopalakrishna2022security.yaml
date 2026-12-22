@@ -21,7 +21,9 @@ year: 2022
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '8'
-venue_short: SERP4IoT'22
+venue_short: SERP4IoT
+venue_display_site: Proceedings of the 4th International Workshop on Software Engineering Research & Practices
+  for the Internet of Things (SERP4IoT)
 paper_url: https://davisjam.github.io/files/publications/GopalakrishnaAnandayuvarajDettiBlandRahamanDavis-SWEngSecurityMLOnIoT.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.6383066

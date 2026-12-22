@@ -88,7 +88,7 @@ def test_build_py_declares_stages():
 
 
 @pytest.mark.parametrize("subdir", PIPELINE_DIRS)
-def test_every_pipeline_script_is_a_build_stage(subdir):
+def test_every_pipeline_script_is_a_build_stage(subdir: str) -> None:
     """REGRESSION, and the root cause behind three defects in a published CV.
 
     A transform that is not in `STAGES` runs only when a human remembers to
@@ -132,7 +132,7 @@ def _imports(path: pathlib.Path) -> set[str]:
 
 @pytest.mark.parametrize("path", _scripts("ingest"),
                          ids=[f.stem for f in _scripts("ingest")])
-def test_ingest_does_not_fuzzy_match(path):
+def test_ingest_does_not_fuzzy_match(path: pathlib.Path) -> None:
     """*Ingest never matches.* A transcription step is faithful; identity
     decisions happen later, explicitly, with a human confirming them.
 
@@ -164,7 +164,7 @@ def test_ingest_does_not_fuzzy_match(path):
 
 @pytest.mark.parametrize("path", _scripts("ingest"),
                          ids=[f.stem for f in _scripts("ingest")])
-def test_ingest_does_not_import_downstream_layers(path):
+def test_ingest_does_not_import_downstream_layers(path: pathlib.Path) -> None:
     """An ingest that reads a migration has the dependency backwards and makes
     the stage order unenforceable."""
     src = path.read_text()
@@ -178,7 +178,7 @@ def test_ingest_does_not_import_downstream_layers(path):
 
 @pytest.mark.parametrize("path", _scripts("export"),
                          ids=[f.stem for f in _scripts("export")])
-def test_exporters_stamp_their_output_as_generated(path):
+def test_exporters_stamp_their_output_as_generated(path: pathlib.Path) -> None:
     """Every generated file carries a banner naming its emitter, so a hand-edit
     is a mistake someone can SEE rather than one they discover when the next
     build silently discards it.
@@ -204,7 +204,7 @@ def test_exporters_stamp_their_output_as_generated(path):
 
 @pytest.mark.parametrize("path", _scripts("gate"),
                          ids=[f.stem for f in _scripts("gate")])
-def test_gates_exit_nonzero_on_findings(path):
+def test_gates_exit_nonzero_on_findings(path: pathlib.Path) -> None:
     """A gate that reports findings and exits 0 is a report, not a gate, and
     `build.py` would march straight past it."""
     src = path.read_text()

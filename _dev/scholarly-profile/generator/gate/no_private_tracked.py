@@ -25,7 +25,6 @@ tier assignment that has been copied into a public venue record is.
 from __future__ import annotations
 
 import argparse
-import collections
 import pathlib
 import re
 import subprocess

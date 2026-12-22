@@ -23,7 +23,6 @@ slugs and deliberately say nothing about section or order.
 from __future__ import annotations
 
 import argparse
-import collections
 import pathlib
 import sys
 
@@ -108,8 +107,10 @@ def main(argv: list[str]) -> int:
         # because that is what the proceedings were actually called.
         # The wording this work cites, where the record has it. Falls back to
         # the registry's per-year name only when it does not.
-        if rec.get("venue_display"):
-            o["venue"] = rec["venue_display"]
+        # The WEBSITE's wording first, then the CV's as a fallback for works
+        # the site has never carried.
+        if rec.get("venue_display_site") or rec.get("venue_display"):
+            o["venue"] = rec.get("venue_display_site") or rec["venue_display"]
         vk = rec.get("venue")
         if not o.get("venue") and vk and vk in venues:
             years = venues[vk].get("years") or {}

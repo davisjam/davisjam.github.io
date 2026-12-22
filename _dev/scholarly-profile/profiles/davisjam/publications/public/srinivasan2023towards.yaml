@@ -19,7 +19,9 @@ year: 2023
 acceptance_rate: '47'
 acceptance_ratio: 17/36
 pages: '5'
-venue_short: DSN-Disrupt'23
+venue_short: DSN-Disrupt
+venue_display_site: Proceedings of the 53rd Annual IEEE/IFIP International Conference on Dependable Systems
+  and Networks — Disrupt track (DSN-Disrupt)
 paper_url: https://davisjam.github.io/files/publications/SrinivasanTanksalkarAmusuoDavisMachiry-Rehosting-DSN2023.pdf
 links:
   paper: /files/publications/SrinivasanTanksalkarAmusuoDavisMachiry-Rehosting-DSN2023.pdf

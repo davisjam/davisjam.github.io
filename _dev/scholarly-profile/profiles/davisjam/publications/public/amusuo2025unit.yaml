@@ -19,7 +19,9 @@ year: 2025
 acceptance_rate: '26'
 acceptance_ratio: 25/97
 pages: '5'
-venue_short: ICSE-NIER'25
+venue_short: ICSE-NIER
+venue_display_site: Proceedings of the 47th IEEE/ACM International Conference on Software Engineering
+  - New Ideas and Emerging Results Track (ICSE-NIER)
 paper_url: https://arxiv.org/pdf/2410.14818
 links:
   paper: https://arxiv.org/pdf/2410.14818

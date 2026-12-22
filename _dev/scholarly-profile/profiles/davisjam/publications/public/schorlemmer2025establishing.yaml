@@ -16,7 +16,8 @@ venue_display: IEEE Security & Privacy Magazine -- Special Issue 'Secure Softwar
 venue: ieeespmagazine
 year: 2025
 pages: '8'
-venue_short: IEEE S&P Magazine'25
+venue_short: IEEE S&P Magazine
+venue_display_site: IEEE Security & Privacy Magazine -- Special Issue 'Secure Software Before Codeing'
 paper_url: https://arxiv.org/pdf/2407.03949
 links:
   paper: https://arxiv.org/pdf/2407.03949

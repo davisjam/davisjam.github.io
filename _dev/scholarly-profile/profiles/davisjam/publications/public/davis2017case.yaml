@@ -14,7 +14,8 @@ year: 2017
 acceptance_rate: '38'
 acceptance_ratio: 9/24
 pages: '6'
-venue_short: EuroSec'17
+venue_short: EuroSec
+venue_display_site: Proceedings of the 10th European Workshop on Systems Security (EuroSec)
 paper_url: https://davisjam.github.io/files/publications/DavisKildowLee-EHP-EuroSec17.pdf
 links:
   paper: /files/publications/DavisKildowLee-EHP-EuroSec17.pdf

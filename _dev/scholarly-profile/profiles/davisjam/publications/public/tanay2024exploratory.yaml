@@ -19,7 +19,8 @@ year: 2024
 acceptance_rate: $$50
 acceptance_ratio: 12 papers presented
 pages: '27'
-venue_short: ASEE'24
+venue_short: ASEE
+venue_display_site: Annual Conference of the American Society for Engineering Education (ASEE)
 paper_url: https://arxiv.org/pdf/2403.18679
 links:
   paper: https://arxiv.org/pdf/2403.18679

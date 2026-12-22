@@ -94,6 +94,39 @@ def author_tex(rec: dict, roster: dict) -> str:
 # `{year}{year}` form preserves it.
 
 
+def _year_slot(rec: dict) -> str:
+    r"""The CV's year argument: a venue tag where one is known, else the year.
+
+    `\VenueTag{2026}{CCS}` renders "CCS'26", deriving the suffix from the year
+    rather than repeating it. The literal form stated the year twice and the
+    two drifted -- one entry carried EMSE'26 beside a year argument of 2027.
+
+    Three cases, deliberately distinguishable in the output rather than
+    collapsed:
+
+      acronym known        \VenueTag[ Demo]{2019}{SIGMOD}  -> SIGMOD'19 Demo
+      acronym DISPUTES     \AnnualReviewHighlight{2027}{EMSE'26}
+        the year           kept literal, because which of the two is right is
+                           a question about the publication
+      no acronym           \AnnualReviewHighlight{2026}{2026}
+                           absence is authored intent; a registry-derived tag
+                           would invent 35 the author never wrote
+    """
+    year = rec.get("year")
+    short = rec.get("venue_short")
+    if not year:
+        return ""
+    if not short:
+        return r"\AnnualReviewHighlight{" + str(year) + "}{" + str(year) + "}"
+    # The migration strips a MATCHING year off the acronym; one that survives
+    # here disagreed with the record and was left alone on purpose.
+    if re.search(r"'\d{2}", str(short)):
+        return r"\AnnualReviewHighlight{" + str(year) + "}{" + tex_escape(short) + "}"
+    track = rec.get("venue_track")
+    opt = "[" + tex_escape(track) + "]" if track else ""
+    return r"\VenueTag" + opt + "{" + str(year) + "}{" + tex_escape(short) + "}"
+
+
 def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
     """One `\\item \\Macro{...}` line, macro chosen by populated fields."""
     # A record may carry a TeX-specific rendering the plain title cannot
@@ -104,17 +137,25 @@ def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
     sec = SECTION_OF.get(rec.get("type"), "R")
 
     vk = rec.get("venue")
+    # The CV's OWN wording. `venue_display` is the CV's; the website's lives in
+    # `venue_display_site` and is read only by the site exporter.
+    #
+    # The two genuinely differ: the site writes "Empirical Software Engineering
+    # (EMSE) (also appeared at ICSE Journal-First)" and, for a work it still
+    # lists as a preprint, "arXiv" where the CV names the journal that accepted
+    # it. One field held both and the site's overwrote the CV's.
+    #
+    # The registry was tried as the source here and is WORSE: its per-year
+    # full_name is keyed by venue, and several ICSE-family venues share a key,
+    # so 2027 ICSE papers came out as ICSE-SEET and USENIX Security as
+    # "SECURITY".
     venue = rec.get("venue_display") or rec.get("venue_name") or ""
     if not venue and vk and vk in venues:
         yrs = venues[vk].get("years") or {}
         venue = (yrs.get(rec.get("year")) or {}).get("full_name") or ""
     venue = tex_escape(venue)
 
-    year = rec.get("year")
-    short = rec.get("venue_short")
-    yr = (r"\AnnualReviewHighlight{" + str(year) + "}{" + tex_escape(short) + "}"
-          if short else (r"\AnnualReviewHighlight{" + str(year) + "}{" + str(year) + "}"
-                         if year else ""))
+    yr = _year_slot(rec)
 
     if sec in ("C", "W"):
         rate = tex_escape(rec.get("acceptance_rate") or "")
@@ -191,7 +232,20 @@ def main(argv: list[str]) -> int:
     for r in recs:
         by_section.setdefault(SECTION_OF.get(r.get("type"), "R"), []).append(r)
     for sec in by_section:
-        by_section[sec].sort(key=lambda r: (-(r.get("year") or 0), str(r.get("_cv_id"))))
+        # Newest first, ties broken by the STABLE record key.
+        #
+        # The tiebreak used to be `_cv_id` -- the positional number this
+        # exporter itself reassigns on the very next line -- compared as a
+        # STRING, so "C-10" sorted before "C-2". Two faults in one key: each
+        # regeneration renumbered the entries, and the following regeneration
+        # then sorted by the new numbers, so the CV reshuffled every cycle
+        # without converging. It showed up as a 263-line diff in which
+        # everything from C-4 down had moved.
+        #
+        # The record key is derived from author, year and title and never moves,
+        # which makes the order a function of the DATA rather than of the
+        # previous run's output. Regenerating twice now yields identical bytes.
+        by_section[sec].sort(key=lambda r: (-(r.get("year") or 0), str(r.get("key") or "")))
 
     text = a.tex.read_text()
     rewritten, kept = 0, 0
@@ -218,7 +272,13 @@ def main(argv: list[str]) -> int:
         guarded += 1
         return (r"\ifx\relax" + m.group(1) + r"\relax\else " +
                 m.group(1) + r"~pages.\fi")
-    text, guarded_n = re.subn(r"(#\d)~pages\.", guard, text)
+    # The lookbehind makes this IDEMPOTENT, and it was not. The guard's own
+    # output -- "\ifx\relax#7\relax\else #7~pages.\fi" -- still contains
+    # "#7~pages.", so a second run wrapped it again and a third wrapped that,
+    # nesting one \ifx deeper every time. It surfaced only on a round-trip
+    # test, because the nesting renders identically; the exporter was quietly
+    # rewriting the AUTHORED macro definitions it promises never to touch.
+    text, guarded_n = re.subn(r"(?<!\\else )(#\d)~pages\.", guard, text)
 
     out = SECTION_RE.sub(replace, text)
     a.out.write_text(out)

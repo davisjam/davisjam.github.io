@@ -26,7 +26,7 @@ import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
 import roster as roster_mod               # noqa: E402  (path set above)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
+from _keys import STOPWORDS, slug   # noqa: E402  (path set above)
 
 
 # CV macro -> the record type it becomes, and the directory it lands in.

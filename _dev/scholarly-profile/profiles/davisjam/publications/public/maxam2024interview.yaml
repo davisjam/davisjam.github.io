@@ -13,7 +13,8 @@ year: 2024
 acceptance_rate: '18'
 acceptance_ratio: 382/2176
 pages: '18'
-venue_short: USENIX Security'24
+venue_short: USENIX Security
+venue_display_site: Proceedings of the 33rd USENIX Security Symposium (SECURITY)
 paper_url: https://arxiv.org/pdf/2402.12252
 links:
   paper: https://arxiv.org/pdf/2402.12252

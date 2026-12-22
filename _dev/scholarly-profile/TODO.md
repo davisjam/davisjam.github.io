@@ -3,26 +3,21 @@
 Working list, driven top to bottom. Items move to DONE with the commit that
 closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
 
-## NOW
+## NOW — driving top to bottom
 
-- [ ] **R1. Reconcile the publications-page SECTION FILTER.** `install-site`
-  is `--dry-run` because installing makes the website's own page generator
-  drop ~20 records its filter excludes (OBL-PUBS-001 reports them as "in the
-  record but not on the page"). The records and the staged artifact are
-  correct; which sections the page shows is a website decision. Drop the flag
-  once settled. **This is the last step between the records and the live
-  website.**
-- [ ] **R2. `build_publications.py` is a one-time migration that must not be
-  re-run** -- its own docstring says so, and running it rewrites
-  `data/publications.yaml` from a stale `data/cv-extract.json`, reverting the
-  SSOT output. It cost four reverts in one session. Delete it in Phase 8, or
-  make it refuse to run without `--i-know-this-is-a-migration`.
-- [ ] **T1. Typing pass.** pyright wired, basic mode, 89 errors / 13 warnings
-  over 26 files: 35 `reportMissingParameterType`, 21
-  `reportOptionalMemberAccess`, 14 `reportArgumentType`, 11
-  `reportUnusedImport`, 11 `reportAttributeAccessIssue`, 5
-  `reportMissingImports`. Drive to 0 at basic, then type the record model
-  (M3), then strict.
+- [ ] **R1. Reconcile the publications-page SECTION FILTER** — the last step
+  between the records and the live website. `install-site` is `--dry-run`
+  until it is settled.
+- [ ] **S2-S5. Migrate service, awards, theses, people** to the website from
+  records. Teaching stays authored prose (user's call).
+- [ ] **M3. Type the record model** — the remaining 55 pyright errors are all
+  consequences of records being `dict[str, Any]`: 22
+  `reportOptionalMemberAccess`, 15 `reportArgumentType`, 13
+  `reportAttributeAccessIssue`. TypedDict per record type, then strict.
+- [ ] **R2. `build_publications.py` must refuse to run** — a one-time
+  migration whose re-run reverts the SSOT output; it cost four reverts.
+- [ ] **V2b. The EMSE tag disputes its year** (`EMSE'26` vs a 2027 record).
+  Flagged every build, left literal. One line of data to settle.
 
 ## NEXT — the SSOT work the user has scoped
 
@@ -68,6 +63,23 @@ closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
   Purdue sheet (covered by the `davis` fallback scheme).
 
 ## DONE
+
+- [x] **V1/V2. Venue tags derive their year.** `\VenueTag[track]{year}{ACRONYM}`;
+  109 tags converted, pushed as `256f0e8`. Found and fixed three further
+  defects while verifying it: ordering sorted on the positional id the
+  exporter reassigns (so the CV reshuffled every cycle), the page-count guard
+  was not idempotent and was rewriting AUTHORED macros, and `venue_display`
+  held the website's wording where the CV read it. Regeneration is now a
+  FIXPOINT -- feeding the output back in reproduces it byte-for-byte, and the
+  record count holds at 146 where it had grown 145 -> 152.
+- [x] **Duplicate works resolved.** Seven site-only records were duplicates of
+  CV entries under variant titles; four merged via confirmed aliases, and
+  aliases gained `canonical_title` because the merge cannot infer which
+  spelling is right. Pinned: at most one site-only record, and every alias
+  confirmed with evidence.
+- [x] **T1 partial. pyright wired and drained 89 -> 55 errors** (13 -> 4
+  warnings): unused imports removed, `extraPaths` declared for the bare-name
+  imports, test parameters annotated.
 
 - [x] **D1–D5, the shipped-CV defects.** Found by the first run of
   `test_records.py`, fixed, and re-pushed to Overleaf as `ae4bd51`:

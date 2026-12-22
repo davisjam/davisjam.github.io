@@ -19,7 +19,9 @@ year: 2022
 acceptance_rate: '25'
 acceptance_ratio: 7/28
 pages: '6'
-venue_short: ESEC/FSE-IVR'22
+venue_short: ESEC/FSE-IVR
+venue_display_site: 'Proceedings of the 30th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering: Ideas, Visions, and Reflections track (ESEC/FSE-IVR)'
 paper_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1183&context=ecepubs
 links:
   blog: https://davisjam.medium.com/reflections-on-software-failure-analysis-cd28d57539ba

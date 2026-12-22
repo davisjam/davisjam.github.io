@@ -22,7 +22,9 @@ acceptance_rate: '28'
 acceptance_ratio: 101/360
 pages: '12'
 award: ACM Distinguished Paper Award
-venue_short: ESEC/FSE'20
+venue_short: ESEC/FSE
+venue_display_site: Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering (ESEC/FSE)
 paper_url: https://davisjam.github.io/files/publications/ChaWitternBaudartDavisMandelLaredo-PrincipledGraphQL-ESECFSE20.pdf
 links:
   video: https://www.youtube.com/watch?v=gHzgEKeRidk

@@ -18,7 +18,8 @@ authors:
 venue_display: IEEE Secure Development Conference (SecDev) -- Poster Track
 venue: ieeesecdevposter
 year: 2025
-venue_short: IEEE SecDev--Poster'25
+venue_short: IEEE SecDev--Poster
+venue_display_site: IEEE Secure Development Conference (SecDev) -- Poster Track
 paper_url: https://arxiv.org/pdf/2506.21972
 links:
   paper: https://arxiv.org/pdf/2506.21972

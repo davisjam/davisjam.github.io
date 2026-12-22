@@ -27,7 +27,8 @@ acceptance_rate: '13.9'
 acceptance_ratio: 316/2,278
 pages: '16'
 award: Best Artifact Award
-venue_short: CCS'25
+venue_short: CCS
+venue_display_site: Proceedings of the 32nd ACM Conference on Computer and Communications Security (CCS)
 paper_url: https://arxiv.org/pdf/2508.15987
 links:
   artifact: https://zenodo.org/records/16974645

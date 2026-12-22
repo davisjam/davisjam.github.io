@@ -21,6 +21,8 @@ year: 2026
 acceptance_rate: '35.3'
 acceptance_ratio: (4,090+1,600)/16,092
 pages: '11'
+venue_display_site: The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings
+  Track (CVPR-Findings)
 paper_url: https://arxiv.org/pdf/2511.18105
 slides: JajalEliopoulosChouThiruvathukalLuDavis-AdaPerceiver-CVPR2026-poster.pptx
 links:

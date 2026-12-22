@@ -20,7 +20,8 @@ venue_display: Empirical Software Engineering (EMSE)
 venue: emse
 year: 2024
 pages: '63'
-venue_short: EMSE'24
+venue_short: EMSE
+venue_display_site: Empirical Software Engineering (EMSE)
 paper_url: https://link.springer.com/article/10.1007/s10664-024-10521-0
 links:
   artifact: https://github.com/Wenxin-Jiang/EMSE-CVReengineering-Artifact

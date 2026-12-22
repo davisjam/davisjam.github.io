@@ -11,11 +11,12 @@ authors:
   name: J.C. Davis
 - person: tian-y
   name: Y. Tian
-venue_display: arXiv
+venue_display: Empirical Software Engineering (EMSE)
 venue: emse
 year: 2026
 pages: '61'
-venue_short: EMSE'26
+venue_short: EMSE
+venue_display_site: arXiv
 paper_url: https://arxiv.org/pdf/2509.06085
 links:
   paper: https://arxiv.org/pdf/2509.06085

@@ -35,7 +35,6 @@ import json
 import pathlib
 import re
 import sys
-import unicodedata
 
 import yaml
 

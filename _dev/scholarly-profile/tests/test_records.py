@@ -88,7 +88,7 @@ def test_every_record_dir_is_known():
 
 @pytest.mark.parametrize("kind, path, rec", ALL_RECORDS,
                          ids=[f"{k}/{f.stem}" for k, f, _ in ALL_RECORDS])
-def test_key_matches_filename(kind, path, rec):
+def test_key_matches_filename(kind: str, path: pathlib.Path, rec: dict) -> None:
     """The exporters look records up by key and the migrations write them by
     key. If the two disagree, a hand-edit to one and not the other produces a
     record that is present on disk and absent from every output."""
@@ -96,7 +96,7 @@ def test_key_matches_filename(kind, path, rec):
 
 
 @pytest.mark.parametrize("kind", sorted(RECORD_DIRS))
-def test_keys_are_unique_within_a_type(kind):
+def test_keys_are_unique_within_a_type(kind: str) -> None:
     keys = [r["key"] for _, r in _records(kind) if "key" in r]
     dupes = [k for k, n in collections.Counter(keys).items() if n > 1]
     assert not dupes, f"{kind}: duplicate keys {dupes}"
@@ -125,7 +125,7 @@ def _date_of(rec: dict) -> object:
 
 
 @pytest.mark.parametrize("kind", sorted(RECORD_DIRS))
-def test_records_carry_a_date(kind):
+def test_records_carry_a_date(kind: str) -> None:
     """Undated records sort last or get dropped by any date-ordered view, and
     `compose` gives them an `nd` key that collides with the next undated work
     by the same sponsor or author.
@@ -149,20 +149,20 @@ def test_records_carry_a_date(kind):
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_has_the_fields_every_exporter_reads(path, rec):
+def test_publication_has_the_fields_every_exporter_reads(path: pathlib.Path, rec: dict) -> None:
     for field in ("key", "type", "title", "authors"):
         assert rec.get(field), f"{path.name}: missing {field}"
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_type_is_in_the_closed_set(path, rec):
+def test_publication_type_is_in_the_closed_set(path: pathlib.Path, rec: dict) -> None:
     """An unrecognised type does not error -- the CV exporter files it under
     reports. So the vocabulary is closed here instead."""
     assert rec["type"] in PUBLICATION_TYPES, f"{path.name}: type {rec['type']!r}"
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_authors_are_named(path, rec):
+def test_publication_authors_are_named(path: pathlib.Path, rec: dict) -> None:
     """Every author slot carries a display name. The patents arrived with bare
     surnames and no initials, which is how that defect looked on disk."""
     for i, a in enumerate(rec["authors"]):
@@ -171,7 +171,7 @@ def test_publication_authors_are_named(path, rec):
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_year_is_plausible(path, rec):
+def test_publication_year_is_plausible(path: pathlib.Path, rec: dict) -> None:
     if rec.get("year") is None:
         pytest.skip("no year; counted by the coverage floor, not pinned here")
     assert isinstance(rec["year"], int), f"{path.name}: year is {type(rec['year'])}"
@@ -259,3 +259,44 @@ def test_supervision_relationship_is_chair_or_member():
                                if r.get("type") == "supervision")
     assert set(vals) <= {"advisee", "committee"}, f"relationship values: {dict(vals)}"
     assert vals.get("advisee"), "no advisee records -- the subsection walk broke"
+
+
+def test_no_two_records_describe_the_same_work_under_variant_titles() -> None:
+    """REGRESSION. The site-only filter is keyed by (title, section), so a work
+    that MOVED sections -- a preprint the CV now lists as an accepted paper --
+    slipped through and became a second record. Seven did, each a duplicate of
+    a CV entry under a variant title, which grew the regenerated CV by seven
+    entries and a page.
+
+    An exact normalised-title match is now blocked mechanically. The variants
+    that differ by a word or a typo ("Neural Network"/"Neural Networks",
+    "Re-Identication"/"Re-Identification", "via"/"with") cannot be matched
+    mechanically without the fuzzy matching this pipeline refuses, so they are
+    resolved in `title-aliases.yaml` by a human and this test pins the RESULT:
+    at most one site-only record, and that one genuinely absent from the CV.
+
+    A rising count here means either a real new website-only work -- add it to
+    the CV -- or an alias that has gone stale, which happens when the CV is
+    retitled, because an alias is DIRECTIONAL (cv_title -> site_title) and a
+    stale direction silently stops firing.
+    """
+    site_only = [r for _, r in PUBLICATIONS if not r.get("_cv_id")]
+    assert len(site_only) <= 1, (
+        "site-only records, each a candidate duplicate: "
+        + ", ".join(f"{r['key']} ({r.get('_site_id')})" for r in site_only))
+
+
+def test_every_title_alias_is_confirmed_by_a_human() -> None:
+    """The pipeline refuses fuzzy matching, so retitled works are CURATED: the
+    near-miss detector proposes, a human confirms, the decision is recorded.
+    An unconfirmed pair stays two records by design -- so an unconfirmed entry
+    is unfinished work, not a resting state, and each must say WHO confirmed it
+    and on what evidence."""
+    path = PROFILE / "publications" / "title-aliases.yaml"
+    doc = yaml.safe_load(path.read_text()) or {}
+    pairs = doc.get("same_work") or []
+    assert pairs, "no alias pairs -- the file or its schema moved"
+    unconfirmed = [e["cv_id"] for e in pairs if not e.get("confirmed")]
+    assert not unconfirmed, f"alias pairs awaiting confirmation: {unconfirmed}"
+    unattributed = [e["cv_id"] for e in pairs if not str(e.get("confirmed_by") or "").strip()]
+    assert not unattributed, f"confirmed with no evidence recorded: {unattributed}"

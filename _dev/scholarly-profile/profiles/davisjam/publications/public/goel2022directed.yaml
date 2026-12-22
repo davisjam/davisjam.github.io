@@ -22,7 +22,8 @@ year: 2022
 acceptance_rate: '24'
 acceptance_ratio: 23/96
 pages: '6'
-venue_short: ISLPED'22
+venue_short: ISLPED
+venue_display_site: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)
 paper_url: https://davisjam.github.io/files/publications/GoelTungEliopoulosHuThiruvathukalDavisLu-DAGHNNs-ISLPED2022.pdf
 links:
   paper: /files/publications/GoelTungEliopoulosHuThiruvathukalDavisLu-DAGHNNs-ISLPED2022.pdf

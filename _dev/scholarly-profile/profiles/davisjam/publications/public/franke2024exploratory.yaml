@@ -22,7 +22,9 @@ year: 2024
 acceptance_rate: '24'
 acceptance_ratio: 34/139
 pages: '12'
-venue_short: ESEM'24
+venue_short: ESEM
+venue_display_site: Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering
+  and Measurement (ESEM)
 paper_url: https://arxiv.org/pdf/2406.14724
 links:
   artifact: https://github.com/code-world-no-blanket/ESEM24-GDPR-OSS-Impact

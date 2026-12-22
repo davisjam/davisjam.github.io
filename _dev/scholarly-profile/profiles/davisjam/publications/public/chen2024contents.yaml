@@ -16,7 +16,8 @@ year: 2024
 acceptance_rate: '26'
 acceptance_ratio: 121/474
 pages: '24'
-venue_short: FSE'24
+venue_short: FSE
+venue_display_site: Proceedings of the ACM on Software Engineering (PACMSE), Issue FSE 2024 (FSE)
 paper_url: https://arxiv.org/pdf/2310.01653
 links:
   artifact: https://github.com/jessechen09/fse2024-66-on-the-contents-and-utility-of-IoT-cybersecurity-guidelines

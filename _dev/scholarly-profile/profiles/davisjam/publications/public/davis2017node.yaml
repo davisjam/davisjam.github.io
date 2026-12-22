@@ -14,7 +14,8 @@ year: 2017
 acceptance_rate: '21'
 acceptance_ratio: 41/200
 pages: '16'
-venue_short: EuroSys'17
+venue_short: EuroSys
+venue_display_site: Proceedings of the European Conference on Computer Systems (EuroSys)
 paper_url: https://davisjam.github.io/files/publications/DavisThekumparampilLee-NodeFz-EuroSys17.pdf
 links:
   artifact: https://github.com/VTLeeLab/NodeFz

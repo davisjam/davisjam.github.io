@@ -20,7 +20,9 @@ acceptance_rate: '21'
 acceptance_ratio: 91/435
 pages: '12'
 award: ACM Distinguished Paper Award
-venue_short: ASE'19
+venue_short: ASE
+venue_display_site: Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 paper_url: https://davisjam.github.io/files/publications/MichaelDonohueDavisLeeServant-RegexesAreHard-ASE19.pdf
 links:
   artifact: https://zenodo.org/record/3424069

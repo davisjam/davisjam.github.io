@@ -26,7 +26,8 @@ year: 2024
 acceptance_rate: '29'
 acceptance_ratio: 42/146
 pages: '13'
-venue_short: MSR'24
+venue_short: MSR
+venue_display_site: Proceedings of the 21st Annual Conference on Mining Software Repositories (MSR)
 paper_url: https://arxiv.org/pdf/2402.00699
 links:
   artifact: https://github.com/PurdueDualityLab/PeaTMOSS-Artifact

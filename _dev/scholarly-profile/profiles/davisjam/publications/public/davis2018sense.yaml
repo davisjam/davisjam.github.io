@@ -14,7 +14,8 @@ year: 2018
 acceptance_rate: '19'
 acceptance_ratio: 100/520
 pages: '17'
-venue_short: USENIX Security'18
+venue_short: USENIX Security
+venue_display_site: Proceedings of the 27th USENIX Security Symposium (SECURITY)
 paper_url: https://davisjam.github.io/files/publications/DavisWilliamsonLee-SenseOfTime-USENIXSecurity18.pdf
 links:
   artifact: https://github.com/VTLeeLab/node-cure

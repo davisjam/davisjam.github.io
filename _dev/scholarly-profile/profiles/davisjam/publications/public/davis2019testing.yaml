@@ -17,7 +17,9 @@ year: 2019
 acceptance_rate: '21'
 acceptance_ratio: 91/435
 pages: '13'
-venue_short: ASE'19
+venue_short: ASE
+venue_display_site: Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 paper_url: https://davisjam.github.io/files/publications/DavisMoyerKazerouniLee-RegexGeneralizability-ASE19.pdf
 links:
   artifact: https://zenodo.org/record/3424961

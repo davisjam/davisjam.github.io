@@ -28,18 +28,16 @@ avoid.
 from __future__ import annotations
 
 import argparse
-import collections
 import json
 import pathlib
 import re
 import sys
-import unicodedata
 
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _titles import norm_title            # noqa: E402  (path set above)
-from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
+from _keys import compose, slug   # noqa: E402  (path set above)
 
 
 
@@ -118,11 +116,20 @@ def main(argv: list[str]) -> int:
     # human, recorded here. An unconfirmed pair stays two records and is
     # reported, never silently merged.
     aliases: dict[str, str] = {}
+    cv_canonical: set[str] = set()
     if a.title_aliases and a.title_aliases.is_file():
         doc = yaml.safe_load(a.title_aliases.read_text()) or {}
         for entry in (doc.get("same_work") or []):
             if entry.get("confirmed"):
                 aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
+                # Which SPELLING is canonical is a separate human decision from
+                # whether the two are the same work, and the merge below cannot
+                # infer it: it took the site's "via Evolutionary Algorithms"
+                # over the confirmed "with", the site's "A Large-Scale
+                # Reproduction" over the official ACM title, and the site's
+                # "Re-Identication" typo over the CV's spelling.
+                if entry.get("canonical_title") == "cv":
+                    cv_canonical.add(norm_title(entry["cv_title"]))
 
     corrections: dict[str, dict] = {}
     cpath = a.out_dir.parent / "title-corrections.yaml"
@@ -181,9 +188,9 @@ def main(argv: list[str]) -> int:
                 rec["venue_name"] = c["venue"]
                 flags.append(f"{key}: venue not in the registry: {c['venue'][:48]!r}")
         # `venue_short` belongs here and was missing, which cost 71 venue tags
-        # in a CV that reached Overleaf. The exporter reads it to fill
-        # `\AnnualReviewHighlight`'s second argument; absent from the record, it
-        # fell back to repeating the year.
+        # in a CV that reached Overleaf. The exporter reads it to fill the
+        # venue-tag macro's acronym argument; absent from the record, it fell
+        # back to repeating the year.
         #
         # It is carried rather than DERIVED from the venue registry on purpose.
         # Deriving it looks equivalent and is not: the registry knows an acronym
@@ -198,7 +205,32 @@ def main(argv: list[str]) -> int:
             if c.get(f):
                 rec[f] = c[f]
 
+        # Split "CCS'26" into the acronym and the year it asserts, so the CV
+        # states the year ONCE -- in the year argument -- and the tag derives
+        # its suffix. The duplication was not hypothetical: one entry carried
+        # EMSE'26 beside a year argument of 2027, and nothing reconciled them.
+        #
+        # Where the embedded year DISAGREES with the record's year, the literal
+        # is kept and flagged rather than silently rewritten: which of the two
+        # is right is a question about the publication, not about parsing.
+        if rec.get("venue_short"):
+            vm = re.match(r"^(.*?)'(\d{2})(.*)$", rec["venue_short"])
+            if vm and rec.get("year"):
+                asserted, actual = vm.group(2), str(rec["year"])[2:]
+                if asserted == actual:
+                    rec["venue_short"] = vm.group(1)
+                    if vm.group(3):
+                        # The track follows the YEAR -- "VLDB'20--Industry
+                        # track" -- so it cannot just be glued onto the acronym.
+                        rec["venue_track"] = vm.group(3)
+                else:
+                    flags.append(
+                        f"{key}: venue tag {rec['venue_short']!r} asserts year "
+                        f"'{asserted} but the record says {rec['year']} -- tag "
+                        f"left literal, resolve by hand")
+
         ct = norm_title(c["title"])
+        cross_section = False
         s = by_title.get((ct, c["cv_section"]))
         if s is None:
             # Section-blind fallback. The section is in the key to separate two
@@ -216,6 +248,7 @@ def main(argv: list[str]) -> int:
             same = [r for r in site if norm_title(r["title"]) == ct]
             if len(same) == 1:
                 s = same[0]
+                cross_section = True
         if s is None and c.get("patent_status"):
             # Title join missed; try the patent number, which identifies the
             # work regardless of how either source words its title.
@@ -248,7 +281,9 @@ def main(argv: list[str]) -> int:
                 # and title words never do. Anything else is title content, and
                 # the fuller title wins.
                 st, ct_ = norm_title(s["title"]), norm_title(rec["title"])
-                if not st.startswith(ct_):
+                if ct_ in cv_canonical:
+                    pass                      # the CV spelling was ruled canonical
+                elif not st.startswith(ct_):
                     rec["title"] = s["title"]
                 elif st != ct_:
                     tail = s["title"][len(rec["title"]):]
@@ -263,8 +298,21 @@ def main(argv: list[str]) -> int:
             # per-year full_name for the CV exporter. Neither is normalized
             # into the other, because the difference is editorial, not an
             # error to be reconciled.
+            # ...EXCEPT across sections. A cross-section match means the work
+            # has MOVED -- a preprint that ICSE-SEET accepted is R-16 (report)
+            # on the website and C-1 (conference) in the CV -- and there the
+            # CV is the authority on where it was published. Taking the site's
+            # wording put "Technical report" back on an accepted conference
+            # paper, which the render gate caught as a 968-line diff.
+            # The site's wording goes in its OWN field. Writing it over
+            # `venue_display` meant the CV rendered the website's phrasing --
+            # "arXiv" in place of the journal that accepted the paper, and the
+            # site's "(also appeared at ICSE Journal-First)" parenthetical.
+            # Each surface keeps its own wording, which is what the comment
+            # above always claimed and one shared field could not deliver.
             if s.get("venue"):
-                rec["venue_display"] = s["venue"]
+                rec["venue_display_site"] = s["venue"]
+                rec.setdefault("venue_display", s["venue"])
             # The CV LAGS the site -- that is the premise of this project, not
             # an edge case. Three reports became ICSE'27 papers on the website
             # before the CV caught up, and preferring the CV unconditionally
@@ -376,6 +424,7 @@ def main(argv: list[str]) -> int:
     # patents sharing a lead phrase", and a number does.
     by_patent = {r["patent_number_digits"]: k for k, r in records.items()
                  if r.get("patent_number_digits")}
+    built_titles = {norm_title(r.get("title")) for r in records.values()}
     claimed_site_ids = {r["_site_id"] for r in records.values() if r.get("_site_id")}
     extra = 0
     for s in site:
@@ -384,6 +433,14 @@ def main(argv: list[str]) -> int:
             records[by_patent[digits]].setdefault("_site_id", s["id"])
             continue
         if s["id"] in claimed_site_ids:
+            continue
+        # Section-blind duplicate guard, the counterpart of the section-blind
+        # JOIN above. `cv_titles` is keyed by (title, section), so a work that
+        # MOVED sections -- a preprint the CV now lists as a conference paper --
+        # failed this filter and became a second record. Seven did, each one a
+        # duplicate of a work already in the CV under a variant title, and they
+        # grew the regenerated CV by seven entries and a page.
+        if norm_title(s["title"]) in built_titles:
             continue
         if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
                 or norm_title(s["title"]) in set(aliases.values()) \

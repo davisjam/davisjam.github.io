@@ -15,7 +15,9 @@ year: 2023
 acceptance_rate: '40'
 acceptance_ratio: 14/35
 pages: '5'
-venue_short: LCTES-WIP'23
+venue_short: LCTES-WIP
+venue_display_site: Proceedings of the 24th ACM SIGPLAN/SIGBED International Conference on Languages,
+  Compilers, and Tools for Embedded Systems (LCTES)
 paper_url: https://davisjam.github.io/files/publications/ShenDavisMachiry-NCMAs-LCTES23.pdf
 links:
   paper: /files/publications/ShenDavisMachiry-NCMAs-LCTES23.pdf

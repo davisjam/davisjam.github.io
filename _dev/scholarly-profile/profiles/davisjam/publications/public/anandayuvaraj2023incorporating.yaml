@@ -20,7 +20,9 @@ year: 2023
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '5'
-venue_short: SERP4IoT'23
+venue_short: SERP4IoT
+venue_display_site: Proceedings of the 5th International Workshop on Software Engineering Research & Practices
+  for the Internet of Things (SERP4IoT)
 paper_url: https://davisjam.github.io/files/publications/AnandayuvarajThulluriFigueroaShandilyaDavis-FailureKnowledgeAndDesignDecisions-SERP4IoT2023.pdf
 links:
   blog: https://davisjam.medium.com/incorporating-failure-knowledge-into-design-decisions-for-iot-systems-a-controlled-experiment-825464c55f59

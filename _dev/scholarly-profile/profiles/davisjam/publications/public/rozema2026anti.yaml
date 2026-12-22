@@ -13,5 +13,14 @@ year: 2026
 acceptance_rate: '20.1'
 acceptance_ratio: 676/3,370
 pages: '12'
-venue_short: WWW'26
+venue_short: WWW
+venue_display_site: Proceedings of the ACM Web Conference (WWW)
+paper_url: https://arxiv.org/pdf/2506.19899
+slides: RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf
+links:
+  blog: https://davisjam.medium.com/phishing-training-still-isnt-working-so-why-are-we-still-paying-for-it-5cb914c5c395
+  paper: https://arxiv.org/pdf/2506.19899
+_site_id: C-7
 _cv_id: C-12
+eprint: '2506.19899'
+eprint_archive: arXiv

@@ -20,7 +20,9 @@ year: 2019
 acceptance_rate: '24'
 acceptance_ratio: 97/371
 pages: '12'
-venue_short: ESEC/FSE'19
+venue_short: ESEC/FSE
+venue_display_site: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering (ESEC/FSE)
 paper_url: https://davisjam.github.io/files/publications/DavisMichaelCoghlanServantLee-LinguaFranca-ESECFSE19.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.3257777

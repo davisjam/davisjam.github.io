@@ -4,7 +4,9 @@ same_work:
   cv_title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
   site_title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network
   similarity: 0.99
-  confirmed: null
+  confirmed: true
+  confirmed_by: 'user 261221-22: ''Neural Network'' vs ''Neural Networks'' at 0.99 similarity, identical otherwise -- one work.'
+  canonical_title: site
 - cv_id: C-7
   site_id: C-7
   cv_title: 'Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish
@@ -12,7 +14,11 @@ same_work:
   site_title: 'Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in
     the NIST Phish Scale'
   similarity: 0.95
-  confirmed: null
+  confirmed: true
+  confirmed_by: 'user 261221-22 gave the official ACM title: ''Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing
+    Training Inefficacy Grounded in the NIST Phish Scale''. The site carries a ''A Large-Scale Reproduction'' variant of the same paper.'
+  canonical_title: cv
+  canonical_title_why: 'user 261221 gave the official ACM title: ''A Reproduction'', not ''A Large-Scale Reproduction'''
 - cv_id: R-13
   site_id: R-12
   cv_title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis'
@@ -21,6 +27,7 @@ same_work:
   similarity: 0.87
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-1
   site_id: Ps-1
   cv_title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities'
@@ -28,6 +35,7 @@ same_work:
   similarity: 0.85
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-9
   site_id: Ps-9
   cv_title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection'
@@ -36,6 +44,7 @@ same_work:
   similarity: 0.83
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: C-14
   site_id: C-14
   cv_title: 'A Musician''s Muse: Detecting Performance Errors with Transformers'
@@ -43,6 +52,7 @@ same_work:
   similarity: 0.82
   confirmed: true
   confirmed_by: James 261221
+  canonical_title: site
 - cv_id: Ps-10
   site_id: Ps-10
   cv_title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing'
@@ -50,6 +60,7 @@ same_work:
   similarity: 0.82
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-6
   site_id: Ps-6
   cv_title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability'
@@ -57,6 +68,7 @@ same_work:
   similarity: 0.79
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-13
   site_id: Ps-13
   cv_title: Plan for an evaluation of government cyber threat hunting processes
@@ -64,6 +76,7 @@ same_work:
   similarity: 0.78
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-12
   site_id: Ps-12
   cv_title: Trustworthy Re-use of Pre-trained Neural Networks
@@ -71,6 +84,7 @@ same_work:
   similarity: 0.72
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: Ps-11
   site_id: Ps-11
   cv_title: Machine Learning Supply Chain Security
@@ -78,10 +92,33 @@ same_work:
   similarity: 0.67
   confirmed: true
   confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+  canonical_title: site
 - cv_id: J-1
   site_id: J-1
-  cv_title: 'AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges'
-  site_title: 'AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges'
+  cv_title: 'AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges'
+  site_title: 'AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges'
   similarity: 0.82
   confirmed: true
-  confirmed_by: 'James 261221: the published EMSE article is ''AI failures…'', the CV''s ''AI Safety…'' is the old title'
+  confirmed_by: 'user 261221-22: the CV now carries the published EMSE title ''AI failures in the eyes of the downstream developer'';
+    the website still has the preprint title. Direction swapped when the CV was retitled.'
+  canonical_title: site
+- cv_id: C-38
+  site_id: C-35
+  cv_title: Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks
+  site_title: Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks
+  similarity: 0.99
+  confirmed: true
+  confirmed_by: 'user 261221-22: the site title misspells ''Re-Identification'' as ''Re-Identication''. One work; the CV spelling is
+    correct.'
+  canonical_title: cv
+  canonical_title_why: the site misspells 'Re-Identification'
+- cv_id: C-11
+  site_id: C-6
+  cv_title: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms
+  site_title: Inference-Time Alignment of Diffusion Models via Evolutionary Algorithms
+  similarity: 0.98
+  confirmed: true
+  confirmed_by: user 261221-22 confirmed 'Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms' as the correct
+    title; the site has 'via'.
+  canonical_title: cv
+  canonical_title_why: user 261221 confirmed 'with Evolutionary Algorithms'

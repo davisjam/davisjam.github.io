@@ -19,7 +19,9 @@ year: 2026
 acceptance_rate: '53'
 acceptance_ratio: 62/116
 pages: '5'
-venue_short: MSR-Mining'26
+venue_short: MSR-Mining
+venue_display_site: Proceedings of the 23rd International Mining Software Repositories Conference -- Mining
+  Challenge track (MSR-MiningChallenge)
 paper_url: https://arxiv.org/pdf/2512.21757
 links:
   paper: https://arxiv.org/pdf/2512.21757

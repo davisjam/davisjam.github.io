@@ -29,7 +29,9 @@ year: 2025
 acceptance_rate: XX
 acceptance_ratio: XX
 pages: '5'
-venue_short: SERP4IoT'25
+venue_short: SERP4IoT
+venue_display_site: Proceedings of the 7th International Workshop on Software Engineering Research & Practices
+  for the Internet of Things (SERP4IoT)
 paper_url: https://arxiv.org/pdf/2412.18972
 links:
   paper: https://arxiv.org/pdf/2412.18972

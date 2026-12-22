@@ -21,7 +21,10 @@ year: 2019
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '4'
-venue_short: SIGMOD'19 Demo
+venue_short: SIGMOD
+venue_track: ' Demo'
+venue_display_site: 'Proceedings of the 2019 International Conference on Management of Data: Demonstrations
+  track (SIGMOD-Demonstrations)'
 paper_url: https://davisjam.github.io/files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf
 links:
   paper: /files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf

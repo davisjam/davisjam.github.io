@@ -20,7 +20,8 @@ year: 2026
 acceptance_rate: '13.2'
 acceptance_ratio: 364/2,754
 pages: '20'
-venue_short: USENIX Security'26
+venue_short: USENIX Security
+venue_display_site: Proceedings of the 35th USENIX Security Symposium (USENIX Security)
 paper_url: https://arxiv.org/pdf/2602.21459
 links:
   paper: https://arxiv.org/pdf/2602.21459

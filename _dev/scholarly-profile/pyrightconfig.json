@@ -11,8 +11,16 @@
     "no checker. Typing the record model is Phase 3; strict follows it, not the",
     "other way round."
   ],
-  "include": ["generator", "build.py", "setup.py", "tests"],
-  "exclude": ["build", "profiles"],
+  "include": [
+    "generator",
+    "build.py",
+    "setup.py",
+    "tests"
+  ],
+  "exclude": [
+    "build",
+    "profiles"
+  ],
   "pythonVersion": "3.13",
   "typeCheckingMode": "basic",
   "reportMissingImports": "error",
@@ -20,5 +28,12 @@
   "reportUnusedImport": "warning",
   "reportUnusedVariable": "warning",
   "reportMissingParameterType": "error",
-  "reportUnnecessaryIsInstance": "none"
+  "reportUnnecessaryIsInstance": "none",
+  "extraPaths": [
+    "generator",
+    "generator/ingest",
+    "generator/migrate",
+    "generator/export",
+    "generator/gate"
+  ]
 }

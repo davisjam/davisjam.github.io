@@ -27,7 +27,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _titles import norm_title            # noqa: E402  (path set above)
-from _keys import STOPWORDS, compose, content_word, slug   # noqa: E402
+from _keys import compose, slug   # noqa: E402  (path set above)
 
 
 

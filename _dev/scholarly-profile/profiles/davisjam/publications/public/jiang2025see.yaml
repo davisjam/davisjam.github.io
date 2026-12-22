@@ -19,7 +19,8 @@ venue_display: Empirical Software Engineering (EMSE)
 venue: emse
 year: 2025
 pages: '67'
-venue_short: EMSE'25
+venue_short: EMSE
+venue_display_site: Empirical Software Engineering (EMSE)
 paper_url: https://arxiv.org/pdf/2310.01642
 links:
   paper: https://arxiv.org/pdf/2310.01642

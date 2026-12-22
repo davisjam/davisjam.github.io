@@ -34,7 +34,7 @@ from _titles import norm_title
     ("Café Code", "Cafe Code"),                   # accent
     ("  Cheap Code  ", "Cheap Code"),                  # surrounding space
 ])
-def test_norm_title_ignores_spelling_differences_across_sources(a, b):
+def test_norm_title_ignores_spelling_differences_across_sources(a: str, b: str) -> None:
     """The CV, the website and the bib differ in exactly these ways."""
     assert norm_title(a) == norm_title(b)
 
@@ -44,7 +44,7 @@ def test_norm_title_ignores_spelling_differences_across_sources(a, b):
     ("Anti-Phishing Training Does Not Work",
      "Anti-Phishing Training (Still) Does Not Work"),
 ])
-def test_norm_title_keeps_distinct_works_distinct(a, b):
+def test_norm_title_keeps_distinct_works_distinct(a: str, b: str) -> None:
     """Subtitles are NOT dropped. Two papers can share a lead phrase, and
     collapsing them would merge distinct works -- the docstring's own claim,
     which nothing checked until now."""
@@ -57,7 +57,7 @@ def test_norm_title_handles_none_and_empty():
 
 
 @given(st.text())
-def test_norm_title_is_idempotent(s):
+def test_norm_title_is_idempotent(s: str) -> None:
     """Normalising twice equals normalising once. If this were false, a value
     normalised on the way into a cache and again on the way out would miss."""
     once = norm_title(s)
@@ -65,7 +65,7 @@ def test_norm_title_is_idempotent(s):
 
 
 @given(st.text())
-def test_norm_title_output_is_always_join_safe(s):
+def test_norm_title_output_is_always_join_safe(s: str) -> None:
     """Output is lowercase alphanumerics only -- the property the join relies
     on, for every input rather than the seven above."""
     assert norm_title(s).isalnum() or norm_title(s) == ""
@@ -82,7 +82,7 @@ def test_norm_title_output_is_always_join_safe(s):
     "José and Zuñiga",
     "naïve classifier",
 ])
-def test_nfc_and_nfd_spellings_compare_equal(text):
+def test_nfc_and_nfd_spellings_compare_equal(text: str) -> None:
     """REGRESSION. The website's YAML stores DECOMPOSED forms (NFD) and the CV
     extractor emits COMPOSED ones (NFC). The two are canonically equivalent
     Unicode and visually identical, so a join that compares them bytewise drops
@@ -98,7 +98,7 @@ def test_nfc_and_nfd_spellings_compare_equal(text):
 
 
 @given(st.text())
-def test_nfc_nfd_equivalence_holds_for_arbitrary_text(s):
+def test_nfc_nfd_equivalence_holds_for_arbitrary_text(s: str) -> None:
     assert norm_title(unicodedata.normalize("NFC", s)) == \
            norm_title(unicodedata.normalize("NFD", s))
 
@@ -108,7 +108,7 @@ def test_nfc_nfd_equivalence_holds_for_arbitrary_text(s):
 # --------------------------------------------------------------------------
 
 @given(st.text())
-def test_slug_is_always_filename_safe(s):
+def test_slug_is_always_filename_safe(s: str) -> None:
     """Records are written as `<key>.yaml`. A slug containing a path
     separator, a space or a non-ASCII byte is a file written somewhere
     unintended, or a crash mid-migration after some records already landed."""
@@ -118,7 +118,7 @@ def test_slug_is_always_filename_safe(s):
 
 
 @given(st.text(), st.integers(min_value=1, max_value=64))
-def test_slug_respects_its_limit(s, limit):
+def test_slug_respects_its_limit(s: str, limit: int) -> None:
     assert len(slug(s, limit=limit)) <= limit
 
 
@@ -168,7 +168,7 @@ def test_compose_shape():
     ("DAVIS", 2027, "CHEAP CODE"),
     ("Davis", "2027", "Cheap Code"),
 ])
-def test_compose_is_stable_under_irrelevant_variation(lead, year, title):
+def test_compose_is_stable_under_irrelevant_variation(lead: str, year: object, title: str) -> None:
     """Whitespace, case and int-versus-str year must not move the key. The
     packet joins on it; a key that moves loses the record's page cache and its
     corresponding-author annotation, silently."""
@@ -180,7 +180,7 @@ def test_compose_is_stable_under_irrelevant_variation(lead, year, title):
     ("Davis", 2026, "Cheap Code"),
     ("Davis", 2027, "Expensive Hardware"),
 ])
-def test_compose_distinguishes_what_should_differ(lead, year, title):
+def test_compose_distinguishes_what_should_differ(lead: str, year: object, title: str) -> None:
     assert compose(lead, year, title) != "davis2027cheap"
 
 
@@ -202,6 +202,6 @@ def test_compose_marks_a_missing_year():
 
 
 @given(st.text(), st.integers(min_value=1900, max_value=2100), st.text())
-def test_compose_output_is_always_a_safe_filename_stem(lead, year, title):
+def test_compose_output_is_always_a_safe_filename_stem(lead: str, year: object, title: str) -> None:
     out = compose(lead, year, title)
     assert out and all(c.islower() or c.isdigit() for c in out), out

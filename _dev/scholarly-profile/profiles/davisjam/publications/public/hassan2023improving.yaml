@@ -19,7 +19,8 @@ year: 2023
 acceptance_rate: '17.1'
 acceptance_ratio: 196/1,147
 pages: '18'
-venue_short: IEEE S&P'23
+venue_short: IEEE S&P
+venue_display_site: Proceedings of the 44th IEEE Symposium on Security and Privacy (S&P)
 paper_url: https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1178&context=ecepubs
 links:
   artifact: https://doi.org/10.5281/zenodo.7419006

@@ -19,7 +19,9 @@ year: 2023
 acceptance_rate: '21'
 acceptance_ratio: 134/629
 pages: '13'
-venue_short: ASE'23
+venue_short: ASE
+venue_display_site: Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
+  (ASE)
 paper_url: https://arxiv.org/pdf/2308.10965
 links:
   artifact: https://doi.org/10.5281/zenodo.8247917

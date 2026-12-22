@@ -19,7 +19,9 @@ year: 2023
 acceptance_rate: '48'
 acceptance_ratio: 13/27
 pages: '5'
-venue_short: ESEC/FSE-IVR'23
+venue_short: ESEC/FSE-IVR
+venue_display_site: 'Proceedings of the 31st ACM Joint Meeting on European Software Engineering Conference
+  and Symposium on the Foundations of Software Engineering: Ideas, Visions, and Reflections track (ESEC/FSE-IVR)'
 paper_url: https://davisjam.github.io/files/publications/KaluSchorlemmerChenRobinsonKocinareDavis-PPPTheory-FSEIVR2023.pdf
 links:
   blog: https://davisjam.medium.com/reflecting-on-the-use-of-the-policy-process-product-theory-b95c4957840c

@@ -22,7 +22,8 @@ venue_display: Proceedings of the 33rd ACM Conference on Computer and Communicat
 venue: ccs
 year: 2026
 pages: '15'
-venue_short: CCS'26
+venue_short: CCS
+venue_display_site: Proceedings of the 33rd ACM Conference on Computer and Communications Security (CCS)
 paper_url: https://arxiv.org/pdf/2605.10712
 _site_id: C-1
 _cv_id: C-4

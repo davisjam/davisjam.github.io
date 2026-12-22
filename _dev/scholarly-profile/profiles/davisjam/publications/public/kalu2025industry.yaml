@@ -18,7 +18,8 @@ year: 2025
 acceptance_rate: '17.1'
 acceptance_ratio: 407/2,385
 pages: '18'
-venue_short: USENIX Security'25
+venue_short: USENIX Security
+venue_display_site: Proceedings of the 34th USENIX Security Symposium (SECURITY)
 paper_url: https://arxiv.org/pdf/2406.08198
 links:
   artifact: https://zenodo.org/records/14766721

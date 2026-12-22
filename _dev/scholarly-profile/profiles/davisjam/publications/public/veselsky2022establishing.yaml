@@ -29,7 +29,9 @@ year: 2022
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '6'
-venue_short: DI-CPS'22
+venue_short: DI-CPS
+venue_display_site: Proceedings of the 23rd Annual International Workshop on Mobile Computing Systems
+  and Application (HotMobile)
 paper_url: https://davisjam.github.io/files/publications/VeselskyWestAhlgrenGoelJiangLeeKimDavisThiruvathukalKlingensmith-V2VTrust-HotMobile.pdf
 links:
   paper: /files/publications/VeselskyWestAhlgrenGoelJiangLeeKimDavisThiruvathukalKlingensmith-V2VTrust-HotMobile.pdf

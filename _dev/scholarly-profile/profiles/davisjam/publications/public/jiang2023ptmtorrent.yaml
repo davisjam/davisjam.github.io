@@ -27,7 +27,9 @@ year: 2023
 acceptance_rate: '54'
 acceptance_ratio: 23/42
 pages: '5'
-venue_short: MSR-Data'23
+venue_short: MSR-Data
+venue_display_site: Proceedings of the 20th Annual Conference on Mining Software Repositories — Data and
+  Tool Showcase Track (MSR-Data’23)
 paper_url: https://arxiv.org/pdf/2303.08934
 links:
   artifact: https://doi.org/10.5281/zenodo.7570357

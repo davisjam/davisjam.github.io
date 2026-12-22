@@ -20,7 +20,8 @@ year: 2025
 acceptance_rate: '37.8'
 acceptance_ratio: 930/2,458
 pages: '12'
-venue_short: WACV'25
+venue_short: WACV
+venue_display_site: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
 paper_url: https://arxiv.org/pdf/2409.07613
 links:
   artifact: https://github.com/pjjajal/EfficientTTMs

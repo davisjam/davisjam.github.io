@@ -1,6 +1,6 @@
 key: goel2022efficient
 type: workshop
-title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
+title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network
 authors:
 - person: goel-a
   name: A. Goel
@@ -20,5 +20,10 @@ year: 2022
 acceptance_rate: '37'
 acceptance_ratio: 95/260
 pages: '6'
-venue_short: ASP-DAC'22
+venue_short: ASP-DAC
+venue_display_site: Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC)
+paper_url: https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
+links:
+  paper: /files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
+_site_id: W-23
 _cv_id: W-24

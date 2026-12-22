@@ -20,7 +20,8 @@ year: 2023
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '12'
-venue_short: JVA'23
+venue_short: JVA
+venue_display_site: Proceedings of the IEEE John Vincent Atanasoff Symposium on Modern Computing (JVA’23)
 paper_url: https://davisjam.github.io/files/publications/DavisJajalJiangSchorlemmerSynovicThiruvathukal-DNNReuse-JVA23.pdf
 links:
   paper: /files/publications/DavisJajalJiangSchorlemmerSynovicThiruvathukal-DNNReuse-JVA23.pdf
