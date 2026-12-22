@@ -10,9 +10,9 @@ author_profile: true
      Edit the narrative in data/vip.yaml, or the facts in data/*.yaml.
      Hand edits here will be overwritten. -->
 
-Much of my group's undergraduate research runs through [VIP@Purdue](https://www.purdue.edu/vip/), the Vertically Integrated Projects program. Students join a team for a semester or more, work alongside graduate students on a live research question, and write a report at the end of each term. Teams are vertically integrated by design: a first-year student and a senior work on the same problem, and the senior is usually the one explaining it.
+Much of my group's undergraduate research runs through [VIP@Purdue](https://www.purdue.edu/vip/), the Vertically Integrated Projects program. Students join a team for a semester or more, work alongside graduate students on an ongoing research project, and write a report at the end of each term.
 
-The reports below are the students' own. They are posted as submitted, because the point of the programme is that undergraduates do real research and produce real artifacts -- several of these teams carried their work into peer-reviewed publications, listed alongside the semester they grew from.
+The reports below are the students' own.
 
 ## Fall 2026
 
