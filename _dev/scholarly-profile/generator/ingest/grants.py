@@ -51,7 +51,19 @@ def parse_grant(title: str, role: str, sponsor: str, when: str) -> dict:
         rec["number"] = m.group(2).strip()
         rec["title"] = " ".join(m.group(3).split())
     else:
-        rec["title"] = " ".join(title.split())
+        # A sponsor prefix without an award number -- "Rolls Royce: Securing
+        # Software...". The website stores the title WITHOUT it, so leaving it
+        # on made 10 grants look like they had no website counterpart.
+        # Only stripped when the prefix actually names the sponsor, so a
+        # title that merely contains a colon is left alone.
+        head, sep, tail = title.partition(":")
+        sponsor_words = set(re.findall(r"[a-z]+", rec["sponsor"].lower()))
+        if sep and tail.strip() and len(head) < 32 and \
+                set(re.findall(r"[a-z]+", head.lower())) & sponsor_words:
+            rec["sponsor_short"] = head.strip()
+            rec["title"] = " ".join(tail.split())
+        else:
+            rec["title"] = " ".join(title.split())
     a = _AMOUNT.search(when)
     if a:
         rec["amount_usd"] = int(float(a.group(1).replace(",", "")))

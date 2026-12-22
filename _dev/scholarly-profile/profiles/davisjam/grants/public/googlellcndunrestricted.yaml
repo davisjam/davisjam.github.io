@@ -1,0 +1,10 @@
+key: googlellcndunrestricted
+role: Co-PI
+sponsor: Google, LLC
+title: 'Unrestricted Gift: Improving OSS Supply Chain Security by Promoting Software Signing'
+total_usd: 200000
+my_share_usd: 100000
+personnel: 'PI: Santiago Torres-Arias (Electrical & Computer Engineering)'
+_site_id: G-13
+projects:
+- software-supply-chain

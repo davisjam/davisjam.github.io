@@ -1,0 +1,17 @@
+key: nsf2022collaborative
+role: PI
+sponsor: US National Science Foundation
+sponsor_short: NSF
+number: '2135156'
+title: 'Collaborative Research: SaTC: CORE: Small: Improving Sanitization and Avoiding Denial of Service Through
+  Correct and Safe Regexes'
+start_year: 2022
+end_year: 2025
+total_usd: 548000
+institution_share_usd: 274000
+my_share_usd: 274000
+personnel: 'NSF #2135157: Dongyoon Lee (Computer Science, SUNY at Stony Brook)'
+_site_id: G-16
+url: https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2135156
+projects:
+- saferegex

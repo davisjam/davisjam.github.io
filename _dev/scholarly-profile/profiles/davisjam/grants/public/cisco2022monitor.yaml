@@ -1,0 +1,13 @@
+key: cisco2022monitor
+role: Co-PI
+sponsor: Contract with Cisco
+sponsor_short: Cisco
+title: Monitor and manage security risks in software supply chains with Sigstore
+start_year: 2022
+end_year: 2023
+total_usd: 184536
+my_share_usd: 92268
+personnel: 'PI: Santiago Torres-Arias (Electrical & Computer Engineering)'
+_site_id: G-18
+projects:
+- software-supply-chain

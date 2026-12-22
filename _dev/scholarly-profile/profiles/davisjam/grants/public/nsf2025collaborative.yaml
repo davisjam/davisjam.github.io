@@ -1,0 +1,19 @@
+key: nsf2025collaborative
+role: PI
+sponsor: US National Science Foundation
+sponsor_short: NSF
+number: '2537308'
+title: 'Collaborative Research: Planning: CROSS: Building a Community aROund Securing the Research Software Supply
+  Chain'
+start_year: 2025
+end_year: 2027
+total_usd: 200000
+institution_share_usd: 105113
+my_share_usd: 82213
+personnel: 'Co-PI: Alexandra Harris-Watson (Psychological Sciences); NSF #2537310: Jeffrey C. Carver (Computer Science,
+  University of Alabama Tuscaloosa); NSF #2537309: George K. Thiruvathukal (Computer Science, Loyola University
+  Chicago)'
+_site_id: G-5
+url: https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2537308
+projects:
+- software-supply-chain

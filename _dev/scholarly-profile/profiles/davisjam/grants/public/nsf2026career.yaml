@@ -1,0 +1,16 @@
+key: nsf2026career
+role: PI
+sponsor: US National Science Foundation
+sponsor_short: NSF
+number: '2541917'
+title: 'CAREER: PTM-SEER: Software Engineering Foundations for Re-Using Pre-Trained Neural Models'
+start_year: 2026
+end_year: 2031
+total_usd: 687140
+my_share_usd: 687140
+personnel: Sole PI
+_site_id: G-1
+url: https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2541917
+projects:
+- ptm-se
+- mage

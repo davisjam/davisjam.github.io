@@ -1,0 +1,13 @@
+key: cisco2022trustworthy
+role: PI
+sponsor: Contract with Cisco
+sponsor_short: Cisco
+title: Trustworthy Re-use of Pre-Trained Neural Networks
+start_year: 2022
+end_year: 2023
+total_usd: 179237
+my_share_usd: 89618
+personnel: 'Co-PI: Yung-Hsiang Lu (Electrical & Computer Engineering)'
+_site_id: G-19
+projects:
+- ptm-se

@@ -1,0 +1,13 @@
+key: rollsroyce2023dynamic
+role: Co-PI
+sponsor: Contract with Rolls Royce
+sponsor_short: Rolls Royce
+title: Dynamic Security Analysis of Embedded Software Systems
+start_year: 2023
+end_year: 2024
+total_usd: 150000
+my_share_usd: 75000
+personnel: 'PI: Aravind Machiry (Electrical & Computer Engineering)'
+_site_id: G-15
+projects:
+- embedded-swe

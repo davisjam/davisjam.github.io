@@ -1,0 +1,13 @@
+key: rollsroyce2025securing
+role: PI
+sponsor: Contract with Rolls Royce
+sponsor_short: Rolls Royce
+title: Securing Software Implementations through System Fuzz Testing and Modular Formal Methods
+start_year: 2025
+end_year: 2026
+total_usd: 181447
+my_share_usd: 90723
+personnel: 'Co-PI: Aravind Machiry (Electrical & Computer Engineering)'
+_site_id: G-6
+projects:
+- embedded-swe

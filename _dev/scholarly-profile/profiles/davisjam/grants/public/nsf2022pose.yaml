@@ -1,0 +1,15 @@
+key: nsf2022pose
+role: Co-PI
+sponsor: US National Science Foundation
+sponsor_short: NSF
+number: '2229703'
+title: 'POSE: Phase I: Scoping An Open-Source Ecosystem Around Proactive Software Supply Chain Monitoring'
+start_year: 2022
+end_year: 2023
+total_usd: 300000
+my_share_usd: 150000
+personnel: 'PI: Santiago Torres-Arias (Electrical & Computer Engineering)'
+_site_id: G-17
+url: https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2229703
+projects:
+- software-supply-chain

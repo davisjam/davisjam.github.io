@@ -1,0 +1,17 @@
+key: nsf2026collaborative
+role: PI
+sponsor: US National Science Foundation
+sponsor_short: NSF
+number: '2526621'
+title: 'Collaborative Research: SaTC 2.0: RES: AIGIS: Securing the Deep Learning Model Supply Chain'
+start_year: 2026
+end_year: 2030
+total_usd: 1220000
+institution_share_usd: 410000
+my_share_usd: 410000
+personnel: 'NSF #2526620: Junfeng Yang (Computer Science, Columbia University); NSF #2526622: Vasileios Kemerlis
+  (Computer Science, Brown University)'
+_site_id: G-2
+url: https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2526621
+projects:
+- ptm-se

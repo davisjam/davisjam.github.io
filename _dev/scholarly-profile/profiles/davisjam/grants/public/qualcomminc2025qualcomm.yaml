@@ -1,0 +1,12 @@
+key: qualcomminc2025qualcomm
+role: PI
+sponsor: Qualcomm, Inc.
+title: Qualcomm Innovation Fellowship
+start_year: 2025
+end_year: 2026
+total_usd: 100000
+my_share_usd: 100000
+personnel: 'Project Supervisor of winning team: P. Amusuo, D. Anandayuvaraj'
+_site_id: G-7
+projects:
+- embedded-swe

@@ -1,0 +1,13 @@
+key: rollsroyce2024facilitating
+role: Co-PI
+sponsor: Contract with Rolls Royce
+sponsor_short: Rolls Royce
+title: Facilitating Effective Dynamic Analysis of Embedded Software
+start_year: 2024
+end_year: 2025
+total_usd: 150000
+my_share_usd: 75000
+personnel: 'PI: Aravind Machiry (Electrical & Computer Engineering)'
+_site_id: G-11
+projects:
+- embedded-swe

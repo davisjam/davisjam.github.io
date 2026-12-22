@@ -1,0 +1,13 @@
+key: rollsroyce2021dynamic
+role: Co-PI
+sponsor: Contract with Rolls Royce
+sponsor_short: Rolls Royce
+title: Dynamic Analysis of Embedded Firmware
+start_year: 2021
+end_year: 2022
+total_usd: 175000
+my_share_usd: 87500
+personnel: 'PI: Aravind Machiry (Electrical & Computer Engineering)'
+_site_id: G-22
+projects:
+- embedded-swe
