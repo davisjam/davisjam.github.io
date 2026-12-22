@@ -31,7 +31,7 @@ links:
   blog: https://davisjam.medium.com/mitigating-software-supply-chain-vulnerabilities-with-zero-trust-dependencies-06f950497cfe
   paper: https://arxiv.org/pdf/2310.14117
 _site_id: C-13
-_cv_id: C-13
+_cv_id: C-16
 eprint: '2310.14117'
 eprint_archive: arXiv
 title_tex: 'ZTD$_{JAVA}$: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'

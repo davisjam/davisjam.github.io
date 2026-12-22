@@ -98,14 +98,12 @@ authors:
   name: D. Strüber
 - person: erbel-j
   name: J. Erbel
-venue_display: Empirical Software Engineering (EMSE)
+venue_display: Empirical Software Engineering (EMSE) (also presented at ICSE'22-JournalFirst)
 venue: emse
 year: 2022
 pages: '55'
 venue_short: EMSE'22
 paper_url: https://arxiv.org/pdf/2011.06244
-volume: '27'
-number: '125'
 links:
   video: https://www.youtube.com/watch?v=JKYkw-nxE8M
   paper: https://arxiv.org/pdf/2011.06244

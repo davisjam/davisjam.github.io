@@ -11,11 +11,11 @@ authors:
   name: K.G. Kalu
 - person: davis-jc
   name: J.C. Davis
-venue: httpsarxivorgpdf261003969
-year: 2026
 venue_display: arXiv
+venue: arxiv
+year: 2026
 paper_url: https://arxiv.org/pdf/2610.03969
 _site_id: R-19
-_cv_id: R-2
+_cv_id: R-4
 eprint: '2610.03969'
 eprint_archive: arXiv

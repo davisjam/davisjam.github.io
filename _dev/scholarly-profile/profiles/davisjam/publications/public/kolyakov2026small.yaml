@@ -10,7 +10,9 @@ authors:
   name: J.C. Davis
 - person: amusuo-pc
   name: P.C. Amusuo
-_site_id: R-18
+venue_display: Technical report
+venue: technicalreport
 year: 2026
 paper_url: https://davisjam.github.io/files/publications/KolyakovCalvoDavisAmusuo-BoundedModelCheckingInPractice-TechReport2026.pdf
-venue_display: Technical report
+_site_id: R-18
+_cv_id: R-3

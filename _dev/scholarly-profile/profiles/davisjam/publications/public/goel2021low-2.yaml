@@ -1,0 +1,25 @@
+key: goel2021low-2
+type: conference
+title: Low-Power Multi-Camera Object Re-Identication using Hierarchical Neural Networks
+authors:
+- person: goel-a
+  name: A. Goel
+- person: tung-c
+  name: C. Tung
+- person: hu-x
+  name: X. Hu
+- person: wang-h
+  name: H. Wang
+- person: davis-jc
+  name: J.C. Davis
+- person: thiruvathukal-
+  name: Thiruvathukal
+- person: lu-
+  name: Lu
+_site_id: C-35
+year: 2021
+paper_url: https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf
+links:
+  blog: https://davisjam.medium.com/low-power-multi-camera-object-re-identification-using-hierarchical-neural-networks-275663db83d6
+  paper: /files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf
+venue_display: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)

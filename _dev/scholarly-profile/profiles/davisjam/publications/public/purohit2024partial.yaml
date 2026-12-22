@@ -10,13 +10,13 @@ authors:
   name: A.R. Ravikiran
 - person: davis-jc
   name: J.C. Davis
-venue: httpsarxivorgpdf240418801
-year: 2024
 venue_display: arXiv
+venue: arxiv
+year: 2024
 paper_url: https://arxiv.org/pdf/2404.18801
 links:
   paper: https://arxiv.org/pdf/2404.18801
 _site_id: R-14
-_cv_id: R-15
+_cv_id: R-17
 eprint: '2404.18801'
 eprint_archive: arXiv

@@ -1,0 +1,23 @@
+key: gao2027failures
+type: journal
+title: 'AI failures in the eyes of the downstream developer: a first look at concerns, practices, and
+  challenges'
+authors:
+- person: gao-h
+  name: H. Gao
+- person: zahedi-m
+  name: M. Zahedi
+- person: jiang-w
+  name: W. Jiang
+- person: lin-hy
+  name: H.Y. Lin
+- person: davis-jc
+  name: J.C. Davis
+- person: treude-c
+  name: C. Treude
+venue_display: Empirical Software Engineering (EMSE)
+venue: emse
+year: 2027
+pages: '44'
+venue_short: EMSE'26
+_cv_id: J-1

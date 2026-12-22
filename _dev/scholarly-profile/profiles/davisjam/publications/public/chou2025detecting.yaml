@@ -1,4 +1,4 @@
-key: chou2025musician
+key: chou2025detecting
 type: conference
 title: Detecting Music Performance Errors with Transformers
 authors:
@@ -32,6 +32,6 @@ links:
   artifact: https://github.com/ben2002chou/Polytune
   paper: https://arxiv.org/pdf/2501.02030
 _site_id: C-14
-_cv_id: C-14
+_cv_id: C-17
 eprint: '2501.02030'
 eprint_archive: arXiv

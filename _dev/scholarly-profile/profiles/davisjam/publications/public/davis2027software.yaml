@@ -14,10 +14,11 @@ authors:
   name: L. Arinze
 - person: davis-ka
   name: K.A. Davis
-_site_id: R-16
+venue_display: Technical report
+venue: ieeeacminternationalconferenceonsoftwareengineer
 year: 2027
 paper_url: https://arxiv.org/pdf/2612.25195
-venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software
-  Engineering Education and Teaching Track (ICSE-SEET)
+_site_id: R-16
+_cv_id: C-1
 eprint: '2612.25195'
 eprint_archive: arXiv

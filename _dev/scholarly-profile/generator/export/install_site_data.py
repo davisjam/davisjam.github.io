@@ -1,0 +1,107 @@
+"""Install the generated website data over the live files, reporting the delta.
+
+The exporters stage their output in `build/`; something has to put it where
+Jekyll reads it. That something was a human running `cp`, which is the third
+instance of the defect class this project keeps hitting: a step outside the
+pipeline runs only when someone remembers, and everything downstream reports
+success over whatever the last manual run left behind.
+
+It was also the slowest to notice, because `cp` does not fail. The live
+`data/publications.yaml` had drifted eight entries from what the pipeline
+produced -- em-dashes still written as LaTeX `---`, CERIAS poster titles still
+carrying the venue the records had already split out -- and nothing anywhere
+said so. The generated side was RIGHT and unused.
+
+Staging in `build/` is kept rather than writing straight to the live path, for
+two reasons: this exporter's own input is the live file it would overwrite, and
+a staged artifact gives a review point before the website changes. So the copy
+is a stage, not a habit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import shutil
+import sys
+
+import yaml
+
+# staged artifact -> the live file it replaces
+INSTALL = {
+    "build/site-publications.yaml": "publications.yaml",
+    "build/site-funding.yaml": "funding.yaml",
+}
+
+
+def _entries(path: pathlib.Path) -> dict[str, dict]:
+    """Top-level records keyed by id, for a per-entry delta rather than a line
+    count. A line diff on a re-serialised YAML file is noise."""
+    if not path.is_file():
+        return {}
+    doc = yaml.safe_load(path.read_text()) or {}
+    for field in ("publications", "grants"):
+        if field in doc:
+            return {str(r.get("id")): r for r in doc[field]}
+    return {}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--site-data", type=pathlib.Path, required=True,
+                    help="the live data/ directory Jekyll reads")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="report the delta without writing")
+    a = ap.parse_args(argv)
+
+    if not a.site_data.is_dir():
+        print(f"  no such directory: {a.site_data}")
+        return 1
+
+    total = 0
+    for staged_rel, live_name in INSTALL.items():
+        staged, live = pathlib.Path(staged_rel), a.site_data / live_name
+        if not staged.is_file():
+            print(f"  MISSING staged artifact {staged} -- run its exporter first")
+            return 1
+
+        # This installer writes no banner of its own -- it copies files that
+        # already carry one. So it VERIFIES instead, which makes it the place
+        # the convention is actually enforced rather than merely followed.
+        # `site_publications.py` shipped without a banner and nobody noticed,
+        # because the live file had one: pasted in by hand, months earlier.
+        head = "".join(staged.read_text().splitlines(keepends=True)[:5])
+        if "GENERATED" not in head:
+            print(f"  {staged} has no GENERATED banner -- refusing to install it "
+                  f"over {live_name}, because the installed file would then look "
+                  f"hand-authored")
+            return 1
+
+        before, after = _entries(live), _entries(staged)
+        added = sorted(set(after) - set(before))
+        removed = sorted(set(before) - set(after))
+        changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
+        total += len(added) + len(removed) + len(changed)
+
+        print(f"  {live_name}: {len(before)} -> {len(after)} entries")
+        for label, ids in (("added", added), ("REMOVED", removed), ("changed", changed)):
+            if ids:
+                shown = ", ".join(ids[:10]) + (" ..." if len(ids) > 10 else "")
+                print(f"    {label} {len(ids)}: {shown}")
+        if not (added or removed or changed):
+            print("    identical -- nothing to install")
+            continue
+
+        if a.dry_run:
+            print("    dry run -- not written")
+            continue
+        shutil.copy2(staged, live)
+        print(f"    installed -> {live}")
+
+    print(f"\n  {total} entry-level change(s)"
+          f"{' (dry run)' if a.dry_run else ' installed'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

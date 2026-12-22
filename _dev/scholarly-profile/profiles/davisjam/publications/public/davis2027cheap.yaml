@@ -1,4 +1,4 @@
-key: davis2026cheap
+key: davis2027cheap
 type: conference
 title: 'Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering'
 authors:
@@ -12,12 +12,11 @@ authors:
   name: B. Çakar
 - person: davis-ka
   name: K.A. Davis
-year: 2027
 venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
-venue_name: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
-_newer_on_site: true
+venue: ieeeacminternationalconferenceonsoftwareengineer
+year: 2027
 paper_url: https://arxiv.org/pdf/2607.01087
 _site_id: R-2
-_cv_id: R-1
+_cv_id: C-3
 eprint: '2607.01087'
 eprint_archive: arXiv

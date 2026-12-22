@@ -73,6 +73,19 @@ def main(argv: list[str]) -> int:
     ref = yaml.safe_load(a.reference.read_text())
     ref_by_id = {r["id"]: r for r in ref["publications"]}
 
+    # Curated editorial overlay. A missing file is a HARD failure rather than a
+    # default-to-empty: silently publishing works someone chose to hide is the
+    # exact failure this file prevents, so it must be present or the export
+    # stops.
+    omit_path = a.records.parent / "omit-from-page.yaml"
+    if not omit_path.is_file():
+        raise SystemExit(f"missing editorial overlay {omit_path} -- refusing to "
+                         f"publish, because every deliberate omission would be "
+                         f"silently re-published")
+    omit_doc = yaml.safe_load(omit_path.read_text()) or {}
+    omit_keys = {e["key"] for e in (omit_doc.get("omit") or [])}
+    omit_site_ids = {e["id"] for e in (omit_doc.get("omit_site_ids") or [])}
+
     out = []
     seen_ids = set()
     for f in sorted(a.records.glob("*.yaml")):
@@ -117,26 +130,47 @@ def main(argv: list[str]) -> int:
         # Fields the records do not model yet. Carried from the reference so
         # the diff isolates what the MIGRATION changed, rather than drowning
         # it in everything not yet migrated.
-        for field in ("patent_number", "application_number", "omit_from_page",
+        for field in ("patent_number", "application_number",
                       "not_yet_in_cv", "section", "projects", "role_in_project",
                       "program_notes", "program_titles", "cluster", "awards",
                       "candidates"):
             if src.get(field) is not None:
                 o[field] = src[field]
+        # Editorial omission, keyed by RECORD KEY rather than carried from the
+        # reference by site id. Site ids are positional, so the carried form
+        # attached the decision to a NUMBER: installing the generated data
+        # renumbered the rows and all three omissions vanished, re-publishing
+        # two works a human had chosen to hide. OBL-PUBS-001 was the only
+        # thing that noticed.
+        if rec.get("key") in omit_keys:
+            o["omit_from_page"] = True
         out.append(o)
 
     missing = [r["id"] for r in ref["publications"] if r["id"] not in seen_ids]
     print(f"  {len(out)} records adapted; {len(missing)} site record(s) not "
           f"represented: {missing or 'none'}")
     for sid in missing:
-        out.append(ref_by_id[sid])
+        row = dict(ref_by_id[sid])
+        if sid in omit_site_ids:
+            row["omit_from_page"] = True
+        out.append(row)
 
     order = {r["id"]: i for i, r in enumerate(ref["publications"])}
     out.sort(key=lambda r: order.get(r["id"], 10_000))
     doc = {"schema_version": ref.get("schema_version", 1), "publications": out}
     if ref.get("candidates") is not None:
         doc["candidates"] = ref["candidates"]
-    a.out.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120))
+    # Every generated artifact says so. This exporter was the only one of the
+    # four without a banner -- the live file carried one because it had been
+    # pasted in by hand, which is exactly the state a banner exists to prevent.
+    banner = ("# GENERATED from the records in "
+              "_dev/scholarly-profile/profiles/<id>/publications/\n"
+              "# by generator/export/site_publications.py. Hand edits will be "
+              "overwritten --\n"
+              "# edit the record, or title-corrections.yaml where sources "
+              "disagree.\n")
+    a.out.write_text(banner + yaml.safe_dump(doc, sort_keys=False,
+                                             allow_unicode=True, width=120))
     print(f"  wrote {a.out}")
     return 0
 

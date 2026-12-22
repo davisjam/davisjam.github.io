@@ -13,11 +13,13 @@ authors:
   name: S. Jeong
 - person: davis-jc
   name: J.C. Davis
-_site_id: R-8
+venue_display: arXiv
+venue: arxiv
 year: 2026
 paper_url: https://arxiv.org/pdf/2603.17133
 links:
   paper: https://arxiv.org/pdf/2603.17133
-venue_display: arXiv
+_site_id: R-8
+_cv_id: R-2
 eprint: '2603.17133'
 eprint_archive: arXiv

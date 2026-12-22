@@ -23,13 +23,13 @@ authors:
   name: G.K. Thiruvathukal
 - person: davis-jc
   name: J.C. Davis
-venue: httpsarxivorgabs210700821
-year: 2021
 venue_display: arXiv
+venue: arxiv
+year: 2021
 paper_url: https://arxiv.org/pdf/2107.00821
 links:
   paper: https://arxiv.org/pdf/2107.00821
 _site_id: R-15
-_cv_id: R-16
+_cv_id: R-18
 eprint: '2107.00821'
 eprint_archive: arXiv

@@ -10,9 +10,7 @@ authors:
   name: J.C. Davis
 - person: amusuo-pc
   name: P. Amusuo
-_site_id: R-3
-year: 2027
-paper_url: https://arxiv.org/pdf/2608.18180
 venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
-eprint: '2608.18180'
-eprint_archive: arXiv
+venue: ieeeacminternationalconferenceonsoftwareengineer
+year: 2027
+_cv_id: C-2

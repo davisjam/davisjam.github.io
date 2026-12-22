@@ -93,6 +93,22 @@ def main(argv: list[str]) -> int:
     # poster (Ps-3) with the same title. Title alone gave both CV records the
     # same site id, so one of them silently overwrote the other downstream.
     by_title = {(norm_title(r["title"]), r["id"].split("-")[0]): r for r in site}
+    # A SECOND key into the same site table, for works that carry a globally
+    # unique identifier. The CV and the website word the same patent's title
+    # differently -- "Tolerance-to-Storage-Failure(s)" against "Tolerance to
+    # Hardware Failures" -- so a title-only join missed it and the patent
+    # became two records, which reached a published CV as two entries.
+    #
+    # One join with several keys, NOT a second join path: the first attempt at
+    # this skipped the site record outright on a number match, which deduped
+    # correctly and then dropped everything the site knew and the CV did not.
+    # Pa-4 lost its venue string ("US patent, held by IBM") that way. Resolving
+    # `s` here instead means the ordinary merge logic below applies unchanged.
+    by_patent_site = {}
+    for r in site:
+        digits = re.sub(r"\D", "", str(r.get("patent_number") or ""))
+        if digits:
+            by_patent_site[digits] = r
 
     # Retitled works. A paper accepted under a new name appears in the CV
     # under the old one and on the site under the new one, and an exact join
@@ -184,6 +200,28 @@ def main(argv: list[str]) -> int:
 
         ct = norm_title(c["title"])
         s = by_title.get((ct, c["cv_section"]))
+        if s is None:
+            # Section-blind fallback. The section is in the key to separate two
+            # works that share a title across sections, but that is also
+            # exactly what happens when a PREPRINT IS ACCEPTED: "Software
+            # Engineering in the Age of Delegation" is R-16 (report) on the
+            # website and C-1 (conference) in the CV the day ICSE-SEET accepts
+            # it. Keying on the section meant the two stopped matching, the
+            # record lost its `_site_id`, and the exporter dropped it from the
+            # website -- which is how three ICSE'27 papers vanished from the
+            # publications page.
+            #
+            # Only when the title is UNIQUE across sections, so the
+            # disambiguation the section provides is never given up.
+            same = [r for r in site if norm_title(r["title"]) == ct]
+            if len(same) == 1:
+                s = same[0]
+        if s is None and c.get("patent_status"):
+            # Title join missed; try the patent number, which identifies the
+            # work regardless of how either source words its title.
+            pm = re.search(r"\b([\d,]{7,}(?:\s*[A-Z]\d?)?)\b", c["patent_status"])
+            if pm:
+                s = by_patent_site.get(re.sub(r"\D", "", pm.group(1)))
         if s is None and ct in aliases:
             s = next((r for r in site if norm_title(r["title"]) == aliases[ct]), None)
             if s is not None:
@@ -198,8 +236,25 @@ def main(argv: list[str]) -> int:
                 # stale "AI Safety in the Eyes of..." over the published
                 # "AI failures in the eyes of...", which is 3 characters
                 # longer.
-                if not norm_title(s["title"]).startswith(norm_title(rec["title"])):
+                # Third revision of this rule, and the reason it needed one:
+                # "the site title merely appends to the CV's" is TRUE both when
+                # the appendage is a venue and when it is the rest of the real
+                # title. Keeping the CV's on a prefix match dropped "and
+                # Bypassing Modern Defenses" from the SecDev poster (Ps-1).
+                #
+                # So judge the APPENDAGE, not the lengths. In this data a
+                # folded-in venue always carries a year or a URL -- "2024 Purdue
+                # CERIAS Symposium (CERIAS'24)", "https://arxiv.org/... 2025" --
+                # and title words never do. Anything else is title content, and
+                # the fuller title wins.
+                st, ct_ = norm_title(s["title"]), norm_title(rec["title"])
+                if not st.startswith(ct_):
                     rec["title"] = s["title"]
+                elif st != ct_:
+                    tail = s["title"][len(rec["title"]):]
+                    venue_ish = bool(re.search(r"\d{4}|https?://", tail))
+                    if not venue_ish:
+                        rec["title"] = s["title"]
         if s:
             # Each surface keeps its own wording. The site writes
             # "...Software Engineering (ICSE)" and the CV writes
@@ -313,25 +368,22 @@ def main(argv: list[str]) -> int:
     # papers the CV has not caught up with.
     cv_titles = {(norm_title(c["title"]), c["cv_section"]) for c in cv}
 
-    # A patent NUMBER is a globally unique identifier, and a far stronger join
-    # than a title. Matching on title alone duplicated US 11,023,341 B2: the CV
-    # ends its title "Tolerance-to-Storage-Failure(s)" and the website ends it
-    # "Tolerance to Hardware Failures", so the same patent passed this filter
-    # as site-only and became a second record -- which reached the CV as two
-    # consecutive \PatentEntry lines for one patent.
-    #
-    # Deliberately NOT a fuzzy title match: the titles are genuinely different
-    # strings, and no threshold separates "same patent worded differently" from
-    # "two patents sharing a lead phrase". The number does separate them.
+    # Backstop for the patent join above. The CV-loop lookup handles the case
+    # where the CV names the patent number in its status prose; this catches the
+    # reverse -- a site patent whose CV counterpart records no number at all --
+    # so neither direction can mint a duplicate. Deliberately NOT a fuzzy title
+    # match: no threshold separates "same patent worded differently" from "two
+    # patents sharing a lead phrase", and a number does.
     by_patent = {r["patent_number_digits"]: k for k, r in records.items()
                  if r.get("patent_number_digits")}
+    claimed_site_ids = {r["_site_id"] for r in records.values() if r.get("_site_id")}
     extra = 0
     for s in site:
         digits = re.sub(r"\D", "", str(s.get("patent_number") or ""))
-        if digits and digits in by_patent:
-            # Same patent, so carry the site's id onto the record that already
-            # exists rather than dropping the linkage with the duplicate.
+        if digits and digits in by_patent and s["id"] not in claimed_site_ids:
             records[by_patent[digits]].setdefault("_site_id", s["id"])
+            continue
+        if s["id"] in claimed_site_ids:
             continue
         if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
                 or norm_title(s["title"]) in set(aliases.values()) \

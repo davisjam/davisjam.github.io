@@ -14,13 +14,13 @@ authors:
   name: D. Lee
 - person: davis-jc
   name: J.C. Davis
-venue: httpsarxivorgpdf250320579
-year: 2025
 venue_display: arXiv
+venue: arxiv
+year: 2025
 paper_url: https://arxiv.org/pdf/2503.20579
 links:
   paper: https://arxiv.org/pdf/2503.20579
 _site_id: R-11
-_cv_id: R-12
+_cv_id: R-14
 eprint: '2503.20579'
 eprint_archive: arXiv

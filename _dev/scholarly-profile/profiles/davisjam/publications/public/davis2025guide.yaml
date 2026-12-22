@@ -12,13 +12,13 @@ authors:
   name: P. Amusuo
 - person: kalu-kg
   name: K. Kalu
-venue: httpsarxivorgpdf250814796
-year: 2025
 venue_display: arXiv
+venue: arxiv
+year: 2025
 paper_url: https://arxiv.org/pdf/2508.14796
 links:
   paper: https://arxiv.org/pdf/2508.14796
 _site_id: R-10
-_cv_id: R-11
+_cv_id: R-13
 eprint: '2508.14796'
 eprint_archive: arXiv

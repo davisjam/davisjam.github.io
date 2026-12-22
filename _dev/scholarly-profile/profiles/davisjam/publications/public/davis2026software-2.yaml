@@ -4,6 +4,7 @@ title: Software Engineering Handbook
 authors:
 - person: davis-jc
   name: J.C. Davis
-_site_id: B-3
 year: 2026
 paper_url: '{{landmark:handbook_pdf}}'
+_site_id: B-3
+_cv_id: B-3

@@ -10,7 +10,9 @@ authors:
   name: N. Synovic
 - person: thiruvathukal-gk
   name: G.K. Thiruvathukal
-_site_id: R-17
+venue_display: Technical report
+venue: technicalreport
 year: 2026
 paper_url: https://davisjam.github.io/files/publications/DavisJiangSynovicThiruvathukal-OpenSourceClosedSoftwareFactory-TechReport2026.pdf
-venue_display: Technical report
+_site_id: R-17
+_cv_id: R-1

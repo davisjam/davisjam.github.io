@@ -1,0 +1,52 @@
+# Works that exist in the records but are deliberately NOT listed on the
+# website's publications page. Curated by hand; keyed by RECORD KEY.
+#
+# WHY A FILE RATHER THAN A FIELD CARRIED FROM THE SITE DATA
+#
+# This started as `omit_from_page` carried through from the website's own
+# publications.yaml, matched by site id (B-2, W-33, R-1). Site ids are
+# POSITIONAL -- B-2 is "the second book" -- so adding a book, retitling a
+# paper, or merging two records renumbers them, and an editorial flag attached
+# to a number lands on a different work or on none.
+#
+# It landed on none. Installing the generated data dropped all three flags, the
+# page gained two works that were deliberately hidden and lost twenty that were
+# not, and the 57-obligation alignment check (OBL-PUBS-001) refused the push.
+# That check earned its keep: nothing else noticed.
+#
+# A record key is derived from author, year and title -- stable across
+# renumbering -- so the decision survives a changing record set. A key that no
+# longer resolves is reported rather than ignored, because a silently-dropped
+# omission re-publishes something a human chose to hide.
+
+schema_version: 1
+
+omit:
+  - key: davis2023epilogue
+    why: >-
+      Book CHAPTER, listed in the CV's "Books and book chapters" section. The
+      website lists the book itself, so the chapter would double-list it.
+
+  - key: davis2020impact
+    why: >-
+      "On the Impact and Defeat of Regex DoS" -- superseded by the journal
+      version; listing both presents one piece of work as two.
+
+# Rows that exist only in the website data and have NO record, so there is no
+# key to attach the decision to. They pass through the exporter wholesale, and
+# a positional id is all there is -- acceptable here precisely because the row
+# is not derived from a record and so cannot be renumbered by one.
+#
+# Listing these separately keeps the distinction visible: anything here is a
+# site row the SSOT does not yet own, which makes it a migration candidate
+# rather than a permanent arrangement.
+omit_site_ids:
+  - id: R-1
+    why: >-
+      The arXiv tech report of "Model-Based Agentic Software Engineering". The
+      same work is also the ASE-JAWs workshop paper, which DOES have a record
+      (davis2026model, site W-37) and IS the version the page shows. Hiding
+      R-1 is what stops one piece of work appearing as two.
+
+      Worth revisiting: these two rows are one work and should be one record
+      with the report as an eprint, which would remove the need for this entry.

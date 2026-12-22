@@ -21,11 +21,4 @@ acceptance_rate: '21'
 acceptance_ratio: 115/553
 pages: '22'
 venue_short: ISSTA'25
-paper_url: https://arxiv.org/pdf/2310.00205
-links:
-  artifact: https://github.com/purs3lab/ISSTA-2025-EMBOSS-Artifact
-  paper: https://arxiv.org/pdf/2310.00205
-_site_id: C-17
-_cv_id: C-17
-eprint: '2310.00205'
-eprint_archive: arXiv
+_cv_id: C-20

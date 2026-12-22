@@ -28,6 +28,9 @@ human to say so.
 from __future__ import annotations
 
 import argparse
+# fuzzy-ok: nominates near-miss pairs for a human to confirm and resolves
+# no identity itself -- the report prints candidates, it never joins on them.
+import difflib
 import json
 import pathlib
 import re
@@ -139,7 +142,6 @@ def main(argv: list[str]) -> int:
     # differently ("...A Reproduction of..." vs "...A Large-Scale Reproduction
     # of..."), and reporting those as missing would send someone hunting for a
     # paper that is already there.
-    import difflib
     singles = [r for r in rows if len(r["in"]) < 3]
     pairs = []
     for i, x in enumerate(singles):

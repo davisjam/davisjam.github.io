@@ -41,6 +41,13 @@ CV_TEX = pathlib.Path("/Users/davisjam/Downloads/davis-cv/JamesDavis_CV.tex")
 TENURE = pathlib.Path("/Users/davisjam/Downloads/purdue-tenure-packet-generator/database")
 SITE_DATA = pathlib.Path("/Users/davisjam/Downloads/davis-web/data")
 SITE_REPO = HERE.parent.parent
+# The website data as it was BEFORE the cutover, pinned inside the project.
+# The exporters carry not-yet-migrated editorial fields from it, and they WRITE
+# to the live data -- so pointing them at the live file made them read their
+# own output and erode a few more fields on every run (8 changed, then 126,
+# then three omit_from_page flags gone). A pinned input cannot move underneath
+# the pipeline.
+SITE_REFERENCE = HERE / "profiles/davisjam/_site-reference"
 TIERING_XLSX = pathlib.Path("/Users/davisjam/Downloads/computer_engineering_tiering-2025.xlsx")
 
 
@@ -62,11 +69,19 @@ STAGES = [
           ["generator/ingest/activities.py", str(CV_TEX)], [CV_TEX]),
     Stage("roster", "person roster, one identity per human",
           ["generator/ingest/roster.py", "--config", str(TENURE / "config.yaml"),
-           "--site-yaml", str(SITE_DATA / "publications.yaml")],
+           "--site-yaml", str(SITE_REFERENCE / "publications.yaml")],
           [TENURE / "config.yaml", HERE / "build/cv-activities.json"]),
+    # The activities MIGRATION, absent from this list for the same reason the
+    # publication one was: it was run by hand. 150 records -- talks, awards,
+    # supervision, teaching, impact -- were therefore only ever as fresh as
+    # someone's memory.
+    Stage("activity-records", "talks, awards, supervision, teaching, impact records",
+          ["generator/migrate/activities.py"],
+          [HERE / "build/cv-activities.json",
+           HERE / "profiles/davisjam/people/public/roster.yaml"]),
     Stage("grants", "grant records from the CV",
           ["generator/ingest/grants.py", str(CV_TEX),
-           "--funding", str(SITE_DATA / "funding.yaml"),
+           "--funding", str(SITE_REFERENCE / "funding.yaml"),
            "--non-scholar", str(TENURE / "non-scholar-work.yaml")],
           [CV_TEX]),
     Stage("tiering", "Purdue venue tiering (PRIVATE output)",
@@ -78,9 +93,9 @@ STAGES = [
           [HERE / "profiles/davisjam/venues/private/purdue.yaml"]),
     Stage("reconcile", "three-way CV / site / bib comparison",
           ["generator/ingest/reconcile.py",
-           "--site-yaml", str(SITE_DATA / "publications.yaml"),
+           "--site-yaml", str(SITE_REFERENCE / "publications.yaml"),
            "--bib", str(TENURE / "my_papers_full.bib")],
-          [SITE_DATA / "publications.yaml"]),
+          [SITE_REFERENCE / "publications.yaml"]),
     # The publication MIGRATION was missing from this list for its whole life,
     # and that omission is why two defects reached Overleaf. Every stage below
     # reads `profiles/.../publications/public/`, so with the migration run only
@@ -93,20 +108,20 @@ STAGES = [
     # Needs `aliases` and `roster` ahead of it, hence the position.
     Stage("publications", "one record per publication, three sources joined",
           ["generator/migrate/publications.py",
-           "--site-yaml", str(SITE_DATA / "publications.yaml")],
+           "--site-yaml", str(SITE_REFERENCE / "publications.yaml")],
           [HERE / "build/cv-records.json",
            HERE / "profiles/davisjam/people/public/roster.yaml"]),
     Stage("grant-records", "one record per grant, CV joined to the website",
-          ["generator/migrate/grants.py", "--funding", str(SITE_DATA / "funding.yaml")],
+          ["generator/migrate/grants.py", "--funding", str(SITE_REFERENCE / "funding.yaml")],
           [HERE / "build/cv-grants.json"]),
     Stage("site-pubs", "website publication data, from the records",
           ["generator/export/site_publications.py",
-           "--reference", str(SITE_DATA / "publications.yaml"),
+           "--reference", str(SITE_REFERENCE / "publications.yaml"),
            "--out", "build/site-publications.yaml"],
           [HERE / "profiles/davisjam/publications/public"]),
     Stage("site-funding", "website funding data, from the grant records",
           ["generator/export/site_funding.py",
-           "--reference", str(SITE_DATA / "funding.yaml"),
+           "--reference", str(SITE_REFERENCE / "funding.yaml"),
            "--out", "build/site-funding.yaml"],
           [HERE / "profiles/davisjam/grants/public"]),
     Stage("packet-bib", "tenure packet BibTeX, from the records",
@@ -121,6 +136,25 @@ STAGES = [
           ["generator/export/cv_tex.py", str(CV_TEX),
            "--out", "build/cv-regenerated.tex"],
           [CV_TEX, HERE / "profiles/davisjam/publications/public"]),
+    # Puts the staged artifacts where Jekyll reads them. Was a hand-run `cp`,
+    # and the live file had silently drifted eight entries from the generated
+    # one.
+    #
+    # --dry-run until the website's own publications-page generator is
+    # reconciled. Installing the generated data makes that generator's SECTION
+    # FILTER drop ~20 records it previously rendered, which OBL-PUBS-001
+    # catches as "in the record but not on the page". The records and the
+    # staged artifact are correct; what is not yet settled is which sections
+    # the page shows, and that is a decision about the website rather than
+    # about the data.
+    #
+    # Reporting the delta every build is most of the value: the drift that
+    # started all this was invisible precisely because nothing compared the
+    # two. Drop the flag once the filter is reconciled.
+    Stage("install-site", "report the website-data delta (install is --dry-run)",
+          ["generator/export/install_site_data.py", "--site-data", str(SITE_DATA),
+           "--dry-run"],
+          [HERE / "build/site-publications.yaml", HERE / "build/site-funding.yaml"]),
     Stage("coverage", "coverage floors -- a clean run that lost data is a failure",
           ["generator/gate/coverage.py"], [HERE / "build/cv-records.json"]),
     Stage("privacy", "confidentiality gate (must pass before publishing)",
