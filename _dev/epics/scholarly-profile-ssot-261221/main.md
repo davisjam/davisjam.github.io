@@ -1,8 +1,9 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
-**Status:** active — Phases 1, 2, 2b, 3, 5 landed 261221; Phase 4 at zero
-regressions, awaiting editorial rulings (§L)
-**Dispatch posture:** dispatch-ready; §L items are user rulings, not blockers
+**Status:** active — Phases 1–6 LANDED 261221. The website is CUT OVER and
+live from the records; the CV and packet exporters work. Phase 7 (remaining
+record types) and Phase 8 (decommission) remain.
+**Dispatch posture:** dispatch-ready
 **Owner:** James C. Davis
 **Created:** 261221
 
@@ -563,3 +564,63 @@ roster was reading and discarding is kept — 21 G, 47 U.
 
 Still needed by the packet: a venue RANK (see §M.3), and the journal issue
 number (0 of 146 records carry it; 9 bib entries do).
+
+
+---
+
+## §N Phases 4–6 landed (261221, late)
+
+### §N.1 The website is cut over and LIVE
+
+`data/publications.yaml` carries a GENERATED banner and is produced by
+`generator/export/site_publications.py` from the records. Measured before
+flipping: **128 fields ADDED, 0 LOST, 15 CHANGED**, all 15 being ratified
+rulings. Verified live: the publications page serves "Node.fz: Fuzzing the
+Server-Side Event-Driven Architecture" — the Title Case form, from the SSOT.
+
+The site gained page counts on 97 records, article numbers on 3, DOIs, and
+venues and years its posters never carried.
+
+### §N.2 Three exporters, one record set
+
+| exporter | output |
+|---|---|
+| `site_publications.py` | the website's publication data (LIVE) |
+| `cv_tex.py` | the CV's 8 publication lists; prose untouched |
+| `packet_bib.py` | the tenure packet's BibTeX |
+
+Pipeline is **12 stages**. The packet's hand-maintained bib had drifted 25
+entries behind, which is why it missed recent work; generating it closes
+that permanently.
+
+### §N.3 Bugs worth remembering
+
+- **Site-only records were keyed with an EMPTY author list**, producing keys
+  like `anon2026identity`. The key is the packet's join to its page cache
+  and corresponding-author map, so those would have matched NOTHING and lost
+  data silently in the packet. James spotted the odd key.
+- **The adapter had a hardcoded field list.** `volume`, `number`, `doi` and
+  `pages` existed in the records and were silently dropped at the cutover. A
+  field added to the records but not listed there disappears without a word.
+- **The journal macro NAMES its 4th argument a volume; the CV puts the YEAR
+  there.** Every journal record had `volume: 2026`.
+- **A page RANGE is not a page count.** "532--537 pages" is wrong; a reader
+  wants to know whether it is a 2-page or a 50-page document. The count is
+  now derived from a range when not recorded directly.
+- **The gap-fill only ran when the site was NEWER than the CV**, so
+  correcting J-1/J-2/J-9's years silently stopped their article numbers
+  coming through — a fix breaking a different thing, twice in one session.
+
+### §N.4 Open
+
+1. **13 packet entries** short a venue acronym or an arXiv id. Four are
+   reports with NO url at all (`solarin2026reproducibility`,
+   `kalu2026longitudinal`, `chou2026separate`, `ravi2025improving`); two are
+   hosted on the website rather than arXiv.
+2. **The Overleaf push.** The CV generator works and compiles; pushing needs
+   James's approval of the rendered result, which grows 26 → 27 pages
+   because the records carry work the CV does not.
+3. **J-2's title** is now Springer's sentence case, which differs from the
+   Title Case ruling. Worth a glance.
+4. **Phase 7** — grants, teaching, service, students, talks, awards.
+   **Phase 8** — delete `davis-web` and the deprecated microsites.
