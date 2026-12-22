@@ -1,9 +1,25 @@
 type: conference
 title: Detecting Music Performance Errors with Transformers
-authors_raw: B.S.H. Chou, P. Jajal, N.J. Eliopoulos, T. Nadolsky, C.Y. Yang, N. Ravi, J.C. Davis, K.Y.J.
-  Yun, and Y.H. Lu
+authors:
+- person: chou-bsh
+  name: B.S.H. Chou
+- person: jajal-p
+  name: P. Jajal
+- person: eliopoulos-nj
+  name: N.J. Eliopoulos
+- person: nadolsky-t
+  name: T. Nadolsky
+- person: yang-cy
+  name: C.Y. Yang
+- person: ravi-n
+  name: N. Ravi
+- person: davis-jc
+  name: J.C. Davis
+- person: yun-kyj
+  name: K.Y.J. Yun
+- person: lu-yh
+  name: Y.H. Lu
 _site_id: C-14
-_needs_author_keys: true
 year: 2025
 paper_url: https://arxiv.org/pdf/2501.02030
 venue_display: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence (AAAI)

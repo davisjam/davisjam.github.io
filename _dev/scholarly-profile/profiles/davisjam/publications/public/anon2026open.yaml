@@ -1,8 +1,15 @@
 type: report
 title: Open Source Software, Closed Software Factory
-authors_raw: J.C. Davis, W. Jiang, N. Synovic, and G.K. Thiruvathukal
+authors:
+- person: davis-jc
+  name: J.C. Davis
+- person: jiang-w
+  name: W. Jiang
+- person: synovic-n
+  name: N. Synovic
+- person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 _site_id: R-17
-_needs_author_keys: true
 year: 2026
 paper_url: https://davisjam.github.io/files/publications/DavisJiangSynovicThiruvathukal-OpenSourceClosedSoftwareFactory-TechReport2026.pdf
 venue_display: Technical report

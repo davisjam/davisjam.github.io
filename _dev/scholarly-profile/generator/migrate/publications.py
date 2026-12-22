@@ -203,9 +203,24 @@ def main(argv: list[str]) -> int:
         if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
                 or s.get("omit_from_page"):
             continue
+        # Resolve the site's author STRING into slots, the same as the CV's.
+        # Leaving it as raw text meant these 20 records rendered with no
+        # authors at all in the CV -- the three ICSE'27 papers appeared with
+        # a title and nothing else.
+        slots = []
+        for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", str(s.get("authors") or "")):
+            nm = nm.replace("**", "").strip().rstrip("*")
+            if not nm:
+                continue
+            pk = spelling_to_key.get(nm) or roster_mod.key_for(nm)
+            slot = {"person": pk, "name": nm}
+            if pk not in roster:
+                flags.append(f"{s['id']}: author {nm!r} has no roster entry")
+            slots.append(slot)
         rec = {"type": s.get("type", "other"), "title": s["title"],
-               "authors_raw": s.get("authors"), "_site_id": s["id"],
-               "_needs_author_keys": True}
+               "authors": slots, "_site_id": s["id"]}
+        if not slots and s.get("authors"):
+            rec["authors_raw"] = s["authors"]
         for f in ("year", "paper_url", "slides", "award", "patent_number"):
             if s.get(f):
                 rec[f] = s[f]

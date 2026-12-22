@@ -1,0 +1,181 @@
+"""Regenerate the CV's publication lists from the records.
+
+The CV is NOT regenerated wholesale. It is partitioned:
+
+    GENERATED   the publication enumerate blocks -- the [C-N], [J-N], [W-N],
+                [R-N], [Pa-N], [Ps-N], [B-N], [M-N] lists
+    AUTHORED    everything else -- the biographical summary, the research
+                statement, the teaching narrative, the preamble and macros
+
+Only the generated blocks are rewritten, in place, byte-for-byte around the
+edges. The authored prose has no record representation and must never be
+touched; that is what keeps Overleaf worth editing in.
+
+The [X-N] numbering is DERIVED here, from list position, which is what the
+CV already does -- `\\begin{enumerate}[label={[C-\\arabic*]}]`. The records
+carry stable slugs and say nothing about order, so the ordering rule lives
+here: newest first, which is what the CV shows today.
+
+A macro is chosen by which fields the record has, rather than being stored:
+an entry with acceptance statistics gets `\\PeerReviewedConferenceEntry`, one
+without gets the `NoAcceptanceStats` variant, one with an award gets the
+`Award` variant. That decision used to be made by hand at each call site.
+"""
+
+from __future__ import annotations
+
+import argparse
+import pathlib
+import re
+import sys
+
+import yaml
+
+SECTION_RE = re.compile(r"(\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\*\]\}\])"
+                        r"(.*?)(\\end\{enumerate\})", re.S)
+
+# Record type -> the CV section it belongs in.
+SECTION_OF = {"conference": "C", "journal": "J", "workshop": "W", "report": "R",
+              "book": "B", "patent": "Pa", "poster": "Ps", "magazine": "M"}
+
+
+def tex_escape(s: str) -> str:
+    """Only what LaTeX actually requires in a text argument."""
+    # The full set LaTeX reserves. `$` was missing on the first pass and the
+    # CV failed to compile at all: an award string carrying "$50" opened math
+    # mode. The extractor UNESCAPES these on the way in (\$ -> $), so the
+    # exporter has to put them back, or the round-trip is lossy in a way that
+    # only shows up as a fatal TeX error.
+    out = str(s or "").replace("\\", r"\textbackslash{}")
+    for ch in ("&", "%", "#", "_", "$", "{", "}"):
+        out = out.replace(ch, "\\" + ch)
+    return out.replace("~", r"\textasciitilde{}").replace("^", r"\textasciicircum{}")
+
+
+def author_tex(rec: dict, roster: dict) -> str:
+    """`\\ul{mentee}`, `\\textbf{self}`, plain otherwise -- the CV's own marks."""
+    if not (rec.get("authors") or []) and rec.get("authors_raw"):
+        # Better an unmarked author list than none: an entry with no authors
+        # at all is worse in a CV than one missing its underlines.
+        return tex_escape(str(rec["authors_raw"]).replace("**", ""))
+    out = []
+    for a in rec.get("authors") or []:
+        name = tex_escape(a.get("name") or "")
+        role = (roster.get(a.get("person")) or {}).get("role")
+        if a.get("role"):
+            role = a["role"]
+        if role == "self":
+            name = r"\textbf{" + name + "}"
+        elif role == "mentee":
+            name = r"\ul{" + name + "}"
+        if a.get("equal_contribution"):
+            name += "*"
+        out.append(name)
+    if len(out) <= 1:
+        return "".join(out)
+    if len(out) == 2:
+        return f"{out[0]} and {out[1]}"
+    return ", ".join(out[:-1]) + f", and {out[-1]}"
+
+
+def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
+    """One `\\item \\Macro{...}` line, macro chosen by populated fields."""
+    title = tex_escape(rec.get("title"))
+    authors = author_tex(rec, roster)
+    sec = SECTION_OF.get(rec.get("type"), "R")
+
+    vk = rec.get("venue")
+    venue = rec.get("venue_display") or rec.get("venue_name") or ""
+    if not venue and vk and vk in venues:
+        yrs = venues[vk].get("years") or {}
+        venue = (yrs.get(rec.get("year")) or {}).get("full_name") or ""
+    venue = tex_escape(venue)
+
+    year = rec.get("year")
+    short = rec.get("venue_short")
+    yr = (r"\AnnualReviewHighlight{" + str(year) + "}{" + tex_escape(short) + "}"
+          if short else (r"\AnnualReviewHighlight{" + str(year) + "}{" + str(year) + "}"
+                         if year else ""))
+
+    if sec in ("C", "W"):
+        rate = tex_escape(rec.get("acceptance_rate") or "")
+        ratio = tex_escape(rec.get("acceptance_ratio") or "")
+        pages = tex_escape(rec.get("pages") or "")
+        if rec.get("award"):
+            return (r"\item \AwardPeerReviewedConferenceEntry{" + title + "}{" + authors +
+                    "}{" + venue + "}{" + yr + "}{" + rate + "}{" + ratio + "}{" + pages +
+                    "}{" + tex_escape(rec["award"]) + "}")
+        macro = ("PeerReviewedConferenceEntry" if rate
+                 else "PeerReviewedConferenceEntryNoAcceptanceStats")
+        return (r"\item " + "\\" + macro + "{" + title + "}{" + authors + "}{" + venue +
+                "}{" + yr + "}{" + rate + "}{" + ratio + "}{" + pages + "}")
+    if sec in ("J", "M"):
+        kind = "Journal" if sec == "J" else "Magazine"
+        return (r"\item \PeerReviewed" + kind + "Entry{" + title + "}{" + authors +
+                "}{" + venue + "}{" + tex_escape(rec.get("volume") or "") + "}{" +
+                yr + "}{" + tex_escape(rec.get("pages") or "") + "}")
+    if sec == "R":
+        return (r"\item \TechReportPublicationEntry{" + title + "}{" + authors +
+                "}{" + venue + "}{" + yr + "}")
+    if sec == "Pa":
+        return (r"\item \PatentEntry{" + title + "}{" + authors + "}{" +
+                tex_escape(rec.get("patent_status") or "") + "}")
+    if sec == "Ps":
+        macro = ("ShortAwardPeerReviewedPublicationEntry" if rec.get("award")
+                 else "ShortPeerReviewedPublicationEntry")
+        tail = "{" + tex_escape(rec["award"]) + "}" if rec.get("award") else ""
+        return (r"\item " + "\\" + macro + "{" + title + "}{" + authors + "}{" + venue +
+                "}{" + yr + "}" + tail)
+    return (r"\item \BookEntry{" + authors + "}{" + yr + "}{" + title + "}{" +
+            tex_escape(rec.get("pages") or "") + "}{" +
+            tex_escape(rec.get("note") or "") + "}{" + tex_escape(rec.get("url") or "") + "}")
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("tex", type=pathlib.Path)
+    ap.add_argument("--records", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/publications/public"))
+    ap.add_argument("--venues", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/venues/public/registry.yaml"))
+    ap.add_argument("--roster", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
+    ap.add_argument("--out", type=pathlib.Path, required=True)
+    a = ap.parse_args(argv)
+
+    venues = yaml.safe_load(a.venues.read_text())["venues"]
+    roster = yaml.safe_load(a.roster.read_text())["people"]
+    recs = [yaml.safe_load(f.read_text()) for f in sorted(a.records.glob("*.yaml"))]
+
+    # Ordered as the CV orders them: newest first. The record's own CV id is
+    # used only as a stable tie-break, never as the position.
+    by_section: dict[str, list[dict]] = {}
+    for r in recs:
+        by_section.setdefault(SECTION_OF.get(r.get("type"), "R"), []).append(r)
+    for sec in by_section:
+        by_section[sec].sort(key=lambda r: (-(r.get("year") or 0), str(r.get("_cv_id"))))
+
+    text = a.tex.read_text()
+    rewritten, kept = 0, 0
+
+    def replace(m: re.Match) -> str:
+        nonlocal rewritten, kept
+        head, prefix, body, tail = m.group(1), m.group(2), m.group(3), m.group(4)
+        if prefix not in by_section:
+            kept += 1
+            return m.group(0)        # grants and anything else: AUTHORED
+        rewritten += 1
+        items = "\n".join(entry_tex(r, venues, roster) for r in by_section[prefix])
+        return f"{head}\n{items}\n{tail}"
+
+    out = SECTION_RE.sub(replace, text)
+    a.out.write_text(out)
+    print(f"  {rewritten} publication block(s) regenerated, {kept} left authored")
+    print(f"  wrote {a.out}  ({len(out.splitlines())} lines, was {len(text.splitlines())})")
+    for sec, rs in sorted(by_section.items()):
+        print(f"    [{sec}-N] {len(rs)} entries")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

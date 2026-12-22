@@ -1,9 +1,18 @@
 type: conference
 title: 'Usage and Effectiveness of Static Analysis in Open-Source Embedded Software: CodeQL Finds Hundreds
   of Defects'
-authors_raw: M. Shen, A. Pillai, B.A. Yuan, J.C. Davis, and A. Machiry
+authors:
+- person: shen-m
+  name: M. Shen
+- person: pillai-a
+  name: A. Pillai
+- person: yuan-ba
+  name: B.A. Yuan
+- person: davis-jc
+  name: J.C. Davis
+- person: machiry-a
+  name: A. Machiry
 _site_id: C-17
-_needs_author_keys: true
 year: 2025
 paper_url: https://arxiv.org/pdf/2310.00205
 venue_display: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis

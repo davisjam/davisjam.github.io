@@ -1,6 +1,11 @@
 type: poster
 title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue
   CERIAS Symposium (CERIAS’24)'
-authors_raw: K.G. Kalu, S. Torres-Arias, and J.C. Davis
+authors:
+- person: kalu-kg
+  name: K.G. Kalu
+- person: torresarias-s
+  name: S. Torres-Arias
+- person: davis-jc
+  name: J.C. Davis
 _site_id: Ps-10
-_needs_author_keys: true

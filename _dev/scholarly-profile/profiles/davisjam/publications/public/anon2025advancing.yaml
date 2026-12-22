@@ -1,9 +1,20 @@
 type: poster
 title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing
   Modern Defenses'
-authors_raw: M. Ahmed, M. Abdelmouty, M. Kim, G. Kandula, A. Park, and J.C. Davis
+authors:
+- person: ahmed-m
+  name: M. Ahmed
+- person: abdelmouty-m
+  name: M. Abdelmouty
+- person: kim-m
+  name: M. Kim
+- person: kandula-g
+  name: G. Kandula
+- person: park-a
+  name: A. Park
+- person: davis-jc
+  name: J.C. Davis
 _site_id: Ps-1
-_needs_author_keys: true
 year: 2025
 paper_url: https://arxiv.org/pdf/2506.21972
 venue_display: IEEE Secure Development Conference (SecDev) -- Poster Track

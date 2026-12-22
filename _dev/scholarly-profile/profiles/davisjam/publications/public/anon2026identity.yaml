@@ -1,9 +1,18 @@
 type: report
 title: 'Identity-Based Signing Shifts, Not Solves, Usability: Evidence from Five Identity-Based Signing
   Ecosystems'
-authors_raw: K. Kalu, H. Tran, S. Torres-Arias, S. Jeong, and J.C. Davis
+authors:
+- person: kalu-kg
+  name: K. Kalu
+- person: tran-h
+  name: H. Tran
+- person: torresarias-s
+  name: S. Torres-Arias
+- person: jeong-s
+  name: S. Jeong
+- person: davis-jc
+  name: J.C. Davis
 _site_id: R-8
-_needs_author_keys: true
 year: 2026
 paper_url: https://arxiv.org/pdf/2603.17133
 venue_display: arXiv

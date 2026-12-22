@@ -1,8 +1,19 @@
 type: conference
 title: Software Engineering in the Age of Delegation
-authors_raw: J.C. Davis, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis
+authors:
+- person: davis-jc
+  name: J.C. Davis
+- person: france-s
+  name: S. France
+- person: kazerouni-am
+  name: A.M. Kazerouni
+- person: ahmed-amm
+  name: A.M.M. Ahmed
+- person: arinze-l
+  name: L. Arinze
+- person: davis-ka
+  name: K.A. Davis
 _site_id: R-16
-_needs_author_keys: true
 year: 2027
 paper_url: https://arxiv.org/pdf/2612.25195
 venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software

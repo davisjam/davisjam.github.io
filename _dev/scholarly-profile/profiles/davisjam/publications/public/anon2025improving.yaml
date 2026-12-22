@@ -1,7 +1,14 @@
 type: report
 title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case
   Study Analysis. https://arxiv.org/pdf/2505.03165. 2025'
-authors_raw: N. Ravi, A. Goel, J.C. Davis, and G.K. Thiruvathukal
+authors:
+- person: ravi-n
+  name: N. Ravi
+- person: goel-a
+  name: A. Goel
+- person: davis-jc
+  name: J.C. Davis
+- person: thiruvathukal-gk
+  name: G.K. Thiruvathukal
 _site_id: R-12
-_needs_author_keys: true
 year: 2025

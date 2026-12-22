@@ -1,9 +1,12 @@
 type: conference
 title: 'Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training
   Inefficacy Grounded in the NIST Phish Scale'
-authors_raw: A. Rozema and J.C. Davis
+authors:
+- person: rozema-at
+  name: A. Rozema
+- person: davis-jc
+  name: J.C. Davis
 _site_id: C-7
-_needs_author_keys: true
 year: 2026
 paper_url: https://arxiv.org/pdf/2506.19899
 slides: RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf
