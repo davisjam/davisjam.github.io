@@ -14,6 +14,41 @@ Much of my group's undergraduate research runs through [VIP@Purdue](https://www.
 
 The reports below are the students' own. They are posted as submitted, because the point of the programme is that undergraduates do real research and produce real artifacts -- several of these teams carried their work into peer-reviewed publications, listed alongside the semester they grew from.
 
+## Fall 2026
+
+<div class="vip-grid" markdown="0">
+  <div class="vip-card">
+    <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/EmbedEval_Final_Report_Fall_2026.pdf">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/EmbedEval_Final_Report_Fall_2026.png"
+           alt="First page of the report: EmbedEval: Benchmarking Coding Agents on Real-World RTOS Software Engineering Tasks" loading="lazy">
+    </a>
+    <h3 class="vip-card__title">EmbedEval: Benchmarking Coding Agents on Real-World RTOS Software Engineering Tasks</h3>
+    <p class="vip-card__roster">Devesh Maheshwari, Alex Zhang.</p>
+    <p class="vip-card__deck">EmbedEval is a benchmark for evaluating AI coding agents on real-world software engineering tasks in real-time operating systems (RTOSs). Built from merged pull requests across five open-source RTOS repositories (Zephyr, RIOT, Apache NuttX, Apache Mynewt, and Contiki-NG), it contains 520 validated tasks with reproducible simulation and emulation environments, hidden grading tests, and verified problem statements. We evaluated four open-weight language models on 220 tasks using Purdue's SPARK computing cluster, observing resolution rates between 41.4% and 60.0%, consistently below their published SWE-bench Verified results. EmbedEval provides a framework for measuring coding-agent capabilities in embedded systems and supporting the development of more specialized agents.</p>
+    <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/EmbedEval_Final_Report_Fall_2026.pdf">Download the report (PDF)</a></p>
+  </div>
+  <div class="vip-card">
+    <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/MemSafety_Final_Report_Fall2026.pdf">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/MemSafety_Final_Report_Fall2026.png"
+           alt="First page of the report: Retrieval-Augmented Loop Invariant Generation for C Memory Safety" loading="lazy">
+    </a>
+    <h3 class="vip-card__title">Retrieval-Augmented Loop Invariant Generation for C Memory Safety</h3>
+    <p class="vip-card__roster">Ayush Singh, Abhi Theo Hakhu, Lohit Jagarlamudi, Vickram Chennupati.</p>
+    <p class="vip-card__deck">Loops that read or write past the end of a buffer are among the most common memory-safety bugs in C. The CBMC model checker can prove a loop safe for every input size, but only if it is given a loop invariant, which is hard to write by hand. This Data Mine VIP project tests whether a small open-weight language model can write these invariants if it is shown one closely matched, already-verified example. We built a benchmark of 105 C loops covering 15 bug and loop patterns drawn from the NIST Juliet suite and SV-COMP, validated every loop with CBMC, and ran Qwen2.5-Coder-7B on Purdue's DGX Spark nodes. A matched example raised the share of invariants CBMC accepted from 9.7% with no example and 18.1% with a generic example to 32.8%. Next steps are larger models, a retriever that works from code alone, and real-world code.</p>
+    <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/MemSafety_Final_Report_Fall2026.pdf">Download the report (PDF)</a></p>
+  </div>
+  <div class="vip-card">
+    <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/vip_code_optimization.pdf">
+      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/vip_code_optimization.png"
+           alt="First page of the report: Python Code Optimization Using Local LLMs" loading="lazy">
+    </a>
+    <h3 class="vip-card__title">Python Code Optimization Using Local LLMs</h3>
+    <p class="vip-card__roster">Aybars Yunusoglu, Amr Rageh, Alan Hsi.</p>
+    <p class="vip-card__deck">This semester, we developed a framework for optimizing existing Python code using open-weight large language models (LLMs) that we served locally on Purdue's Scholar Spark nodes. One of the main challenges we encountered was determining whether the optimizations proposed by the LLMs preserved the behavior of the original code, since several of them passed the project's existing tests while still changing its behavior. For this reason, we incorporated differential testing and statistical performance measurements into our pipeline. We evaluated our framework with four LLMs on 31 tasks from the COFFE benchmark, and depending on the model, 81-90% of the runs produced an optimization that passed our correctness and performance checks. Our next big goal is to extend our pipeline from function-level to repository-level optimization.</p>
+    <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/vip_code_optimization.pdf">Download the report (PDF)</a></p>
+  </div>
+</div>
+
 ## Fall 2025
 
 <div class="vip-grid" markdown="0">
@@ -92,7 +127,7 @@ The reports below are the students' own. They are posted as submitted, because t
     </a>
     <p class="vip-card__kicker">Outcome</p>
     <h3 class="vip-card__title"><a href="https://arxiv.org/pdf/2506.01249">SysLLMatic: Large Language Models are Software System Optimizers</a></h3>
-    <p class="vip-card__roster">H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and Davis.</p>
+    <p class="vip-card__roster">H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and Davis.</p>
     <p class="vip-card__deck">The energy team's line of work became a journal paper. Arjun Gupte, Chien Chou Ho, Rishi Mantri and Leo Deng are co-authors.</p>
     <p class="vip-card__dl">Journal of Systems and Software (JSS) 2026</p>
   </div>
