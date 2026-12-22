@@ -179,7 +179,14 @@ def main(argv: list[str]) -> int:
                 # "Machine Learning Supply Chain Security. 2023 Purdue CERIAS
                 # Symposium (CERIAS'23)". The CV keeps them separate, which
                 # is the right shape, so the SHORTER title wins.
-                if len(s["title"]) <= len(rec["title"]):
+                # Two different cases, and length cannot tell them apart.
+                # If the site title merely APPENDS the venue to the CV's,
+                # the CV's is the clean one. Otherwise the site carries the
+                # confirmed canonical title. Deciding on length picked the
+                # stale "AI Safety in the Eyes of..." over the published
+                # "AI failures in the eyes of...", which is 3 characters
+                # longer.
+                if not norm_title(s["title"]).startswith(norm_title(rec["title"])):
                     rec["title"] = s["title"]
         if s:
             # Each surface keeps its own wording. The site writes

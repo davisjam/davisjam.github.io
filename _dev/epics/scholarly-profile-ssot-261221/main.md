@@ -1,8 +1,9 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
-**Status:** active — Phases 1–6 LANDED 261221. The website is CUT OVER and
-live from the records; the CV and packet exporters work. Phase 7 (remaining
-record types) and Phase 8 (decommission) remain.
+**Status:** active — Phases 1–6 LANDED and the CV is PUSHED TO OVERLEAF
+261221. Website, CV and packet bibliography all derive from one record set.
+Phase 7 part-done (publications, grants, activities); service and teaching
+remain. Phase 8 (decommission) remains.
 **Dispatch posture:** dispatch-ready
 **Owner:** James C. Davis
 **Created:** 261221
@@ -681,3 +682,56 @@ Every one of these was found by a check, not by reading:
 3. **Phase 7 remainder** -- service and teaching pages still read authored
    YAML rather than records.
 4. **Phase 8** -- delete `davis-web` and the six deprecated microsites.
+
+
+---
+
+## §P The CV is pushed to Overleaf (261221)
+
+`git.overleaf.com/5db5d22c...` commit `ba59fde`. The 8 publication blocks
+are generated from the records; grant blocks and ALL authored prose are
+untouched. **Still 26 pages** — not the 27 feared, because the CERIAS
+titles shortened once the venue stopped being folded into them.
+
+Landed: two ICSE'27 papers, Cheap Code promoted report→conference, three
+technical reports, a patent, two corrected titles (*AI failures in the eyes
+of the downstream developer*, EMSE 32(20) 2027; *Detecting Music
+Performance Errors with Transformers*), and the Epilogue moved from
+Technical Reports to Books and Book Chapters.
+
+### §P.1 The bug that nearly shipped
+
+Fixing the CERIAS posters (whose website titles fold the venue in) I wrote
+"the shorter title wins". That rule then picked the STALE *AI Safety in the
+Eyes of...* over the published *AI failures in the eyes of...* — because the
+old title is three characters shorter.
+
+Length cannot distinguish "venue appended" from "retitled". The rule now
+keys on whether the site title is a PREFIX EXTENSION of the CV's. Caught
+only by checking each expected entry in the compiled PDF; the page count
+and the entry counts were both fine.
+
+### §P.2 Also landed
+
+- **Funders rail**: Purdue-internal awards collapse to "Various
+  Purdue-internal grants", sorted last. 11 entries → 9.
+- **Two extractor fixes behind it**: LaTeX `---` is an em dash, and the
+  grant SPONSOR was never passed through `_clean` — together they put
+  "OpenAI --- Cybersecurity Grant Program" in the rail, which then missed
+  its display-name mapping.
+- **README + setup.py**: architecture mermaid, the two pipeline rules, the
+  four gates, the confidentiality model, and what was adopted from the
+  tenure-packet generator. `setup.py` checks and installs nothing without
+  `--install`.
+- **One key builder**: `make_key` existed three times with three drifted
+  stopword sets. All 146 publication and 27 grant keys verified unchanged.
+
+### §P.3 Open
+
+1. **ISSTA'27 PC service is missing from the CV** (it has ISSTA 2024;
+   DSN'27 and CCS'27 are both present). Found by checking today's news
+   against the CV — and the case for migrating service records.
+2. **13 packet entries** short a venue acronym or arXiv id; four reports
+   have no url at all.
+3. **Phase 7 remainder** — service and teaching still read authored YAML.
+4. **Phase 8** — delete `davis-web` and the six deprecated microsites.
