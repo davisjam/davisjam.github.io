@@ -24,6 +24,7 @@ year: 2024
 acceptance_rate: '18'
 acceptance_ratio: 261/1463
 pages: '16'
+venue_short: IEEE S&P'24
 paper_url: https://arxiv.org/pdf/2401.14635
 links:
   artifact: https://github.com/PurdueDualityLab/signature-adoption

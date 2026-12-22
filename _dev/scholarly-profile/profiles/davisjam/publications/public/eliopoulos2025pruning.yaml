@@ -21,6 +21,7 @@ year: 2025
 acceptance_rate: '37.8'
 acceptance_ratio: 930/2,458
 pages: '12'
+venue_short: WACV'25
 paper_url: https://arxiv.org/pdf/2407.05941
 links:
   artifact: https://zenodo.org/records/14160539

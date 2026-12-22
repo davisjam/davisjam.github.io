@@ -1,9 +1,13 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
 **Status:** active — Phases 1–6 LANDED and the CV is PUSHED TO OVERLEAF
-261221. Website, CV and packet bibliography all derive from one record set.
-Phase 7 part-done (publications, grants, activities); service and teaching
-remain. Phase 8 (decommission) remains.
+261221. Website publications + funding, the CV's publication blocks, and the
+packet bibliography all derive from one record set. **Phase 5 is part-done**:
+it specified GENERATED blocks for publications, grants, students AND service,
+and only publications were ever built (§Q). Phase 7 part-done (publications,
+grants, activities migrated IN; only publications and grants flow OUT).
+Phase 8 (decommission) remains. Testing and static enforcement are split out
+to the sibling Epic `scholarly-profile-mage-261221`.
 **Dispatch posture:** dispatch-ready
 **Owner:** James C. Davis
 **Created:** 261221
@@ -738,3 +742,53 @@ and the entry counts were both fine.
    have no url at all.
 3. **Phase 7 remainder** — service and teaching still read authored YAML.
 4. **Phase 8** — delete `davis-web` and the six deprecated microsites.
+
+---
+
+## §Q What is actually grounded, and what only looks it (261221)
+
+Asked directly whether the three surfaces are "fully done", and the honest
+answer is no. Verified by classifying every data file by whether it carries a
+GENERATED banner, rather than from memory:
+
+| surface | grounded? |
+|---|---|
+| website publications (`data/publications.yaml`, 2030 lines) | **generated** |
+| website funding (`data/funding.yaml`, 269 lines) | **generated** |
+| CV publication sections (8 enumerate blocks) | **generated** |
+| packet BibTeX | **generated** |
+| CV grant sections (5 blocks) | authored |
+| website service, teaching, awards, theses, people, vip | authored |
+| website news | authored — correctly, it is prose (G-3) |
+
+So roughly 340 records exist in the SSOT and only **publications and grants
+flow outward**. Talks (34), awards (31), supervision (60), teaching (12) and
+impact (13) were migrated *into* records in Phase 7 part 1 and **nothing reads
+them**. A record nothing reads is not a single source of truth; it is a second
+copy that happens to be newer. Worth stating plainly because the pipeline
+reports fourteen green stages either way.
+
+### Q.1 CV grant sections — Phase 5 remainder, not new scope
+
+Phase 5 said the `.tex` partitions into GENERATED blocks for "publications,
+grants, students, service". Only publications were built. The grant records
+already exist (27, with sponsor, number, role, dates, and the amounts the
+website deliberately does not publish), and the CV's `\GrantEntry` /
+`\ShortGrantEntry` macros are already parsed well enough to have extracted
+them — so this is the exporter half of work whose ingest half is done.
+
+Two frictions known in advance, both found while extracting:
+- 20 of 26 `\GrantEntry` calls in the CV are **commented out**, and the list is
+  rendered three times behind `\ifAnnualReview`. A regenerating exporter must
+  preserve which variant is live, not flatten them.
+- The CV numbers internal grants `IG-`, external `G-`, gifts `GK-`. The
+  numbering is positional and load-bearing; `site_funding.py` already had to
+  learn this after giving a Purdue-internal award a `G-` id and inflating the
+  external count.
+
+### Q.2 Order of the remainder
+
+1. CV grant sections (Q.1) — ingest done, records exist, highest ratio.
+2. Website service + teaching from records — closes the drift class that
+   started this project, and the records are already written.
+3. Phase 8 decommission — last, because it deletes the fallbacks.

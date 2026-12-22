@@ -19,6 +19,7 @@ year: 2026
 acceptance_rate: '53'
 acceptance_ratio: 62/116
 pages: '5'
+venue_short: MSR-Mining'26
 paper_url: https://arxiv.org/pdf/2512.21757
 links:
   paper: https://arxiv.org/pdf/2512.21757

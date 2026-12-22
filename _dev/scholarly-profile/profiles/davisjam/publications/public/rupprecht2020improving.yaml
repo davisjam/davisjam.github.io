@@ -19,6 +19,7 @@ year: 2020
 acceptance_rate: '20.6'
 acceptance_ratio: 241/1,172
 pages: '15'
+venue_short: VLDB'20--Industry track
 paper_url: https://davisjam.github.io/files/publications/RupprechtDavisArnoldGurBhagwat-Ursprung-VLDB20.pdf
 links:
   paper: /files/publications/RupprechtDavisArnoldGurBhagwat-Ursprung-VLDB20.pdf

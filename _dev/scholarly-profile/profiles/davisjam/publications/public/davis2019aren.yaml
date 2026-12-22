@@ -20,6 +20,7 @@ year: 2019
 acceptance_rate: '24'
 acceptance_ratio: 97/371
 pages: '12'
+venue_short: ESEC/FSE'19
 paper_url: https://davisjam.github.io/files/publications/DavisMichaelCoghlanServantLee-LinguaFranca-ESECFSE19.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.3257777

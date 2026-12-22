@@ -26,6 +26,7 @@ year: 2025
 acceptance_rate: '23'
 acceptance_ratio: 3,032/12,957
 pages: '11'
+venue_short: AAAI'25
 paper_url: https://arxiv.org/pdf/2501.02030
 links:
   artifact: https://github.com/ben2002chou/Polytune

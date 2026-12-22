@@ -17,6 +17,7 @@ acceptance_rate: $$50
 acceptance_ratio: 12 papers presented
 pages: '31'
 award: Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)
+venue_short: ASEE'24
 paper_url: https://arxiv.org/pdf/2404.16632
 links:
   paper: https://arxiv.org/pdf/2404.16632

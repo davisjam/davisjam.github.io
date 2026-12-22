@@ -22,6 +22,7 @@ year: 2021
 acceptance_rate: '26.1'
 acceptance_ratio: 23/88
 pages: '6'
+venue_short: ISLPED'21
 paper_url: https://davisjam.github.io/files/publications/GoelTungHuWangDavisThiruvathukalLu-HNN-ISLPED21.pdf
 links:
   blog: https://davisjam.medium.com/low-power-multi-camera-object-re-identification-using-hierarchical-neural-networks-275663db83d6

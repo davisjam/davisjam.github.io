@@ -22,6 +22,7 @@ year: 2026
 acceptance_rate: '28'
 acceptance_ratio: 5,000/18,000
 pages: '22'
+venue_short: ICLR'26
 paper_url: https://arxiv.org/pdf/2510.08580
 links:
   paper: https://arxiv.org/pdf/2510.08580

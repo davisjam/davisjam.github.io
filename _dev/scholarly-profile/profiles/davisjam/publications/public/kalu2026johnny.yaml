@@ -20,6 +20,7 @@ year: 2026
 acceptance_rate: '13.2'
 acceptance_ratio: 364/2,754
 pages: '20'
+venue_short: USENIX Security'26
 paper_url: https://arxiv.org/pdf/2503.00271
 slides: Kalu-SigstoreUsabilityCaseStudy-USENIXSecurity26-slides.pptx
 links:

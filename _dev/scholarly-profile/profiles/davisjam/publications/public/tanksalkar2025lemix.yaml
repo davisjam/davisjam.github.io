@@ -22,6 +22,7 @@ year: 2025
 acceptance_rate: '17.1'
 acceptance_ratio: 407/2,385
 pages: '30'
+venue_short: USENIX Security'25
 paper_url: https://arxiv.org/pdf/2503.17588
 links:
   artifact: https://zenodo.org/records/15611391

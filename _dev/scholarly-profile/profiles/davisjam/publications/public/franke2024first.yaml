@@ -16,6 +16,7 @@ venue_display: Proceedings of the ACM/IEEE 46th International Conference on Soft
   Track (ICSE-Poster)
 venue: icseposter
 year: 2024
+venue_short: ICSE-Poster'24
 paper_url: https://arxiv.org/pdf/2401.14629
 links:
   paper: https://arxiv.org/pdf/2401.14629

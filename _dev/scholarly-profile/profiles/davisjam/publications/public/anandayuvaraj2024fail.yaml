@@ -17,6 +17,7 @@ year: 2024
 acceptance_rate: '26'
 acceptance_ratio: 154/587
 pages: '13'
+venue_short: ASE'24
 paper_url: https://arxiv.org/pdf/2406.08221
 links:
   artifact: https://github.com/PurdueDualityLab/ASE24-FAIL-FailureAnalysisInvestigationWithLLMs

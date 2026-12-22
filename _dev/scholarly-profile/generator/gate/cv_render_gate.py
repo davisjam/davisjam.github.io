@@ -36,6 +36,7 @@ assumed.
 from __future__ import annotations
 
 import argparse
+import difflib
 import pathlib
 import re
 import shutil
@@ -91,6 +92,36 @@ def page_images(pdf: pathlib.Path, dest: pathlib.Path) -> list[pathlib.Path]:
     return sorted(dest.glob("p-*.png"))
 
 
+def annual_review_variant(tex: pathlib.Path, dest: pathlib.Path) -> pathlib.Path | None:
+    """The same CV with `\\ifAnnualReview` switched ON, or None if absent.
+
+    The CV declares the toggle and then sets it both ways on consecutive lines
+    (`\\AnnualReviewtrue` then `\\AnnualReviewfalse`); the later assignment wins,
+    so the default build renders with it OFF and the author flips it by
+    commenting a line.
+
+    Comparing only the default rendering left an entire conditional branch
+    ungated, and a real defect shipped through it: the exporter stopped
+    emitting venue acronyms into `\\AnnualReviewHighlight`'s second argument --
+    71 of 81 lost -- and since that argument is ONLY typeset when the toggle is
+    on, the text compare, the pixel compare and the page count were all
+    identical. The gate passed a CV that had silently lost its venue tags.
+
+    So: render both branches. A conditional the gate cannot see is a conditional
+    that can rot.
+    """
+    src = tex.read_text()
+    if r"\AnnualReviewfalse" not in src:
+        return None
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    # Neutralise the OFF assignment rather than reordering: the file may set the
+    # toggle more than once, and commenting the last one out is exactly what the
+    # author does by hand.
+    dest.write_text(src.replace(r"\AnnualReviewfalse",
+                                r"%\AnnualReviewfalse  % flipped by cv_render_gate"))
+    return dest
+
+
 def capture(tex: pathlib.Path, dest: pathlib.Path) -> None:
     """Build `tex` and store its rendered form as the thing to be matched."""
     if dest.exists():
@@ -101,6 +132,14 @@ def capture(tex: pathlib.Path, dest: pathlib.Path) -> None:
     shutil.copy2(pdf, dest / "render.pdf")
     n = len(list((dest / "pages").glob("p-*.png")))
     print(f"  captured {tex.name}: {n} pages -> {dest}")
+
+    variant = annual_review_variant(tex, dest / "annual-review" / tex.name)
+    if variant is None:
+        print("  no \\AnnualReviewfalse in this CV -- single-variant baseline")
+        return
+    vpdf = compile_tex(variant, dest / "annual-review" / "latex")
+    (dest / "text-annual-review.txt").write_text(normalized_text(vpdf))
+    print(f"  captured {tex.name} with \\ifAnnualReview ON")
 
 
 def compare(baseline: pathlib.Path, tex: pathlib.Path, work: pathlib.Path) -> int:
@@ -113,7 +152,6 @@ def compare(baseline: pathlib.Path, tex: pathlib.Path, work: pathlib.Path) -> in
 
     want = (baseline / "text.txt").read_text().splitlines()
     got = normalized_text(pdf).splitlines()
-    import difflib
     delta = [d for d in difflib.unified_diff(want, got, "baseline", "candidate", lineterm="", n=1)
              if d.startswith(("+", "-")) and not d.startswith(("+++", "---"))]
     if delta:
@@ -139,6 +177,33 @@ def compare(baseline: pathlib.Path, tex: pathlib.Path, work: pathlib.Path) -> in
               f"{', '.join(changed[:12])}")
     else:
         print(f"  PIXELS: all {len(base_pages)} pages identical")
+
+    # The \ifAnnualReview branch. Text only -- a pixel compare of a second
+    # full render doubles the gate's cost for a branch whose job is to add
+    # VISIBLE TEXT (the venue acronyms), which the text compare already sees.
+    want_ar = baseline / "text-annual-review.txt"
+    if not want_ar.is_file():
+        print("  ANNUAL REVIEW: no baseline for this branch -- re-capture to cover it")
+    else:
+        variant = annual_review_variant(tex, work / "annual-review" / tex.name)
+        if variant is None:
+            findings += 1
+            print("  ANNUAL REVIEW: the toggle VANISHED from the candidate")
+        else:
+            vpdf = compile_tex(variant, work / "annual-review" / "latex")
+            vdelta = [d for d in difflib.unified_diff(
+                want_ar.read_text().splitlines(), normalized_text(vpdf).splitlines(),
+                "baseline", "candidate", lineterm="", n=1)
+                if d.startswith(("+", "-")) and not d.startswith(("+++", "---"))]
+            if vdelta:
+                findings += len(vdelta)
+                print(f"  ANNUAL REVIEW: {len(vdelta)} differing line(s)")
+                for d in vdelta[:20]:
+                    print(f"    {d}")
+                if len(vdelta) > 20:
+                    print(f"    ... and {len(vdelta) - 20} more")
+            else:
+                print("  ANNUAL REVIEW: identical")
 
     print(f"\n  {'PASS -- the rendered CV is unchanged' if not findings else f'{findings} finding(s)'}")
     return 1 if findings else 0

@@ -13,6 +13,7 @@ year: 2026
 acceptance_rate: '20.1'
 acceptance_ratio: 676/3,370
 pages: '12'
+venue_short: WWW'26
 paper_url: https://arxiv.org/pdf/2506.19899
 slides: RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf
 links:

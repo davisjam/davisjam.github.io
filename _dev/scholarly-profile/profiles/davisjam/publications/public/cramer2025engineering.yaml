@@ -13,6 +13,7 @@ venue_display: Journal of Systems and Software (JSS)
 venue: jss
 year: 2025
 pages: '22'
+venue_short: JSS'25
 paper_url: https://davisjam.github.io/files/publications/CramerMaxamDavis-TrustAndSafetyEngineeringInSMPs-JSS2025.pdf
 links:
   paper: /files/publications/CramerMaxamDavis-TrustAndSafetyEngineeringInSMPs-JSS2025.pdf

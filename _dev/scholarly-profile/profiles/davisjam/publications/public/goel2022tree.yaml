@@ -20,6 +20,7 @@ venue_display: IEEE Design & Test
 venue: ieeedt
 year: 2022
 pages: '6'
+venue_short: IEEE D&T'22
 paper_url: https://ieeexplore.ieee.org/document/9935301
 links:
   paper: https://ieeexplore.ieee.org/document/9935301

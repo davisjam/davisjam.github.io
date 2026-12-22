@@ -164,9 +164,21 @@ def main(argv: list[str]) -> int:
             else:
                 rec["venue_name"] = c["venue"]
                 flags.append(f"{key}: venue not in the registry: {c['venue'][:48]!r}")
+        # `venue_short` belongs here and was missing, which cost 71 venue tags
+        # in a CV that reached Overleaf. The exporter reads it to fill
+        # `\AnnualReviewHighlight`'s second argument; absent from the record, it
+        # fell back to repeating the year.
+        #
+        # It is carried rather than DERIVED from the venue registry on purpose.
+        # Deriving it looks equivalent and is not: the registry knows an acronym
+        # for every venue, so a derived tag appears on entries where the author
+        # deliberately wrote none -- 116 tags against the 81 in the authored CV.
+        # Inventing 35 is the same fidelity violation as inventing alt text. The
+        # authored value is the fact; the registry is the fallback for records
+        # with no CV counterpart, where there is nothing to preserve.
         for f in ("year", "acceptance_rate", "acceptance_ratio", "pages", "award",
                   "volume", "number", "doi", "patent_status", "publisher",
-                  "editors", "book_title"):
+                  "editors", "book_title", "venue_short"):
             if c.get(f):
                 rec[f] = c[f]
 
@@ -283,6 +295,12 @@ def main(argv: list[str]) -> int:
                 mo = months.get(m.group(1))
                 if mo:
                     rec["patent_granted"] = f"{m.group(3)}-{mo:02d}-{int(m.group(2)):02d}"
+                # A granted patent IS dated, so it should never be undated.
+                # The CV's patent entries carry no separate year field -- the
+                # year only exists inside the prose status string -- so a
+                # patent whose website counterpart failed to join arrived with
+                # no year at all and keyed as `davisnd...`.
+                rec.setdefault("year", int(m.group(3)))
 
         if rec.get("_site_id") in corrections:
             rec.update(corrections[rec["_site_id"]])
@@ -294,8 +312,27 @@ def main(argv: list[str]) -> int:
     # Site records with no CV counterpart -- preprints and the three ICSE'27
     # papers the CV has not caught up with.
     cv_titles = {(norm_title(c["title"]), c["cv_section"]) for c in cv}
+
+    # A patent NUMBER is a globally unique identifier, and a far stronger join
+    # than a title. Matching on title alone duplicated US 11,023,341 B2: the CV
+    # ends its title "Tolerance-to-Storage-Failure(s)" and the website ends it
+    # "Tolerance to Hardware Failures", so the same patent passed this filter
+    # as site-only and became a second record -- which reached the CV as two
+    # consecutive \PatentEntry lines for one patent.
+    #
+    # Deliberately NOT a fuzzy title match: the titles are genuinely different
+    # strings, and no threshold separates "same patent worded differently" from
+    # "two patents sharing a lead phrase". The number does separate them.
+    by_patent = {r["patent_number_digits"]: k for k, r in records.items()
+                 if r.get("patent_number_digits")}
     extra = 0
     for s in site:
+        digits = re.sub(r"\D", "", str(s.get("patent_number") or ""))
+        if digits and digits in by_patent:
+            # Same patent, so carry the site's id onto the record that already
+            # exists rather than dropping the linkage with the duplicate.
+            records[by_patent[digits]].setdefault("_site_id", s["id"])
+            continue
         if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
                 or norm_title(s["title"]) in set(aliases.values()) \
                 or s.get("omit_from_page"):
@@ -360,6 +397,19 @@ def main(argv: list[str]) -> int:
         print("\n  dry run -- nothing written")
         return 0
     a.out_dir.mkdir(parents=True, exist_ok=True)
+    # Clear before writing, the same way the activities migration does. Writing
+    # WITHOUT clearing makes this directory append-only: a record that stops
+    # being produced -- because a join was fixed, a source entry was removed, or
+    # a key changed -- lingers forever and still feeds every exporter
+    # downstream.
+    #
+    # That is how one patent became two in the CV pushed to Overleaf. Fixing
+    # the join merged the records correctly, and the orphan from the previous
+    # run stayed on disk, so the duplicate survived a fix that had actually
+    # worked. Every count in the run reported the orphan as a real record.
+    stale = {f.stem for f in a.out_dir.glob("*.yaml")} - set(records)
+    for f in a.out_dir.glob("*.yaml"):
+        f.unlink()
     for key, rec in sorted(records.items()):
         # schema/publication.md declares a `key:`; records only had it as the
         # filename stem, so every consumer had to re-derive it from the path.
@@ -367,6 +417,11 @@ def main(argv: list[str]) -> int:
         (a.out_dir / f"{key}.yaml").write_text(
             yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=100))
     print(f"\n  wrote {len(records)} file(s) to {a.out_dir}")
+    # Named, not just counted: a record disappearing is either a fix landing or
+    # data being lost, and only a human reading the keys can tell which.
+    if stale:
+        print(f"  removed {len(stale)} record(s) no longer produced: "
+              f"{', '.join(sorted(stale))}")
     return 0
 
 

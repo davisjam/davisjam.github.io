@@ -18,6 +18,7 @@ year: 2019
 acceptance_rate: '15'
 acceptance_ratio: 28/183
 pages: '16'
+venue_short: ICSOC'19
 paper_url: https://davisjam.github.io/files/publications/WitternChaDavisBaudartMandel-EmpiricalGraphQL-ICSOC19.pdf
 links:
   video: https://www.youtube.com/watch?v=9-CnPyrtjic&feature=youtu.be

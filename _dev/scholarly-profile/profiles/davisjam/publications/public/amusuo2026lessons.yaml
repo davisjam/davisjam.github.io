@@ -21,6 +21,7 @@ year: 2026
 acceptance_rate: '39'
 acceptance_ratio: 66/171
 pages: '5'
+venue_short: FSE-Industry'26
 paper_url: https://arxiv.org/pdf/2510.02185
 links:
   paper: https://arxiv.org/pdf/2510.02185

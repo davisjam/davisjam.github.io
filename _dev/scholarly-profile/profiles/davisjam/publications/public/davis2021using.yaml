@@ -14,6 +14,7 @@ year: 2021
 acceptance_rate: '12'
 acceptance_ratio: 115/952
 pages: '17'
+venue_short: IEEE S&P'21
 paper_url: https://davisjam.github.io/files/publications/DavisServantLee-SelectiveMemo-IEEE-SP21.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.4718966

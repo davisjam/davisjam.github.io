@@ -22,6 +22,7 @@ acceptance_rate: '28'
 acceptance_ratio: 101/360
 pages: '12'
 award: ACM Distinguished Paper Award
+venue_short: ESEC/FSE'20
 paper_url: https://davisjam.github.io/files/publications/ChaWitternBaudartDavisMandelLaredo-PrincipledGraphQL-ESECFSE20.pdf
 links:
   video: https://www.youtube.com/watch?v=gHzgEKeRidk

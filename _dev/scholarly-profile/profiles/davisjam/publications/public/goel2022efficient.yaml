@@ -20,6 +20,7 @@ year: 2022
 acceptance_rate: '37'
 acceptance_ratio: 95/260
 pages: '6'
+venue_short: ASP-DAC'22
 paper_url: https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
 doi: 10.1109/ASP-DAC52403.2022.9712574
 page_range: 532--537

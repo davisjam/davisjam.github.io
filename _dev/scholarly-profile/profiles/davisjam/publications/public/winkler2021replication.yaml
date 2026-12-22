@@ -21,6 +21,7 @@ year: 2021
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '1'
+venue_short: ESEC/FSE'21 Artifact
 paper_url: https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf
 links:
   artifact: https://doi.org/10.5281/zenodo.5110820

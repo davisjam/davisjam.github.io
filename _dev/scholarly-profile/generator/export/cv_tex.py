@@ -82,6 +82,18 @@ def author_tex(rec: dict, roster: dict) -> str:
     return ", ".join(out[:-1]) + f", and {out[-1]}"
 
 
+# No registry-derived fallback for the venue tag. It was tried and reverted the
+# same hour: the registry knows an acronym for every venue, so deriving one puts
+# a tag on entries where the author deliberately wrote a plain year, and
+# `\AnnualReviewHighlight` always typesets its SECOND argument -- so a derived
+# tag CHANGES the rendered CV (116 tags against the authored 81). Inventing a
+# venue acronym is the same fidelity violation as inventing alt text.
+#
+# The real fix was upstream: carry the extracted `venue_short` onto the record
+# in migrate/publications.py. Absence of the field is authored intent, and the
+# `{year}{year}` form preserves it.
+
+
 def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
     """One `\\item \\Macro{...}` line, macro chosen by populated fields."""
     # A record may carry a TeX-specific rendering the plain title cannot

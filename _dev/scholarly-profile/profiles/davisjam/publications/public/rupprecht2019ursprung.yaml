@@ -21,6 +21,7 @@ year: 2019
 acceptance_rate: '?'
 acceptance_ratio: '?'
 pages: '4'
+venue_short: SIGMOD'19 Demo
 paper_url: https://davisjam.github.io/files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf
 links:
   paper: /files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf
