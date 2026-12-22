@@ -17,10 +17,47 @@ project's own queue file.
   none. Needs the CV's own definition applied -- "awards TO PURDUE on which I
   was PI or Co-PI" -- against a per-grant table a human can check. Four of my
   own attempts at this were wrong; it wants the breakdown, not another guess.
-- [ ] **R1b. Drop `--dry-run` from `install-site`.** Every record joins; the
-  staged artifact is correct. What remains: install, regenerate the
-  publications page, confirm OBL-PUBS-001 passes with the current record set.
-  **Last step between the records and the live website.**
+- [ ] **R1b. `install-site` is BLOCKED -- installing today would REVERT this
+  morning's acceptances.** Measured 261222, field by field, against the live
+  data. Six entries differ; four are regressions and two are losses:
+
+      J-1   venue  EMSE                      -> arXiv
+      J-2   venue  EMSE                      -> arXiv
+      R-16  venue  Proceedings of ICSE-SEET  -> "Technical report"
+      R-3   title  Ambiguous Metadata...     -> Reproducibility is Not Enough...
+            type   conference                -> report
+            year   2027                      -> 2026
+            venue  Proceedings of ICSE       -> arxiv.org/pdf/2608.18180
+      W-23  LOSES  doi 10.1109/ASP-DAC... and page_range 532--537
+      C-17  LOSES  pages: 22
+
+  **Cause, and it is my design error.** The RECORDS are correct -- R-16 holds
+  `venue_display: Proceedings of the 49th IEEE/ACM ICSE...`, J-1 and J-2 hold
+  EMSE -- which is why the CV renders right. The site exporter reads
+  `venue_display_site`, a field I added 261222 to stop the website's wording
+  overwriting the CV's. It is populated from the PINNED REFERENCE, and I
+  pinned that to davis-web `3c00b79`, which PREDATES the ICSE'27 acceptances.
+  So the CV-facing field is current and the web-facing field is frozen at a
+  moment before three papers were accepted. Pinning fixed the feedback loop
+  and created this.
+
+  Two fixes, separable:
+  (a) STRANGLER-FIG STEP: re-pin the reference to a commit that includes the
+      261222 corrections.
+  (b) THE REAL FIX: the site exporter should prefer `venue_display` when
+      `venue_display_site` disagrees AND the record's type says the work has
+      been accepted. A frozen reference should never outrank a record.
+
+  Blocked on neither -- both are mine to do -- but (b) changes what the
+  website says, so it wants the author's eye.
+
+- [ ] **R-3 identity question for the author.** Is "Reproducibility is Not
+  Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems"
+  the EARLIER title of "Ambiguous Metadata and Uncommitted Changes: A Study of
+  Artifact Verifiability in Four Ecosystems"? The record is the preprint
+  (`type: report`, 2026) and the live site has the accepted version (ICSE'27).
+  If one work, it needs a title-aliases entry; if two, the CV carries both and
+  the website carries one.
 - [ ] **CV remainder.** Phase 5 named publications, grants, students AND
   service. Publications and grants are generated; **students and service are
   still hand-maintained.**
