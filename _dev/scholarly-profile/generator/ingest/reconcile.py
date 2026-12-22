@@ -36,10 +36,8 @@ import unicodedata
 
 import yaml
 
-
-def norm_title(t: str) -> str:
-    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]", "", t.lower())
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _titles import norm_title            # noqa: E402  (path set above)
 
 
 def load_bib(path: pathlib.Path) -> list[dict]:

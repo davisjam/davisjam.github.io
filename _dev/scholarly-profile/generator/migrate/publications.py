@@ -37,13 +37,11 @@ import unicodedata
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _titles import norm_title            # noqa: E402  (path set above)
+
 STOPWORDS = {"a", "an", "the", "on", "of", "in", "for", "and", "is", "are",
              "to", "with", "at", "how", "what", "why", "do", "does", "not"}
-
-
-def norm_title(t: str) -> str:
-    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]", "", t.lower())
 
 
 def make_key(record: dict, roster: dict) -> str:
