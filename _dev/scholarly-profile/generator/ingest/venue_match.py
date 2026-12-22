@@ -23,11 +23,22 @@ import collections
 import pathlib
 import re
 import sys
+from typing import Any, Literal, TypedDict
 
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping   # noqa: E402  (path set above)
+from _schema import VenueKey, load_mapping, load_venue_registry   # noqa: E402  (path set above)
+
+# A tiering scheme document -- `profiles/*/venues/private/*.yaml` -- is one of
+# the four deliberately schemaless surfaces of `docs/type-system-design.md`
+# §2: three unrelated documents share that filename pattern (the Purdue sheet
+# transcription, the author's own ranks, and this tool's own output), so the
+# top level is a union nobody can honestly name. Its `venues:` ROWS do have a
+# shape, declared as `TieringVenue` by `ingest/purdue_tiering.py`, and the
+# `Any` that flows out of this alias into `build_index` is the same decision
+# rather than a second one.
+SchemeDocument = dict[str, Any]
 
 # Venue spellings differ in punctuation and spacing far more than in letters:
 # `S&P` / `SP`, `USENIX Security` / `USENIX-Security`, `D&T` / `D & T`.
@@ -48,7 +59,12 @@ def norm(s: object) -> str:
 # peer reviewed, but not carrying the parent conference's standing. An
 # earlier draft gave these a separate "untiered" disposition; James collapsed
 # it into workshop, which is the category his own ranks already use.
-TRACK_POLICY: dict[str, str] = {
+TrackDisposition = Literal["demote", "same", "workshop", "UNDECIDED"]
+"""What a co-located track inherits from its parent venue. Closed, because the
+whole point of this module is that an unknown track suffix stays UNDECIDED
+rather than being guessed at."""
+
+TRACK_POLICY: dict[str, TrackDisposition] = {
     "NIER": "demote",        # new ideas / emerging results: one tier lower
     "Data": "demote",
     "Findings": "same",      # same tier as the parent venue
@@ -76,7 +92,53 @@ TRACK_ALIASES: dict[str, str] = {
 }
 
 
-def track_disposition(suffix: str) -> tuple[str, str]:
+class Ambiguity(TypedDict, total=False):
+    """One of the rows an ambiguous abbreviation matched. Reported rather than
+    resolved: `FSE` is tier 1 and tier 3 in the same sheet."""
+    tier: int | None
+    group: str | None
+    full_name: str | None
+
+
+class AliasEntry(TypedDict, total=False):
+    """One venue's entry in the alias document, in any of its three sections.
+
+    ONE shape rather than three, because the merge in `main` is a single loop
+    over all three sections reading `disposition` and `sheet_full_name` off
+    whatever it finds: a per-section union would make that loop need a cast
+    per branch, and a cast outside `_schema.py` is banned (C-1).
+    """
+    # resolved / unmatched
+    sheet_full_name: str | None
+    group: str | None
+    author_rank: str
+    # resolved, ambiguous abbreviation
+    AMBIGUOUS: list[Ambiguity]
+    note: str
+    # tracks
+    track_of: str
+    parent_full_name: str | None
+    parent_tier: int | None
+    disposition: TrackDisposition
+    why: str
+    same_venue_as: str
+    tier: int | None
+
+
+class AliasDocument(TypedDict):
+    """The whole proposal document, as written to `venue_aliases.yaml`.
+
+    Total, not `total=False`: `propose` writes all five keys unconditionally,
+    and the merge loop indexes three of them.
+    """
+    scheme: str
+    source: str | None
+    resolved: dict[str, AliasEntry]
+    tracks: dict[str, AliasEntry]
+    unmatched_PENDING_REVIEW: dict[str, AliasEntry]
+
+
+def track_disposition(suffix: str) -> tuple[TrackDisposition, str]:
     """-> (disposition, why). Unknown suffixes stay undecided, not guessed."""
     if suffix.upper() in TRACK_WORKSHOP:
         return "workshop", "its own workshop, ranked Workshop in the author's own scheme"
@@ -89,10 +151,14 @@ def track_disposition(suffix: str) -> tuple[str, str]:
     return "UNDECIDED", "no policy for this track suffix"
 
 
-def build_index(scheme: dict) -> dict[str, list[dict]]:
+def build_index(scheme: SchemeDocument) -> dict[str, list[Any]]:
     """Normalized spelling -> rows. A key with rows of differing tier is
-    ambiguous and must never be resolved without disambiguation."""
-    idx: dict[str, list[dict]] = collections.defaultdict(list)
+    ambiguous and must never be resolved without disambiguation.
+
+    The rows are `Any` for the reason `SchemeDocument` is: they come out of a
+    document §2 declares schemaless.
+    """
+    idx: dict[str, list[Any]] = collections.defaultdict(list)
     for v in scheme["venues"]:
         for field in (v.get("abbreviation"), v.get("full_name")):
             if field:
@@ -100,8 +166,8 @@ def build_index(scheme: dict) -> dict[str, list[dict]]:
     return idx
 
 
-def propose(scheme: dict, venues: dict[str, str],
-            full_names: dict[str, list[str]] | None = None) -> dict:
+def propose(scheme: SchemeDocument, venues: dict[str, str],
+            full_names: dict[str, list[str]] | None = None) -> AliasDocument:
     """Propose an alias entry per venue. `venues` maps venue name -> the
     author's own rank, used only to annotate, never to decide.
     `full_names` maps the same venue name -> the full names it appears under
@@ -114,7 +180,9 @@ def propose(scheme: dict, venues: dict[str, str],
     venue's FULL NAME was tried as well.
     """
     idx = build_index(scheme)
-    resolved, tracks, unmatched = {}, {}, {}
+    resolved: dict[str, AliasEntry] = {}
+    tracks: dict[str, AliasEntry] = {}
+    unmatched: dict[str, AliasEntry] = {}
 
     for name in sorted(venues):
         rows = idx.get(norm(name), [])
@@ -155,8 +223,10 @@ def propose(scheme: dict, venues: dict[str, str],
             if suffix and parent and len({r["tier"] for r in parent}) == 1:
                 ptier = parent[0]["tier"]
                 disp, why = track_disposition(suffix)
-                entry = {"track_of": base, "parent_full_name": parent[0]["full_name"],
-                         "parent_tier": ptier, "disposition": disp, "why": why}
+                entry: AliasEntry = {"track_of": base,
+                                     "parent_full_name": parent[0]["full_name"],
+                                     "parent_tier": ptier, "disposition": disp,
+                                     "why": why}
                 if canonical != name:
                     entry["same_venue_as"] = canonical
                 if disp == "same":
@@ -195,8 +265,15 @@ def main(argv: list[str]) -> int:
     scheme = load_mapping(a.scheme)
 
     if a.venues_from_config:
-        cfg = load_mapping(a.venues_from_config)
-        venues = {v: rank for rank, lst in (cfg.get("ranks") or {}).items() for v in lst}
+        # The tenure packet's own `config.yaml` -- another repo's schema, and
+        # the first of the four surfaces `docs/type-system-design.md` §2
+        # declares deliberately schemaless. We read `ranks` out of it and
+        # nothing guarantees the rest.
+        cfg: dict[str, Any] = load_mapping(a.venues_from_config)
+        # The one key we do claim a shape for: rank name -> the venues ranked
+        # at it. Everything else in that file stays unexamined.
+        ranks: dict[str, list[str]] = cfg.get("ranks") or {}
+        venues: dict[str, str] = {v: rank for rank, lst in ranks.items() for v in lst}
     else:
         raise SystemExit("--venues-from-config is required until publication "
                          "records carry structured venues (Phase 1)")
@@ -207,19 +284,24 @@ def main(argv: list[str]) -> int:
     # short tag the registry already keys on (`icse`, `emse`).
     full_names: dict[str, list[str]] = {}
     if a.registry.is_file():
-        reg = load_mapping(a.registry)["venues"]
+        reg = load_venue_registry(a.registry).get("venues", {})
         by_key = {k: v.get("names", []) for k, v in reg.items()}
         for name in venues:
-            k = re.sub(r"[^a-z0-9]", "", name.lower())
+            k = VenueKey(re.sub(r"[^a-z0-9]", "", name.lower()))
             if k in by_key:
                 full_names[name] = by_key[k]
 
-    prior = load_mapping(a.out) if a.out.is_file() else {}
+    # This tool's OWN output, read back: a human-edited decision log whose
+    # shape is whatever a reviewer wrote last, and the third of the four
+    # surfaces `docs/type-system-design.md` §2 declares schemaless. Typing it
+    # as `AliasDocument` would be a claim about a file we do not control.
+    prior: dict[str, Any] = load_mapping(a.out) if a.out.is_file() else {}
     fresh = propose(scheme, venues, full_names)
     for section in ("resolved", "tracks", "unmatched_PENDING_REVIEW"):
-        for name, entry in (prior.get(section) or {}).items():
+        decided_before: dict[str, Any] = prior.get(section) or {}
+        for name, entry in decided_before.items():
             decided = entry.get("disposition") not in (None, "UNDECIDED") or entry.get("sheet_full_name")
-            if decided and name in fresh.get(section, {}):
+            if decided and name in fresh[section]:
                 fresh[section][name] = entry
 
     a.out.parent.mkdir(parents=True, exist_ok=True)

@@ -32,23 +32,58 @@ import json
 import pathlib
 import re
 import sys
+from typing import Any, Literal, TypedDict
 
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping, load_roster, load_venues   # noqa: E402  (path set above)
+from _schema import (Author, CvId, PersonKey, Publication,  # noqa: E402  (path set above)
+                     PublicationType, RecordKey, SiteId, VenueKey, Year,
+                     as_publication_type,
+                     load_mapping, load_roster, load_venues)
 from _titles import norm_title            # noqa: E402  (path set above)
 from _keys import compose, slug   # noqa: E402  (path set above)
 
 
+class TitleAlias(TypedDict, total=False):
+    """One CURATED same-work pair from `publications/title-aliases.yaml`.
+
+    Local to this migration because nothing else reads the file: it is the
+    human confirmation that two differently-worded titles name one work, which
+    is the only sanctioned substitute for the fuzzy matching this pipeline
+    refuses. Measured over the 15 live pairs: every field but
+    `canonical_title_why` (5/15) is present on all of them.
+    """
+    cv_id: CvId
+    site_id: SiteId
+    cv_title: str
+    site_title: str
+    similarity: float
+    confirmed: bool
+    confirmed_by: str
+    canonical_title: Literal["cv", "site"]
+    canonical_title_why: str
 
 
-def make_key(record: dict, roster: dict) -> str:
-    """`davis2027cheap`: first author surname, year, first content word."""
-    authors = record.get("authors") or []
+# The CV section says B- for both books and book CHAPTERS; the macro is what
+# distinguishes them, and it already does. Mapping on section alone called a
+# 4-page chapter in someone else's book a "book".
+KIND_OF_SECTION: dict[str, PublicationType] = {
+    "C": "conference", "J": "journal", "W": "workshop", "R": "report",
+    "B": "book", "Pa": "patent", "Ps": "poster", "M": "magazine",
+}
+
+
+def make_key(authors: list[Author], year: object, title: object) -> RecordKey:
+    """`davis2027cheap`: first author surname, year, first content word.
+
+    Takes the three fields it reads rather than a record, because its two
+    callers hold different shapes -- a raw CV row and a built `Publication` --
+    and `list[Author]` is the contract either way.
+    """
     name = (authors[0].get("name") or "") if authors else ""
     surname = slug(name.split()[-1] if name.split() else "")
-    return compose(surname, record.get("year"), record.get("title"))
+    return RecordKey(compose(surname, year, title))
 
 
 def main(argv: list[str]) -> int:
@@ -68,21 +103,29 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
     import roster as roster_mod
 
-    cv = json.loads(a.cv_records.read_text())
-    site = load_mapping(a.site_yaml)["publications"]
+    # The two JOIN SOURCES stay loosely typed, deliberately, per
+    # `docs/type-system-design.md` C-4: the carry loops below are
+    # `for f in (...): rec[f] = src[f]`, which type-checks only while `f` is a
+    # literal union AND the source is `Any`-valued. Measured both ways -- a
+    # `CvRecord` / `SiteRefPublication` source makes every `src[f]` a
+    # not-required-key access that no `in` test can narrow, because `f` is a
+    # variable. What this migration BUILDS is typed; what it reads is not.
+    cv: list[dict[str, Any]] = json.loads(a.cv_records.read_text())
+    site: list[dict[str, Any]] = load_mapping(a.site_yaml)["publications"]
     roster = load_roster(a.roster)
     venues = load_venues(a.venues)
 
     # Every spelling a roster key answers to, so an author resolves whichever
     # way the CV happened to write it.
-    spelling_to_key: dict[str, str] = {}
+    spelling_to_key: dict[str, PersonKey] = {}
     for k, p in roster.items():
         for s in p.get("spellings", []):
             spelling_to_key[s] = k
-        if p.get("full_name"):
-            spelling_to_key[p["full_name"]] = k
+        full_name = p.get("full_name")
+        if full_name:
+            spelling_to_key[full_name] = k
 
-    venue_by_name: dict[str, str] = {}
+    venue_by_name: dict[str, VenueKey] = {}
     for k, v in venues.items():
         for n in v.get("names", []):
             venue_by_name[norm_title(n)] = k
@@ -91,7 +134,8 @@ def main(argv: list[str]) -> int:
     # twice: "Is Reuse All You Need?" is both a technical report (R-12) and a
     # poster (Ps-3) with the same title. Title alone gave both CV records the
     # same site id, so one of them silently overwrote the other downstream.
-    by_title = {(norm_title(r["title"]), r["id"].split("-")[0]): r for r in site}
+    by_title: dict[tuple[str, str], dict[str, Any]] = {
+        (norm_title(r["title"]), r["id"].split("-")[0]): r for r in site}
     # A SECOND key into the same site table, for works that carry a globally
     # unique identifier. The CV and the website word the same patent's title
     # differently -- "Tolerance-to-Storage-Failure(s)" against "Tolerance to
@@ -103,7 +147,7 @@ def main(argv: list[str]) -> int:
     # correctly and then dropped everything the site knew and the CV did not.
     # Pa-4 lost its venue string ("US patent, held by IBM") that way. Resolving
     # `s` here instead means the ordinary merge logic below applies unchanged.
-    by_patent_site = {}
+    by_patent_site: dict[str, dict[str, Any]] = {}
     for r in site:
         digits = re.sub(r"\D", "", str(r.get("patent_number") or ""))
         if digits:
@@ -118,51 +162,69 @@ def main(argv: list[str]) -> int:
     # reported, never silently merged.
     aliases: dict[str, str] = {}
     cv_canonical: set[str] = set()
-    alias_site_id: dict[str, str] = {}
+    alias_site_id: dict[str, SiteId] = {}
     if a.title_aliases and a.title_aliases.is_file():
-        doc = load_mapping(a.title_aliases) or {}
-        for entry in (doc.get("same_work") or []):
-            if entry.get("confirmed"):
-                aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
-                if entry.get("site_id"):
-                    alias_site_id[norm_title(entry["cv_title"])] = entry["site_id"]
+        doc: dict[str, Any] = load_mapping(a.title_aliases) or {}
+        same_work: list[TitleAlias] = doc.get("same_work") or []
+        for pair in same_work:
+            if pair.get("confirmed"):
+                aliases[norm_title(pair.get("cv_title"))] = \
+                    norm_title(pair.get("site_title"))
+                pair_site_id = pair.get("site_id")
+                if pair_site_id:
+                    alias_site_id[norm_title(pair.get("cv_title"))] = pair_site_id
                 # Which SPELLING is canonical is a separate human decision from
                 # whether the two are the same work, and the merge below cannot
                 # infer it: it took the site's "via Evolutionary Algorithms"
                 # over the confirmed "with", the site's "A Large-Scale
                 # Reproduction" over the official ACM title, and the site's
                 # "Re-Identication" typo over the CV's spelling.
-                if entry.get("canonical_title") == "cv":
-                    cv_canonical.add(norm_title(entry["cv_title"]))
+                if pair.get("canonical_title") == "cv":
+                    cv_canonical.add(norm_title(pair.get("cv_title")))
 
-    corrections: dict[str, dict] = {}
+    # Each ruling is a PARTIAL publication record -- `title`, `title_tex`,
+    # `volume`, `number`, `award`, `why` -- stated once and merged over both
+    # sources, so it carries the record shape rather than a shape of its own.
+    corrections: dict[SiteId, Publication] = {}
     cpath = a.out_dir.parent / "title-corrections.yaml"
     if cpath.is_file():
         corrections = (load_mapping(cpath) or {}).get("by_site_id") or {}
     flags: list[str] = []
-    records: dict[str, dict] = {}
+    records: dict[RecordKey, Publication] = {}
 
     for c in cv:
-        # The CV section says B- for both books and book CHAPTERS; the macro
-        # is what distinguishes them, and it already does. Mapping on section
-        # alone called a 4-page chapter in someone else's book a "book".
-        kind = {"C": "conference", "J": "journal", "W": "workshop",
-                "R": "report", "B": "book", "Pa": "patent",
-                "Ps": "poster", "M": "magazine"}.get(c["cv_section"], "other")
+        # Fail loud on an unknown section rather than falling back to "other".
+        # "other" is outside `PublicationType`, outside the CV exporter's
+        # SECTION_OF, and outside the vocabulary `test_records.py` derives from
+        # it -- so a record typed "other" fails the test suite anyway. Failing
+        # HERE names the section that caused it; failing there names a record
+        # and leaves you to work backwards. Unreachable today: all 8 live
+        # cv_section values are in the map.
+        section = c["cv_section"]
+        if section not in KIND_OF_SECTION:
+            raise SystemExit(
+                f"{c.get('cv_id')}: CV section {section!r} has no publication "
+                f"type. Add it to KIND_OF_SECTION here AND to SECTION_OF in "
+                f"generator/export/cv_tex.py -- the CV exporter files an "
+                f"unmapped type under reports without complaining.")
+        kind: PublicationType = KIND_OF_SECTION[section]
         if c.get("macro") == "BookChapterEntry":
             kind = "chapter"
-        rec: dict = {"type": kind, "title": c["title"]}
-        key = make_key(c, roster)
+        rec: Publication = {"type": kind, "title": c["title"]}
+        # The raw CV author slots -- the loosely-typed source side again (C-4);
+        # the `Author` slots this builds out of them are the typed side.
+        cv_authors: list[Any] = c.get("authors") or []
+        key = make_key(cv_authors, c.get("year"), c.get("title"))
 
-        authors = []
-        for au in c.get("authors") or []:
+        authors: list[Author] = []
+        for au in cv_authors:
             pk = spelling_to_key.get(au["name"]) or roster_mod.key_for(au["name"])
             # The spelling used ON THIS WORK, kept alongside the key. It is
             # a fact about the publication, not about the person: the CV
             # credits "P. Amusuo" on some papers and "P.C. Amusuo" on others,
             # and a rendering cannot invent which one a given paper used.
             # Without it the exporter has keys and no names.
-            entry: dict = {"person": pk, "name": au["name"]}
+            entry: Author = {"person": pk, "name": au["name"]}
             if pk not in roster:
                 entry["unresolved_name"] = au["name"]
                 flags.append(f"{key}: author {au['name']!r} has no roster entry")
@@ -268,13 +330,13 @@ def main(argv: list[str]) -> int:
                 # CERIAS Symposium (CERIAS'24)", "https://arxiv.org/... 2025" --
                 # and title words never do. Anything else is title content, and
                 # the fuller title wins.
-                st, ct_ = norm_title(s["title"]), norm_title(rec["title"])
+                st, ct_ = norm_title(s["title"]), norm_title(rec.get("title"))
                 if ct_ in cv_canonical:
                     pass                      # the CV spelling was ruled canonical
                 elif not st.startswith(ct_):
                     rec["title"] = s["title"]
                 elif st != ct_:
-                    tail = s["title"][len(rec["title"]):]
+                    tail = s["title"][len(rec.get("title") or ""):]
                     venue_ish = bool(re.search(r"\d{4}|https?://", tail))
                     if not venue_ish:
                         rec["title"] = s["title"]
@@ -348,12 +410,18 @@ def main(argv: list[str]) -> int:
         # the count is derived from it when it is not recorded directly --
         # 532--537 is 6 pages, inclusive of both ends.
         if rec.get("page_range") and not rec.get("pages"):
-            m = re.match(r"\s*(\d+)\s*(?:--|–|-)\s*(\d+)\s*$", str(rec["page_range"]))
+            m = re.match(r"\s*(\d+)\s*(?:--|–|-)\s*(\d+)\s*$",
+                         str(rec.get("page_range")))
             if m:
                 lo, hi = int(m.group(1)), int(m.group(2))
                 if hi >= lo:
                     rec["pages"] = str(hi - lo + 1)
-                    rec["pages_derived_from_range"] = True
+                    # The provenance flag that used to live here is gone. It was
+                    # written and read by nothing, on a field no record carries
+                    # (measured: 0 of 146 have `page_range`, 0 have the flag, 0
+                    # readers anywhere). A marker nobody consumes is not
+                    # provenance; if a derived page count ever needs flagging,
+                    # that is a deliberate design with a reader on the other end.
 
         # Canonical rulings override BOTH sources. Where the CV and the site
         # disagree on a title, a type or an award, the answer is stated once
@@ -371,8 +439,8 @@ def main(argv: list[str]) -> int:
         # The patent number and grant date, which live as prose in
         # patent_status -- "IBM, U.S. patent 11,176,090 B2. Granted Nov. 16,
         # 2021". The packet needs a display form AND a digits-only form.
-        if rec.get("patent_status"):
-            ps = rec["patent_status"]
+        ps = rec.get("patent_status") or ""
+        if ps:
             m = re.search(r"\b([\d,]{7,}(?:\s*[A-Z]\d?)?)\b", ps)
             if m:
                 rec["patent_number"] = m.group(1).strip()
@@ -391,10 +459,11 @@ def main(argv: list[str]) -> int:
                 # year only exists inside the prose status string -- so a
                 # patent whose website counterpart failed to join arrived with
                 # no year at all and keyed as `davisnd...`.
-                rec.setdefault("year", int(m.group(3)))
+                rec.setdefault("year", Year(int(m.group(3))))
 
-        if rec.get("_site_id") in corrections:
-            rec.update(corrections[rec["_site_id"]])
+        site_id = rec.get("_site_id")
+        if site_id is not None and site_id in corrections:
+            rec.update(corrections[site_id])
 
         # AFTER corrections, deliberately. A ruling can REPLACE the tag --
         # J-1's EMSE'26 became bare EMSE once the real bib arrived -- and
@@ -408,10 +477,12 @@ def main(argv: list[str]) -> int:
         # Where the embedded year DISAGREES with the record's year, the literal
         # is kept and flagged rather than silently rewritten: which of the two
         # is right is a question about the publication, not about parsing.
-        if rec.get("venue_short"):
-            vm = re.match(r"^(.*?)'(\d{2})(.*)$", rec["venue_short"])
-            if vm and rec.get("year"):
-                asserted, actual = vm.group(2), str(rec["year"])[2:]
+        venue_short = rec.get("venue_short") or ""
+        if venue_short:
+            vm = re.match(r"^(.*?)'(\d{2})(.*)$", venue_short)
+            year = rec.get("year")
+            if vm and year:
+                asserted, actual = vm.group(2), str(year)[2:]
                 if asserted == actual:
                     rec["venue_short"] = vm.group(1)
                     if vm.group(3):
@@ -420,13 +491,14 @@ def main(argv: list[str]) -> int:
                         rec["venue_track"] = vm.group(3)
                 else:
                     flags.append(
-                        f"{key}: venue tag {rec['venue_short']!r} asserts year "
-                        f"'{asserted} but the record says {rec['year']} -- tag "
+                        f"{key}: venue tag {venue_short!r} asserts year "
+                        f"'{asserted} but the record says {year} -- tag "
                         f"left literal, resolve by hand")
 
 
         if key in records:
-            key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"
+            key = RecordKey(
+                f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}")
         records[key] = rec
 
     # Site records with no CV counterpart -- preprints and the three ICSE'27
@@ -439,10 +511,16 @@ def main(argv: list[str]) -> int:
     # so neither direction can mint a duplicate. Deliberately NOT a fuzzy title
     # match: no threshold separates "same patent worded differently" from "two
     # patents sharing a lead phrase", and a number does.
-    by_patent = {r["patent_number_digits"]: k for k, r in records.items()
-                 if r.get("patent_number_digits")}
+    by_patent: dict[str, RecordKey] = {}
+    claimed_site_ids: set[SiteId] = set()
+    for k, r in records.items():
+        pnd = r.get("patent_number_digits")
+        if pnd:
+            by_patent[pnd] = k
+        rsid = r.get("_site_id")
+        if rsid:
+            claimed_site_ids.add(rsid)
     built_titles = {norm_title(r.get("title")) for r in records.values()}
-    claimed_site_ids = {r["_site_id"] for r in records.values() if r.get("_site_id")}
     extra = 0
     for s in site:
         digits = re.sub(r"\D", "", str(s.get("patent_number") or ""))
@@ -467,17 +545,19 @@ def main(argv: list[str]) -> int:
         # Leaving it as raw text meant these 20 records rendered with no
         # authors at all in the CV -- the three ICSE'27 papers appeared with
         # a title and nothing else.
-        slots = []
+        slots: list[Author] = []
         for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", str(s.get("authors") or "")):
             nm = nm.replace("**", "").strip().rstrip("*")
             if not nm:
                 continue
             pk = spelling_to_key.get(nm) or roster_mod.key_for(nm)
-            slot = {"person": pk, "name": nm}
+            slot: Author = {"person": pk, "name": nm}
             if pk not in roster:
                 flags.append(f"{s['id']}: author {nm!r} has no roster entry")
             slots.append(slot)
-        rec = {"type": s.get("type", "other"), "title": s["title"],
+        # Same ruling as the CV side: no silent "other" bucket.
+        rec = {"type": as_publication_type(s.get("type"), str(s["id"])),
+               "title": s["title"],
                "authors": slots, "_site_id": s["id"]}
         if not slots and s.get("authors"):
             rec["authors_raw"] = s["authors"]
@@ -494,9 +574,11 @@ def main(argv: list[str]) -> int:
         # Key off the RESOLVED authors. Passing an empty list here produced
         # keys like "anon2026identity" -- the slots were built a few lines
         # above and then ignored.
-        skey = make_key(rec, roster)
+        skey = make_key(rec.get("authors") or [], rec.get("year"),
+                        rec.get("title"))
         if skey in records:
-            skey = f"{skey}-{sum(1 for k in records if k.startswith(skey)) + 1}"
+            skey = RecordKey(
+                f"{skey}-{sum(1 for k in records if k.startswith(skey)) + 1}")
         records[skey] = rec
         extra += 1
 
@@ -539,9 +621,12 @@ def main(argv: list[str]) -> int:
     for key, rec in sorted(records.items()):
         # schema/publication.md declares a `key:`; records only had it as the
         # filename stem, so every consumer had to re-derive it from the path.
-        rec = {"key": key, **rec}
+        # `key` first, then the rest -- the file is dumped with sort_keys=False,
+        # so insertion order IS the field order a reviewer reads.
+        keyed: Publication = {"key": key}
+        keyed.update(rec)
         (a.out_dir / f"{key}.yaml").write_text(
-            yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=100))
+            yaml.safe_dump(keyed, sort_keys=False, allow_unicode=True, width=100))
     print(f"\n  wrote {len(records)} file(s) to {a.out_dir}")
     # Named, not just counted: a record disappearing is either a fix landing or
     # data being lost, and only a human reading the keys can tell which.

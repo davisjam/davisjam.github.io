@@ -29,20 +29,35 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping, load_venues   # noqa: E402  (path set above)
+from _schema import (Publication, SiteId, SiteRefPublication,   # noqa: E402  (path set above)
+                     VenueYear, Year, load_overlay, load_publication,
+                     load_site_reference, load_venues)
 
 # The site's `type` vocabulary, which is not quite the records'.
-TYPE_OUT = {"conference": "conference", "journal": "journal",
-            "workshop": "workshop", "magazine": "magazine", "report": "report",
-            "book": "book", "patent": "patent", "poster": "poster"}
+#
+# Keyed by bare `str`, not `PublicationType`: an unrecognised type falls
+# through to itself rather than raising, which is what lets a new record type
+# reach the site data before this table learns about it.
+TYPE_OUT: dict[str, str] = {"conference": "conference", "journal": "journal",
+                            "workshop": "workshop", "magazine": "magazine",
+                            "report": "report", "book": "book",
+                            "patent": "patent", "poster": "poster"}
+
+# One adapted row on its way to `publications.yaml`. A MAPPING rather than a
+# record shape, deliberately: the carried-reference loop below writes field
+# names out of a tuple, so the key set is not knowable at author time and no
+# TypedDict can describe it. `object` rather than `Any` keeps every read
+# honest -- nothing here can be used as a `str` without saying `str(...)`.
+SiteRow = dict[str, object]
 
 
-def author_string(rec: dict) -> str | None:
+def author_string(rec: Publication) -> str | None:
     """`A, B, and C` -- the site's convention, from the credited names."""
-    if rec.get("authors_raw"):
-        return rec["authors_raw"]
-    names = [a.get("name") for a in (rec.get("authors") or []) if a.get("name")]
-    marked = []
+    raw = rec.get("authors_raw")
+    if raw:
+        return raw
+    names = [a.get("name", "") for a in (rec.get("authors") or []) if a.get("name")]
+    marked: list[str] = []
     for a in (rec.get("authors") or []):
         n = a.get("name")
         if not n:
@@ -60,6 +75,19 @@ def author_string(rec: dict) -> str | None:
     return ", ".join(names[:-1]) + f", and {names[-1]}"
 
 
+def reference_id(row: SiteRefPublication) -> SiteId:
+    """The site id a reference row is joined on.
+
+    All 142 live rows carry one. A row without one cannot be matched to a
+    record, carried, retired or ordered -- every use below is a join on this
+    field -- so an absent id is a hard failure rather than a row that silently
+    matches nothing.
+    """
+    if "id" not in row:
+        raise SystemExit(f"reference row with no `id`: {row.get('title') or row}")
+    return row["id"]
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--records", type=pathlib.Path,
@@ -72,8 +100,12 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     venues = load_venues(a.venues)
-    ref = load_mapping(a.reference)
-    ref_by_id = {r["id"]: r for r in ref["publications"]}
+    ref = load_site_reference(a.reference)
+    if "publications" not in ref:
+        raise SystemExit(f"{a.reference}: no `publications:` list -- there is "
+                         f"nothing to carry the unmigrated fields from")
+    ref_pubs = ref["publications"]
+    ref_by_id = {reference_id(r): r for r in ref_pubs}
 
     # Curated editorial overlay. A missing file is a HARD failure rather than a
     # default-to-empty: silently publishing works someone chose to hide is the
@@ -84,29 +116,37 @@ def main(argv: list[str]) -> int:
         raise SystemExit(f"missing editorial overlay {omit_path} -- refusing to "
                          f"publish, because every deliberate omission would be "
                          f"silently re-published")
-    omit_doc = load_mapping(omit_path) or {}
-    omit_keys = {e["key"] for e in (omit_doc.get("omit") or [])}
+    # No `or {}` on the load: `load_overlay` goes through `load_mapping`, which
+    # raises `SystemExit` for anything that is not a mapping -- an empty or
+    # truncated file parses to `None` and never reaches here. The old default
+    # could not fire (`docs/type-system-design.md` §7 finding 12).
+    omit_doc = load_overlay(omit_path)
+    omit_keys = {e["key"] for e in omit_doc.get("omit") or [] if "key" in e}
     # RETIRED, not hidden: a report whose peer-reviewed version exists is
     # removed from the data, because a hidden row still occupies an id and
     # still shows up in anything reading the data directly.
-    retired_site_ids = {e["id"] for e in (omit_doc.get("retired_site_ids") or [])}
+    retired_site_ids = {e["id"] for e in omit_doc.get("retired_site_ids") or []
+                        if "id" in e}
 
-    out = []
-    seen_ids = set()
+    out: list[SiteRow] = []
+    seen_ids: set[SiteId] = set()
     for f in sorted(a.records.glob("*.yaml")):
-        rec = load_mapping(f)
+        rec = load_publication(f)
         sid = rec.get("_site_id")
         if not sid:
             continue                       # CV-only work; not on the site yet
         seen_ids.add(sid)
-        src = ref_by_id.get(sid, {})
+        # Widened on purpose, per C-7: the carry loop below reads field names
+        # out of a tuple, which a TypedDict cannot be indexed with.
+        src: dict[str, object] = dict(ref_by_id.get(sid) or {})
 
-        o: dict = {"id": sid, "type": TYPE_OUT.get(rec.get("type"), rec.get("type")),
-                   "title": rec["title"]}
+        o: SiteRow = {"id": sid,
+                      "type": TYPE_OUT.get(rec.get("type", ""), rec.get("type")),
+                      "title": rec.get("title", "")}
         au = author_string(rec)
         if au:
             o["authors"] = au
-        if rec.get("year"):
+        if "year" in rec and rec["year"]:
             o["year"] = rec["year"]
 
         # The venue is rendered as the full name for the YEAR of publication,
@@ -115,24 +155,38 @@ def main(argv: list[str]) -> int:
         # the registry's per-year name only when it does not.
         # The WEBSITE's wording first, then the CV's as a fallback for works
         # the site has never carried.
-        if rec.get("venue_display_site") or rec.get("venue_display"):
-            o["venue"] = rec.get("venue_display_site") or rec["venue_display"]
+        site_wording = rec.get("venue_display_site") or rec.get("venue_display")
+        if site_wording:
+            o["venue"] = site_wording
         vk = rec.get("venue")
+        venue_name = rec.get("venue_name")
         if not o.get("venue") and vk and vk in venues:
-            years = venues[vk].get("years") or {}
+            years: dict[Year, VenueYear] = venues[vk].get("years") or {}
             yr = rec.get("year")
-            o["venue"] = ((years.get(yr) or {}).get("full_name")
+            vy: VenueYear = (years.get(yr) or {}) if yr is not None else {}
+            o["venue"] = (vy.get("full_name")
                           or next(iter(venues[vk].get("names") or []), None))
-        elif not o.get("venue") and rec.get("venue_name"):
-            o["venue"] = rec["venue_name"]
+        elif not o.get("venue") and venue_name:
+            o["venue"] = venue_name
 
         # Every field the record carries that the site renders. A field added
         # to the records but not listed here is silently DROPPED at the
         # cutover -- volume, number, doi and pages all were.
-        for field in ("paper_url", "slides", "award", "links",
-                      "volume", "number", "doi", "pages", "page_range"):
-            if rec.get(field):
-                o[field] = rec[field]
+        #
+        # Read as (field, value) pairs rather than as a loop over field-name
+        # strings: `rec` is a TypedDict and C-4 measures variable-key indexing
+        # as the form that stops type-checking. Emission order is unchanged.
+        for field, value in (("paper_url", rec.get("paper_url")),
+                             ("slides", rec.get("slides")),
+                             ("award", rec.get("award")),
+                             ("links", rec.get("links")),
+                             ("volume", rec.get("volume")),
+                             ("number", rec.get("number")),
+                             ("doi", rec.get("doi")),
+                             ("pages", rec.get("pages")),
+                             ("page_range", rec.get("page_range"))):
+            if value:
+                o[field] = value
 
         # Fields the records do not model yet. Carried from the reference so
         # the diff isolates what the MIGRATION changed, rather than drowning
@@ -153,7 +207,7 @@ def main(argv: list[str]) -> int:
             o["omit_from_page"] = True
         out.append(o)
 
-    missing = [r["id"] for r in ref["publications"] if r["id"] not in seen_ids]
+    missing = [sid for sid in map(reference_id, ref_pubs) if sid not in seen_ids]
     print(f"  {len(out)} records adapted; {len(missing)} site record(s) not "
           f"represented: {missing or 'none'}")
     retired = sorted(sid for sid in missing if sid in retired_site_ids)
@@ -165,11 +219,17 @@ def main(argv: list[str]) -> int:
         print(f"  {len(retired)} site row(s) RETIRED (peer-reviewed version "
               f"supersedes them): {', '.join(retired)}")
 
-    order = {r["id"]: i for i, r in enumerate(ref["publications"])}
-    out.sort(key=lambda r: order.get(r["id"], 10_000))
-    doc = {"schema_version": ref.get("schema_version", 1), "publications": out}
-    if ref.get("candidates") is not None:
-        doc["candidates"] = ref["candidates"]
+    # Keyed by `object` rather than `SiteId`: the rows being sorted are
+    # `SiteRow`s, whose `id` is an `object` because a carried reference row
+    # brings its own, and widening the LOOKUP is honest where re-wrapping each
+    # row's id as a `SiteId` would merely assert the join rather than check it.
+    order: dict[object, int] = {reference_id(r): i for i, r in enumerate(ref_pubs)}
+    out.sort(key=lambda r: order.get(r.get("id"), 10_000))
+    doc: dict[str, object] = {"schema_version": ref.get("schema_version", 1),
+                              "publications": out}
+    candidates = ref.get("candidates")
+    if candidates is not None:
+        doc["candidates"] = candidates
     # Every generated artifact says so. This exporter was the only one of the
     # four without a banner -- the live file carried one because it had been
     # pasted in by hand, which is exactly the state a banner exists to prevent.

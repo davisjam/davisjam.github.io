@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import json
 import pathlib
 import re
 import sys
@@ -26,17 +25,17 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping
+from _schema import Grant, RecordKey, load_cv_grants, load_mapping
 from _titles import norm_title            # noqa: E402  (path set above)
 from _keys import compose, slug   # noqa: E402  (path set above)
 
 
 
 
-def make_key(rec: dict) -> str:
+def make_key(rec: Grant) -> RecordKey:
     """`nsf2026aigis` -- sponsor, start year, first content word."""
-    return compose(slug(rec.get("sponsor_short") or rec.get("sponsor"), 12),
-                   rec.get("start_year"), rec.get("title"), default="grant")
+    return RecordKey(compose(slug(rec.get("sponsor_short") or rec.get("sponsor"), 12),
+                             rec.get("start_year"), rec.get("title"), default="grant"))
 
 
 def main(argv: list[str]) -> int:
@@ -47,17 +46,25 @@ def main(argv: list[str]) -> int:
                     default=pathlib.Path("profiles/davisjam/grants/public"))
     a = ap.parse_args(argv)
 
-    cv = json.loads(a.cv_grants.read_text())
+    cv = load_cv_grants(a.cv_grants)
+    # The website reference stays loosely typed on purpose: the two copy loops
+    # below (`rec[f] = s[f]`) type-check only while the SOURCE is `Any`-valued.
+    # See `docs/type-system-design.md` C-4, verified both ways.
     site = load_mapping(a.funding)["grants"]
     by_number = {str(g["number"]): g for g in site if g.get("number")}
     by_title = {norm_title(g.get("title")): g for g in site}
 
-    records: dict[str, dict] = {}
+    records: dict[RecordKey, Grant] = {}
     flags: list[str] = []
     matched_site: set[str] = set()
 
     for c in cv:
-        rec = {k: v for k, v in c.items() if k != "macro"}
+        # Every CV field but `macro`, in the CV's own key order -- the records
+        # are dumped with `sort_keys=False`, so field order is file content.
+        rec: Grant = {}
+        for field, value in c.items():
+            if field != "macro":
+                rec[field] = value
         s = (by_number.get(str(rec.get("number", "")))
              or by_title.get(norm_title(rec.get("title")))
              # "Intel: Gift of Laptops..." vs the site's "Gift of Laptops...".
@@ -79,7 +86,7 @@ def main(argv: list[str]) -> int:
         # Kind (Equipment)" -- and names the actual funder in the title:
         # "Intel: Gift of Laptops...". The funder is what a sidebar should
         # credit, so it is promoted out of the title.
-        if re.match(r"(?i)gift in kind", str(rec.get("sponsor", ""))):
+        if "sponsor" in rec and re.match(r"(?i)gift in kind", rec["sponsor"]):
             head, sep, tail = str(rec.get("title", "")).partition(":")
             if sep and tail.strip() and len(head) < 24:
                 rec["gift_kind"] = rec["sponsor"]
@@ -96,7 +103,7 @@ def main(argv: list[str]) -> int:
 
         key = make_key(rec)
         if key in records:
-            key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"
+            key = RecordKey(f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}")
         rec = {"key": key, **rec}
         records[key] = rec
 
@@ -109,7 +116,7 @@ def main(argv: list[str]) -> int:
                 rec[f] = s[f]
         key = make_key(rec)
         if key in records:
-            key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"
+            key = RecordKey(f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}")
         records[key] = {"key": key, **rec}
 
     a.out_dir.mkdir(parents=True, exist_ok=True)

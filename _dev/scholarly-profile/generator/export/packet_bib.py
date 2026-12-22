@@ -35,13 +35,17 @@ import pathlib
 import re
 import sys
 
-import yaml
-
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping, load_publication, load_venues   # noqa: E402  (path set above)
+from _schema import (Publication, Venue, VenueKey,   # noqa: E402  (path set above)
+                     VenueYear, Year, load_publication, load_venues)
 
 # Record type -> BibTeX entry type, and which field holds the venue.
-ENTRY = {
+#
+# Keyed by bare `str` rather than `PublicationType`, for the same reason
+# `export/cv_tex.py`'s `SECTION_OF` is: the lookup is deliberately open, and an
+# unrecognised type falls through to the `("misc", "howpublished")` default
+# rather than raising.
+ENTRY: dict[str, tuple[str, str | None]] = {
     "conference": ("inproceedings", "booktitle"),
     "workshop": ("inproceedings", "booktitle"),
     "poster": ("inproceedings", "booktitle"),
@@ -65,12 +69,16 @@ def bib_escape(s: object) -> str:
     return out
 
 
-def venue_tag(rec: dict, venues: dict) -> str:
+def venue_tag(rec: Publication, venues: dict[VenueKey, Venue]) -> str:
     """`[ICSE'26]` -- the tag `parse_venue` requires at the front."""
     short = rec.get("venue_short")
     if not short:
         vk = rec.get("venue")
-        short = (venues.get(vk) or {}).get("short") if vk else None
+        # `or {}` kept rather than replaced by an `in` test: a registry entry
+        # that parses to null is a mapping key with no mapping, and the old
+        # expression tolerated it.
+        venue: Venue = (venues.get(vk) or {}) if vk else {}
+        short = venue.get("short")
     yr = rec.get("year")
     if not short:
         # Fall back to the parenthetical acronym in the venue name --
@@ -101,11 +109,16 @@ def main(argv: list[str]) -> int:
     venues = load_venues(a.venues)
     recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
 
-    out, flags = [], []
-    kinds: collections.Counter = collections.Counter()
+    out: list[str] = []
+    flags: list[str] = []
+    kinds: collections.Counter[str] = collections.Counter()
     for rec in recs:
-        kind, venue_field = ENTRY.get(rec.get("type"), ("misc", "howpublished"))
+        # `.get("type", "")` rather than `.get("type")`: an absent type must miss
+        # the table, and `""` misses it exactly as `None` did.
+        kind, venue_field = ENTRY.get(rec.get("type", ""), ("misc", "howpublished"))
         kinds[kind] += 1
+        key = rec.get("key", "")
+        eprint = rec.get("eprint", "")
         fields: list[tuple[str, str]] = [
             ("title", bib_escape(rec.get("title"))),
             ("author", " and ".join(bib_escape(x.get("name"))
@@ -113,31 +126,41 @@ def main(argv: list[str]) -> int:
         ]
         if venue_field:
             name = rec.get("venue_display") or rec.get("venue_name") or ""
-            if not name and rec.get("venue") in venues:
-                yrs = venues[rec["venue"]].get("years") or {}
-                name = (yrs.get(rec.get("year")) or {}).get("full_name") or ""
+            vk = rec.get("venue")
+            if not name and vk is not None and vk in venues:
+                yrs: dict[Year, VenueYear] = venues[vk].get("years") or {}
+                ryear = rec.get("year")
+                vy: VenueYear = (yrs.get(ryear) or {}) if ryear is not None else {}
+                name = vy.get("full_name") or ""
             tag = venue_tag(rec, venues)
             # Patents, books and chapters have no venue acronym by nature --
             # the packet formats them from publisher and number instead, so
             # flagging them was noise, not a finding.
             if not tag and rec.get("type") not in ("patent", "book", "chapter"):
-                flags.append(f"{rec['key']}: no venue acronym -- the packet will "
+                flags.append(f"{key}: no venue acronym -- the packet will "
                              f"raise MissingBracketTag")
-            if rec.get("type") == "report" and rec.get("eprint"):
-                name = f"arXiv preprint arXiv:{rec['eprint']}"
+            if rec.get("type") == "report" and eprint:
+                name = f"arXiv preprint arXiv:{eprint}"
             if name or tag:
                 fields.append((venue_field, f"{tag} {bib_escape(name)}".strip()))
-        for src, dst in (("year", "year"), ("volume", "volume"), ("number", "number"),
-                         ("page_range", "pages"), ("doi", "doi"), ("publisher", "publisher"),
-                         ("eprint", "eprint"), ("eprint_archive", "archivePrefix")):
-            if rec.get(src):
-                fields.append((dst, bib_escape(rec[src])))
-        if rec.get("type") == "report" and not rec.get("eprint"):
-            flags.append(f"{rec['key']}: report with no arXiv id -- the packet will "
+        # Read as (destination, value) pairs rather than as a copy loop over
+        # field-name strings: `rec` is a TypedDict, and indexing one with a
+        # variable key is what `docs/type-system-design.md` C-4 measures as the
+        # form that stops type-checking. The emission order is the tuple order,
+        # unchanged.
+        for dst, value in (("year", rec.get("year")), ("volume", rec.get("volume")),
+                           ("number", rec.get("number")), ("pages", rec.get("page_range")),
+                           ("doi", rec.get("doi")), ("publisher", rec.get("publisher")),
+                           ("eprint", eprint),
+                           ("archivePrefix", rec.get("eprint_archive"))):
+            if value:
+                fields.append((dst, bib_escape(value)))
+        if rec.get("type") == "report" and not eprint:
+            flags.append(f"{key}: report with no arXiv id -- the packet will "
                          f"raise MissingArxivId")
 
         body = ",\n  ".join(f"{k} = {{{v}}}" for k, v in fields if v)
-        out.append(f"@{kind}{{{rec['key']},\n  {body}\n}}")
+        out.append(f"@{kind}{{{key},\n  {body}\n}}")
 
     banner = ("% GENERATED from the scholarly-profile records by\n"
               "% generator/export/packet_bib.py. Hand edits will be overwritten.\n\n")

@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import json
 import pathlib
-from typing import Any, Literal, NewType, TypedDict, cast
+from typing import Any, Literal, NewType, TypedDict, cast, get_args
 
 import yaml
 
@@ -702,3 +702,27 @@ def load_overlay(path: pathlib.Path) -> EditorialOverlay:
     failure this file prevents.
     """
     return cast("EditorialOverlay", load_mapping(path))
+
+
+def as_publication_type(value: object, where: str) -> PublicationType:
+    """Narrow an untrusted string to a `PublicationType`, or fail loud.
+
+    Lives here because C-1 puts every `cast` in this module, and because a
+    runtime `in SOME_SET` test cannot narrow a type for the checker -- so each
+    call site would otherwise need its own cast, which is exactly the
+    per-site-judgement sprawl the convention exists to prevent.
+
+    Raising rather than defaulting to an "other" bucket: "other" is outside
+    this Literal, outside the CV exporter's SECTION_OF, and outside the
+    vocabulary `tests/test_records.py` derives from that map -- so a record
+    typed "other" fails the suite anyway. Failing here names the offending
+    value and the file it came from; failing there names a record and leaves
+    the reader to work backwards.
+    """
+    if value in get_args(PublicationType):
+        return cast("PublicationType", value)
+    raise SystemExit(
+        f"{where}: {value!r} is not a publication type. Add it to "
+        f"PublicationType in generator/_schema.py AND to SECTION_OF in "
+        f"generator/export/cv_tex.py -- the CV exporter files an unmapped "
+        f"type under reports without complaining.")
