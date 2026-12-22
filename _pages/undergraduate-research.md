@@ -48,16 +48,6 @@ The reports below are the students' own.
     <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/vip_code_optimization.pdf">Download the report (PDF)</a></p>
   </div>
   <div class="vip-card">
-    <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/MultiGPUFinalReportIEEE.pdf">
-      <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/MultiGPUFinalReportIEEE.png"
-           alt="First page of the report: Evaluating Model-Generated All-Reduce Code on Two GPUs" loading="lazy">
-    </a>
-    <h3 class="vip-card__title">Evaluating Model-Generated All-Reduce Code on Two GPUs</h3>
-    <p class="vip-card__roster">Andre Lee, Srreyansh Sethi, Manas Maligi.</p>
-    <p class="vip-card__deck">Can measurements from running generated code help a language model write faster multi-GPU programs without breaking them? This team built the pipeline to find out: a LoRA adapter trained with Group Relative Policy Optimization, connected to an independent two-GPU evaluator. They tested the trainer before trusting it -- when all four sampled responses scored identically, which would leave GRPO nothing to compare, they injected a differing diagnostic reward and confirmed a nonzero gradient, changed weights, and working generation after a checkpoint reload. They then asked Qwen2.5-0.5B-Instruct to improve a reference all-reduce and evaluated the result on two NVIDIA A40s, pinning the exact file by SHA-256. The model reproduced the reference algorithm; both matched on all five correctness trials at 0.3451 and 0.3445 milliseconds, a difference small against trial variation. The semester ends with a working pipeline, an honest null result, and a designed experiment to isolate whether execution feedback helps.</p>
-    <p class="vip-card__dl"><a href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/MultiGPUFinalReportIEEE.pdf">Download the report (PDF)</a></p>
-  </div>
-  <div class="vip-card">
     <a class="vip-card__thumb" href="{{ site.url }}{{ site.baseurl }}/files/vip/fall-2026/MAGE_VIP_Final_Report.pdf">
       <img src="{{ site.url }}{{ site.baseurl }}/files/vip/thumbs/MAGE_VIP_Final_Report.png"
            alt="First page of the report: From Code to Constraints: Applying MAGE to Existing Repositories" loading="lazy">
