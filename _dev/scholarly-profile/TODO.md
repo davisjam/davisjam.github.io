@@ -71,8 +71,13 @@ project's own queue file.
   `chou2026separate`, `ravi2025improving`).
 - [ ] L2. Phase 8 decommission — delete `davis-web` and the six deprecated
   microsite repos. Last, because it deletes the fallbacks.
-- [ ] L3. Four gift grants (Google, Intel, OpenAI, Socket) carry no dates in
-  any source. Data question for the author.
+- [ ] L3. **CORRECTED 261222 -- this was my error, not missing data.** I
+  recorded the Google/Intel/OpenAI/Socket grants as carrying "no dates in any
+  source". The CV carries all four, as
+  `\AnnualReviewHighlight{2023}{2023}` and friends; `ingest/grants.py` DROPS
+  them, so the records arrive undated and `test_records_carry_a_date` holds a
+  ceiling of 4 that is covering a parser bug rather than a data gap. Fix the
+  ingest, then lower the ceiling to 0. Found by the S1 grant dispatch.
 - [ ] L4. `FSE-Artifact`/`FSE-Artifacts` collapse; 21 venues absent from the
   Purdue sheet (covered by the `davis` fallback scheme).
 - [ ] L5. `reconcile.py`'s row order is non-deterministic across processes

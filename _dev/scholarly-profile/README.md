@@ -125,6 +125,7 @@ flowchart LR
   s_publications -->|"publications/public"| s_packet_bib
   s_venues -->|"venues/public/registry.yaml"| s_packet_bib
   s_publications -->|"publications/public"| s_cv_export
+  s_grant_records -->|"grants/public"| s_cv_export
   s_venues -->|"venues/public/registry.yaml"| s_cv_export
   s_roster -->|"people/public/roster.yaml"| s_cv_export
   s_site_pubs -->|"build/site-publications.yaml"| s_install_site

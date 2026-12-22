@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import argparse
 import pathlib
-import re
 import sys
 
 import yaml
@@ -30,6 +29,7 @@ import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _schema import (SiteId, SiteRefGrant,   # noqa: E402  (path set above)
                      load_grants, load_site_reference)
+from _grants import is_internal_sponsor    # noqa: E402  (path set above)
 from _titles import norm_title            # noqa: E402  (path set above)
 
 # One adapted row on its way to `funding.yaml`. A MAPPING rather than a record
@@ -96,10 +96,10 @@ def main(argv: list[str]) -> int:
             # The CV numbers INTERNAL grants IG-, external G-, gifts GK-.
             # Giving a Purdue-internal award a G- id inflated the external
             # count and tripped the CV-parity check, which counts prefixes.
-            sponsor = str(rec.get("sponsor") or "")
-            internal = bool(re.search(r"(?i)purdue|provost|\bECE\b|VEIL|college of",
-                                      sponsor))
-            prefix = "IG" if internal else "G"
+            # The rule lives in `_grants.py`: the CV exporter needs the same
+            # three-way split to pick which list an entry belongs in, and two
+            # copies of a classification is the drift `_titles.py` exists for.
+            prefix = "IG" if is_internal_sponsor(rec.get("sponsor")) else "G"
             counters[prefix] = counters.get(prefix, 0) + 1
             gid = f"{prefix}-{counters[prefix]}"
             added.append(f"[{gid}] {rec.get('title', '')[:46]}")
