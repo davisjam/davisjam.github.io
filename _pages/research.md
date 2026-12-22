@@ -103,7 +103,7 @@ My research also extends beyond these six programs, often through collaborations
 
 <ul class="other-works">
   <li><a href="https://arxiv.org/pdf/2404.16632">Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency</a> <span class="venue">(ASEE ’24)</span></li>
-  <li><a href="https://arxiv.org/pdf/2403.18679">An Exploratory Study on Upper-Level Computing Students&#x27; Use of Large Language Models as Tools in a Semester-Long Project</a> <span class="venue">(ASEE ’24)</span></li>
+  <li><a href="https://arxiv.org/pdf/2403.18679">An Exploratory Study on Upper-Level Computing Students’ Use of Large Language Models as Tools in a Semester-Long Project</a> <span class="venue">(ASEE ’24)</span></li>
 </ul>
 
 The complete record is on the [Publications](/publications/) page.
@@ -117,8 +117,8 @@ Undergraduate researchers contribute across these programs; their semester repor
 - A method for identifying naming mismatches in neural networks based on their architectural properties (2025) — provisional application
 - [Determining a validity of an event emitter based on a rule](https://patents.google.com/patent/US11875185B2/en) (2024)
 - [Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots](https://patents.google.com/patent/US11176090B2/en) (2021)
-- [Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)](https://patents.google.com/patent/US11023341B2/en) (2021)
-- [Performing hierarchical provenance collection](https://patents.google.com/patent/US10891174B1/en) (2021)
-- [File metadata verification in a distributed file system](https://patents.google.com/patent/US10678755B2/en) (2020)
-- [Testing of lock managers in computing environments](https://patents.google.com/patent/US10061777B1/en) (2018)
-- [Detection of file corruption in a distributed file system](https://patents.google.com/patent/US10025788B2/en) (2018)
+- [Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance to Hardware Failures](https://patents.google.com/patent/US11023341B2/en) (2021)
+- [Performing Hierarchical Provenance Collection](https://patents.google.com/patent/US10891174B1/en) (2021)
+- [File Metadata Verification in a Distributed File System](https://patents.google.com/patent/US10678755B2/en) (2020)
+- [Testing of Lock Managers in Computing Environments](https://patents.google.com/patent/US10061777B1/en) (2018)
+- [Detection of File Corruption in a Distributed File System](https://patents.google.com/patent/US10025788B2/en) (2018)

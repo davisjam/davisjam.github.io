@@ -48,7 +48,7 @@ To see them organized approximately by project, see [here](/research).
  <a href="https://arxiv.org/pdf/2503.00271" aria-label="PDF: Why Johnny Adopts Identity-Based Software Signing: A Usability Case Study of Sigstore"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
  <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/Kalu-SigstoreUsabilityCaseStudy-USENIXSecurity26-slides.pptx" aria-label="Slides: Why Johnny Adopts Identity-Based Software Signing: A Usability Case Study of Sigstore"><i class="fas fa-file-powerpoint" aria-hidden="true"></i></a>
 1. *Regular Expression Denial of Service Induced by Backreferences*.  
- Y. Liu, B. Çakar, A. Agrawal, M. Seo, **Davis**, and Dongyoon Lee.  
+ Y. Liu, B. Çakar, A. Agrawal, M. Seo, **Davis**, and Dongyoon Lee.  
  Proceedings of the 35th USENIX Security Symposium (USENIX Security) 2026.  
  <a href="https://arxiv.org/pdf/2602.21459" aria-label="PDF: Regular Expression Denial of Service Induced by Backreferences"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *AdaPerceiver: Transformers with Adaptive Width, Depth, and Tokens*.  
@@ -67,7 +67,7 @@ To see them organized approximately by project, see [here](/research).
  <a href="https://arxiv.org/pdf/2506.19899" aria-label="PDF: Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
  <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/RozemaDavis-AntiPhishingTraining-WWW2026-poster.pdf" aria-label="Poster: Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale"><i class="fas fa-file-image" aria-hidden="true"></i></a>
 1. *ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusion Attacks Accurately and at Scale*.  
- W. Jiang, B. Çakar, M. Lysenko, and **Davis**.  
+ W. Jiang, B. Çakar, M. Lysenko, and **Davis**.  
  Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE) 2026.  
  <a href="https://arxiv.org/pdf/2502.20528" aria-label="PDF: ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusion Attacks Accurately and at Scale"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Learning From Software Failures: A Case Study at a National Space Research Center*.  
@@ -100,7 +100,7 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA) 2025.  
  <a href="https://arxiv.org/pdf/2310.00205" aria-label="PDF: Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded Software (Experience Paper)"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SoK: A Literature and Engineering Review of Regular Expression Denial of Service*.  
- M.H.M. Bhuiyan\*, B. Çakar\*, E. Burmane, **Davis**, and C.A. Staicu.  
+ M.H.M. Bhuiyan\*, B. Çakar\*, E. Burmane, **Davis**, and C.A. Staicu.  
  Proceedings of the 20th ACM ASIA Conference on Computer and Communications Security (AsiaCCS) 2025.  
  <a href="https://arxiv.org/pdf/2406.11618" aria-label="PDF: SoK: A Literature and Engineering Review of Regular Expression Denial of Service"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Pruning One More Token is Enough: Leveraging Latency-Workload Non-Linearities for Vision Transformers on the Edge*.  
@@ -148,7 +148,7 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the ACM/IEEE 45th International Conference on Software Engineering (ICSE) 2023.  
  <a href="https://arxiv.org/pdf/2303.02552" aria-label="PDF: An Empirical Study of Pre-Trained Model Reuse in the Hugging Face Deep Learning Model Registry"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Systematically Detecting Packet Validation Vulnerabilities in Embedded Network Stacks*.  
- P.C. Amusuo, R.A.C. Méndez, Z. Xu, A. Machiry, and **Davis**.  
+ P.C. Amusuo, R.A.C. Méndez, Z. Xu, A. Machiry, and **Davis**.  
  Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering (ASE) 2023.  
  <a href="https://arxiv.org/pdf/2308.10965" aria-label="PDF: Systematically Detecting Packet Validation Vulnerabilities in Embedded Network Stacks"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Improving Developers' Understanding of Regex Denial of Service Tools through Anti-Patterns and Fix Strategies*.  
@@ -198,7 +198,7 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE) 2019.  
  <a href="https://davisjam.github.io/files/publications/DavisMichaelCoghlanServantLee-LinguaFranca-ESECFSE19.pdf" aria-label="PDF: Why Aren't Regular Expressions a Lingua Franca? An Empirical Study on the Re-use and Portability of Regular Expressions"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *An Empirical Study of GraphQL Schemas*.  
- E. Wittern, A. Cha, **Davis**, G. Baudart, L. Mandel.  
+ E. Wittern, A. Cha, **Davis**, G. Baudart, and L. Mandel.  
  Proceedings of the 17th International Conference on Service-Oriented Computing (ICSOC) 2019.  
  <a href="https://davisjam.github.io/files/publications/WitternChaDavisBaudartMandel-EmpiricalGraphQL-ICSOC19.pdf" aria-label="PDF: An Empirical Study of GraphQL Schemas"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *EdgeWise: A Better Stream Processing Engine for the Edge*.  
@@ -214,10 +214,10 @@ To see them organized approximately by project, see [here](/research).
  **Davis**, E.R. Williamson, and D. Lee.  
  Proceedings of the 27th USENIX Security Symposium (SECURITY) 2018.  
  <a href="https://davisjam.github.io/files/publications/DavisWilliamsonLee-SenseOfTime-USENIXSecurity18.pdf" aria-label="PDF: A Sense of Time for JavaScript and Node.js: First-Class Timeouts as a Cure for Event Handler Poisoning"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Node.fz: Fuzzing the server-side event-driven architecture*.  
+1. *Node.fz: Fuzzing the Server-Side Event-Driven Architecture*.  
  **Davis**, A. Thekumparampil, and D. Lee.  
  Proceedings of the European Conference on Computer Systems (EuroSys) 2017.  
- <a href="https://davisjam.github.io/files/publications/DavisThekumparampilLee-NodeFz-EuroSys17.pdf" aria-label="PDF: Node.fz: Fuzzing the server-side event-driven architecture"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://davisjam.github.io/files/publications/DavisThekumparampilLee-NodeFz-EuroSys17.pdf" aria-label="PDF: Node.fz: Fuzzing the Server-Side Event-Driven Architecture"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 
 ## Peer-reviewed journal and magazine papers
 
@@ -225,18 +225,18 @@ To see them organized approximately by project, see [here](/research).
  H. Gao, M. Zahedi, W. Jiang, H.Y. Lin, **Davis**, and C. Treude.  
  Empirical Software Engineering (EMSE) 2027.  
  <a href="https://arxiv.org/pdf/2503.19444" aria-label="PDF: AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects*.  
+1. *Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects*.  
  J. Yasmin, W. Jiang, **Davis**, and Y. Tian.  
  Empirical Software Engineering (EMSE) 2026.  
- <a href="https://arxiv.org/pdf/2509.06085" aria-label="PDF: Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2509.06085" aria-label="PDF: Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SysLLMatic: Large Language Models are Software System Optimizers*.  
- H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
+ H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  Journal of Systems and Software (JSS) 2026.  
  <a href="https://arxiv.org/pdf/2506.01249" aria-label="PDF: SysLLMatic: Large Language Models are Software System Optimizers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *'I see models being a whole other thing': An Empirical Study of Pre-Trained Model Naming Conventions and A Tool for Enhancing Naming Consistency*.  
+1. *“I see models being a whole other thing”: An Empirical Study of Pre-Trained Model Naming Conventions and a Tool for Enhancing Naming Consistency*.  
  W. Jiang, M. Kim, C. Cheung, H. Kim, G.K. Thiruvathukal, and **Davis**.  
  Empirical Software Engineering (EMSE) 2025.  
- <a href="https://arxiv.org/pdf/2310.01642" aria-label="PDF: 'I see models being a whole other thing': An Empirical Study of Pre-Trained Model Naming Conventions and A Tool for Enhancing Naming Consistency"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2310.01642" aria-label="PDF: “I see models being a whole other thing”: An Empirical Study of Pre-Trained Model Naming Conventions and a Tool for Enhancing Naming Consistency"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Engineering Patterns for Trust and Safety on Social Media Platforms: A Case Study of Mastodon and Diaspora*.  
  G. Cramer, W. Maxam, and **Davis**.  
  Journal of Systems and Software (JSS) 2025.  
@@ -246,7 +246,7 @@ To see them organized approximately by project, see [here](/research).
  IEEE Security & Privacy Magazine -- Special Issue 'Secure Software Before Codeing' 2025.  
  <a href="https://arxiv.org/pdf/2407.03949" aria-label="PDF: Establishing Provenance Before Coding: Traditional and Next-Gen Software Signing"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Fostering Systems Thinking through Engineering Study Abroad Programs*.  
- D. Özkan, K. Davis, **Davis**, J. Deters, and H. Murzi.  
+ D. Özkan, K. Davis, **Davis**, J. Deters, and H. Murzi.  
  European Journal of Engineering Education (EJEE) 2024.  
  <a href="https://www.tandfonline.com/doi/full/10.1080/03043797.2024.2434168" aria-label="PDF: Fostering Systems Thinking through Engineering Study Abroad Programs"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Challenges and Practices of Deep Learning Model Reengineering: A Case Study on Computer Vision*.  
@@ -257,12 +257,12 @@ To see them organized approximately by project, see [here](/research).
  X. Hu, Z. Jiao, A. Kocher, Z. Wu, J. Liu, **Davis**, G.K. Thiruvathukal, and Y.H. Lu.  
  IEEE Computer 2023.  
  <a href="https://davisjam.github.io/files/publications/HuJiaoKocherWuLiuDavisThiruvathukalLu-LPCVC-Computer2023.pdf" aria-label="PDF: Evolution of Winning Solutions in the 2021 Low-Power Computer Vision Challenge"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives*.  
+1. *Applying Experiential Learning Theory to Understand Study Abroad Leaders’ Experiences Using Real-Time Perspectives*.  
  K. Davis, J. Deters, D. Özkan, **Davis**, and H. Murzi.  
  Frontiers: The Interdisciplinary Journal of Study Abroad, Vol. 34, No. 2 (Frontiers) 2022.  
- <a href="https://doi.org/10.36366/frontiers.v34i2.654" aria-label="PDF: Applying Experiential Learning Theory to Understand Study Abroad Leaders' Experiences Using Real-Time Perspectives"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://doi.org/10.36366/frontiers.v34i2.654" aria-label="PDF: Applying Experiential Learning Theory to Understand Study Abroad Leaders’ Experiences Using Real-Time Perspectives"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits*.  
- S. Herbold, A. Trautsch, B. Ledel, A. Aghamohammadi, T.A. Ghaleb, K.K. Chahal, T. Bossenmaier, B. Nagaria, P. Makedonski, M.N. Ahmadabadi, K. Szabados, H. Spieker, M. Madeja, N. Hoy, V. Lenarduzzi, S. Wang, G. Rodriguez-Perez, R. Colomo-Palacios, R. Verdecchia, P. Singh, Y. Qin, D. Chakroborti, W. Davis, V. Walunj, H. Wu, D. Marcilio, O. Alam, A. Aldaeej, I. Amit, B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude, S.M. Shamasbi, I. Pashchenko, M. Wyrich, **Davis**, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel.  
+ S. Herbold, A. Trautsch, B. Ledel, A. Aghamohammadi, T.A. Ghaleb, K.K. Chahal, T. Bossenmaier, B. Nagaria, P. Makedonski, M.N. Ahmadabadi, K. Szabados, H. Spieker, M. Madeja, N. Hoy, V. Lenarduzzi, S. Wang, G. Rodriguez-Perez, R. Colomo-Palacios, R. Verdecchia, P. Singh, Y. Qin, D. Chakroborti, W. Davis, V. Walunj, H. Wu, D. Marcilio, O. Alam, A. Aldaeej, I. Amit, B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude, S.M. Shamasbi, I. Pashchenko, M. Wyrich, **Davis**, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel.  
  Empirical Software Engineering (EMSE) 2022.  
  <a href="https://arxiv.org/pdf/2011.06244" aria-label="PDF: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Tree-based Unidirectional Neural Networks for Low-Power Computer Vision*.  
@@ -274,7 +274,7 @@ To see them organized approximately by project, see [here](/research).
  Journal of Systems and Software (JSS) 2021.  
  <a href="https://davisjam.github.io/files/publications/KazerouniDavisBasakShafferServantEdwards-JSS21.pdf" aria-label="PDF: Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Expectations and Experiences of Short-Term Study Abroad Leadership Teams*.  
- D. Özkan, K. Davis, **Davis**, M. James, H. Murzi, and D. Knight.  
+ D. Özkan, K. Davis, **Davis**, M. James, H. Murzi, and D. Knight.  
  Journal of International Engineering Education (JIEE) 2020.  
  <a href="https://davisjam.github.io/files/publications/OzkanDavisDavisJamesMurziKnight-JIEE20.pdf" aria-label="PDF: Expectations and Experiences of Short-Term Study Abroad Leadership Teams"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 
@@ -285,7 +285,7 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the 22nd IEEE International eScience Conference (short paper) (eScience) 2026.  
  <a href="https://arxiv.org/pdf/2603.13584" aria-label="PDF: An Empirical Investigation of Pre-Trained Deep Learning Model Reuse in the Scientific Process"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *How Do Agents Perform Code Optimization? An Empirical Study*.  
- H. Peng, A. Zhong, R.A.C. Méndez, K.G. Kalu, and **Davis**.  
+ H. Peng, A. Zhong, R.A.C. Méndez, K.G. Kalu, and **Davis**.  
  Proceedings of the 23rd International Mining Software Repositories Conference -- Mining Challenge track (MSR-MiningChallenge) 2026.  
  <a href="https://arxiv.org/pdf/2512.21757" aria-label="PDF: How Do Agents Perform Code Optimization? An Empirical Study"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Software Supply Chains are Dead: Use-Case-Oriented Regeneration*.  
@@ -293,20 +293,20 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the 20th International Symposium on Empirical Software Engineering and Measurement - Emerging Results, Vision, and Reflection Track (ESEM-ERVR) 2026.  
  <a href="https://arxiv.org/pdf/2607.13021" aria-label="PDF: Software Supply Chains are Dead: Use-Case-Oriented Regeneration"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen*.  
- P. Amusuo, D. Liu, R.A.C. Méndez, J. Metzman, O. Chang, and **Davis**.  
+ P. Amusuo, D. Liu, R.A.C. Méndez, J. Metzman, O. Chang, and **Davis**.  
  ACM International Conference on the Foundations of Software Engineering -- Industry track (FSE-Industry) 2026.  
  <a href="https://arxiv.org/pdf/2510.02185" aria-label="PDF: Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Model-Based Agentic Software Engineering*.  
- **Davis**, K.G. Kalu, H. Peng, and P.V. Patil.  
+ **Davis**, K. Kalu, H. Peng, and P.V. Patil.  
  ASE Journal Ahead Workshop (JAWs) 2026.  
  <a href="https://arxiv.org/pdf/2608.25174" aria-label="PDF: Model-Based Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
  <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/DavisKaluPengPatil-MAGE-JAWs-ASE2026-slides.pptx" aria-label="Slides: Model-Based Agentic Software Engineering"><i class="fas fa-file-powerpoint" aria-hidden="true"></i></a>
 1. *Towards the Systematic Testing of Regular Expression Engines*.  
- B. Çakar, D. Lee, and **Davis**.  
+ B. Çakar, D. Lee, and **Davis**.  
  ICSE Journal Ahead Workshop (JAWs) 2026.  
  <a href="https://arxiv.org/pdf/2603.00311" aria-label="PDF: Towards the Systematic Testing of Regular Expression Engines"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *AgentHub: A Registry for Discoverable, Verifiable, and Reproducible AI Agents*.  
- E. Pautsch\*, T. Singla\*, P. Kumar, W. Jiang, H. Peng, B. Hassanshahi, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
+ E. Pautsch\*, T. Singla\*, P. Kumar, W. Jiang, H. Peng, B. Hassanshahi, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  ICSE Journal Ahead Workshop (JAWs) 2026.  
  <a href="https://arxiv.org/pdf/2510.03495" aria-label="PDF: AgentHub: A Registry for Discoverable, Verifiable, and Reproducible AI Agents"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *ARMS: A Vision for Actor Reputation Metric Systems in the Open-Source Software Supply Chain*.  
@@ -314,7 +314,7 @@ To see them organized approximately by project, see [here](/research).
  ICSE Journal Ahead Workshop (JAWs) 2026.  
  <a href="https://arxiv.org/pdf/2505.18760" aria-label="PDF: ARMS: A Vision for Actor Reputation Metric Systems in the Open-Source Software Supply Chain"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Towards a Benchmark for Dependency Decision-Making*.  
- T. Singla, B. Çakar, P.C. Amusuo, and **Davis**.  
+ T. Singla, B. Çakar, P.C. Amusuo, and **Davis**.  
  ICSE Journal Ahead Workshop (JAWs) 2026.  
  <a href="https://arxiv.org/pdf/2601.00205" aria-label="PDF: Towards a Benchmark for Dependency Decision-Making"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Operationalizing Research Software for Supply Chain Security*.  
@@ -336,12 +336,12 @@ To see them organized approximately by project, see [here](/research).
 1. *Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency*.  
  S. Joshi, P. Mukherjee, K.A. Davis, and **Davis**.  
  Annual Conference of the American Society for Engineering Education (ASEE) 2024.  
- <span class="pub-award">Best Paper Award, Software Engineering Division</span>  
+ <span class="pub-award">Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)</span>  
  <a href="https://arxiv.org/pdf/2404.16632" aria-label="PDF: Introducing Systems Thinking as a Framework for Teaching and Assessing Threat Modeling Competency"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *An Exploratory Study on Upper-Level Computing Students' Use of Large Language Models as Tools in a Semester-Long Project*.  
+1. *An Exploratory Study on Upper-Level Computing Students’ Use of Large Language Models as Tools in a Semester-Long Project*.  
  B.A. Tanay, L. Arinze, S. Joshi, K.A. Davis, and **Davis**.  
  Annual Conference of the American Society for Engineering Education (ASEE) 2024.  
- <a href="https://arxiv.org/pdf/2403.18679" aria-label="PDF: An Exploratory Study on Upper-Level Computing Students' Use of Large Language Models as Tools in a Semester-Long Project"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2403.18679" aria-label="PDF: An Exploratory Study on Upper-Level Computing Students’ Use of Large Language Models as Tools in a Semester-Long Project"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Reusing Deep Learning Models: Challenges and Directions in Software Engineering*.  
  **Davis**, P. Jajal, W. Jiang, T.R. Schorlemmer, N. Synovic, and G.K. Thiruvathukal.  
  Proceedings of the IEEE John Vincent Atanasoff Symposium on Modern Computing (JVA’23) 2023.  
@@ -395,7 +395,7 @@ To see them organized approximately by project, see [here](/research).
  Proceedings of the 1st ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses (SCORED) 2022.  
  <a href="https://arxiv.org/pdf/2406.10109" aria-label="PDF: SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Snapshot Metrics Are Not Enough: Analyzing Software Repositories with Longitudinal Metrics*.  
- N. Synovic, M. Hyatt, R. Sethi, S. Thota, Shilpika, A.J. Miller, W. Jiang, E.S. Amobi, A. Pinderski, K. Läufer, N.J. Hayward, N. Klingensmith, **Davis**, and G.K. Thiruvathukal.  
+ N. Synovic, M. Hyatt, R. Sethi, S. Thota, Shilpika, A.J. Miller, W. Jiang, E.S. Amobi, A. Pinderski, K. Läufer, N.J. Hayward, N. Klingensmith, **Davis**, and G.K. Thiruvathukal.  
  Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering: Demonstrations track (ASE-Demonstrations) 2022.  
  <a href="https://davisjam.github.io/files/publications/SynovicHyattSethiThotaShilpikaMillerJiangPinderskiLauferHaywardKlingensmithDavisThiruvathukal-LongitudinalMetrics-ASE22Demo.pdf" aria-label="PDF: Snapshot Metrics Are Not Enough: Analyzing Software Repositories with Longitudinal Metrics"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *“If security is required”: Engineering and Security Practices for Machine Learning-based IoT Devices*.  
@@ -410,10 +410,10 @@ To see them organized approximately by project, see [here](/research).
  N. Veselsky, J. West, I. Ahlgren, A. Goel, W. Jiang, K. Lee, Y. Kim, **Davis**, G.K. Thiruvathukal, and N. Klingensmith.  
  Proceedings of the 23rd Annual International Workshop on Mobile Computing Systems and Application (HotMobile) 2022.  
  <a href="https://davisjam.github.io/files/publications/VeselskyWestAhlgrenGoelJiangLeeKimDavisThiruvathukalKlingensmith-V2VTrust-HotMobile.pdf" aria-label="PDF: Establishing Trust in Vehicle-to-Vehicle Coordination: A Sensor Fusion Approach"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *A Replication of 'DeepBugs: A Learning Approach to Name-based Bug Detection'*.  
+1. *A Replication of “DeepBugs: A Learning Approach to Name-based Bug Detection”*.  
  J.M. Winkler, A. Agarwal, C. Tung, D.R. Ugalde, Y.J. Jung, and **Davis**.  
  Proceedings of the 29th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering: Artifacts Track (ESEC/FSE-Artifacts) 2021.  
- <a href="https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf" aria-label="PDF: A Replication of 'DeepBugs: A Learning Approach to Name-based Bug Detection'"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://github.com/PurdueDualityLab/deepbugs-jr/blob/develop/paper/Deepbugs_Replication_Paper_Abstract.pdf" aria-label="PDF: A Replication of “DeepBugs: A Learning Approach to Name-based Bug Detection”"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Rethinking Regex Engines to Address ReDoS*.  
  **Davis**.  
  Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE'19) --- Student research competition. 2019.  
@@ -423,10 +423,10 @@ To see them organized approximately by project, see [here](/research).
  L. Rupprecht, **Davis**, C. Arnold, A. Lubbock, D. Tyson, and D. Bhagwat.  
  Proceedings of the 2019 International Conference on Management of Data: Demonstrations track (SIGMOD-Demonstrations) 2019.  
  <a href="https://davisjam.github.io/files/publications/RupprechtDavisetal-SIGMOD-Demo-19.pdf" aria-label="PDF: Ursprung: Provenance for Large-Scale Analytics Environments"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *The case of the poisoned event handler: Weaknesses in the Node.js event-driven architecture*.  
+1. *The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture*.  
  **Davis**, G. Kildow, and D. Lee.  
  Proceedings of the 10th European Workshop on Systems Security (EuroSec) 2017.  
- <a href="https://davisjam.github.io/files/publications/DavisKildowLee-EHP-EuroSec17.pdf" aria-label="PDF: The case of the poisoned event handler: Weaknesses in the Node.js event-driven architecture"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://davisjam.github.io/files/publications/DavisKildowLee-EHP-EuroSec17.pdf" aria-label="PDF: The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 
 ## Books
 
@@ -455,19 +455,19 @@ To see them organized approximately by project, see [here](/research).
  <a href="https://arxiv.org/pdf/2610.03969" aria-label="PDF: How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical Study of Open-Source Pull Requests"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Is US Defense Acquisition Ready to Acquire AI-Enabled Capabilities? Assessing the DoD Software Acquisition Pathway Through a Scenario-Based Policy Analysis*.  
  D. Lugo and **Davis**.  
- 2026\.  
+ https://arxiv.org/pdf/2606.07393 2026.  
  <a href="https://arxiv.org/pdf/2606.07393" aria-label="PDF: Is US Defense Acquisition Ready to Acquire AI-Enabled Capabilities? Assessing the DoD Software Acquisition Pathway Through a Scenario-Based Policy Analysis"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Measuring Delivery Consistency in Practice: A DORA Extension from a Multi-Platform Release Setting*.  
  L. Parente and **Davis**.  
- 2026\.  
+ https://arxiv.org/pdf/2606.00364 2026.  
  <a href="https://arxiv.org/pdf/2606.00364" aria-label="PDF: Measuring Delivery Consistency in Practice: A DORA Extension from a Multi-Platform Release Setting"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *AgOSS: A Dataset and Multi-Layer Characterization of Open-Source Agricultural Software*.  
  V. Dudhaiya, M. Golovenchits, A. Bannerjee, and **Davis**.  
- 2026\.  
+ https://arxiv.org/pdf/2609.02591 2026.  
  <a href="https://arxiv.org/pdf/2609.02591" aria-label="PDF: AgOSS: A Dataset and Multi-Layer Characterization of Open-Source Agricultural Software"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SAGE: Structured Agentic Graph Editing for Software Diagrams*.  
  T. Sivertsen, N. Singh, and **Davis**.  
- 2026\.  
+ https://arxiv.org/pdf/2607.01102 2026.  
  <a href="https://arxiv.org/pdf/2607.01102" aria-label="PDF: SAGE: Structured Agentic Graph Editing for Software Diagrams"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Identity-Based Signing Shifts, Not Solves, Usability: Evidence from Five Identity-Based Signing Ecosystems*.  
  K. Kalu, H. Tran, S. Torres-Arias, S. Jeong, and **Davis**.  
@@ -478,18 +478,18 @@ To see them organized approximately by project, see [here](/research).
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2508.14796" aria-label="PDF: A Guide to Stakeholder Analysis for Cybersecurity Researchers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.  
- B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.  
+ B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.  
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2503.20579" aria-label="PDF: Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis. https://arxiv.org/pdf/2505.03165. 2025*.  
  N. Ravi, A. Goel, **Davis**, and G.K. Thiruvathukal.  
- 2025\.
+ https://arxiv.org/pdf/2505.03165 2025.
 1. *Reactive Bottom-Up Testing*.  
  S. Muralee, S. Cherupattamoolayil, **Davis**, A. Bianchi, and A. Machiry.  
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2509.03711" aria-label="PDF: Reactive Bottom-Up Testing"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions*.  
- H. Peng, A. Gupte, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, W. Jiang, Y.H. Lu, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
+ H. Peng, A. Gupte, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, W. Jiang, Y.H. Lu, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  arXiv 2024.  
  <a href="https://arxiv.org/pdf/2410.09241" aria-label="PDF: Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *A Partial Replication of MaskFormer in TensorFlow on TPUs for the TensorFlow Model Garden*.  
@@ -514,26 +514,26 @@ To see them organized approximately by project, see [here](/research).
  W. Davis and **Davis**.  
  US patent, held by IBM 2021.  
  <a href="https://patents.google.com/patent/US11176090B2/en" aria-label="PDF: Verification of the Integrity of Data Files Stored in Copy-on-Write (CoW) Based File System Snapshots"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)*.  
+1. *Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance to Hardware Failures*.  
  **Davis** and W. Davis.  
  US patent, held by IBM 2021.  
- <a href="https://patents.google.com/patent/US11023341B2/en" aria-label="PDF: Injection of simulated hardware failure(s) in a file system for establishing file system tolerance-to-storage-failure(s)"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Performing hierarchical provenance collection*.  
+ <a href="https://patents.google.com/patent/US11023341B2/en" aria-label="PDF: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance to Hardware Failures"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Performing Hierarchical Provenance Collection*.  
  **Davis**, L. Rupprecht, D. Bhagwat, C. Arnold, and W. Sawdon.  
  US patent, held by IBM 2021.  
- <a href="https://patents.google.com/patent/US10891174B1/en" aria-label="PDF: Performing hierarchical provenance collection"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *File metadata verification in a distributed file system*.  
+ <a href="https://patents.google.com/patent/US10891174B1/en" aria-label="PDF: Performing Hierarchical Provenance Collection"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *File Metadata Verification in a Distributed File System*.  
  **Davis** and W. Davis.  
  US patent, held by IBM 2020.  
- <a href="https://patents.google.com/patent/US10678755B2/en" aria-label="PDF: File metadata verification in a distributed file system"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Testing of lock managers in computing environments*.  
+ <a href="https://patents.google.com/patent/US10678755B2/en" aria-label="PDF: File Metadata Verification in a Distributed File System"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Testing of Lock Managers in Computing Environments*.  
  W. Davis and **Davis**.  
  US patent, held by IBM 2018.  
- <a href="https://patents.google.com/patent/US10061777B1/en" aria-label="PDF: Testing of lock managers in computing environments"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Detection of file corruption in a distributed file system*.  
+ <a href="https://patents.google.com/patent/US10061777B1/en" aria-label="PDF: Testing of Lock Managers in Computing Environments"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Detection of File Corruption in a Distributed File System*.  
  **Davis**, W. Davis, and F. Knop.  
  US patent, held by IBM 2018.  
- <a href="https://patents.google.com/patent/US10025788B2/en" aria-label="PDF: Detection of file corruption in a distributed file system"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://patents.google.com/patent/US10025788B2/en" aria-label="PDF: Detection of File Corruption in a Distributed File System"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 
 ## Posters
 
@@ -541,10 +541,46 @@ To see them organized approximately by project, see [here](/research).
  M. Ahmed, M. Abdelmouty, M. Kim, G. Kandula, A. Park, and **Davis**.  
  IEEE Secure Development Conference (SecDev) -- Poster Track 2025.  
  <a href="https://arxiv.org/pdf/2506.21972" aria-label="PDF: Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing Modern Defenses"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Investigating Software Provenance Consistency in the Open Source Publishing Pipeline*.  
+ K.G. Kalu and **Davis**.  
+ Poster Session of the 34th USENIX Security Symposium 2025.
+1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.  
+ B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.  
+ The 12th Greater Chicago Area Systems Research Workshop 2025.
+1. *Towards Scalable and Performance-Aware Code Optimization with LLMs*.  
+ H. Peng, A. Gupte, R. Hasler, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
+ The 12th Greater Chicago Area Systems Research Workshop 2025.
+1. *Optimizing Multi-Agent Collaboration in Software Engineering*.  
+ L. Yadava, P. Kumar, Z. Homrich, R. Potta, P. Kapila, and **Davis**.  
+ The 12th Greater Chicago Area Systems Research Workshop 2025.
+1. *Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium (CERIAS’25)*.  
+ K.G. Kalu, S. Torres-Arias, and **Davis**.  
+ 2025 Purdue CERIAS Symposium 2025.  
+ <span class="pub-award">Award: Best Poster --- 1st-place</span>
+1. *Exploring Deep Neural Network Reuse in Computational Natural Science*.  
+ N. Synovic, K. Ryzka, A.V. Solari, **Davis**, and G.K. Thiruvathukal.  
+ The Loyola University Chicago Undergraduate Research and Engagement Symposium 2025.
+1. *Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
+ K.G. Kalu, S. Torres-Arias, and **Davis**.  
+ 2024 Purdue CERIAS Symposium 2024.
 1. *A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software*.  
  L. Franke, H. Liang, A. Brantly, **Davis**, and C. Brown.  
  Proceedings of the ACM/IEEE 46th International Conference on Software Engineering -- Poster Track (ICSE-Poster) 2024.  
  <a href="https://arxiv.org/pdf/2401.14629" aria-label="PDF: A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
+ S.R. Tanksalkar, J. Srinivasan, S. Danduri, P. Amusuo, **Davis**, and A. Machiry.  
+ 2024 Purdue CERIAS Symposium 2024.  
+ <span class="pub-award">Award: Best Poster --- 1st-place</span>
+1. *Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
+ T.R. Schorlemmer, W. Jiang, and **Davis**.  
+ 2023 Purdue CERIAS Symposium 2023.  
+ <span class="pub-award">Award: Best Poster --- 2nd-place</span>
+1. *Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
+ W. Jiang, T.R. Schorlemmer, and **Davis**.  
+ 2023 Purdue CERIAS Symposium 2023.
+1. *Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium (CERIAS’22)*.  
+ W. Maxam and **Davis**.  
+ 2022 Purdue CERIAS Symposium 2022.
 1. *An Intercultural Engineering Module for Software Engineers*.  
  N. Hornbrook and **Davis**.  
  2021 Annual Colloquium for International Engineering Education (ACIEE) 2021.  
@@ -552,28 +588,6 @@ To see them organized approximately by project, see [here](/research).
 1. *Exemplars for Machine Learning: Towards Software Engineering & Reproducibility*.  
  N. Vivek, A. Chinnakotla, V. Banna, A. Vegesana, Z. Yan, **Davis**, Y.H. Lu, and G.K. Thiruvathukal.  
  SIAM Conference on Computational Science and Engineering (CSE) 2021.
-1. *Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
- K.G. Kalu, S. Torres-Arias, and **Davis**.
-1. *Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
- T.R. Schorlemmer, W. Jiang, and **Davis**.
-1. *Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
- W. Jiang, T.R. Schorlemmer, and **Davis**.
-1. *Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium (CERIAS’22)*.  
- W. Maxam and **Davis**.
-1. *Investigating Software Provenance Consistency in the Open Source Publishing Pipeline*.  
- K.G. Kalu and **Davis**.
-1. *Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies*.  
- B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.
-1. *Towards Scalable and Performance-Aware Code Optimization with LLMs*.  
- H. Peng, A. Gupte, R. Hasler, K. Läufer, G.K. Thiruvathukal, and **Davis**.
-1. *Optimizing Multi-Agent Collaboration in Software Engineering*.  
- L. Yadava, P. Kumar, Z. Homrich, R. Potta, P. Kapila, and **Davis**.
-1. *Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium (CERIAS’25)*.  
- K.G. Kalu, S. Torres-Arias, and **Davis**.
-1. *Exploring Deep Neural Network Reuse in Computational Natural Science*.  
- N. Synovic, K. Ryzka, A.V. Solari, **Davis**, and G.K. Thiruvathukal.
-1. *LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
- S.R. Tanksalkar, J. Srinivasan, S. Danduri, P. Amusuo, **Davis**, and A. Machiry.
 
 ## Theses
 
