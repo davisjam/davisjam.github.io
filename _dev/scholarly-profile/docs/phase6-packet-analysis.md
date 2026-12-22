@@ -555,3 +555,31 @@ empty. Out of Phase 6 scope, noted because it is one `grep` away.
   packet exporter should consume `purdue`, re-derive `RANKS`, or have `RANKS`
   moved into the venue registry as a named scheme is the main open design
   question Phase 7 inherits.
+
+
+---
+
+## RESOLVED 261221 — the venue-rank scheme question
+
+James ruled:
+
+> "The tenure packet is private, not public, and it consumes the purdue
+> tiering spreadsheet."
+
+So §1.1's open question is closed:
+
+1. **The packet consumes the `purdue` scheme.** Its output is therefore a
+   PRIVATE-DERIVED ARTIFACT under the §2 Phase 2 rules -- git-ignored, and
+   the confidentiality gate must refuse it the way it refuses the tiering
+   file itself.
+2. **Venues absent from the Purdue sheet fall back to the `davis` scheme**,
+   recorded at `profiles/davisjam/venues/private/davis-ranks.yaml` -- private,
+   because the packet that consumes it is. 22 venues, covering every venue
+   the sheet omits, so no publication prints untiered.
+3. **Three rank corrections** James made to his own scheme: artifact tracks
+   move to Workshop grade (FSE-Artifact and its alternate spelling), FSE-IVR
+   moves to Rank 2 on the rule "one below the parent venue", and ASP-DAC --
+   absent from the sheet entirely -- is Rank 3 and explicitly NOT a workshop.
+
+Still open from §1: the journal issue `number` (0 of 146 records carry it,
+9 bib entries do).

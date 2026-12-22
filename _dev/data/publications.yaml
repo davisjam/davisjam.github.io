@@ -756,10 +756,10 @@ publications:
   volume: '32'
 - id: J-2
   type: journal
-  title: 'Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects'
+  title: 'Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects'
   authors: J. Yasmin, W. Jiang, J.C. Davis, and Y. Tian
-  venue: arXiv
-  year: 2025
+  venue: Empirical Software Engineering (EMSE)
+  year: 2026
   paper_url: https://arxiv.org/pdf/2509.06085
   links:
     paper: https://arxiv.org/pdf/2509.06085
@@ -769,6 +769,7 @@ publications:
   - ptm-se
   role_in_project:
     ptm-se: core
+  volume: '31'
 - id: J-3
   type: journal
   authors: H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and J.C. Davis
@@ -1286,7 +1287,7 @@ publications:
     ptm-se: core
 - id: W-23
   type: workshop
-  title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network
+  title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
   authors: A. Goel, C. Tung, X. Hu, G.K. Thiruvathukal, J.C. Davis, and Y.H. Lu
   venue: Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC)
   year: 2022
@@ -1294,6 +1295,8 @@ publications:
   links:
     paper: /files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
   cluster: efficient-ml-systems
+  pages: 532--537
+  doi: 10.1109/ASP-DAC52403.2022.9712574
 - id: W-24
   type: workshop
   title: Reflecting on Recurring Failures in IoT Development

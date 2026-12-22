@@ -225,14 +225,14 @@ To see them organized approximately by project, see [here](/research).
  H. Gao, M. Zahedi, W. Jiang, H.Y. Lin, **Davis**, and C. Treude.  
  Empirical Software Engineering (EMSE) 2027.  
  <a href="https://arxiv.org/pdf/2503.19444" aria-label="PDF: AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects*.  
+ J. Yasmin, W. Jiang, **Davis**, and Y. Tian.  
+ Empirical Software Engineering (EMSE) 2026.  
+ <a href="https://arxiv.org/pdf/2509.06085" aria-label="PDF: Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SysLLMatic: Large Language Models are Software System Optimizers*.  
  H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and **Davis**.  
  Journal of Systems and Software (JSS) 2026.  
  <a href="https://arxiv.org/pdf/2506.01249" aria-label="PDF: SysLLMatic: Large Language Models are Software System Optimizers"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects*.  
- J. Yasmin, W. Jiang, **Davis**, and Y. Tian.  
- arXiv 2025.  
- <a href="https://arxiv.org/pdf/2509.06085" aria-label="PDF: Software Dependencies 2.0: An Empirical Study of Reuse and Integration of Pre-Trained Models in Open-Source Projects"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *'I see models being a whole other thing': An Empirical Study of Pre-Trained Model Naming Conventions and A Tool for Enhancing Naming Consistency*.  
  W. Jiang, M. Kim, C. Cheung, H. Kim, G.K. Thiruvathukal, and **Davis**.  
  Empirical Software Engineering (EMSE) 2025.  
@@ -374,10 +374,10 @@ To see them organized approximately by project, see [here](/research).
  W. Jiang, N. Synovic, R. Sethi, A. Indarapu, M. Hyatt, T.R. Schorlemmer, G.K. Thiruvathukal, and **Davis**.  
  Proceedings of the 1st ACM Workshop on Software Supply Chain Offensive Research and Ecosystem Defenses (SCORED) 2022.  
  <a href="https://davisjam.github.io/files/publications/JiangSynovicSethiIndarapuHyattSchorlemmerThiruvathukalDavis-PTMSupplyChain-SCORED22.pdf" aria-label="PDF: An Empirical Study of Artifacts and Security Practices in the Pre-trained Model Supply Chain"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network*.  
+1. *Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks*.  
  A. Goel, C. Tung, X. Hu, G.K. Thiruvathukal, **Davis**, and Y.H. Lu.  
  Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC) 2022.  
- <a href="https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf" aria-label="PDF: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf" aria-label="PDF: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Reflecting on Recurring Failures in IoT Development*.  
  D. Anandayuvaraj and **Davis**.  
  Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering: New Ideas and Emerging Results track (ASE-NIER) 2022.  
