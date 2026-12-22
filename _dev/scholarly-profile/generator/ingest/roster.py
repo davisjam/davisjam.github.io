@@ -111,9 +111,19 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
                          "note": "from the website; not yet in the CV"}
 
     # Full names from the tenure roster, joined on the same key.
+    # `group` is G or U -- graduate or undergraduate. It was bound and never
+    # used, so the distinction was read and discarded on every run. The
+    # promotion packet marks mentee authors with a G or U superscript and
+    # cannot derive it from anything else: `role: mentee` means "underlined
+    # in the CV" and carries no degree level, and `relationship` distinguishes
+    # committee chair from member. 72 names carry it; without this the packet
+    # could mark only 55 of 107 mentees.
     for group, names in (cfg.get("students") or {}).items():
         for full in names:
             k = key_for(full)
+            if group in ("G", "U"):
+                people.setdefault(k, {"key": k, "spellings": [], "role": "mentee",
+                                      "works": []})["degree_level"] = group
             if k in people:
                 people[k].setdefault("full_name", full)
             else:
