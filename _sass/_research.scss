@@ -655,18 +655,28 @@
 /* ------------------------------------------------- undergraduate research (VIP)
 
    Cards, because each team carries a thumbnail, a roster and a paragraph --
-   more than a list item holds comfortably. auto-fit with a minimum column
-   width means the grid reflows from three columns to one without a media
+   more than a list item holds comfortably. A minimum column width means the
+   grid reflows from four columns to one without a media
    query or a second markup path, so a phone gets the same HTML. */
 .vip-grid {
   display: grid;
-  /* Arithmetic, and it has to be exact. The root is 20px, so the 1.5rem gap is
-     30px, and four tracks need 4w + 90 <= 1209, the width the content column
-     offers on a wide display. w = 280px (14rem) gives 1210 -- over by a single
-     pixel, and auto-fit silently drops to three columns. 13.5rem is 270px:
-     1170, which fits. Below that width auto-fit steps down on its own: three
-     around 1280-1680, two on a tablet, one on a phone. */
-  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  /* auto-FILL, not auto-fit. They differ on one thing and it is the thing that
+     matters here: auto-fit COLLAPSES the tracks no item occupies, so the
+     survivors absorb that space -- a semester with ONE team stretched its card
+     across the whole row. That is why Fall 2025 and Fall 2023 rendered as
+     giants beside the tidy four-across of Spring 2025: same markup, same CSS,
+     different team count. auto-fill keeps the empty tracks, so a card is one
+     track wide whether its semester has one team or four.
+
+     THREE across, not four: at four columns the abstract had about 38
+     characters a line and read as a column of fragments. The minimum is what
+     picks the count, and it is arithmetic. The root is 20px and the 1.5rem gap
+     is 30px, against the 1209px the content column offers on a wide display.
+     Three tracks need 3w + 60 <= 1209, so w <= 383px; forbidding a fourth needs
+     4w + 90 > 1209, so w > 280px. 18rem is 360px, comfortably inside that
+     window: three tracks come to 1140 and a fourth would need 1530. Below that
+     width it steps down on its own -- two on a tablet, one on a phone. */
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   gap: 1.5rem;
   margin: 1.4em 0 2em;
 }
@@ -701,7 +711,12 @@
 .vip-card__roster {
   margin: 0 0 0.6em;
   font-size: 0.86em;
-  color: #8E6F3E;          /* Aged Gold: 4.67:1, the only gold that passes AA on type */
+  /* Body colour and italic, NOT the gold. Gold is this site's link colour, so a
+     gold roster read as a list of links that do not click -- an affordance the
+     page cannot honour. Italic separates the names from the abstract beneath
+     without promising navigation. */
+  color: inherit;
+  font-style: italic;
 }
 .vip-card__deck {
   margin: 0 0 0.9em;
