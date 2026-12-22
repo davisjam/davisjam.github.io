@@ -1,8 +1,8 @@
 # scholarly-profile-ssot-261221 — one record set behind the CV, the website, and the promotion packet
 
-**Status:** active — Phases 1, 2, 2b landed 261221; Phase 3 blocked on the
-roster merges (§K)
-**Dispatch posture:** blocked-user on §K.3
+**Status:** active — Phases 1, 2, 2b, 3, 5 landed 261221; Phase 4 at zero
+regressions, awaiting editorial rulings (§L)
+**Dispatch posture:** dispatch-ready; §L items are user rulings, not blockers
 **Owner:** James C. Davis
 **Created:** 261221
 
@@ -445,3 +445,66 @@ which is why none are applied.
 - The journal rows of the Purdue sheet use ISI-style abbreviations
   (`EMPIR SOFTW ENG`), so EMSE, JSS and FSE are all present at tier 1,
   agreeing with the author's own Rank 1.
+
+
+---
+
+## §L State at end of 261221
+
+### §L.1 Phase 5 — the CV builder WORKS
+
+`generator/export/cv_tex.py` regenerates the CV's 8 publication lists from
+records and leaves the 5 grant blocks and all authored prose untouched. The
+regenerated CV compiles (27 pages), and the three ICSE'27 papers appear
+automatically at C-1/C-2/C-3 — the CV picking up what the website already
+knew, which is the project's whole purpose.
+
+The `[X-N]` numbers are derived from list position, so records keep stable
+slugs. The macro is chosen by which fields a record carries rather than by
+hand at each call site.
+
+Two fatal bugs fixed: `r"\item \\" + macro` emits a DOUBLE backslash, which
+LaTeX reads as a line break; and `$` was missing from the escape set, so an
+award string containing "$50" opened math mode and the CV would not compile
+at all.
+
+### §L.2 Phase 4 — zero regressions, 21 editorial rulings left
+
+Generating the website from records would LOSE NOTHING it has, and would ADD
+31 things it lacks: 16 venues, 11 poster years (the site buries the year
+inside the title string), and 3 Best Poster awards never recorded.
+
+The 21 remaining differences are CV-vs-site disagreements, not defects:
+
+| class | n | nature |
+|---|---|---|
+| title | 13 | Title Case (CV) vs sentence case (site), plus 2 typography |
+| year | 4 | J-1, J-2, J-9, Ps-15 — likely online-first vs issue date |
+| authors | 2 | Oxford "and" normalization; `K. Kalu` vs `K.G. Kalu` |
+| type | 1 | B-2 is `chapter` on the site, `book` in the records |
+| award | 1 | W-13 reads richer in the CV |
+
+Plus three title rulings: W-23/24 (Network/Networks), C-7 (A Reproduction /
+A Large-Scale Reproduction), and the BOOK — *Model-Based Agentic
+Engineering* (CV) vs *Model-Based Agentic Software Engineering* (site).
+
+### §L.3 Retitles are curated, never fuzzy-matched
+
+A paper accepted under a new name sits in the CV under the old title and on
+the site under the new one; an exact join produced TWO records for ONE work,
+15 pairs. `profiles/davisjam/publications/title-aliases.yaml` holds curated
+pairs — 8 auto-confirmed on a MECHANICAL test (the site title is the CV
+title with the venue appended, a data-shape difference), the rest confirmed
+by hand. An unconfirmed pair stays two records and is reported.
+
+### §L.4 Ruled by James, 261221
+
+- All 14 roster merges confirmed and applied; 309 → 296 people.
+- C-17's accepted title is *Finding 709 Defects in 258 Projects…* (ISSTA'25).
+  The site was wrong; the CV was right. Fixed on the site.
+- C-6 is *…with Evolutionary Algorithms*, not *via*. Fixed on the site.
+- C-14's AAAI'25 title is *Detecting Music Performance Errors with
+  Transformers*.
+- CERIAS posters are not to be added to the CV; the SecDev poster is.
+- Five works to add to the CV: the Software Engineering Handbook, both
+  ICSE'27 papers, and three technical reports.
