@@ -24,8 +24,16 @@ annotations, which make every `.get` a `dict[Unknown, Unknown].get`, and
 
 The reason to name the shapes anyway is what `Any` PERMITS:
 `rec["venu_display"]` is a KeyError at runtime and invisible beforehand, and a
-typo in a field name is exactly the defect class that has cost this project a
-duplicate patent, 71 venue acronyms and six CERIAS posters.
+typo in a field name is the defect class that has cost this project a duplicate
+patent, 71 venue acronyms and six CERIAS posters.
+
+One honest limit, MEASURED (dispatch G9, pyright 1.1.409) rather than assumed:
+a TypedDict catches that typo on `rec["typo"]` but NOT on `rec.get("typo")`,
+which yields `Any | None` and reports nothing -- for a single TypedDict and a
+union alike. So the catch belongs to the `if "field" in rec:`-plus-subscript
+form alone, and `.get` buys ergonomics only. An earlier draft of this docstring
+claimed it for the whole surface, which is the kind of overstatement that is
+worst in the module defining the project's shapes.
 
 The record types are `total=False` on purpose. These describe hand-editable
 YAML where most fields are genuinely optional: a patent has no venue, an
@@ -593,6 +601,16 @@ def load_mapping(path: pathlib.Path) -> dict[str, Any]:
 
 def load_publication(path: pathlib.Path) -> Publication:
     return cast("Publication", load_mapping(path))
+
+
+def load_activity(path: pathlib.Path) -> ActivityRecord:
+    """One talk / course / award / impact / supervision record.
+
+    Added late: 150 of these sit on disk and `migrate/activities.py` only ever
+    WROTE them, so nothing read them back and `relationship` / `type` were
+    never checked against their Literals. The test suite was the first reader.
+    """
+    return cast("ActivityRecord", load_mapping(path))
 
 
 def load_grant(path: pathlib.Path) -> Grant:

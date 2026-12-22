@@ -24,28 +24,45 @@ import argparse
 import pathlib
 import shutil
 import sys
-
-import yaml
+from collections.abc import Mapping
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping   # noqa: E402  (path set above)
+from _schema import load_site_reference   # noqa: E402  (path set above)
 
 # staged artifact -> the live file it replaces
-INSTALL = {
+INSTALL: dict[str, str] = {
     "build/site-publications.yaml": "publications.yaml",
     "build/site-funding.yaml": "funding.yaml",
 }
 
+# One entry on either side of the delta. `Mapping[str, object]` because this
+# installer compares a PUBLICATION row against a publication row and a GRANT
+# row against a grant row without knowing which file it is holding, and the
+# only two things it does with a row are read its `id` and compare it for
+# equality. `object` rather than `Any` so neither read can be used unnarrowed.
+Entry = Mapping[str, object]
 
-def _entries(path: pathlib.Path) -> dict[str, dict]:
+
+def _entries(path: pathlib.Path) -> dict[str, Entry]:
     """Top-level records keyed by id, for a per-entry delta rather than a line
-    count. A line diff on a re-serialised YAML file is noise."""
+    count. A line diff on a re-serialised YAML file is noise.
+
+    Both the staged artifacts and the live files it installs them over are
+    `_site-reference`-shaped documents, so the two branches read LITERAL keys
+    off a typed document rather than looping over field-name strings -- which
+    is also the only form pyright key-checks (C-4).
+
+    No `or {}` on the load: `load_site_reference` goes through `load_mapping`,
+    which raises `SystemExit` for anything that is not a mapping, so the old
+    default could never fire (`docs/type-system-design.md` §7 finding 12).
+    """
     if not path.is_file():
         return {}
-    doc = load_mapping(path) or {}
-    for field in ("publications", "grants"):
-        if field in doc:
-            return {str(r.get("id")): r for r in doc[field]}
+    doc = load_site_reference(path)
+    if "publications" in doc:
+        return {str(r.get("id")): r for r in doc["publications"]}
+    if "grants" in doc:
+        return {str(r.get("id")): r for r in doc["grants"]}
     return {}
 
 

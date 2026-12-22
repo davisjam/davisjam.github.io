@@ -53,7 +53,11 @@ VOLATILE = [
 DPI = 150
 
 
-def _run(cmd: list[str], cwd: pathlib.Path | None = None) -> subprocess.CompletedProcess:
+def _run(cmd: list[str],
+         cwd: pathlib.Path | None = None) -> subprocess.CompletedProcess[str]:
+    # `[str]` because `text=True`: without the argument every `.stdout` and
+    # `.stderr` below is read as an unknown, which is how a gate comes to
+    # compare two things whose type nothing checked.
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=600)
 
 

@@ -489,6 +489,12 @@ NameError fix is also inside G8's file set; D0 touches that one line only.
 > **`rec.get("field") or ""`**. This is the whole answer to
 > `reportTypedDictNotRequiredAccess`; the pilot's last 2 errors were both this.
 >
+> **MEASURED CORRECTION (G9, 261222).** `.get("typo")` on a TypedDict does NOT
+> error under strict -- it yields `Any | None`, single TypedDict and union
+> alike. Only `rec["typo"]` errors. The two forms protect different things:
+> prefer `in`-guard-plus-subscript wherever the field NAME matters, and reserve
+> `.get(..., default)` for where a fallback is genuinely wanted.
+>
 > **C-4 (copy loops).** `for f in ("year", "pages"): rec[f] = src[f]`
 > type-checks **only** because pyright infers `f` as a literal union *and*
 > `src[f]` is `Any`. Verified to break if you annotate the tuple

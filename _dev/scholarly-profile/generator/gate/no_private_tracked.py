@@ -25,10 +25,12 @@ tier assignment that has been copied into a public venue record is.
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import subprocess
 import sys
+from typing import Any, Union
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from _schema import load_mapping   # noqa: E402  (path set above)
@@ -36,6 +38,12 @@ from _schema import load_mapping   # noqa: E402  (path set above)
 PRIVATE_DIR = re.compile(r"(^|/)private/")
 # Derived artifacts that are confidential by provenance rather than by path.
 PRIVATE_DERIVED = re.compile(r"(^|/)build-private/|\.private\.(pdf|rtf|docx|json|yaml)$")
+
+# A parsed JSON or YAML document walked for its KEYS rather than read by
+# field. Spelled out recursively because that is genuinely the shape -- the
+# taint walk below descends arbitrary nesting in files it does not own, and
+# this is what lets it do so without an `Any` or a blanket `object`.
+Parsed = Union["dict[str, Parsed]", "list[Parsed]", str, int, float, bool, None]
 
 
 def _git(args: list[str], repo: pathlib.Path) -> list[str]:
@@ -47,7 +55,7 @@ def _git(args: list[str], repo: pathlib.Path) -> list[str]:
 
 
 def check_tracked(repo: pathlib.Path, root: str) -> list[str]:
-    findings = []
+    findings: list[str] = []
     for path in _git(["ls-files", "--", root], repo):
         if PRIVATE_DIR.search(path):
             findings.append(f"TRACKED PRIVATE RECORD: {path}")
@@ -62,15 +70,14 @@ def check_tracked(repo: pathlib.Path, root: str) -> list[str]:
 
 def _has_key(path: pathlib.Path, key: str) -> bool:
     """True if `key` appears as a mapping key anywhere in a structured file."""
-    import json as _json
-
-    import yaml as _yaml
+    doc: Parsed
     try:
-        doc = (_json.loads(path.read_text()) if path.suffix == ".json"
+        doc = (json.loads(path.read_text()) if path.suffix == ".json"
                else load_mapping(path))
     except Exception:                          # noqa: BLE001 - unparseable is
         return False                           # not evidence of a leak
-    stack, want = [doc], key.lower()
+    stack: list[Parsed] = [doc]
+    want = key.lower()
     while stack:
         node = stack.pop()
         if isinstance(node, dict):
@@ -109,18 +116,23 @@ def check_taint(private_files: list[pathlib.Path],
         if p.suffix not in (".yaml", ".yml"):
             continue
         try:
-            doc = load_mapping(p) or {}
+            # These documents are deliberately schemaless -- three unrelated
+            # files sharing a filename pattern, 11 distinct top-level keys
+            # between them -- so they are read as `Any`, by decision rather
+            # than omission (docs/type-system-design.md §2).
+            doc: dict[str, Any] = load_mapping(p)
         except Exception:                       # noqa: BLE001 - a malformed
             continue                            # private file is not a leak
-        if not isinstance(doc, dict) or doc.get("disclosure") != "private":
+        if doc.get("disclosure") != "private":
             continue
         name = str(doc.get("scheme") or p.stem)
+        venue_rows: list[Any] = doc.get("venues") or []
         schemes[name] = {
             str(v.get("abbreviation") or v.get("full_name")): v.get("tier")
-            for v in (doc.get("venues") or []) if v.get("tier") is not None
+            for v in venue_rows if v.get("tier") is not None
         }
 
-    findings = []
+    findings: list[str] = []
     for pub in public_files:
         try:
             text = pub.read_text(errors="replace")

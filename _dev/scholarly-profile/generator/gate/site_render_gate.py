@@ -24,6 +24,7 @@ import pathlib
 import re
 import sys
 import unicodedata
+from typing import Literal, NamedTuple
 
 # A generated page declares itself; the banner is also what keeps a
 # hand-maintained page from being silently adopted into the gate.
@@ -31,8 +32,27 @@ BANNER = re.compile(r"GENERATED", re.I)
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 
 
-def split_blocks(text: str) -> list[tuple[str, object]]:
-    """-> [('list', [item, ...]) | ('line', str)] preserving document order.
+class LineBlock(NamedTuple):
+    """One line outside any list. Compared as an exact string."""
+    text: str
+    kind: Literal["line"] = "line"
+
+
+class ListBlock(NamedTuple):
+    """One markdown list. Compared as a SET -- see the module docstring."""
+    items: list[str]
+    kind: Literal["list"] = "list"
+
+
+# The two differ in how they are COMPARED, which is the whole subject of this
+# file, so they are two types rather than one with a mode flag. `kind`
+# discriminates the union, which is what lets the line branch below read
+# `.text` and the list branch `.items` without either being an `object`.
+Block = LineBlock | ListBlock
+
+
+def split_blocks(text: str) -> list[Block]:
+    """-> [ListBlock(items) | LineBlock(text)] preserving document order.
 
     A list ITEM includes its continuation lines. The publications page writes
     each entry as `1. *Title*.` followed by indented author and venue lines,
@@ -41,21 +61,21 @@ def split_blocks(text: str) -> list[tuple[str, object]]:
     continuations were then compared position by position. The injection test
     is what surfaced that; the reorder allowance did not work before it.
     """
-    out: list[tuple[str, object]] = []
+    out: list[Block] = []
     items: list[str] = []
     cur: list[str] | None = None
 
-    def flush_item():
+    def flush_item() -> None:
         nonlocal cur
         if cur is not None:
             items.append(" ".join(" ".join(cur).split()))
             cur = None
 
-    def flush_list():
+    def flush_list() -> None:
         nonlocal items
         flush_item()
         if items:
-            out.append(("list", items))
+            out.append(ListBlock(items))
             items = []
 
     for line in text.splitlines():
@@ -68,7 +88,7 @@ def split_blocks(text: str) -> list[tuple[str, object]]:
             cur.append(line)
         else:
             flush_list()
-            out.append(("line", " ".join(line.split())))
+            out.append(LineBlock(" ".join(line.split())))
     flush_list()
     return out
 
@@ -86,7 +106,8 @@ def compare_text(want: str, got: str) -> tuple[list[str], list[str]]:
     want = unicodedata.normalize("NFC", want)
     got = unicodedata.normalize("NFC", got)
     wb, gb = split_blocks(want), split_blocks(got)
-    findings, reorders = [], []
+    findings: list[str] = []
+    reorders: list[str] = []
 
     if len(wb) != len(gb):
         # Structure changed; fall back to a plain line diff, which localizes
@@ -97,27 +118,28 @@ def compare_text(want: str, got: str) -> tuple[list[str], list[str]]:
         return [f"structure changed ({len(wb)} blocks -> {len(gb)}); "
                 f"{len(delta)} differing line(s)"] + delta[:20], []
 
-    for i, ((wk, wv), (gk, gv)) in enumerate(zip(wb, gb)):
-        if wk != gk:
-            findings.append(f"block {i}: {wk} became {gk}")
-        elif wk == "line":
-            if wv != gv:
-                findings.append(f"line changed:\n      - {wv[:100]}\n      + {gv[:100]}")
-        else:
-            lost, gained = set(wv) - set(gv), set(gv) - set(wv)
+    for i, (w, g) in enumerate(zip(wb, gb)):
+        if w.kind != g.kind:
+            findings.append(f"block {i}: {w.kind} became {g.kind}")
+        elif isinstance(w, LineBlock) and isinstance(g, LineBlock):
+            if w.text != g.text:
+                findings.append(f"line changed:\n      - {w.text[:100]}"
+                                f"\n      + {g.text[:100]}")
+        elif isinstance(w, ListBlock) and isinstance(g, ListBlock):
+            lost, gained = set(w.items) - set(g.items), set(g.items) - set(w.items)
             if lost or gained:
                 for x in sorted(lost)[:4]:
                     findings.append(f"list item LOST:   {x[:96]}")
                 for x in sorted(gained)[:4]:
                     findings.append(f"list item GAINED: {x[:96]}")
-            elif wv != gv:
+            elif w.items != g.items:
                 # Same items, different order: allowed, but say so.
-                reorders.append(f"list of {len(wv)} item(s) reordered")
+                reorders.append(f"list of {len(w.items)} item(s) reordered")
     return findings, reorders
 
 
 def pages(site: pathlib.Path) -> list[pathlib.Path]:
-    found = []
+    found: list[pathlib.Path] = []
     for p in list(site.glob("*.md")) + list((site / "_pages").glob("*.md")):
         try:
             if BANNER.search(p.read_text(errors="replace")[:4000]):
@@ -141,7 +163,12 @@ def main(argv: list[str]) -> int:
                          f"that scans nothing always passes")
 
     if a.mode == "capture":
-        snap = {str(p.relative_to(a.site.resolve())): p.read_text() for p in found}
+        # `{page path: rendered text}` and nothing more -- this file is both
+        # the only producer and the only consumer of the baseline, so the
+        # shape is knowable here rather than `Any`
+        # (docs/type-system-design.md §3).
+        snap: dict[str, str] = {
+            str(p.relative_to(a.site.resolve())): p.read_text() for p in found}
         a.baseline.parent.mkdir(parents=True, exist_ok=True)
         a.baseline.write_text(json.dumps(snap, indent=1, ensure_ascii=False))
         print(f"  captured {len(snap)} generated page(s) -> {a.baseline}")

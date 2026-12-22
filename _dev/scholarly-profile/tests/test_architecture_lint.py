@@ -108,7 +108,7 @@ def test_every_pipeline_script_is_a_build_stage(subdir: str) -> None:
 def test_every_build_stage_resolves_to_a_file():
     """The converse: a stage naming a script that does not exist fails at run
     time, mid-pipeline, after earlier stages have already written."""
-    missing = []
+    missing: list[str] = []
     for argv in _stage_argv():
         if argv and argv[0].endswith(".py") and not (PROJECT / argv[0]).is_file():
             missing.append(argv[0])
@@ -231,7 +231,7 @@ def test_no_stage_reads_the_file_another_stage_writes_into_site_data():
     site-data directory. `--site-yaml` is different and allowed: it is a real
     source the migration reads, not a baseline it carries fields from.
     """
-    bad = []
+    bad: list[tuple[str, str]] = []
     for argv in _stage_argv():
         for flag, value in zip(argv, argv[1:]):
             if flag == "--reference" and "/davis-web/data" in value:
@@ -256,3 +256,49 @@ def test_the_pinned_reference_exists_and_is_not_generated():
             f"{name} in the pinned reference carries a GENERATED banner -- it "
             f"has been overwritten with exporter output, which re-creates the "
             f"feedback loop it exists to break")
+
+
+# --------------------------------------------------------------------------
+# the one join the checker cannot make for us
+# --------------------------------------------------------------------------
+
+def test_required_field_names_exist_on_their_record_types() -> None:
+    """`REQUIRED` names fields as strings; nothing checks they are real.
+
+    Found by dispatch G9, and it is not a nicety. Two facts compose badly:
+
+      `field in rec` narrows ONLY for a literal key, so a loop over a tuple of
+      field names cannot use the guard form; and
+
+      `rec.get("typo")` does not error under strict -- it yields `Any | None`.
+
+    So the loops that assert over `REQUIRED` are forced onto `.get(field)`,
+    which checks neither presence nor the NAME. Those field names are
+    therefore invisible to pyright no matter how well the records are typed:
+    rename `title` to `name` in `Publication` and every type check still
+    passes while the assertion silently tests a field that no longer exists.
+
+    This test is the only thing standing in that gap, which is why it reads
+    the types rather than restating them.
+    """
+    import typing
+
+    import _schema
+
+    types = {
+        "publication": _schema.Publication,
+        "grant": _schema.Grant,
+        "person": _schema.Person,
+        "venue": _schema.Venue,
+    }
+    assert set(_schema.REQUIRED) == set(types), (
+        f"REQUIRED covers {sorted(_schema.REQUIRED)} but this test knows "
+        f"{sorted(types)} -- add the new record type here too")
+
+    for kind, fields in _schema.REQUIRED.items():
+        declared = set(typing.get_type_hints(types[kind]))
+        unknown = [f for f in fields if f not in declared]
+        assert not unknown, (
+            f"REQUIRED[{kind!r}] names {unknown}, which {types[kind].__name__} "
+            f"does not declare. Either the field was renamed and REQUIRED was "
+            f"not, or REQUIRED is asserting on a field that never existed.")

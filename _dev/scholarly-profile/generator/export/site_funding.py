@@ -28,8 +28,29 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping, load_publication   # noqa: E402  (path set above)
+from _schema import (SiteId, SiteRefGrant,   # noqa: E402  (path set above)
+                     load_grants, load_site_reference)
 from _titles import norm_title            # noqa: E402  (path set above)
+
+# One adapted row on its way to `funding.yaml`. A MAPPING rather than a record
+# shape, for the same reason `export/site_publications.py`'s `SiteRow` is:
+# the editorial carry loop below
+# writes field names out of a tuple, so the key set is not knowable at author
+# time. `object` rather than `Any` keeps every read honest.
+GrantRow = dict[str, object]
+
+
+def reference_id(row: SiteRefGrant) -> SiteId:
+    """The site id a reference grant is joined on.
+
+    All 24 live rows carry one. A row without one cannot be matched to a
+    record, carried, counted as dropped or ordered -- every use below is a join
+    on this field -- so an absent id is a hard failure rather than a row that
+    silently matches nothing.
+    """
+    if "id" not in row:
+        raise SystemExit(f"reference grant with no `id`: {row.get('title') or row}")
+    return row["id"]
 
 
 def main(argv: list[str]) -> int:
@@ -40,27 +61,37 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args(argv)
 
-    ref = load_mapping(a.reference)
-    by_id = {g["id"]: g for g in ref["grants"]}
-    by_num = {str(g.get("number")): g for g in ref["grants"] if g.get("number")}
-    by_title = {norm_title(g.get("title")): g for g in ref["grants"]}
+    ref = load_site_reference(a.reference)
+    if "grants" not in ref:
+        raise SystemExit(f"{a.reference}: no `grants:` list -- there is nothing "
+                         f"to carry the unmigrated fields from")
+    ref_grants = ref["grants"]
+    by_id = {reference_id(g): g for g in ref_grants}
+    by_num = {str(g.get("number")): g for g in ref_grants if g.get("number")}
+    by_title = {norm_title(g.get("title")): g for g in ref_grants}
 
-    recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
-    out, added = [], []
-    used_ids = set()
+    # `load_grants`, not `load_publication`: these are GRANT records, and
+    # reading them as publications is what made `category` and `number` read as
+    # fields a publication does not have (`docs/type-system-design.md` §7
+    # finding 8).
+    recs = load_grants(a.records)
+    out: list[GrantRow] = []
+    added: list[str] = []
+    used_ids: set[SiteId] = set()
     counters: dict[str, int] = {}
-    for g in ref["grants"]:
-        pre, _, n = g["id"].rpartition("-")
+    for ref_grant in ref_grants:
+        pre, _, n = reference_id(ref_grant).rpartition("-")
         if n.isdigit():
             counters[pre] = max(counters.get(pre, 0), int(n))
 
     for rec in recs:
-        src = (by_id.get(rec.get("_site_id"))
-               or by_num.get(str(rec.get("number", "")))
-               or by_title.get(norm_title(rec.get("title"))) or {})
+        sid = rec.get("_site_id")
+        src: SiteRefGrant = ((by_id.get(sid) if sid is not None else None)
+                             or by_num.get(str(rec.get("number", "")))
+                             or by_title.get(norm_title(rec.get("title"))) or {})
         if src:
-            used_ids.add(src["id"])
-            gid = src["id"]
+            gid = reference_id(src)
+            used_ids.add(gid)
         else:
             # The CV numbers INTERNAL grants IG-, external G-, gifts GK-.
             # Giving a Purdue-internal award a G- id inflated the external
@@ -73,34 +104,44 @@ def main(argv: list[str]) -> int:
             gid = f"{prefix}-{counters[prefix]}"
             added.append(f"[{gid}] {rec.get('title', '')[:46]}")
 
-        g = {"id": gid,
-             "sponsor": rec.get("sponsor") or src.get("sponsor"),
-             "title": rec.get("title") or src.get("title"),
-             "role": str(rec.get("role") or src.get("role") or "").split(" (")[0] or None}
+        g: GrantRow = {"id": gid,
+                       "sponsor": rec.get("sponsor") or src.get("sponsor"),
+                       "title": rec.get("title") or src.get("title"),
+                       "role": str(rec.get("role") or src.get("role") or "").split(" (")[0] or None}
         if rec.get("number"):
-            g["number"] = rec["number"]
+            g["number"] = rec.get("number")
         # Fall back to the website's dates. Emitting only the CV's left five
         # grants with no start year at all, which OBL-FUND-004 catches
         # because any date-ordered view then mis-sorts or drops them.
         if rec.get("start_year") or src.get("start"):
-            g["start"] = rec.get("start_year") or src["start"]
+            g["start"] = rec.get("start_year") or src.get("start")
         if rec.get("end_year") or src.get("end"):
-            g["end"] = rec.get("end_year") or src["end"]
+            g["end"] = rec.get("end_year") or src.get("end")
         if rec.get("url") or src.get("url"):
-            g["url"] = rec.get("url") or src["url"]
+            g["url"] = rec.get("url") or src.get("url")
         if rec.get("category"):
-            g["category"] = rec["category"]
-        # Editorial, not derivable from a grant record.
+            g["category"] = rec.get("category")
+        # Editorial, not derivable from a grant record. Read out of a WIDENED
+        # copy of the reference row: the field names come from a tuple, and
+        # C-4 measures variable-key indexing as the form that stops
+        # type-checking against a TypedDict. `dict(src)` is the sanctioned
+        # widening (C-7) and copies three keys' worth of row.
+        carried: dict[str, object] = dict(src)
         for f in ("projects", "note", "kind"):
-            if src.get(f) is not None:
-                g[f] = src[f]
+            if carried.get(f) is not None:
+                g[f] = carried[f]
         out.append({k: v for k, v in g.items() if v is not None})
 
-    order = {g["id"]: i for i, g in enumerate(ref["grants"])}
-    out.sort(key=lambda g: order.get(g["id"], 10_000))
-    doc = {"schema_version": ref.get("schema_version", 1)}
+    # Keyed by `object` rather than `SiteId`, like the publications exporter's:
+    # an emitted row's `id` is an `object` because a newly numbered grant mints
+    # its own, and widening the LOOKUP is honest where re-wrapping each row's
+    # id as a `SiteId` would merely assert the join rather than check it.
+    order: dict[object, int] = {reference_id(g): i
+                                for i, g in enumerate(ref_grants)}
+    out.sort(key=lambda row: order.get(row.get("id"), 10_000))
+    doc: dict[str, object] = {"schema_version": ref.get("schema_version", 1)}
     if ref.get("projects_legend") is not None:
-        doc["projects_legend"] = ref["projects_legend"]
+        doc["projects_legend"] = ref.get("projects_legend")
     doc["grants"] = out
 
     banner = ("# GENERATED from the records in _dev/scholarly-profile/profiles/<id>/grants/\n"
@@ -108,7 +149,7 @@ def main(argv: list[str]) -> int:
               "# Amounts are deliberately NOT published here; the records hold them.\n")
     a.out.write_text(banner + yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=120))
     dropped = [i for i in by_id if i not in used_ids]
-    print(f"  {len(out)} grants -> {a.out}  (reference had {len(ref['grants'])})")
+    print(f"  {len(out)} grants -> {a.out}  (reference had {len(ref_grants)})")
     print(f"  {len(added)} NEW to the website:")
     for x in added:
         print(f"    {x}")

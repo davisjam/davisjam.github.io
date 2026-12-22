@@ -19,9 +19,11 @@ import collections
 import pathlib
 
 import pytest
-import yaml
 
 from conftest import PROFILE
+from _schema import (ActivityRecord, Grant, Publication, load_activity,
+                     load_grant, load_mapping, load_publication, load_roster,
+                     load_venues)
 
 # Every record type the migrations emit, and the directory it lands in.
 # A new directory with no entry here fails `test_every_record_dir_is_known`,
@@ -54,20 +56,49 @@ def _publication_types() -> set[str]:
 PUBLICATION_TYPES = _publication_types()
 
 
-def _load(path: pathlib.Path) -> dict:
-    return yaml.safe_load(path.read_text())
+# The three shapes the seven directories hold. One alias rather than seven
+# types because the kind-generic tests below assert what all three SHARE -- a
+# key that matches the filename, no key invented from an empty lead, some date
+# -- and those are the invariants a NEW record directory would also have to
+# satisfy. Per-kind claims are made against `Publication` directly, below.
+AnyRecord = Publication | Grant | ActivityRecord
 
 
-def _records(kind: str) -> list[tuple[pathlib.Path, dict]]:
+def _record(kind: str, path: pathlib.Path) -> AnyRecord:
+    """The right loader for a record directory.
+
+    Dispatched rather than one generic read, because `relationship` and `type`
+    are the fields `test_supervision_relationship_is_chair_or_member` pins and
+    they only carry their closed vocabularies on `ActivityRecord`.
+    """
+    if kind == "publications":
+        return load_publication(path)
+    if kind == "grants":
+        return load_grant(path)
+    return load_activity(path)
+
+
+def _records(kind: str) -> list[tuple[pathlib.Path, AnyRecord]]:
     d = PROFILE / kind / "public"
-    return [(f, _load(f)) for f in sorted(d.glob("*.yaml"))] if d.is_dir() else []
+    return [(f, _record(kind, f)) for f in sorted(d.glob("*.yaml"))] if d.is_dir() else []
+
+
+def _publications() -> list[tuple[pathlib.Path, Publication]]:
+    """The publication records, typed as publications.
+
+    Separate from `_records("publications")` so the tests below can read
+    `patent_number`, `_cv_id` and the rest -- fields no other record kind has,
+    and which the union would read as `Any`.
+    """
+    d = PROFILE / "publications" / "public"
+    return [(f, load_publication(f)) for f in sorted(d.glob("*.yaml"))] if d.is_dir() else []
 
 
 ALL_RECORDS = [(k, f, r) for k in RECORD_DIRS for f, r in _records(k)]
-PUBLICATIONS = _records("publications")
+PUBLICATIONS = _publications()
 
 
-def test_the_profile_is_not_empty():
+def test_the_profile_is_not_empty() -> None:
     """Guards every parametrised test below: a glob that matches nothing makes
     them all vacuously pass, which is how a coverage check reports green on an
     empty tree."""
@@ -75,7 +106,7 @@ def test_the_profile_is_not_empty():
     assert len(PUBLICATIONS) > 140, len(PUBLICATIONS)
 
 
-def test_every_record_dir_is_known():
+def test_every_record_dir_is_known() -> None:
     dirs = {d.name for d in PROFILE.iterdir()
             if d.is_dir() and any(d.glob("*/*.yaml"))}
     unknown = dirs - set(RECORD_DIRS) - {"people", "venues"}
@@ -88,7 +119,7 @@ def test_every_record_dir_is_known():
 
 @pytest.mark.parametrize("kind, path, rec", ALL_RECORDS,
                          ids=[f"{k}/{f.stem}" for k, f, _ in ALL_RECORDS])
-def test_key_matches_filename(kind: str, path: pathlib.Path, rec: dict) -> None:
+def test_key_matches_filename(kind: str, path: pathlib.Path, rec: AnyRecord) -> None:
     """The exporters look records up by key and the migrations write them by
     key. If the two disagree, a hand-edit to one and not the other produces a
     record that is present on disk and absent from every output."""
@@ -102,7 +133,7 @@ def test_keys_are_unique_within_a_type(kind: str) -> None:
     assert not dupes, f"{kind}: duplicate keys {dupes}"
 
 
-def test_no_record_carries_an_anon_key():
+def test_no_record_carries_an_anon_key() -> None:
     """REGRESSION. Site-only publications were keyed from an EMPTY author
     list, yielding `anon2026identity` and friends -- keys that look ordinary
     and join to nothing in the packet's page cache.
@@ -113,11 +144,11 @@ def test_no_record_carries_an_anon_key():
     because it reads the real tree.
     """
     bad = [f"{k}/{r['key']}" for k, _, r in ALL_RECORDS
-           if str(r.get("key", "")).startswith("anon")]
+           if "key" in r and str(r["key"]).startswith("anon")]
     assert not bad, f"records keyed from an empty lead: {bad}"
 
 
-def _date_of(rec: dict) -> object:
+def _date_of(rec: AnyRecord) -> object:
     """Records date themselves differently by type and that is correct: a
     paper has a `year`, a grant has a PERIOD, a talk has a `when`. Only the
     presence of some date is a shared invariant."""
@@ -140,7 +171,11 @@ def test_records_carry_a_date(kind: str) -> None:
         pytest.skip("impact statements are undated by nature -- "
                     "a CVE count or a press mention is not an event")
     ceiling = {"grants": 4}.get(kind, 0)
-    undated = sorted(r["key"] for _, r in _records(kind) if not _date_of(r))
+    # `.get("key", "")` rather than `r["key"]`: narrowing on key presence here
+    # would DROP a keyless undated record from the count, which is the one
+    # thing this ceiling must not do. A keyless record is caught by
+    # `test_key_matches_filename`, and would report here as `''`.
+    undated = sorted(r.get("key", "") for _, r in _records(kind) if not _date_of(r))
     assert len(undated) <= ceiling, f"{kind}: {len(undated)} undated: {undated}"
 
 
@@ -149,36 +184,56 @@ def test_records_carry_a_date(kind: str) -> None:
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_has_the_fields_every_exporter_reads(path: pathlib.Path, rec: dict) -> None:
+def test_publication_has_the_fields_every_exporter_reads(path: pathlib.Path, rec: Publication) -> None:
     for field in ("key", "type", "title", "authors"):
         assert rec.get(field), f"{path.name}: missing {field}"
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_type_is_in_the_closed_set(path: pathlib.Path, rec: dict) -> None:
+def test_publication_type_is_in_the_closed_set(path: pathlib.Path, rec: Publication) -> None:
     """An unrecognised type does not error -- the CV exporter files it under
-    reports. So the vocabulary is closed here instead."""
+    reports. So the vocabulary is closed here instead.
+
+    Still a real check with `type` declared as a `Literal`: `load_publication`
+    casts without validating, so the Literal is a claim about the shape and
+    this is the claim about the 146 files on disk. The two are different
+    propositions, which is the whole reason `REQUIRED` and the TypedDicts both
+    exist.
+    """
+    assert "type" in rec, f"{path.name}: no type"
     assert rec["type"] in PUBLICATION_TYPES, f"{path.name}: type {rec['type']!r}"
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_authors_are_named(path: pathlib.Path, rec: dict) -> None:
+def test_publication_authors_are_named(path: pathlib.Path, rec: Publication) -> None:
     """Every author slot carries a display name. The patents arrived with bare
     surnames and no initials, which is how that defect looked on disk."""
+    # Asserted rather than defaulted to `[]`: an absent `authors` would make
+    # the loop body never run and this test pass vacuously, which is worse
+    # than the KeyError it replaces.
+    assert "authors" in rec, f"{path.name}: no authors"
     for i, a in enumerate(rec["authors"]):
         assert isinstance(a, dict), f"{path.name}: author {i} is not a mapping"
         assert a.get("name"), f"{path.name}: author {i} has no name"
 
 
 @pytest.mark.parametrize("path, rec", PUBLICATIONS, ids=[f.stem for f, _ in PUBLICATIONS])
-def test_publication_year_is_plausible(path: pathlib.Path, rec: dict) -> None:
-    if rec.get("year") is None:
+def test_publication_year_is_plausible(path: pathlib.Path, rec: Publication) -> None:
+    # Bound rather than re-indexed: `.get(...) is None` covers both an absent
+    # key and an explicit null, and `rec["year"] is None` after an `in` guard
+    # is `reportUnnecessaryComparison` -- the checker would have made the
+    # explicit-null half of this skip unwritable.
+    year = rec.get("year")
+    if year is None:
         pytest.skip("no year; counted by the coverage floor, not pinned here")
-    assert isinstance(rec["year"], int), f"{path.name}: year is {type(rec['year'])}"
-    assert 1990 <= rec["year"] <= 2035, f"{path.name}: year {rec['year']}"
+    # `Year` is declared `int`, but `load_publication` casts without checking,
+    # so a `year: "2026"` in the YAML reaches here as a str. This is the check
+    # that the declaration is true of the data.
+    assert isinstance(year, int), f"{path.name}: year is {type(year)}"
+    assert 1990 <= year <= 2035, f"{path.name}: year {year}"
 
 
-def test_no_two_records_describe_the_same_patent():
+def test_no_two_records_describe_the_same_patent() -> None:
     """REGRESSION, and the defect this whole test file paid for on its first
     run. US 11,023,341 B2 existed TWICE: the CV ends its title
     "Tolerance-to-Storage-Failure(s)", the website ends it "Tolerance to
@@ -195,7 +250,7 @@ def test_no_two_records_describe_the_same_patent():
             continue
         digits = "".join(c for c in str(r.get("patent_number") or "") if c.isdigit())
         if digits:
-            seen[digits].append(r["key"])
+            seen[digits].append(r.get("key", ""))
     dupes = {n: ks for n, ks in seen.items() if len(ks) > 1}
     assert not dupes, f"one patent held by several records: {dupes}"
 
@@ -207,13 +262,13 @@ def test_no_two_records_describe_the_same_patent():
 # patent check above works precisely because a patent number is not positional.
 
 
-def test_site_and_cv_ids_are_unique_where_present():
+def test_site_and_cv_ids_are_unique_where_present() -> None:
     """`_site_id` and `_cv_id` are how a record maps back to its row in the
     website data and its positional number in the CV. Two records claiming one
     id means one of them is dropped at export, in whichever order the glob
     happens to return."""
     for field in ("_site_id", "_cv_id"):
-        seen = collections.Counter(r[field] for _, r in PUBLICATIONS if r.get(field))
+        seen = collections.Counter(r.get(field) for _, r in PUBLICATIONS if r.get(field))
         dupes = [k for k, n in seen.items() if n > 1]
         assert not dupes, f"duplicate {field}: {dupes}"
 
@@ -222,28 +277,34 @@ def test_site_and_cv_ids_are_unique_where_present():
 # cross-references -- the reason a registry exists
 # --------------------------------------------------------------------------
 
-def test_every_venue_reference_resolves():
+def test_every_venue_reference_resolves() -> None:
     """A `venue` that is not in the registry gets no tier, no acceptance rate
     and no full name in the CV -- it renders as a blank, which reads as "not
     published anywhere" rather than as an error."""
-    reg = _load(PROFILE / "venues" / "public" / "registry.yaml")["venues"]
-    missing = sorted({r["venue"] for _, r in PUBLICATIONS
-                      if r.get("venue") and r["venue"] not in reg})
+    reg = load_venues(PROFILE / "venues" / "public" / "registry.yaml")
+    # Bound by the filter rather than guarded by `in`: the original tested
+    # TRUTHINESS, so a record carrying `venue: null` is skipped and not
+    # reported as unregistered. An `in` guard would change that.
+    missing = sorted({v for _, r in PUBLICATIONS
+                      if (v := r.get("venue", "")) and v not in reg})
     assert not missing, f"venues absent from the registry: {missing}"
 
 
-def test_every_person_reference_resolves():
+def test_every_person_reference_resolves() -> None:
     """An author `person` key that is not in the roster cannot be marked as a
     mentee in the CV or annotated in the packet. It fails open -- the author
     simply renders unmarked -- so nothing surfaces it but this."""
-    roster = _load(PROFILE / "people" / "public" / "roster.yaml")["people"]
+    roster = load_roster(PROFILE / "people" / "public" / "roster.yaml")
+    # `.get("authors", [])` is safe here where it would be vacuous in
+    # `test_publication_authors_are_named`: a record with no authors carries no
+    # person keys, so skipping it cannot weaken a claim ABOUT person keys.
     missing = collections.Counter(
-        a["person"] for _, r in PUBLICATIONS for a in r["authors"]
-        if a.get("person") and a["person"] not in roster)
+        p for _, r in PUBLICATIONS for a in r.get("authors", [])
+        if (p := a.get("person", "")) and p not in roster)
     assert not missing, f"author keys absent from the roster: {dict(missing)}"
 
 
-def test_supervision_relationship_is_chair_or_member():
+def test_supervision_relationship_is_chair_or_member() -> None:
     """REGRESSION. The advisee-versus-committee-member distinction was lost
     because the extractor read `\\NewPart` and not `\\NewSubPart`, which put
     another advisor's student's thesis on the publications page as though it
@@ -283,7 +344,23 @@ def test_no_two_records_describe_the_same_work_under_variant_titles() -> None:
     site_only = [r for _, r in PUBLICATIONS if not r.get("_cv_id")]
     assert len(site_only) <= 1, (
         "site-only records, each a candidate duplicate: "
-        + ", ".join(f"{r['key']} ({r.get('_site_id')})" for r in site_only))
+        + ", ".join(f"{r.get('key', '')} ({r.get('_site_id')})" for r in site_only))
+
+
+def _alias_pairs() -> list[dict[str, object]]:
+    """The `same_work` entries of `publications/title-aliases.yaml`.
+
+    `dict[str, object]` rather than a TypedDict: `_schema.py` names no shape
+    for this document (`migrate/publications.py` reads it through
+    `load_mapping`), and `object` forces every read below to narrow instead of
+    letting an unknown field pass as `Any`. A declared shape would have to
+    spell `canonical_title` as `Literal["cv", "site"]`, which is exactly the
+    pair the test two functions down exists to catch a departure from -- the
+    Literal would make that assertion read as always-true.
+    """
+    path = PROFILE / "publications" / "title-aliases.yaml"
+    pairs: list[dict[str, object]] = load_mapping(path).get("same_work") or []
+    return pairs
 
 
 def test_every_title_alias_is_confirmed_by_a_human() -> None:
@@ -292,9 +369,7 @@ def test_every_title_alias_is_confirmed_by_a_human() -> None:
     An unconfirmed pair stays two records by design -- so an unconfirmed entry
     is unfinished work, not a resting state, and each must say WHO confirmed it
     and on what evidence."""
-    path = PROFILE / "publications" / "title-aliases.yaml"
-    doc = yaml.safe_load(path.read_text()) or {}
-    pairs = doc.get("same_work") or []
+    pairs = _alias_pairs()
     assert pairs, "no alias pairs -- the file or its schema moved"
     unconfirmed = [e["cv_id"] for e in pairs if not e.get("confirmed")]
     assert not unconfirmed, f"alias pairs awaiting confirmation: {unconfirmed}"
@@ -312,9 +387,7 @@ def test_every_alias_declares_which_title_is_canonical() -> None:
     Which spelling is canonical is a human ruling, the same as whether the two
     are one work, so it has to be STATED. A default is a ruling nobody made.
     """
-    path = PROFILE / "publications" / "title-aliases.yaml"
-    doc = yaml.safe_load(path.read_text()) or {}
-    pairs = doc.get("same_work") or []
+    pairs = _alias_pairs()
     assert pairs, "no alias pairs -- the file or its schema moved"
     undeclared = [e["cv_id"] for e in pairs
                   if e.get("canonical_title") not in ("cv", "site")]

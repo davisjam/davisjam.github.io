@@ -41,6 +41,7 @@ def content_word(text: object, default: str = "untitled") -> str:
     return default
 
 
-def compose(lead: str, year: object, text: object, default: str = "untitled") -> str:
+def compose(lead: object, year: object, text: object,
+            default: str = "untitled") -> str:
     """`davis2027cheap` -- lead token, year, first content word."""
     return f"{slug(lead) or 'anon'}{year or 'nd'}{content_word(text, default)}"
