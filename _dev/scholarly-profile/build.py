@@ -249,7 +249,7 @@ STAGES = [
     # switched off.
     Stage("install-site", "report the website-data delta (install is --dry-run)",
           ["generator/export/install_site_data.py", "--site-data", str(SITE_DATA),
-           "--dry-run"],
+           "--site-data", str(SITE_REPO / "_dev/data"), "--dry-run"],
           [HERE / "build/site-publications.yaml", HERE / "build/site-funding.yaml",
            SITE_DATA],
           []),
@@ -298,6 +298,13 @@ STAGES = [
 # otherwise would be the fourth gate in this project to report a confident
 # falsehood.
 MODEL_EXEMPTIONS: dict[tuple[str, str], str] = {
+    ("install-site", "--site-data"):
+        "repeatable, so the script consumes it by ITERATION and each "
+        "destination is a loop variable -- unplaceable by static reading for "
+        "the same reason a list parameter always is. Both destinations are "
+        "named in the stage's argv and the delta is reported per directory, "
+        "so nothing is hidden; what the model cannot see is which of the two "
+        "a given write lands in, because the answer is both",
     ("activity-records", "--profile"):
         "names only the common parent of five output directories, which the "
         "script picks from its KIND table through a local variable; the five "

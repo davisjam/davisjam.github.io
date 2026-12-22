@@ -68,55 +68,71 @@ def _entries(path: pathlib.Path) -> dict[str, Entry]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
+    # Repeatable, because the website data exists in TWO live directories and
+    # a single-destination installer let them drift a full generation apart.
+    # `generators/_paths.py` supports two layouts on purpose -- the orchestrator
+    # one (data at davis-web/data/) and an in-site one (data at <site>/_dev/data/)
+    # so the site can regenerate itself standalone -- which means the same facts
+    # are published from two files. Installing only the first left the second
+    # holding a retired record, seven posters with the venue still folded into
+    # the title, and three reports that had since been accepted as conference
+    # papers. OBL-PUBS-001 reads the in-site copy, so the push failed on a
+    # mismatch between the page and a mirror nothing had updated.
+    #
+    # The join is named here rather than left to whoever remembers: one install
+    # writes every destination, so a stale mirror is not reachable.
     ap.add_argument("--site-data", type=pathlib.Path, required=True,
-                    help="the live data/ directory Jekyll reads")
+                    action="append", dest="site_data",
+                    help="a live data/ directory Jekyll reads; repeatable")
     ap.add_argument("--dry-run", action="store_true",
                     help="report the delta without writing")
     a = ap.parse_args(argv)
 
-    if not a.site_data.is_dir():
-        print(f"  no such directory: {a.site_data}")
-        return 1
+    for d in a.site_data:
+        if not d.is_dir():
+            print(f"  no such directory: {d}")
+            return 1
 
     total = 0
-    for staged_rel, live_name in INSTALL.items():
-        staged, live = pathlib.Path(staged_rel), a.site_data / live_name
-        if not staged.is_file():
-            print(f"  MISSING staged artifact {staged} -- run its exporter first")
-            return 1
+    for dest in a.site_data:
+        for staged_rel, live_name in INSTALL.items():
+            staged, live = pathlib.Path(staged_rel), dest / live_name
+            if not staged.is_file():
+                print(f"  MISSING staged artifact {staged} -- run its exporter first")
+                return 1
 
-        # This installer writes no banner of its own -- it copies files that
-        # already carry one. So it VERIFIES instead, which makes it the place
-        # the convention is actually enforced rather than merely followed.
-        # `site_publications.py` shipped without a banner and nobody noticed,
-        # because the live file had one: pasted in by hand, months earlier.
-        head = "".join(staged.read_text().splitlines(keepends=True)[:5])
-        if "GENERATED" not in head:
-            print(f"  {staged} has no GENERATED banner -- refusing to install it "
-                  f"over {live_name}, because the installed file would then look "
-                  f"hand-authored")
-            return 1
+            # This installer writes no banner of its own -- it copies files that
+            # already carry one. So it VERIFIES instead, which makes it the place
+            # the convention is actually enforced rather than merely followed.
+            # `site_publications.py` shipped without a banner and nobody noticed,
+            # because the live file had one: pasted in by hand, months earlier.
+            head = "".join(staged.read_text().splitlines(keepends=True)[:5])
+            if "GENERATED" not in head:
+                print(f"  {staged} has no GENERATED banner -- refusing to install it "
+                      f"over {live_name}, because the installed file would then look "
+                      f"hand-authored")
+                return 1
 
-        before, after = _entries(live), _entries(staged)
-        added = sorted(set(after) - set(before))
-        removed = sorted(set(before) - set(after))
-        changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
-        total += len(added) + len(removed) + len(changed)
+            before, after = _entries(live), _entries(staged)
+            added = sorted(set(after) - set(before))
+            removed = sorted(set(before) - set(after))
+            changed = sorted(k for k in set(before) & set(after) if before[k] != after[k])
+            total += len(added) + len(removed) + len(changed)
 
-        print(f"  {live_name}: {len(before)} -> {len(after)} entries")
-        for label, ids in (("added", added), ("REMOVED", removed), ("changed", changed)):
-            if ids:
-                shown = ", ".join(ids[:10]) + (" ..." if len(ids) > 10 else "")
-                print(f"    {label} {len(ids)}: {shown}")
-        if not (added or removed or changed):
-            print("    identical -- nothing to install")
-            continue
+            print(f"  {dest}/{live_name}: {len(before)} -> {len(after)} entries")
+            for label, ids in (("added", added), ("REMOVED", removed), ("changed", changed)):
+                if ids:
+                    shown = ", ".join(ids[:10]) + (" ..." if len(ids) > 10 else "")
+                    print(f"    {label} {len(ids)}: {shown}")
+            if not (added or removed or changed):
+                print("    identical -- nothing to install")
+                continue
 
-        if a.dry_run:
-            print("    dry run -- not written")
-            continue
-        shutil.copy2(staged, live)
-        print(f"    installed -> {live}")
+            if a.dry_run:
+                print("    dry run -- not written")
+                continue
+            shutil.copy2(staged, live)
+            print(f"    installed -> {live}")
 
     print(f"\n  {total} entry-level change(s)"
           f"{' (dry run)' if a.dry_run else ' installed'}")

@@ -24,9 +24,9 @@ publications:
   title: 'Epilogue: The Computer Engineer as Tool-User'
   authors: J.C. Davis
   year: 2023
-  pages: 439--442
-  omit_from_page: true
+  pages: 439–442
   cluster: engineering-education
+  omit_from_page: true
 - id: B-3
   type: book
   title: Software Engineering Handbook
@@ -926,7 +926,7 @@ publications:
     B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude,
     S.M. Shamasbi, I. Pashchenko, M. Wyrich, J.C. Davis, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel
   year: 2022
-  venue: Empirical Software Engineering (EMSE)
+  venue: Empirical Software Engineering (EMSE) (also presented at ICSE'22-JournalFirst)
   paper_url: https://arxiv.org/pdf/2011.06244
   links:
     video: https://www.youtube.com/watch?v=JKYkw-nxE8M
@@ -1559,13 +1559,13 @@ publications:
   authors: J.C. Davis
   year: 2020
   venue: ACM Student Research Competition (Grand Finals)
-  omit_from_page: true
   projects:
   - saferegex
   role_in_project:
     saferegex: core
   program_notes:
     saferegex: The Student Research Competition statement of the ReDoS problem and its defences.
+  omit_from_page: true
 - id: W-34
   type: workshop
   title: Rethinking Regex Engines to Address ReDoS
@@ -1637,7 +1637,6 @@ publications:
     and Teaching Track (ICSE-SEET)
   paper_url: https://arxiv.org/pdf/2612.25195
   not_yet_in_cv: true
-  section: C
 - id: R-17
   type: report
   title: Open Source Software, Closed Software Factory
@@ -1646,19 +1645,6 @@ publications:
   venue: Technical report
   paper_url: https://davisjam.github.io/files/publications/DavisJiangSynovicThiruvathukal-OpenSourceClosedSoftwareFactory-TechReport2026.pdf
   not_yet_in_cv: true
-- id: R-1
-  type: report
-  title: Model-Based Agentic Software Engineering
-  omit_from_page: true
-  authors: J.C. Davis, K. Kalu, H. Peng, and P.V. Patil
-  year: 2026
-  paper_url: https://arxiv.org/pdf/2608.25174
-  projects:
-  - mage
-  role_in_project:
-    mage: An 8-page condensed statement of the MAGE theory.
-  program_notes:
-    mage: An 8-page condensed statement of the MAGE theory.
 - id: R-2
   type: conference
   title: 'Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering'
@@ -1666,7 +1652,6 @@ publications:
   year: 2027
   venue: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
   paper_url: https://arxiv.org/pdf/2607.01087
-  section: C
   projects:
   - mage
   role_in_project:
@@ -1682,7 +1667,6 @@ publications:
   year: 2027
   venue: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
   paper_url: https://arxiv.org/pdf/2608.18180
-  section: C
   projects:
   - software-supply-chain
   role_in_project:
@@ -1807,8 +1791,7 @@ publications:
       itself.
 - id: R-12
   type: report
-  title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis.
-    https://arxiv.org/pdf/2505.03165. 2025'
+  title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis'
   authors: N. Ravi, A. Goel, J.C. Davis, and G.K. Thiruvathukal
   year: 2025
   venue: https://arxiv.org/pdf/2505.03165
@@ -1959,11 +1942,11 @@ publications:
   venue: The 12th Greater Chicago Area Systems Research Workshop
 - id: Ps-6
   type: poster
-  title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium (CERIAS’25)'
+  title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability'
   authors: K.G. Kalu, S. Torres-Arias, and J.C. Davis
   year: 2025
   venue: 2025 Purdue CERIAS Symposium
-  award: 'Award: Best Poster --- 1st-place'
+  award: 'Award: Best Poster — 1st-place'
 - id: Ps-7
   type: poster
   title: Exploring Deep Neural Network Reuse in Computational Natural Science
@@ -1981,35 +1964,33 @@ publications:
     paper: https://arxiv.org/pdf/2401.14629
 - id: Ps-9
   type: poster
-  title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection. 2024 Purdue CERIAS
-    Symposium (CERIAS’24)'
+  title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection'
   authors: S.R. Tanksalkar, J. Srinivasan, S. Danduri, P. Amusuo, J.C. Davis, and A. Machiry
   year: 2024
   venue: 2024 Purdue CERIAS Symposium
-  award: 'Award: Best Poster --- 1st-place'
+  award: 'Award: Best Poster — 1st-place'
 - id: Ps-10
   type: poster
-  title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue CERIAS Symposium
-    (CERIAS’24)'
+  title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing'
   authors: K.G. Kalu, S. Torres-Arias, and J.C. Davis
   year: 2024
   venue: 2024 Purdue CERIAS Symposium
 - id: Ps-11
   type: poster
-  title: Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)
+  title: Machine Learning Supply Chain Security
   authors: T.R. Schorlemmer, W. Jiang, and J.C. Davis
   year: 2023
   venue: 2023 Purdue CERIAS Symposium
-  award: 'Award: Best Poster --- 2nd-place'
+  award: 'Award: Best Poster — 2nd-place'
 - id: Ps-12
   type: poster
-  title: Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)
+  title: Trustworthy Re-use of Pre-trained Neural Networks
   authors: W. Jiang, T.R. Schorlemmer, and J.C. Davis
   year: 2023
   venue: 2023 Purdue CERIAS Symposium
 - id: Ps-13
   type: poster
-  title: Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium (CERIAS’22)
+  title: Plan for an evaluation of government cyber threat hunting processes
   authors: W. Maxam and J.C. Davis
   year: 2022
   venue: 2022 Purdue CERIAS Symposium

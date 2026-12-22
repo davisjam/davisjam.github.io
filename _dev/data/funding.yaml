@@ -27,7 +27,7 @@ grants:
 - id: G-2
   sponsor: US National Science Foundation
   title: 'Collaborative Research: SaTC 2.0: RES: AIGIS: Securing the Deep Learning Model Supply Chain'
-  role: PI
+  role: Purdue PI
   number: '2526621'
   start: 2026
   end: 2030
@@ -108,7 +108,7 @@ grants:
   sponsor: US National Science Foundation
   title: 'Collaborative Research: EAGER: CET: Exploring The Risks and Rewards of Large Language Models in Enabling Energy-Efficient
     Data Center Software Infrastructure'
-  role: PI
+  role: Purdue PI
   number: '2343596'
   start: 2024
   end: 2026
