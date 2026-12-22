@@ -8,61 +8,47 @@ were listed open while done, and the pyright count still read 1210. That is
 the doc-vs-reality drift this project exists to remove, sitting in the
 project's own queue file.
 
-## NOW — one step from the live website
+## NOW
 
-- [ ] **R1b. Drop `--dry-run` from `install-site`.** Every record now joins
-  (146 records, 0 site-only) and the only unrepresented row is R-1, retired on
-  purpose. What remains: install, regenerate the publications page from the
-  installed data, and confirm OBL-PUBS-001 passes with the CURRENT record set.
-  Earlier failures came from the data and the page describing different
-  generations, not from the section filter. **This is the last step between
-  the records and the published site.**
-- [ ] **R2. `build_publications.py` must refuse to run.** A one-time migration
-  whose docstring says so; re-running it rewrites `data/publications.yaml`
-  from a stale `cv-extract.json` and reverts the SSOT output. It cost four
-  reverts in one session. Delete it in Phase 8 or gate it behind an explicit
-  flag.
+- [ ] **T1. The three external money totals.** Internal ($234,431) and gifts
+  ($16,478) reconcile EXACTLY from the records, so the arithmetic is proven.
+  The three external constants do not. `export/cv_tex.py` now computes all five
+  and prints them beside the constants with a per-grant breakdown, writing
+  none. Needs the CV's own definition applied -- "awards TO PURDUE on which I
+  was PI or Co-PI" -- against a per-grant table a human can check. Four of my
+  own attempts at this were wrong; it wants the breakdown, not another guess.
+- [ ] **R1b. Drop `--dry-run` from `install-site`.** Every record joins; the
+  staged artifact is correct. What remains: install, regenerate the
+  publications page, confirm OBL-PUBS-001 passes with the current record set.
+  **Last step between the records and the live website.**
+- [ ] **CV remainder.** Phase 5 named publications, grants, students AND
+  service. Publications and grants are generated; **students and service are
+  still hand-maintained.**
+- [ ] **Website remainder.** service, awards, theses, people -- all
+  auto-generable per the author. Teaching stays authored prose (his call).
+- [ ] **DoD 8.** Fresh clone -> `python3 setup.py` -> green. Never run from a
+  pristine checkout. The only MAGE criterion still open.
+- [ ] **Epic defects.** DoD criterion 2 and Phase 3 both name `mypy`; this
+  project has never used it (pyright strict + ratchet). C-9 pins a test COUNT
+  ("1013 passed"), which goes stale every dispatch -- should say green or name
+  a floor.
+- [ ] **R2. `build_publications.py` must refuse to run** -- a one-time
+  migration whose re-run reverts the SSOT output. It cost four reverts.
 
-## NEXT — the SSOT work the user has scoped
+## MAGE -- 7 of 8 DoD criteria (`scholarly-profile-mage-261221`)
 
-- [ ] **S1. CV grant sections from records.** Phase 5's remainder: it always
-  specified GENERATED blocks for publications, grants, students AND service,
-  and only publications were built. The 27 grant records exist and the ingest
-  side is done. Watch the `\ifAnnualReview` triple-render and the
-  `IG-`/`G-`/`GK-` positional numbering.
-- [ ] **S2. Website service from records.** User: auto-generable.
-- [ ] **S3. Website awards from records.** User: auto-generable.
-- [ ] **S4. Website theses from records.** User: auto-generable. Must carry
-  `advisee` vs `committee` — losing it once put another advisor's student's
-  thesis on the publications page. `load_activity` now reads those records, so
-  the Literal is finally checked.
-- [ ] **S5. Website people from records.** User: can be SSOT'd. 308 roster
-  entries.
-- [x] **S6. Teaching stays authored prose.** User's call — natural prose, not
-  a record view. Closed as a decision, not a build.
-
-## MAGE — 4 of 8 DoD criteria met (`scholarly-profile-mage-261221`)
-
-- [x] **DoD 1. pytest green from the root** — 1014 passed, 2 skipped.
-- [x] **DoD 2. Type check clean at STRICT** — pyright 0 errors, from 1210.
-  `tools/typecheck.py` is now an ordinary fail-on-any gate, fatal in
-  pre-commit and pre-push.
-- [x] **DoD 3. A test per §1 defect** — 14 REGRESSION-marked tests across 5
-  files, each injection-verified against the defect it names.
-- [ ] **DoD 4. Every gate injection-tested — PARTIAL.** Coverage and privacy
-  verified firing by hand; the two RENDER gates were never exercised
-  end-to-end, and nothing pins any of it in a test file. Needs
-  `tests/test_gates.py` with a fixture per leak shape.
-- [ ] **DoD 5. `schema/*.md` generated from the types.** NOT BEGUN — still one
-  hand-written markdown file with no provenance banner, so it can drift from
-  `_schema.py` silently. Codegen + a staleness check.
-- [ ] **DoD 6. README architecture diagram generated from the layer model.**
-  NOT BEGUN — still hand-drawn mermaid, so it can describe a structure the
-  code no longer has.
-- [ ] **DoD 7. Typecheck + tests as `build.py` stages.** NOT BEGUN — they run
-  in the git hooks only, so a build can pass while the suite is red.
-- [ ] **DoD 8. Fresh clone -> `setup.py` -> green.** UNVERIFIED. `setup.py`
-  exists; nobody has run it from a clean checkout.
+- [x] **DoD 1-3.** Suite green; **strict pyright at 0** from 1210, across 12
+  dispatches in four waves, audited on the DIFF not the count; 14
+  revert-verified regression tests.
+- [x] **DoD 4.** `tests/test_gates.py`, 45 tests, a fixture per LEAK SHAPE.
+  Removing `re.S` now fails the taint test by name -- the defect that once let
+  the gate PASS a tree containing a deliberate leak.
+- [x] **DoD 5.** 16 `schema/*.md` GENERATED from `_schema.py`, staleness-checked
+  both ways. Replaced a FOURTH hand-maintained copy of the record model.
+- [x] **DoD 6.** README data-flow diagram generated from the pipeline model --
+  which DoD 6 had silently presupposed and nothing had built.
+- [x] **DoD 7.** `typecheck` and `tests` are build stages; 20 total. A build
+  cannot pass while the suite is red. **It caught its author twice.**
 
 ## LATER
 
@@ -92,6 +78,21 @@ project's own queue file.
   session and a fresh session would re-derive them.
 
 ## DONE
+
+- [x] **CV grant sections generated** (Phase 5's unbuilt half). 96 live call
+  sites -> 27, one per record, across [G-N] 23, [IG-N] 3, [GK-N] 1. Sloan mode
+  and both `\iffalse` blocks deleted -- none of it rendered. Render gate: TEXT
+  IDENTICAL, ALL 26 PAGES PIXEL-IDENTICAL in both branches. 111 lines removed,
+  nothing moved. **Shipped to Overleaf 674d054.**
+- [x] **Grant ingest year bug.** `clean()` glued `\AnnualReviewHighlight`'s two
+  arguments into "20232023", which no four-digit-year regex matches; four
+  grants lost `start_year`, and the multi-year ones were right only by luck.
+  Fixed by `cv_source.highlight_display()`. **Retired a ceiling I wrote that
+  was hiding it** -- see L3.
+- [x] **VIP Fall 2026.** Five teams captured, four published; `publish` field
+  added so withholding keeps the roster and is REPORTED on every run. Card
+  grid fixed (`auto-fit` -> `auto-fill`, three across, roster no longer gold
+  link-coloured). Intro copyedited 107 -> 56 words.
 
 - [x] **Strict typing driven to ZERO** across 12 dispatches in four waves,
   audited on the DIFF rather than the count — the design pass measured that
