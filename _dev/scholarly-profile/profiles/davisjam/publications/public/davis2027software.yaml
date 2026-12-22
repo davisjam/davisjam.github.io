@@ -1,4 +1,4 @@
-key: anon2027software
+key: davis2027software
 type: conference
 title: Software Engineering in the Age of Delegation
 authors:
@@ -19,3 +19,5 @@ year: 2027
 paper_url: https://arxiv.org/pdf/2612.25195
 venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software
   Engineering Education and Teaching Track (ICSE-SEET)
+eprint: '2612.25195'
+eprint_archive: arXiv

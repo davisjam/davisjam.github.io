@@ -1,4 +1,4 @@
-key: anon2026identity
+key: kalu2026identity
 type: report
 title: 'Identity-Based Signing Shifts, Not Solves, Usability: Evidence from Five Identity-Based Signing
   Ecosystems'
@@ -19,3 +19,5 @@ paper_url: https://arxiv.org/pdf/2603.17133
 links:
   paper: https://arxiv.org/pdf/2603.17133
 venue_display: arXiv
+eprint: '2603.17133'
+eprint_archive: arXiv

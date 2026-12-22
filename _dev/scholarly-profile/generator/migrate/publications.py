@@ -325,8 +325,26 @@ def main(argv: list[str]) -> int:
         # year and no venue at all.
         if s.get("venue"):
             rec["venue_display"] = s["venue"]
-        records[make_key({"authors": [], "title": s["title"], "year": s.get("year")}, roster)] = rec
+        # Key off the RESOLVED authors. Passing an empty list here produced
+        # keys like "anon2026identity" -- the slots were built a few lines
+        # above and then ignored.
+        skey = make_key(rec, roster)
+        if skey in records:
+            skey = f"{skey}-{sum(1 for k in records if k.startswith(skey)) + 1}"
+        records[skey] = rec
         extra += 1
+
+    # Derivations that apply to EVERY record. These used to live inside the
+    # CV loop, so a site-only record with an arXiv URL got no identifier --
+    # and the packet RAISES without one.
+    for rec in records.values():
+        if not rec.get("eprint"):
+            for u in (rec.get("paper_url"), (rec.get("links") or {}).get("paper")):
+                m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", str(u or ""))
+                if m:
+                    rec["eprint"] = m.group(1)
+                    rec["eprint_archive"] = "arXiv"
+                    break
 
     print(f"  {len(records)} records ({len(cv)} from the CV, {extra} site-only)")
     print(f"  {len(flags)} flag(s)")

@@ -1,0 +1,13 @@
+key: davis2021injection
+type: patent
+title: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance
+  to Hardware Failures
+authors:
+- person: davis-jc
+  name: J.C. Davis
+- person: davis-w
+  name: W. Davis
+_site_id: Pa-4
+year: 2021
+patent_number: US11023341B2
+venue_display: US patent, held by IBM
