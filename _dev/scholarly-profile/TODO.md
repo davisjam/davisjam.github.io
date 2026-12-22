@@ -17,47 +17,69 @@ project's own queue file.
   none. Needs the CV's own definition applied -- "awards TO PURDUE on which I
   was PI or Co-PI" -- against a per-grant table a human can check. Four of my
   own attempts at this were wrong; it wants the breakdown, not another guess.
-- [ ] **R1b. `install-site` is BLOCKED -- installing today would REVERT this
-  morning's acceptances.** Measured 261222, field by field, against the live
-  data. Six entries differ; four are regressions and two are losses:
+- [x] **R1b. `install-site` is UNBLOCKED and the site is republished.** Both
+  fixes landed 261222. (a) the reference pin was re-pinned surgically -- four
+  rows, J-1/J-2/R-16/R-3; the 3722-line churn in that file is YAML
+  re-serialisation, not content. (b) the real fix: a preprint venue no longer
+  survives contact with an accepted record, because the record's TYPE is the
+  authority. The installed delta came to four intentional changes: R-1 removed,
+  J-9 gains the Journal-First note, and G-2/G-10 go from "PI" to "Purdue PI".
 
-      J-1   venue  EMSE                      -> arXiv
-      J-2   venue  EMSE                      -> arXiv
-      R-16  venue  Proceedings of ICSE-SEET  -> "Technical report"
-      R-3   title  Ambiguous Metadata...     -> Reproducibility is Not Enough...
-            type   conference                -> report
-            year   2027                      -> 2026
-            venue  Proceedings of ICSE       -> arxiv.org/pdf/2608.18180
-      W-23  LOSES  doi 10.1109/ASP-DAC... and page_range 532--537
-      C-17  LOSES  pages: 22
+  Of the six entries that differed, five are resolved and one was never what it
+  looked like:
 
-  **Cause, and it is my design error.** The RECORDS are correct -- R-16 holds
-  `venue_display: Proceedings of the 49th IEEE/ACM ICSE...`, J-1 and J-2 hold
-  EMSE -- which is why the CV renders right. The site exporter reads
-  `venue_display_site`, a field I added 261222 to stop the website's wording
-  overwriting the CV's. It is populated from the PINNED REFERENCE, and I
-  pinned that to davis-web `3c00b79`, which PREDATES the ICSE'27 acceptances.
-  So the CV-facing field is current and the web-facing field is frozen at a
-  moment before three papers were accepted. Pinning fixed the feedback loop
-  and created this.
+      J-1 J-2 R-16  fixed by the pin repair plus the accepted-record rule
+      W-23          doi and page_range were a field the CV never carried, so
+                    regenerating DELETED published metadata. Ruled into
+                    title-corrections; its title was also missing a trailing
+                    "s" ("Neural Network" for the published "Networks")
+      C-17          NOT a lost `pages: 22`. The pinned reference disagreed with
+                    the live website about which of two ISSTA'25 entries owns
+                    this id, so the export would have swapped the published
+                    paper for a metadata-less stub. Pin repaired to what the
+                    site actually publishes; see the duplicate below
 
-  Two fixes, separable:
-  (a) STRANGLER-FIG STEP: re-pin the reference to a commit that includes the
-      261222 corrections.
-  (b) THE REAL FIX: the site exporter should prefer `venue_display` when
-      `venue_display_site` disagrees AND the record's type says the work has
-      been accepted. A frozen reference should never outrank a record.
+- [x] **R-3 identity question -- ANSWERED by the author 261222.** One work.
+  "Reproducibility is Not Enough" is the submission title of what ICSE'27
+  accepted as "Ambiguous Metadata and Uncommitted Changes". The report is
+  retired via `retired_cv_records` and its arXiv id 2608.18180 moved to the
+  accepted entry. Retirement is DECLARED rather than performed by deletion,
+  because the CV's blocks are generated from records ingested from the CV --
+  a hand deletion is undone by the next run.
 
-  Blocked on neither -- both are mine to do -- but (b) changes what the
-  website says, so it wants the author's eye.
+- [ ] **ISSTA'25 duplicate -- NEEDS THE AUTHOR'S RULING.** The CV lists two
+  entries with the same five authors in the same proceedings:
 
-- [ ] **R-3 identity question for the author.** Is "Reproducibility is Not
-  Enough: Artifact Verifiability in Decentralized-Build Package Ecosystems"
-  the EARLIER title of "Ambiguous Metadata and Uncommitted Changes: A Study of
-  Artifact Verifiability in Four Ecosystems"? The record is the preprint
-  (`type: report`, 2026) and the live site has the accepted version (ICSE'27).
-  If one work, it needs a title-aliases entry; if two, the CV carries both and
-  the website carries one.
+      C-22  "Finding 709 Defects in 258 Projects: An Experience Report on
+             Applying CodeQL to Open-Source Embedded Software (Experience
+             Paper)"  -- 22 pages, acceptance 21% (115 of 553)
+      C-23  "Usage and Effectiveness of Static Analysis in Open-Source
+             Embedded Software: CodeQL Finds Hundreds of Defects"
+             -- no pages, no acceptance figures, no identifiers
+
+  C-23 having no numbers at all is what suggests one paper entered twice
+  rather than two papers. Only the author knows which title ISSTA published.
+  The website has carried the "Finding 709" wording since publication, so the
+  reference and site id C-17 are pinned to the complete entry and the published
+  page is unchanged; C-23 is CV-only. If "Finding 709" is right, retire C-23
+  via `retired_cv_records`; if the paper was retitled, the fields belong on one
+  entry and the other goes. Either way the CV currently lists one publication
+  more than exists.
+
+  Declared `awaiting-ruling` in `omit-from-page.yaml` and checked by
+  `tests/test_duplicate_records.py`, which groups records by venue, year and
+  author list -- the signal the title and eprint checks do not use. It accuses
+  exactly this one group across 146 records.
+
+- [ ] **The published CV PDF has no freshness check.** It was a month stale
+  (27 November) and nothing caught it; OBL-RECORD-004 only fired because the
+  R- count happened to diverge, and that equality was itself wrong (the site
+  carries a subset, so it now tests for a shortfall). Matching record titles
+  against the PDF text was tried and REJECTED: LaTeX typography and layout
+  hyphenation gave 17 false misses against a PDF rendered from the current
+  source. A sound check probably compares the PDF against the CV repo's HEAD
+  rather than its contents.
+
 - [ ] **CV remainder.** Phase 5 named publications, grants, students AND
   service. Publications and grants are generated; **students and service are
   still hand-maintained.**
