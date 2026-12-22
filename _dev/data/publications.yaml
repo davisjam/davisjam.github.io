@@ -1298,8 +1298,8 @@ publications:
   links:
     paper: /files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
   cluster: efficient-ml-systems
-  pages: 532--537
   doi: 10.1109/ASP-DAC52403.2022.9712574
+  page_range: 532--537
 - id: W-24
   type: workshop
   title: Reflecting on Recurring Failures in IoT Development

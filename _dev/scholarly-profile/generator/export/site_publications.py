@@ -106,7 +106,11 @@ def main(argv: list[str]) -> int:
         elif not o.get("venue") and rec.get("venue_name"):
             o["venue"] = rec["venue_name"]
 
-        for field in ("paper_url", "slides", "award", "links"):
+        # Every field the record carries that the site renders. A field added
+        # to the records but not listed here is silently DROPPED at the
+        # cutover -- volume, number, doi and pages all were.
+        for field in ("paper_url", "slides", "award", "links",
+                      "volume", "number", "doi", "pages", "page_range"):
             if rec.get(field):
                 o[field] = rec[field]
 

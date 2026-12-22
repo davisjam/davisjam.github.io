@@ -223,7 +223,7 @@ def main(argv: list[str]) -> int:
             # newer. This used to sit inside the newer-than-the-CV branch, so
             # correcting J-1/J-2/J-9's years -- which made the site no longer
             # newer -- silently stopped their article numbers coming through.
-            for f in ("award", "year", "patent_number", "volume", "number", "doi"):
+            for f in ("award", "year", "patent_number", "volume", "number", "doi", "page_range"):
                 if s.get(f) and not rec.get(f):
                     rec[f] = s[f]
             # The site records facts the CV has not absorbed yet -- W-34's
@@ -236,6 +236,18 @@ def main(argv: list[str]) -> int:
                 rec["links"] = s["links"]
             rec["_site_id"] = s["id"]
         rec["_cv_id"] = c["cv_id"]
+
+        # A reader wants to know whether this is a 2-page or a 50-page
+        # document, not which pages it occupied. Publishers give a RANGE, so
+        # the count is derived from it when it is not recorded directly --
+        # 532--537 is 6 pages, inclusive of both ends.
+        if rec.get("page_range") and not rec.get("pages"):
+            m = re.match(r"\s*(\d+)\s*(?:--|–|-)\s*(\d+)\s*$", str(rec["page_range"]))
+            if m:
+                lo, hi = int(m.group(1)), int(m.group(2))
+                if hi >= lo:
+                    rec["pages"] = str(hi - lo + 1)
+                    rec["pages_derived_from_range"] = True
 
         # Canonical rulings override BOTH sources. Where the CV and the site
         # disagree on a title, a type or an award, the answer is stated once

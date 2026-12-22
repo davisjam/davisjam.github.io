@@ -22,6 +22,7 @@ acceptance_ratio: 95/260
 pages: '6'
 paper_url: https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
 doi: 10.1109/ASP-DAC52403.2022.9712574
+page_range: 532--537
 links:
   paper: /files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
 _site_id: W-23
