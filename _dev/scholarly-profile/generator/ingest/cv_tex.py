@@ -39,10 +39,15 @@ SIGNATURES: dict[str, list[str | None]] = {
         ["title", "authors", "venue", "year", "acceptance_rate", "acceptance_ratio", "pages"],
     "AwardPeerReviewedConferenceEntry":
         ["title", "authors", "venue", "year", "acceptance_rate", "acceptance_ratio", "pages", "award"],
+    # The macro NAMES #4 a volume -- its body renders "#3, #4 (#5)" -- but in
+    # practice the CV puts the YEAR there: "{Empirical Software
+    # Engineering}{2026}{\\AnnualReviewHighlight{2026}{EMSE'26}}{44}". Mapping
+    # it to `volume` put 2026 in the volume field of every journal record.
+    # The real volume numbers live on the website; #5 already yields the year.
     "PeerReviewedJournalEntry":
-        ["title", "authors", "venue", "volume", "year", "pages"],
+        ["title", "authors", "venue", None, "year", "pages"],
     "PeerReviewedMagazineEntry":
-        ["title", "authors", "venue", "volume", "year", "pages"],
+        ["title", "authors", "venue", None, "year", "pages"],
     "TechReportPublicationEntry":
         ["title", "authors", "venue", "year"],
     "ShortPeerReviewedPublicationEntry":

@@ -102,8 +102,9 @@ venue_display: Empirical Software Engineering (EMSE)
 venue: emse
 year: 2022
 pages: '55'
-volume: '2022'
 paper_url: https://arxiv.org/pdf/2011.06244
+volume: '27'
+number: '125'
 links:
   video: https://www.youtube.com/watch?v=JKYkw-nxE8M
   paper: https://arxiv.org/pdf/2011.06244

@@ -14,10 +14,15 @@ authors:
   name: J.C. Davis
 - person: lu-yh
   name: Y.H. Lu
-venue_display: Proceedings of the 27th Asia and South Pacific Design Automation Conference
+venue_display: Proceedings of the 27th Asia and South Pacific Design Automation Conference (ASP-DAC)
 venue: aspdac
 year: 2022
 acceptance_rate: '37'
 acceptance_ratio: 95/260
 pages: '6'
+paper_url: https://davisjam.github.io/files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
+doi: 10.1109/ASP-DAC52403.2022.9712574
+links:
+  paper: /files/publications/GoelTungHuThiruvathukalDavisLu-ASPDAC2022.pdf
+_site_id: W-23
 _cv_id: W-24

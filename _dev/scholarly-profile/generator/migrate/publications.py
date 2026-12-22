@@ -173,7 +173,8 @@ def main(argv: list[str]) -> int:
                 rec["venue_name"] = c["venue"]
                 flags.append(f"{key}: venue not in the registry: {c['venue'][:48]!r}")
         for f in ("year", "acceptance_rate", "acceptance_ratio", "pages", "award",
-                  "volume", "patent_status", "publisher", "editors", "book_title"):
+                  "volume", "number", "doi", "patent_status", "publisher",
+                  "editors", "book_title"):
             if c.get(f):
                 rec[f] = c[f]
 
@@ -218,14 +219,19 @@ def main(argv: list[str]) -> int:
             for f in ("paper_url", "slides"):
                 if s.get(f):
                     rec[f] = s[f]
+            # Fill fields the CV simply does not carry, whichever source is
+            # newer. This used to sit inside the newer-than-the-CV branch, so
+            # correcting J-1/J-2/J-9's years -- which made the site no longer
+            # newer -- silently stopped their article numbers coming through.
+            for f in ("award", "year", "patent_number", "volume", "number", "doi"):
+                if s.get(f) and not rec.get(f):
+                    rec[f] = s[f]
             # The site records facts the CV has not absorbed yet -- W-34's
             # Grand Finals placement was added to the website today and the
             # CV does not carry it. Take the site's value only where the CV
             # has NONE, so a richer CV value is never overwritten by a
             # shorter site one.
-            for f in ("award", "year", "patent_number"):
-                if s.get(f) and not rec.get(f):
-                    rec[f] = s[f]
+
             if s.get("links"):
                 rec["links"] = s["links"]
             rec["_site_id"] = s["id"]

@@ -754,6 +754,7 @@ publications:
   role_in_project:
     ptm-se: core
   volume: '32'
+  number: '20'
 - id: J-2
   type: journal
   title: 'Software dependencies 2.0: An empirical study of reuse and integration of pre-trained models in open-source projects'
@@ -770,6 +771,7 @@ publications:
   role_in_project:
     ptm-se: core
   volume: '31'
+  number: '173'
 - id: J-3
   type: journal
   authors: H. Peng, A. Gupte, R. Hasler, N. Eliopoulos, C. Ho, R. Mantri, L. Deng, K. Läufer, G.K. Thiruvathukal, and J.C. Davis
@@ -864,6 +866,7 @@ publications:
     paper: https://arxiv.org/pdf/2011.06244
   cluster: reliability-security-systems
   volume: '27'
+  number: '125'
 - id: J-10
   type: journal
   title: Fast and Accurate Incremental Feedback for Students' Software Tests Using Selective Mutation Analysis

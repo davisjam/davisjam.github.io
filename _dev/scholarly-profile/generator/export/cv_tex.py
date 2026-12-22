@@ -114,8 +114,20 @@ def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
                 "}{" + yr + "}{" + rate + "}{" + ratio + "}{" + pages + "}")
     if sec in ("J", "M"):
         kind = "Journal" if sec == "J" else "Magazine"
+        # The macro renders "#3, #4 (#5)". #4 is the citation locator:
+        # "32(20)" where a volume and an article/issue number are both known,
+        # the volume alone where only it is, and the YEAR where neither is --
+        # which is what the hand-written CV does today, so an entry without
+        # volume data renders exactly as before.
+        vol, num = rec.get("volume"), rec.get("number")
+        if vol and num:
+            locator = f"{tex_escape(vol)}({tex_escape(num)})"
+        elif vol:
+            locator = tex_escape(vol)
+        else:
+            locator = str(rec.get("year") or "")
         return (r"\item \PeerReviewed" + kind + "Entry{" + title + "}{" + authors +
-                "}{" + venue + "}{" + tex_escape(rec.get("volume") or "") + "}{" +
+                "}{" + venue + "}{" + locator + "}{" +
                 yr + "}{" + tex_escape(rec.get("pages") or "") + "}")
     if sec == "R":
         return (r"\item \TechReportPublicationEntry{" + title + "}{" + authors +

@@ -1,6 +1,7 @@
 key: gao2026safety
 type: journal
-title: 'AI Safety in the Eyes of the Downstream Developer: A First Look at Concerns, Practices, and Challenges'
+title: 'AI failures in the eyes of the downstream developer: a first look at concerns, practices, and
+  challenges'
 authors:
 - person: gao-h
   name: H. Gao
@@ -14,9 +15,17 @@ authors:
   name: J.C. Davis
 - person: treude-c
   name: C. Treude
-venue_display: Empirical Software Engineering
-venue: emse
-year: 2026
+venue_display: Empirical Software Engineering (EMSE)
+year: 2027
 pages: '44'
-volume: '2026'
+venue_name: Empirical Software Engineering (EMSE)
+_newer_on_site: true
+paper_url: https://arxiv.org/pdf/2503.19444
+volume: '32'
+number: '20'
+links:
+  paper: https://arxiv.org/pdf/2503.19444
+_site_id: J-1
 _cv_id: J-1
+eprint: '2503.19444'
+eprint_archive: arXiv
