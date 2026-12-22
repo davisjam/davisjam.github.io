@@ -88,6 +88,21 @@ def reference_id(row: SiteRefPublication) -> SiteId:
     return row["id"]
 
 
+# Venue strings that mean "not yet in a venue". A record typed as one of the
+# ACCEPTED_TYPES contradicts them, and the record wins.
+_PREPRINT_MARKERS = ("arxiv", "preprint", "technical report", "tech report",
+                     "under review", "submitted", "in submission")
+
+ACCEPTED_TYPES = frozenset({"conference", "journal", "workshop", "magazine",
+                            "book", "chapter"})
+
+
+def _looks_like_a_preprint(venue: str) -> bool:
+    """True when a venue string says the work has not been published yet."""
+    low = str(venue or "").lower()
+    return any(m in low for m in _PREPRINT_MARKERS) or low.startswith("http")
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--records", type=pathlib.Path,
@@ -154,8 +169,27 @@ def main(argv: list[str]) -> int:
         # The wording this work cites, where the record has it. Falls back to
         # the registry's per-year name only when it does not.
         # The WEBSITE's wording first, then the CV's as a fallback for works
-        # the site has never carried.
+        # the site has never carried -- EXCEPT when the site's wording says
+        # "preprint" and the record says the work has been ACCEPTED.
+        #
+        # `venue_display_site` comes from a PINNED reference, and a pin is a
+        # snapshot: it cannot learn that a paper was accepted after it was
+        # taken. Mine was pinned to a commit predating three ICSE'27
+        # acceptances, so regenerating would have published "arXiv" over
+        # "Empirical Software Engineering" on two journal papers and "Technical
+        # report" over "Proceedings of ... ICSE-SEET" on a third. The pin had
+        # been introduced to stop the website's wording overwriting the CV's,
+        # and it did -- then outranked the CV on the one axis where the CV is
+        # unambiguously newer.
+        #
+        # So: a preprint venue never survives contact with an accepted record.
+        # The record's TYPE is the authority, because that is what the CV says.
         site_wording = rec.get("venue_display_site") or rec.get("venue_display")
+        cv_wording = rec.get("venue_display")
+        if (site_wording and cv_wording and site_wording != cv_wording
+                and rec.get("type") in ACCEPTED_TYPES
+                and _looks_like_a_preprint(site_wording)):
+            site_wording = cv_wording
         if site_wording:
             o["venue"] = site_wording
         vk = rec.get("venue")

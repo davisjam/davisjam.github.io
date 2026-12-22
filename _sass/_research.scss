@@ -675,8 +675,18 @@
      Three tracks need 3w + 60 <= 1209, so w <= 383px; forbidding a fourth needs
      4w + 90 > 1209, so w > 280px. 18rem is 360px, comfortably inside that
      window: three tracks come to 1140 and a fourth would need 1530. Below that
-     width it steps down on its own -- two on a tablet, one on a phone. */
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+     width it steps down on its own -- two on a tablet, one on a phone.
+
+     The floor is wrapped in `min(..., 100%)` because a bare `minmax(18rem,
+     1fr)` does NOT step down past one column: the track still demands its
+     360px floor, so at a 320px viewport every card overflowed the page by
+     29px and the row scrolled sideways. "One on a phone" was true about the
+     COUNT and false about the WIDTH. `min(18rem, 100%)` makes the floor the
+     lesser of the two, so the last step down is a full-width column that fits
+     whatever the viewport actually is, and the three-across arithmetic above
+     is untouched -- on any display wide enough for it, 100% exceeds 18rem and
+     the floor is still 18rem. */
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: 1.5rem;
   margin: 1.4em 0 2em;
 }

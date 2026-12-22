@@ -18,7 +18,8 @@ venue_display: Proceedings of the 49th IEEE/ACM International Conference on Soft
   Engineering Education and Teaching Track (ICSE-SEET)
 venue: ieeeacminternationalconferenceonsoftwareengineer
 year: 2027
-venue_display_site: Technical report
+venue_display_site: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering
+  - Software Engineering Education and Teaching Track (ICSE-SEET)
 paper_url: https://arxiv.org/pdf/2612.25195
 _site_id: R-16
 _cv_id: C-2

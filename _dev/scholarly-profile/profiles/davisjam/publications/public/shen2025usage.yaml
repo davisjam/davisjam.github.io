@@ -17,13 +17,4 @@ venue_display: Proceedings of the 34th ACM SIGSOFT International Symposium on So
   (ISSTA)
 venue: issta
 year: 2025
-venue_display_site: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and
-  Analysis (ISSTA)
-paper_url: https://arxiv.org/pdf/2310.00205
-links:
-  artifact: https://github.com/purs3lab/ISSTA-2025-EMBOSS-Artifact
-  paper: https://arxiv.org/pdf/2310.00205
-_site_id: C-17
 _cv_id: C-23
-eprint: '2310.00205'
-eprint_archive: arXiv

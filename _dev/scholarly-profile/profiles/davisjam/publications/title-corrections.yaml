@@ -1,6 +1,18 @@
 note: Canonical values where the CV and the website disagree. The record is the source of truth, so the ruling is stated ONCE here and both exporters
   follow it. Ruled 261221.
 by_site_id:
+  W-23:
+    title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
+    doi: 10.1109/ASP-DAC52403.2022.9712574
+    page_range: 532--537
+    why: >-
+      Not a disagreement -- a field the CV never carried. The website has held
+      this paper's DOI and page range since publication, and the CV's
+      conference macro has no argument for either, so regenerating the site
+      data from the records dropped both. Restored here because the website
+      row is the only place they have ever existed: the honest fix is to carry
+      them INTO the SSOT rather than let a regeneration quietly delete
+      published metadata. ASP-DAC 2022, pp. 532--537.
   C-46:
     title: 'Node.fz: Fuzzing the Server-Side Event-Driven Architecture'
   W-36:
@@ -50,3 +62,10 @@ by_site_id:
     volume: '27'
     number: '125'
     why: 'user 261221 supplied the EMSE page: volume 27, article 125.'
+by_cv_id:
+  C-3:
+    eprint: '2608.18180'
+    eprint_archive: arXiv
+    paper_url: https://arxiv.org/pdf/2608.18180
+    why: Carried from the retired preprint record (solarin2026reproducibility) when ICSE'27 accepted the work. Keyed by CV id because the accepted
+      entry has no site id yet.

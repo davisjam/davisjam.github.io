@@ -13,4 +13,10 @@ authors:
 venue_display: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE)
 venue: ieeeacminternationalconferenceonsoftwareengineer
 year: 2027
+venue_display_site: Proceedings of the 49th IEEE/ACM International Conference on Software Engineering
+  (ICSE)
+paper_url: https://arxiv.org/pdf/2608.18180
+_site_id: R-3
 _cv_id: C-3
+eprint: '2608.18180'
+eprint_archive: arXiv

@@ -61,7 +61,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import (Grant, NormTitle, Person, PersonKey,   # noqa: E402  (path set above)
+from _schema import (RetiredCvRecord, load_overlay, Grant, NormTitle, Person, PersonKey,   # noqa: E402  (path set above)
                      Publication, RecordKey, Venue, VenueKey, VenueYear, Year,
                      load_grants, load_publication, load_roster, load_venues)
 from _grants import grant_section            # noqa: E402  (path set above)
@@ -707,6 +707,20 @@ def main(argv: list[str]) -> int:
     venues = load_venues(a.venues)
     roster = load_roster(a.roster)
     recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
+
+    # Records the author has RETIRED from the CV: a report whose peer-reviewed
+    # version the CV already carries. Declared rather than deleted, because the
+    # CV's blocks are generated FROM records that are ingested FROM the CV --
+    # a hand deletion is undone by the next regeneration. See
+    # publications/omit-from-page.yaml.
+    overlay = load_overlay(a.records.parent / "omit-from-page.yaml")
+    retired_entries: list[RetiredCvRecord] = overlay.get("retired_cv_records") or []
+    retired: set[str] = {str(e.get("key")) for e in retired_entries if e.get("key")}
+    if retired:
+        before = len(recs)
+        recs = [r for r in recs if r.get("key") not in retired]
+        print(f"  {before - len(recs)} record(s) retired from the CV: "
+              f"{', '.join(sorted(retired))}")
 
     # Ordered as the CV orders them: newest first. The record's own CV id is
     # used only as a stable tie-break, never as the position.

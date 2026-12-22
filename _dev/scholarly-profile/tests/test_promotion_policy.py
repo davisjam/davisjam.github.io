@@ -31,8 +31,8 @@ from typing import Any
 import pytest
 
 from conftest import PROFILE
-from _schema import (EditorialOverlay, Publication, RetiredEntry,
-                     load_mapping, load_overlay, load_records)
+from _schema import (EditorialOverlay, Publication, RetiredCvRecord,
+                     RetiredEntry, load_mapping, load_overlay, load_records)
 from _titles import norm_title
 
 # Sections whose presence RETIRES a report of the same work.
@@ -137,3 +137,74 @@ def test_non_archival_promotions_keep_their_eprint() -> None:
     assert not stranded, (
         f"non-archival venue with no eprint or URL, so the paper cannot be "
         f"reached at all: {stranded}")
+
+
+# ---------------------------------------------------------------------------
+# The CV half of the same policy. `retired_cv_records` was added after the
+# checks above and was therefore unpoliced: the site half had three checks and
+# the CV half had none, which is how the first one came to retire a record
+# whose successor nothing verified existed.
+# ---------------------------------------------------------------------------
+
+
+def _retired_cv() -> list[RetiredCvRecord]:
+    return _overlay().get("retired_cv_records") or []
+
+
+def test_every_cv_retirement_resolves_to_a_record() -> None:
+    """A key that no longer resolves is a silent no-op: the retirement stops
+    firing and the work comes back to the CV with nobody told."""
+    keys = {str(r.get("key")) for r in _records()}
+    missing = [str(e.get("key")) for e in _retired_cv()
+               if str(e.get("key")) not in keys]
+    assert not missing, (
+        f"retired CV keys matching no record: {missing} -- a stale key stops "
+        f"retiring anything, so the work silently returns to the CV")
+
+
+def test_every_cv_retirement_names_a_peer_reviewed_successor() -> None:
+    """Same claim as the site-side check -- a retirement asserts the work is
+    listed elsewhere as peer-reviewed -- but verified against a DECLARED
+    successor rather than a guessed one.
+
+    The site half can guess, because its one retirement shared an arXiv id
+    with its successor. The first CV retirement shared NEITHER a title nor an
+    eprint: the report carried no eprint at all, and the accepted paper was
+    retitled between submission and acceptance. Nothing in the data links the
+    two, and a check that tried to infer the link would have had to match on
+    author-and-year similarity -- which is how two genuinely distinct papers
+    by the same group get silently merged.
+
+    So the human who makes the call names the successor, and this verifies
+    what was named: that it resolves, that it is peer-reviewed, and that it is
+    not the retired record itself.
+    """
+    recs = _records()
+    by_key = {str(r.get("key")): r for r in recs}
+
+    problems: list[str] = []
+    for entry in _retired_cv():
+        key = str(entry.get("key"))
+        succ = str(entry.get("successor") or "")
+        if not succ:
+            problems.append(f"{key}: no successor declared")
+            continue
+        if succ == key:
+            problems.append(f"{key}: names itself as its successor")
+            continue
+        rec = by_key.get(succ)
+        if rec is None:
+            problems.append(f"{key}: successor {succ!r} matches no record")
+        elif rec.get("type") not in PEER_REVIEWED:
+            problems.append(
+                f"{key}: successor {succ} is a {rec.get('type')!r}, not "
+                f"peer-reviewed -- that is a deletion, not a promotion")
+    assert not problems, "; ".join(problems)
+
+
+@pytest.mark.parametrize("entry", _retired_cv(),
+                         ids=[str(e.get("key")) for e in _retired_cv()])
+def test_every_cv_retirement_records_why(entry: RetiredCvRecord) -> None:
+    why = str(entry.get("why") or "").strip()
+    assert len(why) >= 40, (
+        f"{entry.get('key')}: retirement needs a stated reason, got {why!r}")

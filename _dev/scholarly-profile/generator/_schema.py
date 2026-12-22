@@ -420,6 +420,37 @@ class RetiredEntry(TypedDict, total=False):
     why: str
 
 
+class DuplicateDeclaration(TypedDict, total=False):
+    """Two or more records that share a venue, a year and an author list.
+
+    That signature is near-conclusive: the same people do not usually publish
+    two different papers at one venue in one year. So an undeclared group is
+    treated as a defect and this is where a group is accounted for.
+
+    `resolution` is a CLOSED set rather than free text, because the two states
+    are not the same and a single "approved" flag would hide the difference:
+
+        distinct-works   checked, and they really are two papers
+        awaiting-ruling  a question nobody has answered yet
+
+    An unresolved duplicate therefore stays greppable instead of being
+    laundered into an allowlist that reads like a decision.
+    """
+    keys: list[RecordKey]
+    resolution: str
+    why: str
+
+
+class RetiredCvRecord(TypedDict, total=False):
+    """One record retired from the CV because its peer-reviewed version is
+    already there. Keyed by RECORD KEY, and declared rather than deleted: the
+    CV's blocks are generated FROM records ingested FROM the CV, so a hand
+    deletion is undone by the next regeneration."""
+    key: RecordKey
+    successor: RecordKey
+    why: str
+
+
 class EditorialOverlay(TypedDict, total=False):
     """The deliberate exceptions, kept OUT of the records they apply to.
 
@@ -432,6 +463,8 @@ class EditorialOverlay(TypedDict, total=False):
     schema_version: int
     omit: list[OmitEntry]
     retired_site_ids: list[RetiredEntry]
+    retired_cv_records: list[RetiredCvRecord]
+    duplicate_declarations: list[DuplicateDeclaration]
 
 
 ActivityType = Literal["talk", "course", "award", "impact", "supervision",

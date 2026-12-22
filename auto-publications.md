@@ -14,18 +14,6 @@ To see them organized approximately by project, see [here](/research).
 
 ## Peer-reviewed conference papers, full and short
 
-1. *Software Engineering in the Age of Delegation*.  
- **Davis**, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis.  
- Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software Engineering Education and Teaching Track (ICSE-SEET) 2027.  
- <a href="https://arxiv.org/pdf/2612.25195" aria-label="PDF: Software Engineering in the Age of Delegation"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering*.  
- **Davis**, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis.  
- Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
- <a href="https://arxiv.org/pdf/2607.01087" aria-label="PDF: Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems*.  
- O. Solarin, K. Kalu, **Davis**, and P. Amusuo.  
- Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
- <a href="https://arxiv.org/pdf/2608.18180" aria-label="PDF: Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *AutoSOUP: Safety-Oriented Unit Proof Generation for Component-level Memory-Safety Verification*.  
  P.C. Amusuo, R. Calvo, D. Anandayuvaraj, T. Le Lievre, K. Kolyakov, E. Jorgensen, A. Machiry, and **Davis**.  
  Proceedings of the 33rd ACM Conference on Computer and Communications Security (CCS) 2026.  
@@ -263,7 +251,7 @@ To see them organized approximately by project, see [here](/research).
  <a href="https://doi.org/10.36366/frontiers.v34i2.654" aria-label="PDF: Applying Experiential Learning Theory to Understand Study Abroad Leaders’ Experiences Using Real-Time Perspectives"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits*.  
  S. Herbold, A. Trautsch, B. Ledel, A. Aghamohammadi, T.A. Ghaleb, K.K. Chahal, T. Bossenmaier, B. Nagaria, P. Makedonski, M.N. Ahmadabadi, K. Szabados, H. Spieker, M. Madeja, N. Hoy, V. Lenarduzzi, S. Wang, G. Rodriguez-Perez, R. Colomo-Palacios, R. Verdecchia, P. Singh, Y. Qin, D. Chakroborti, W. Davis, V. Walunj, H. Wu, D. Marcilio, O. Alam, A. Aldaeej, I. Amit, B. Turhan, S. Eismann, A.K. Wickert, I. Malavolta, M. Sulir, F. Fard, A.Z. Henley, S. Kourtzanidis, E. Tüzün, C. Treude, S.M. Shamasbi, I. Pashchenko, M. Wyrich, **Davis**, A. Serebrenik, E. Albrecht, E.U. Aktas, D. Strüber, and J. Erbel.  
- Empirical Software Engineering (EMSE) 2022.  
+ Empirical Software Engineering (EMSE) (also presented at ICSE'22-JournalFirst) 2022.  
  <a href="https://arxiv.org/pdf/2011.06244" aria-label="PDF: A Fine-grained Data Set and Analysis of Tangling in Bug Fixing Commits"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Tree-based Unidirectional Neural Networks for Low-Power Computer Vision*.  
  A. Goel, C. Tung, N. Eliopoulos, A. Wang, **Davis**, G.K. Thiruvathukal, and Y.H. Lu.  
@@ -441,6 +429,18 @@ To see them organized approximately by project, see [here](/research).
 
 ## Technical reports
 
+1. *Software Engineering in the Age of Delegation*.  
+ **Davis**, S. France, A.M. Kazerouni, A.M.M. Ahmed, L. Arinze, and K.A. Davis.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering - Software Engineering Education and Teaching Track (ICSE-SEET) 2027.  
+ <a href="https://arxiv.org/pdf/2612.25195" aria-label="PDF: Software Engineering in the Age of Delegation"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering*.  
+ **Davis**, P. Amusuo, T. Singla, B. Çakar, and K.A. Davis.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
+ <a href="https://arxiv.org/pdf/2607.01087" aria-label="PDF: Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+1. *Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems*.  
+ O. Solarin, K. Kalu, **Davis**, and P. Amusuo.  
+ Proceedings of the 49th IEEE/ACM International Conference on Software Engineering (ICSE) 2027.  
+ <a href="https://arxiv.org/pdf/2608.18180" aria-label="PDF: Ambiguous Metadata and Uncommitted Changes: A Study of Artifact Verifiability in Four Ecosystems"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *Open Source Software, Closed Software Factory*.  
  **Davis**, W. Jiang, N. Synovic, and G.K. Thiruvathukal.  
  Technical report 2026.  
@@ -481,7 +481,7 @@ To see them organized approximately by project, see [here](/research).
  B. Çakar, C. Sale, S. Chen, E. Burmane, D. Lee, and **Davis**.  
  arXiv 2025.  
  <a href="https://arxiv.org/pdf/2503.20579" aria-label="PDF: Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis. https://arxiv.org/pdf/2505.03165. 2025*.  
+1. *Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study Analysis*.  
  N. Ravi, A. Goel, **Davis**, and G.K. Thiruvathukal.  
  https://arxiv.org/pdf/2505.03165 2025.
 1. *Reactive Bottom-Up Testing*.  
@@ -553,32 +553,32 @@ To see them organized approximately by project, see [here](/research).
 1. *Optimizing Multi-Agent Collaboration in Software Engineering*.  
  L. Yadava, P. Kumar, Z. Homrich, R. Potta, P. Kapila, and **Davis**.  
  The 12th Greater Chicago Area Systems Research Workshop 2025.
-1. *Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium (CERIAS’25)*.  
+1. *Software Signing: Practical Adoption, Challenges, and Tooling Usability*.  
  K.G. Kalu, S. Torres-Arias, and **Davis**.  
  2025 Purdue CERIAS Symposium 2025.  
- <span class="pub-award">Award: Best Poster --- 1st-place</span>
+ <span class="pub-award">Award: Best Poster — 1st-place</span>
 1. *Exploring Deep Neural Network Reuse in Computational Natural Science*.  
  N. Synovic, K. Ryzka, A.V. Solari, **Davis**, and G.K. Thiruvathukal.  
  The Loyola University Chicago Undergraduate Research and Engagement Symposium 2025.
-1. *Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
+1. *Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing*.  
  K.G. Kalu, S. Torres-Arias, and **Davis**.  
  2024 Purdue CERIAS Symposium 2024.
 1. *A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software*.  
  L. Franke, H. Liang, A. Brantly, **Davis**, and C. Brown.  
  Proceedings of the ACM/IEEE 46th International Conference on Software Engineering -- Poster Track (ICSE-Poster) 2024.  
  <a href="https://arxiv.org/pdf/2401.14629" aria-label="PDF: A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection. 2024 Purdue CERIAS Symposium (CERIAS’24)*.  
+1. *LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection*.  
  S.R. Tanksalkar, J. Srinivasan, S. Danduri, P. Amusuo, **Davis**, and A. Machiry.  
  2024 Purdue CERIAS Symposium 2024.  
- <span class="pub-award">Award: Best Poster --- 1st-place</span>
-1. *Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
+ <span class="pub-award">Award: Best Poster — 1st-place</span>
+1. *Machine Learning Supply Chain Security*.  
  T.R. Schorlemmer, W. Jiang, and **Davis**.  
  2023 Purdue CERIAS Symposium 2023.  
- <span class="pub-award">Award: Best Poster --- 2nd-place</span>
-1. *Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)*.  
+ <span class="pub-award">Award: Best Poster — 2nd-place</span>
+1. *Trustworthy Re-use of Pre-trained Neural Networks*.  
  W. Jiang, T.R. Schorlemmer, and **Davis**.  
  2023 Purdue CERIAS Symposium 2023.
-1. *Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium (CERIAS’22)*.  
+1. *Plan for an evaluation of government cyber threat hunting processes*.  
  W. Maxam and **Davis**.  
  2022 Purdue CERIAS Symposium 2022.
 1. *An Intercultural Engineering Module for Software Engineers*.  

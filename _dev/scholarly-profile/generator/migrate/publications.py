@@ -186,9 +186,15 @@ def main(argv: list[str]) -> int:
     # `volume`, `number`, `award`, `why` -- stated once and merged over both
     # sources, so it carries the record shape rather than a shape of its own.
     corrections: dict[SiteId, Publication] = {}
+    corrections_by_cv: dict[str, dict[str, object]] = {}
     cpath = a.out_dir.parent / "title-corrections.yaml"
     if cpath.is_file():
-        corrections = (load_mapping(cpath) or {}).get("by_site_id") or {}
+        _cdoc = load_mapping(cpath) or {}
+        corrections = _cdoc.get("by_site_id") or {}
+        # Keyed by CV id for works that have no site row yet -- an accepted
+        # paper the website has not caught up with. Same mechanism, different
+        # join column.
+        corrections_by_cv = _cdoc.get("by_cv_id") or {}
     flags: list[str] = []
     records: dict[RecordKey, Publication] = {}
 
@@ -464,6 +470,22 @@ def main(argv: list[str]) -> int:
         site_id = rec.get("_site_id")
         if site_id is not None and site_id in corrections:
             rec.update(corrections[site_id])
+        # A correction keyed by CV id, for an accepted work the website has
+        # not caught up with and which therefore has no site id to key on.
+        # Fields assigned explicitly rather than by `update`: a TypedDict
+        # cannot absorb an arbitrary mapping, and naming them is also the
+        # check that a correction file cannot introduce a field no exporter
+        # reads.
+        cv_corr = corrections_by_cv.get(str(rec.get("_cv_id") or ""))
+        if cv_corr:
+            if "eprint" in cv_corr:
+                rec["eprint"] = str(cv_corr["eprint"])
+            if "eprint_archive" in cv_corr:
+                rec["eprint_archive"] = str(cv_corr["eprint_archive"])
+            if "paper_url" in cv_corr:
+                rec["paper_url"] = str(cv_corr["paper_url"])
+            if "title" in cv_corr:
+                rec["title"] = str(cv_corr["title"])
 
         # AFTER corrections, deliberately. A ruling can REPLACE the tag --
         # J-1's EMSE'26 became bare EMSE once the real bib arrived -- and

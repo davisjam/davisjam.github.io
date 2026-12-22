@@ -20,7 +20,7 @@ venue: emse
 year: 2027
 pages: '44'
 venue_short: EMSE
-venue_display_site: arXiv
+venue_display_site: Empirical Software Engineering (EMSE)
 paper_url: https://arxiv.org/pdf/2503.19444
 links:
   paper: https://arxiv.org/pdf/2503.19444

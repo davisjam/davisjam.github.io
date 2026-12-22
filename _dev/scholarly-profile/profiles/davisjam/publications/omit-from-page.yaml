@@ -59,3 +59,66 @@ retired_site_ids:
       policy the report entry is removed, and because JAWs is non-archival the
       arXiv URL stays on W-37 -- where the record already carries it as
       `eprint: 2608.25174`.
+
+# The CV-side counterpart of `retired_site_ids`, and the same policy: "if an R
+# entry has a peer-reviewed version, remove it from R and list it only as
+# peer-reviewed" (user, 261221).
+#
+# Keyed by RECORD KEY. A retired record is dropped from the CV export; it stays
+# on disk so the work's arXiv id and history remain recoverable.
+#
+# Why this needed a mechanism rather than a deletion: the CV's publication
+# blocks are GENERATED from records, and the records are ingested FROM the CV.
+# Deleting an entry by hand is undone by the next regeneration -- the pair is a
+# fixpoint. A declared retirement is the only edit that survives it.
+retired_cv_records:
+  - key: solarin2026reproducibility
+    successor: solarin2027ambiguous
+    why: >-
+      The preprint of "Ambiguous Metadata and Uncommitted Changes: A Study of
+      Artifact Verifiability in Four Ecosystems", which ICSE'27 accepted and
+      which the CV already carries at C-3. Confirmed by the author 261222 with
+      the Scholar record: [ICSE'27], 2027, Solarin / Kalu / Davis / Amusuo.
+      Its arXiv id 2608.18180 moves to the accepted entry, so nothing is lost
+      by removing the report.
+
+      The promotion-policy tests did NOT catch this pair, and the reason is
+      worth keeping: they match on a shared arXiv id or an identical
+      normalised title, and this pair had NEITHER. The report carried no
+      eprint, and the paper was retitled between submission and acceptance.
+      Nothing in the data links the two works, and no check could have
+      inferred the link without matching on author-and-year similarity --
+      which would eventually merge two genuinely distinct papers from the
+      same group.
+
+      Hence `successor`, above: the link is declared by the person who knows
+      it, and the tests verify what was declared rather than guess at it.
+
+
+# Groups of records sharing a venue, a year and an author list. See
+# `DuplicateDeclaration` in generator/_schema.py for why that signature is
+# treated as near-conclusive and why `resolution` is a closed set.
+duplicate_declarations:
+  - keys: [shen2025finding, shen2025usage]
+    resolution: awaiting-ruling
+    why: >-
+      The CV lists two ISSTA'25 entries with the same five authors and the
+      same proceedings, under different titles: "Finding 709 Defects in 258
+      Projects: An Experience Report on Applying CodeQL to Open-Source
+      Embedded Software (Experience Paper)" (CV C-22) and "Usage and
+      Effectiveness of Static Analysis in Open-Source Embedded Software:
+      CodeQL Finds Hundreds of Defects" (CV C-23).
+
+      Evidence they are ONE paper entered twice: C-22 is complete -- 22 pages,
+      acceptance 21% / 115 of 553 -- and C-23 carries no pages, no acceptance
+      figures and no identifiers at all. A second paper at the same venue
+      would have its own numbers.
+
+      Unresolved because only the author knows which title ISSTA actually
+      published. The website has carried the "Finding 709" wording since
+      publication, so the site reference and the site id C-17 are both pinned
+      to the complete entry and the published page is unchanged; the stub is
+      CV-only. If "Finding 709" is right, C-23 should be retired via
+      `retired_cv_records`. If the paper was retitled, the fields belong on
+      ONE entry and the other goes. Either way the CV currently lists 1
+      publication more than exists.
