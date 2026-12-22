@@ -39,7 +39,8 @@ import unicodedata
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping   # noqa: E402  (path set above)
+from _schema import (PersonKey, SupervisionRelationship,   # noqa: E402
+                     load_mapping)
 
 _SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
 
@@ -60,10 +61,16 @@ def split_name(name: str) -> tuple[list[str], str]:
     return initials, surname
 
 
-def key_for(name: str) -> str:
+def key_for(name: str) -> PersonKey:
+    """The ONE producer of a `PersonKey`. Wrapped here so no caller has to.
+
+    Both migrations import this rather than re-deriving a key, which is the
+    only reason the author slots and the roster can be joined at all.
+    """
     initials, surname = split_name(name)
     flat = unicodedata.normalize("NFKD", surname).encode("ascii", "ignore").decode()
-    return (re.sub(r"[^a-z]", "", flat.lower()) + "-" + "".join(initials).lower()) or "unknown"
+    return PersonKey(
+        (re.sub(r"[^a-z]", "", flat.lower()) + "-" + "".join(initials).lower()) or "unknown")
 
 
 # The CV's supervision section has four subheadings, and the difference
@@ -71,10 +78,11 @@ def key_for(name: str) -> str:
 # student, committee MEMBER means he served on their committee. Conflating
 # them put another advisor's PhD thesis on James's publications page on
 # 261221. The distinction is derived here rather than left to a reader.
-SUPERVISION_ROLE = {"Chair": "advisee", "Member": "committee"}
+SUPERVISION_ROLE: dict[str, SupervisionRelationship] = {
+    "Chair": "advisee", "Member": "committee"}
 
 
-def supervision_relationship(subsection: str) -> str | None:
+def supervision_relationship(subsection: str) -> SupervisionRelationship | None:
     for token, rel in SUPERVISION_ROLE.items():
         if token.lower() in (subsection or "").lower():
             return rel
@@ -281,7 +289,7 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--cv-records", type=pathlib.Path, default=pathlib.Path("build/cv-records.json"))
     ap.add_argument("--config", type=pathlib.Path, required=True)
     ap.add_argument("--activities", type=pathlib.Path,

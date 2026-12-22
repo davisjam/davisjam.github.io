@@ -34,7 +34,7 @@ flowchart LR
   end
 
   subgraph ingest["Ingest — faithful transcription, no matching"]
-    I1["cv_tex"]
+    I1["cv_source"]
     I2["grants"]
     I3["activities"]
     I4["purdue_tiering"]
@@ -159,5 +159,5 @@ build.py          the pipeline
 
 Copy `profiles/example/`, point the source paths in `build.py` at your own
 CV and data, and run. The exporters assume the CV's macro names; a different
-CV template means editing `SIGNATURES` in `generator/ingest/cv_tex.py`,
+CV template means editing `SIGNATURES` in `generator/ingest/cv_source.py`,
 which is a table, not logic.

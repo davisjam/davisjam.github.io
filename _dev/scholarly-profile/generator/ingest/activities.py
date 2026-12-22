@@ -40,11 +40,11 @@ _HIGHLIGHT = re.compile(r"\\AnnualReviewHighlight\{([^{}]*)\}\{([^{}]*)\}")
 
 
 def extract(tex: str) -> list[dict]:
-    import cv_tex
-    tex = cv_tex._COMMENT.sub("", tex)
+    import cv_source
+    tex = cv_source._COMMENT.sub("", tex)
 
     # Where each \NewPart starts, so an entry can name the section it is in.
-    parts = [(m.start(), m.group(1), cv_tex._clean(m.group(2)))
+    parts = [(m.start(), m.group(1), cv_source._clean(m.group(2)))
              for m in _PART.finditer(tex)]
 
     def section_at(pos: int) -> tuple[str, str]:
@@ -72,7 +72,7 @@ def extract(tex: str) -> list[dict]:
         kind = m.group(1)
         if tex[max(0, m.start() - 12):m.start()].rstrip().endswith("newcommand{"):
             continue                       # the macro's own definition
-        got = cv_tex._args_at(tex, m.end(), len(SIGS[kind]))
+        got = cv_source._args_at(tex, m.end(), len(SIGS[kind]))
         if got is None:
             continue
         args, _ = got
@@ -84,7 +84,7 @@ def extract(tex: str) -> list[dict]:
             # concatenates the arguments, so a teaching entry came out as
             # "2023S23". Keep the label; the year is recoverable from it.
             val = _HIGHLIGHT.sub(r"\2", val)
-            cleaned = cv_tex._clean(val)
+            cleaned = cv_source._clean(val)
             if cleaned:
                 rec[field] = cleaned
         out.append(rec)
@@ -105,7 +105,7 @@ def extract(tex: str) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("tex", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path,
                     default=pathlib.Path("build/cv-activities.json"))

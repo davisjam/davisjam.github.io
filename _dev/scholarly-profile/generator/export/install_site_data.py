@@ -50,7 +50,7 @@ def _entries(path: pathlib.Path) -> dict[str, dict]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--site-data", type=pathlib.Path, required=True,
                     help="the live data/ directory Jekyll reads")
     ap.add_argument("--dry-run", action="store_true",

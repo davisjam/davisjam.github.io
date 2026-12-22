@@ -14,12 +14,18 @@ website and `W-27` in the CV are unrelated works. A draft of
 `test_records.py` compared one against the other and "found" 56 split works,
 every one spurious. With distinct names that draft would not have type-checked.
 
-**A typed surface over YAML.** `yaml.safe_load` returns `Any`, which silently
-infects everything downstream: 1149 of this project's 1215 strict-mode findings
-were "unknown type" propagating out of a loader. Worse than the noise is what
-`Any` permits -- `rec["venu_display"]` is a KeyError at runtime and invisible
-beforehand, and a typo in a field name is exactly the defect class that has
-cost this project a duplicate patent, 71 venue acronyms and six CERIAS posters.
+**A typed surface over YAML.** Not because `yaml.safe_load` returns `Any` --
+measured, an explicitly declared `Any` is SILENT under strict mode, so
+`load_mapping -> dict[str, Any]` is already a complete stop. What the strict
+findings actually trace to is the project's own bare `dict` / `list[dict]`
+annotations, which make every `.get` a `dict[Unknown, Unknown].get`, and
+`Unknown` propagates where `Any` does not. See
+`docs/type-system-design.md` §0.
+
+The reason to name the shapes anyway is what `Any` PERMITS:
+`rec["venu_display"]` is a KeyError at runtime and invisible beforehand, and a
+typo in a field name is exactly the defect class that has cost this project a
+duplicate patent, 71 venue acronyms and six CERIAS posters.
 
 The record types are `total=False` on purpose. These describe hand-editable
 YAML where most fields are genuinely optional: a patent has no venue, an
@@ -31,6 +37,7 @@ field is a claim about data rather than about shape.
 
 from __future__ import annotations
 
+import json
 import pathlib
 from typing import Any, Literal, NewType, TypedDict, cast
 
@@ -141,30 +148,127 @@ class Publication(TypedDict, total=False):
 
 
 class Grant(TypedDict, total=False):
+    """One grant record, as `migrate/grants.py` writes it.
+
+    Rebuilt from the 27 live records rather than from the first draft, which
+    declared `amount_total` / `amount_institution` / `amount_own` -- three
+    fields that occur in no record anywhere. The money the CV actually records
+    is `total_usd` / `institution_share_usd` / `my_share_usd`, all INTEGER
+    dollars, and the website deliberately publishes none of them.
+    """
     key: RecordKey
     title: str
     sponsor: str
+    sponsor_short: str
     number: str
     role: str
+    personnel: str
+    category: Literal["education", "research"]
     start_year: Year
     end_year: Year
+    total_usd: int
+    institution_share_usd: int
+    my_share_usd: int
+    amount_usd: int
+    projects: list[str]
     url: str
-    category: str
-    amount_total: str
-    amount_institution: str
-    amount_own: str
+    gift_kind: str
+    _site_id: SiteId
+    # Site-only rows -- a reference grant with no CV counterpart. Zero today
+    # (all 27 matched), so these three are the migration's declared shape
+    # rather than a measured one.
+    _site_only: bool
+    year: Year
+    amount: int
+
+
+class PersonSupervision(TypedDict, total=False):
+    """The CV supervision entry a roster person was derived from.
+
+    `subsection` is kept because it is the EVIDENCE for `relationship`: chair
+    versus member is read off the CV subheading, and keeping the subheading
+    lets a reviewer check the derivation rather than trust it.
+    """
+    degree: str
+    when: str
+    subsection: str
 
 
 class Person(TypedDict, total=False):
+    """A roster entry AS PERSISTED in `people/public/roster.yaml`.
+
+    Measured over the 308 live entries: `key`, `spellings`, `role` and `works`
+    at 308/308; `full_name` 73, `degree_level` 68, `relationship` 30,
+    `supervision` 30, `merged_from` 12, `note` 9. The earlier shape declared
+    only four fields and described neither the persisted record nor the
+    in-flight one -- see `RosterPerson`.
+    """
     key: PersonKey
     full_name: str
     role: str
     spellings: list[str]
+    works: list[CvId]
+    # G or U. The promotion packet marks a mentee author with that superscript
+    # and cannot derive it from anything else.
+    degree_level: Literal["G", "U"]
+    relationship: SupervisionRelationship
+    supervision: PersonSupervision
+    merged_from: list[PersonKey]
+    note: str
+
+
+class RosterPerson(TypedDict, total=False):
+    """A roster entry WHILE `ingest/roster.py` is still building it.
+
+    Distinct from `Person` for one measured reason: the builder writes an
+    explicit `role: None` and only fills `"collaborator"` in the final pass, so
+    `role` is `str | None` here and `str` in the persisted shape. Two shapes
+    under one name is how a pipeline ends up asserting a field is populated
+    three stages before it is.
+    """
+    key: PersonKey
+    full_name: str
+    role: str | None
+    spellings: list[str]
+    works: list[CvId]
+    degree_level: Literal["G", "U"]
+    relationship: SupervisionRelationship
+    supervision: PersonSupervision
+    merged_from: list[PersonKey]
+    note: str
+
+
+class MergeProposal(TypedDict, total=False):
+    """One proposed identity merge, PENDING REVIEW.
+
+    `same_person` is deliberately a tri-state: `None` means nobody has decided,
+    which is different from `False`. Collapsing the two would make an
+    undecided pair read as refuted and silently stop proposing it.
+    """
+    keys: list[PersonKey]
+    spellings: list[str]
+    works: dict[PersonKey, list[CvId]]
+    same_person: bool | None
+    confidence: str
+    evidence: list[str]
+    decided_by: str
+    confirmed_by: str
+
+
+class RosterDocument(TypedDict, total=False):
+    """The whole `roster.yaml`, not just its `people:` mapping.
+
+    `load_roster` returns the mapping and DROPS the merge proposals, which is
+    why `ingest/roster.py` re-reads the file with `load_mapping` to recover
+    prior decisions. This is the type that covers both halves.
+    """
+    people: dict[PersonKey, Person]
+    proposed_merges_PENDING_REVIEW: list[MergeProposal]
 
 
 class VenueYear(TypedDict, total=False):
     full_name: str
-    works: list[str]
+    works: list[CvId]
     acceptance_rate: str
     acceptance_ratio: str
 
@@ -172,9 +276,30 @@ class VenueYear(TypedDict, total=False):
 class Venue(TypedDict, total=False):
     key: VenueKey
     names: list[str]
-    short: str
+    # `str | None`, not `str`: all 74 live venues carry the slot and 14 carry
+    # it as an explicit null -- a venue with no short tag in the CV.
+    short: str | None
     sections: list[str]
-    years: dict[int, VenueYear]
+    # Keyed by `Year`, matching `Publication.year`. Keyed by bare `int` the
+    # registry could not be indexed with a publication's own year.
+    years: dict[Year, VenueYear]
+
+
+class VenueStatConflict(TypedDict, total=False):
+    """Sibling papers at one venue-year quoting different acceptance stats, so
+    at least one of them is wrong. The registry's whole by-product."""
+    venue: VenueKey
+    year: Year
+    field: Literal["rate", "ratio"]
+    values: list[str]
+    works: list[CvId]
+
+
+class VenueRegistry(TypedDict, total=False):
+    """The whole `venues/public/registry.yaml`. `load_venues` returns only the
+    `venues:` mapping and silently drops `stat_conflicts`."""
+    venues: dict[VenueKey, Venue]
+    stat_conflicts: list[VenueStatConflict]
 
 
 class OmitEntry(TypedDict, total=False):
@@ -197,6 +322,219 @@ class EditorialOverlay(TypedDict, total=False):
     schema_version: int
     omit: list[OmitEntry]
     retired_site_ids: list[RetiredEntry]
+
+
+ActivityType = Literal["talk", "course", "award", "impact", "supervision",
+                       "mentoring"]
+"""The closed vocabulary `migrate/activities.py`'s `KIND` table maps onto."""
+
+
+class ActivityRecord(TypedDict, total=False):
+    """Talks, teaching, awards, impact statements and supervision -- 150
+    records across five directories, described by nothing until now.
+
+    ONE shape rather than a five-way union, because the writer is a single
+    loop over `act.items()`: a union would need a `cast` per branch, and a
+    `cast` outside this file is banned. All five kinds carry
+    `key`/`section`/`subsection`/`type` at 100%; the rest are per-kind.
+    """
+    key: RecordKey
+    section: str
+    subsection: str
+    type: ActivityType
+    title: str
+    year: str
+    organization: str
+    course: str
+    institution: str
+    award: str
+    detail: str
+    # supervision / mentoring only
+    who: str
+    when: str
+    degree: str
+    person: PersonKey
+    name: str
+    # Present when `person` names nobody in the roster -- the record keeps the
+    # raw spelling so the gap is visible rather than silently unresolved.
+    unresolved_name: str
+    relationship: SupervisionRelationship
+
+
+# --------------------------------------------------------------------------
+# the pinned website reference
+#
+# `profiles/<id>/_site-reference/{publications,funding}.yaml` -- the website
+# data as it was BEFORE the cutover. One type covers both files because one
+# loader reads both; the publication half and the grant half are disjoint.
+# --------------------------------------------------------------------------
+
+class SiteRefPublication(TypedDict, total=False):
+    """One row of the pinned `_site-reference/publications.yaml` (142 rows).
+
+    Measured: `id`/`type`/`title`/`authors` 142, `year` 130, `venue` 121,
+    `paper_url` 119, `links` 100, `program_notes`/`projects`/`role_in_project`
+    79, `cluster` 35. `authors` is ONE FLAT STRING here, not a list -- the
+    website threw the author roles away, which is the whole reason the CV is
+    the migration's source rather than this file.
+    """
+    id: SiteId
+    type: str
+    title: str
+    authors: str
+    year: Year
+    venue: str
+    paper_url: str
+    slides: str
+    links: dict[str, str]
+    award: str
+    awards: list[str]
+    patent_number: str
+    application_number: str
+    cluster: str
+    projects: list[str]
+    program_notes: dict[str, str]
+    program_titles: dict[str, str]
+    role_in_project: dict[str, str]
+    omit_from_page: bool
+    not_yet_in_cv: bool
+
+
+class SiteRefGrant(TypedDict, total=False):
+    """One row of the pinned `_site-reference/funding.yaml` (24 rows).
+
+    Note the date fields are `start`/`end` here and `start_year`/`end_year` on
+    a `Grant` -- the exporter translates between them, and that translation is
+    the reason both spellings must be nameable.
+    """
+    id: SiteId
+    sponsor: str
+    title: str
+    role: str
+    start: Year
+    end: Year
+    number: str
+    url: str
+    note: str
+    kind: str
+    projects: list[str]
+    # Read by `migrate/grants.py` on the site-only path but absent from all 24
+    # live reference rows -- declared so the read is expressible, not because
+    # the data has them.
+    year: Year
+    amount: int
+
+
+class SiteReference(TypedDict, total=False):
+    """Either pinned reference document. `candidates` is present and null in
+    the live publications file, which is why it is spelled `| None`."""
+    schema_version: int
+    publications: list[SiteRefPublication]
+    candidates: list[SiteRefPublication] | None
+    grants: list[SiteRefGrant]
+    projects_legend: dict[str, str]
+
+
+# --------------------------------------------------------------------------
+# the build/*.json boundary
+#
+# A CLOSED contract, unlike the YAML: one in-repo producer per artifact, one
+# or more in-repo consumers, no hand editing. `gate/coverage.py`'s FLOORS
+# table is keyed on these field names as STRINGS, so a rename in a producer
+# makes a floor count zero of something and still report a clean run.
+# --------------------------------------------------------------------------
+
+class CvRecord(TypedDict, total=False):
+    """One row of `build/cv-records.json` (146 rows), from `ingest/cv_source.py`.
+
+    `year` is 138/146: eight CV entries carry no parseable year at all, which
+    is why neither this nor `Publication` marks it `Required[]`.
+    """
+    macro: str
+    cv_id: CvId
+    cv_section: str
+    title: str
+    authors: list[Author]
+    year: Year
+    venue: str
+    venue_short: str
+    pages: str
+    acceptance_rate: str
+    acceptance_ratio: str
+    award: str
+    patent_status: str
+    editors: str
+    book_title: str
+    # Declared by `SIGNATURES` (BookEntry / BookChapterEntry) and extracted,
+    # but carried no further -- see `docs/type-system-design.md` §7 finding 10.
+    publisher: str
+    note: str
+    url: str
+
+
+class CvActivity(TypedDict, total=False):
+    """One row of `build/cv-activities.json` (150 rows), from
+    `ingest/activities.py`. `kind` is the raw CV MACRO name; the record kind it
+    becomes is `ActivityRecord.type`."""
+    kind: str
+    section: str
+    subsection: str
+    title: str
+    year: str
+    organization: str
+    course: str
+    institution: str
+    award: str
+    detail: str
+    who: str
+    when: str
+    degree: str
+
+
+class CvGrant(TypedDict, total=False):
+    """One row of `build/cv-grants.json` (27 rows), from `ingest/grants.py`.
+
+    The money is already INTEGER dollars here: the CV writes "$410,000." inside
+    a prose argument and the ingest parses it, so no consumer has to.
+    """
+    macro: str
+    title: str
+    role: str
+    sponsor: str
+    sponsor_short: str
+    number: str
+    personnel: str
+    start_year: Year
+    end_year: Year
+    total_usd: int
+    institution_share_usd: int
+    my_share_usd: int
+    # Only the bare `\GrantEntry` macro, whose amount sits in the prose
+    # argument rather than its own; 0 of the 27 live rows carry it.
+    amount_usd: int
+
+
+# `in` is a Python keyword, so the class form will not parse. Measured against
+# the live file: `key`/`in`/`title` at 170/170.
+ReconcileWork = TypedDict("ReconcileWork", {
+    "key": NormTitle,
+    "in": list[str],
+    "title": str,
+}, total=False)
+
+
+class ReconcileNearMiss(TypedDict, total=False):
+    """A pair the three-way join NOMINATES as the same work spelled two ways.
+    It resolves nothing -- `ratio` is evidence for a human, never a join."""
+    ratio: float
+    a: ReconcileWork
+    b: ReconcileWork
+
+
+class ReconcileReport(TypedDict, total=False):
+    """`build/reconcile.json` -- report only, no downstream consumer."""
+    works: list[ReconcileWork]
+    near_misses: list[ReconcileNearMiss]
 
 
 # Fields no record of a given type may omit. Shape is `total=False` because the
@@ -241,20 +579,44 @@ def load_grant(path: pathlib.Path) -> Grant:
     return cast("Grant", load_mapping(path))
 
 
+def load_roster_document(path: pathlib.Path) -> RosterDocument:
+    """The WHOLE roster document, merge proposals included.
+
+    `load_roster` below drops them, which is correct for a consumer that only
+    needs the people and wrong for `ingest/roster.py`, which has to recover a
+    reviewer's prior decisions before recomputing the proposals.
+    """
+    return cast("RosterDocument", load_mapping(path))
+
+
 def load_roster(path: pathlib.Path) -> dict[PersonKey, Person]:
-    doc = load_mapping(path)
-    people = doc.get("people")
+    people = load_roster_document(path).get("people")
     if not isinstance(people, dict):
         raise SystemExit(f"{path}: no `people:` mapping")
-    return cast("dict[PersonKey, Person]", people)
+    return people
+
+
+def load_venue_registry(path: pathlib.Path) -> VenueRegistry:
+    """The whole venue registry, `stat_conflicts` included."""
+    return cast("VenueRegistry", load_mapping(path))
 
 
 def load_venues(path: pathlib.Path) -> dict[VenueKey, Venue]:
-    doc = load_mapping(path)
-    venues = doc.get("venues")
+    venues = load_venue_registry(path).get("venues")
     if not isinstance(venues, dict):
         raise SystemExit(f"{path}: no `venues:` mapping")
-    return cast("dict[VenueKey, Venue]", venues)
+    return venues
+
+
+def load_site_reference(path: pathlib.Path) -> SiteReference:
+    """A pinned `_site-reference/*.yaml`.
+
+    One function for both files on purpose: every caller reads exactly one of
+    `publications:` or `grants:` out of it, and giving each file its own loader
+    would mean two names for one parse with no caller able to confuse them
+    anyway.
+    """
+    return cast("SiteReference", load_mapping(path))
 
 
 def load_records(directory: pathlib.Path) -> list[Publication]:
@@ -265,6 +627,51 @@ def load_records(directory: pathlib.Path) -> list[Publication]:
     filesystem.
     """
     return [load_publication(f) for f in sorted(directory.glob("*.yaml"))]
+
+
+def load_grants(directory: pathlib.Path) -> list[Grant]:
+    """Every grant record in a directory, in key order.
+
+    The grant analogue of `load_records`, and the loader
+    `export/site_funding.py` has been missing: it reads grant records with
+    `load_publication`, which is why two of its findings read
+    `"category" is not a defined key in "Publication"`.
+    """
+    return [load_grant(f) for f in sorted(directory.glob("*.yaml"))]
+
+
+def _load_json_rows(path: pathlib.Path) -> list[Any]:
+    """A `build/*.json` artifact that must be a list of rows.
+
+    Same argument as `load_mapping`: a truncated write parses to something
+    that is not a list, and `len(doc)` on it is a plausible number rather than
+    an error.
+    """
+    doc = json.loads(path.read_text())
+    if not isinstance(doc, list):
+        raise SystemExit(f"{path}: expected a JSON list, got {type(doc).__name__}")
+    return cast("list[Any]", doc)
+
+
+def load_cv_records(path: pathlib.Path) -> list[CvRecord]:
+    return cast("list[CvRecord]", _load_json_rows(path))
+
+
+def load_cv_activities(path: pathlib.Path) -> list[CvActivity]:
+    return cast("list[CvActivity]", _load_json_rows(path))
+
+
+def load_cv_grants(path: pathlib.Path) -> list[CvGrant]:
+    return cast("list[CvGrant]", _load_json_rows(path))
+
+
+def load_reconcile_report(path: pathlib.Path) -> ReconcileReport:
+    """`build/reconcile.json`. No consumer reads it today -- it exists so the
+    producer has a declared output shape rather than an inferred one."""
+    doc = json.loads(path.read_text())
+    if not isinstance(doc, dict):
+        raise SystemExit(f"{path}: expected a JSON mapping, got {type(doc).__name__}")
+    return cast("ReconcileReport", doc)
 
 
 def load_overlay(path: pathlib.Path) -> EditorialOverlay:

@@ -210,7 +210,7 @@ def compare(baseline: pathlib.Path, tex: pathlib.Path, work: pathlib.Path) -> in
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("mode", choices=["capture", "compare"])
     ap.add_argument("tex", type=pathlib.Path)
     ap.add_argument("--baseline", type=pathlib.Path,

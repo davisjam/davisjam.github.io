@@ -40,7 +40,7 @@ def make_key(rec: dict) -> str:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--cv-grants", type=pathlib.Path, default=pathlib.Path("build/cv-grants.json"))
     ap.add_argument("--funding", type=pathlib.Path, required=True)
     ap.add_argument("--out-dir", type=pathlib.Path,

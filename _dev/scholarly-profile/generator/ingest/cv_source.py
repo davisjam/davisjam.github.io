@@ -281,7 +281,7 @@ def parse(tex: str) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("tex", type=pathlib.Path)
     ap.add_argument("--out", type=pathlib.Path)
     a = ap.parse_args(argv)

@@ -316,7 +316,7 @@ venues:
     key: emse
     names:
     - Empirical Software Engineering (EMSE)
-    short: EMSE'26
+    short: EMSE
     sections:
     - J
     years:

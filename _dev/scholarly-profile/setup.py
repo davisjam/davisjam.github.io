@@ -38,12 +38,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--install", action="store_true",
                     help="install the missing Python packages")
     a = ap.parse_args(argv)
 
-    missing_pkgs, missing_bins = [], []
+    missing_pkgs: list[str] = []
+    missing_bins: list[tuple[str, str]] = []
 
     print("  Python packages")
     for pkg, (mod, why) in PACKAGES.items():

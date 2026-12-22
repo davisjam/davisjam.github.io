@@ -128,7 +128,7 @@ def pages(site: pathlib.Path) -> list[pathlib.Path]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("mode", choices=["capture", "compare"])
     ap.add_argument("--site", type=pathlib.Path, required=True)
     ap.add_argument("--baseline", type=pathlib.Path,

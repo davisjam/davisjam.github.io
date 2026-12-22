@@ -1,27 +1,16 @@
 {
-  "//": [
-    "Static enforcement for the generator. pyright rather than mypy because",
-    "pyright is what is installed on this machine; the tenure-packet generator",
-    "next door uses mypy with disallow_untyped_defs, and the two settings below",
-    "are the equivalents of that.",
-    "",
-    "basic, not strict, DELIBERATELY as the landing state: the tree has 62 bare",
-    "dict annotations, and records flow through every stage as dict[str, Any].",
-    "Landing strict-red would mean a checker nobody can run, which is worse than",
-    "no checker. Typing the record model is Phase 3; strict follows it, not the",
-    "other way round."
-  ],
   "include": [
     "generator",
     "build.py",
     "setup.py",
-    "tests"
+    "tests",
+    "tools"
   ],
   "exclude": [
     "build",
     "profiles"
   ],
-  "pythonVersion": "3.13",
+  "pythonVersion": "3.14",
   "typeCheckingMode": "strict",
   "reportMissingImports": "error",
   "reportUndefinedVariable": "error",

@@ -61,7 +61,7 @@ class Stage:
 
 STAGES = [
     Stage("cv", "publication records from the CV",
-          ["generator/ingest/cv_tex.py", str(CV_TEX), "--out", "build/cv-records.json"],
+          ["generator/ingest/cv_source.py", str(CV_TEX), "--out", "build/cv-records.json"],
           [CV_TEX]),
     Stage("venues", "venue registry with per-year acceptance stats",
           ["generator/ingest/venues.py"], [HERE / "build/cv-records.json"]),
@@ -184,7 +184,7 @@ def run(stage: Stage, quiet: bool) -> tuple[bool, float]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--only", action="append", help="run just this stage (repeatable)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--quiet", action="store_true", help="only show stage lines")
@@ -201,7 +201,8 @@ def main(argv: list[str]) -> int:
         raise SystemExit(f"unknown stage(s): {sorted(unknown)}")
 
     print(f"  pipeline: {len(chosen)} stage(s)\n")
-    failed, total = [], 0.0
+    failed: list[str] = []
+    total = 0.0
     for s in chosen:
         ok, dt = run(s, a.quiet)
         total += dt

@@ -67,7 +67,7 @@ def _has_key(path: pathlib.Path, key: str) -> bool:
     import yaml as _yaml
     try:
         doc = (_json.loads(path.read_text()) if path.suffix == ".json"
-               else _load_mapping(path))
+               else load_mapping(path))
     except Exception:                          # noqa: BLE001 - unparseable is
         return False                           # not evidence of a leak
     stack, want = [doc], key.lower()
@@ -152,7 +152,7 @@ def check_taint(private_files: list[pathlib.Path],
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--repo", type=pathlib.Path, default=pathlib.Path("."))
     ap.add_argument("--root", default="_dev/scholarly-profile",
                     help="path prefix within the repo to police")

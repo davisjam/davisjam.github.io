@@ -64,7 +64,7 @@ def run_pyright() -> tuple[int, list[dict[str, Any]]]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--accept", action="store_true",
                     help="lower the ceiling to the current count")
     ap.add_argument("--top", type=int, default=12,

@@ -99,13 +99,13 @@ def _money(v: str) -> int | None:
 
 
 def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
-    import cv_tex
-    tex = cv_tex._COMMENT.sub("", tex)
+    import cv_source
+    tex = cv_source._COMMENT.sub("", tex)
     out = []
     pat = re.compile(r"\\item\s*\{?\s*\\(" + "|".join(GRANT_SIGS) + r")\b")
     for m in pat.finditer(tex):
         sig = GRANT_SIGS[m.group(1)]
-        got = cv_tex._args_at(tex, m.end(), len(sig))
+        got = cv_source._args_at(tex, m.end(), len(sig))
         if got is None:
             continue
         args, _ = got
@@ -115,14 +115,14 @@ def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
         # LaTeX's triple-dash all the way into the website's funders rail --
         # and missed its display-name mapping, because the key no longer
         # matched what the map expected.
-        rec = parse_grant(cv_tex._clean(raw["title"]), cv_tex._clean(raw["role"]),
-                          cv_tex._clean(raw["sponsor"]), cv_tex._clean(raw.get("when", "")))
+        rec = parse_grant(cv_source._clean(raw["title"]), cv_source._clean(raw["role"]),
+                          cv_source._clean(raw["sponsor"]), cv_source._clean(raw.get("when", "")))
         rec["macro"] = m.group(1)
         for field in ("total_usd", "institution_share_usd", "my_share_usd"):
             if raw.get(field) and (v := _money(raw[field])) is not None:
                 rec[field] = v
         if raw.get("personnel"):
-            rec["personnel"] = cv_tex._clean(raw["personnel"])
+            rec["personnel"] = cv_source._clean(raw["personnel"])
         out.append(rec)
 
     # The CV renders its grant list THREE times behind \\ifAnnualReview
@@ -139,7 +139,7 @@ def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("tex", type=pathlib.Path)
     ap.add_argument("--funding", type=pathlib.Path, help="website funding.yaml")
     ap.add_argument("--non-scholar", type=pathlib.Path, help="tenure non-scholar-work.yaml")

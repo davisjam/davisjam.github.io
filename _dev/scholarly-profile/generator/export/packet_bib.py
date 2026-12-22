@@ -88,7 +88,7 @@ def venue_tag(rec: dict, venues: dict) -> str:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--records", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/publications/public"))
     ap.add_argument("--venues", type=pathlib.Path,

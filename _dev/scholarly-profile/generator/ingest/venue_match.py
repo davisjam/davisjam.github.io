@@ -178,7 +178,7 @@ def propose(scheme: dict, venues: dict[str, str],
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--scheme", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/venues/private/purdue.yaml"))
     ap.add_argument("--venues-from-config", type=pathlib.Path,

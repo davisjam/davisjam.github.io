@@ -33,7 +33,7 @@ from _titles import norm_title            # noqa: E402  (path set above)
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--records", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/grants/public"))
     ap.add_argument("--reference", type=pathlib.Path, required=True)
