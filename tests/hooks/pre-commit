@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Pre-commit gate. Installed by `python3 tests/hooks/install.py`.
+
+Only the checks that are both LOCAL and INSTANT belong here; anything slower
+belongs in pre-push, because a slow pre-commit is a pre-commit people disable.
+"""
+import pathlib
+import subprocess
+import sys
+
+root = pathlib.Path(__file__).resolve().parent.parent.parent
+
+# >>> scholarly-profile checks >>>
+# Types and tests for _dev/scholarly-profile, FATAL. That project rewrites a CV
+# and a publication list, and every defect it has produced was a clean run with
+# wrong output -- a duplicate patent, 71 missing venue acronyms, six vanished
+# CERIAS posters -- so the checks are a gate, not an advisory.
+#
+# pyright runs in ~1.3s and the suite in ~2s, which is why this is affordable
+# in pre-commit as well as pre-push.
+_sp = root / "_dev/scholarly-profile"
+if _sp.is_dir():
+    print("scholarly-profile: types")
+    if subprocess.run([sys.executable, "tools/typecheck.py"], cwd=_sp).returncode:
+        sys.exit(1)
+    print("scholarly-profile: tests")
+    if subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=_sp).returncode:
+        sys.exit(1)
+# <<< scholarly-profile checks <<<

@@ -52,3 +52,21 @@ if rc == 2:
     print("  axe-core or Playwright unavailable -- scan skipped, not failed")
     sys.exit(0)
 sys.exit(rc)
+
+# >>> scholarly-profile checks >>>
+# Types and tests for _dev/scholarly-profile, FATAL. That project rewrites a CV
+# and a publication list, and every defect it has produced was a clean run with
+# wrong output -- a duplicate patent, 71 missing venue acronyms, six vanished
+# CERIAS posters -- so the checks are a gate, not an advisory.
+#
+# pyright runs in ~1.3s and the suite in ~2s, which is why this is affordable
+# in pre-commit as well as pre-push.
+_sp = root / "_dev/scholarly-profile"
+if _sp.is_dir():
+    print("scholarly-profile: types")
+    if subprocess.run([sys.executable, "tools/typecheck.py"], cwd=_sp).returncode:
+        sys.exit(1)
+    print("scholarly-profile: tests")
+    if subprocess.run([sys.executable, "-m", "pytest", "-q", "tests"], cwd=_sp).returncode:
+        sys.exit(1)
+# <<< scholarly-profile checks <<<
