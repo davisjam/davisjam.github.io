@@ -508,3 +508,58 @@ by hand. An unconfirmed pair stays two records and is reported.
 - CERIAS posters are not to be added to the CV; the SecDev poster is.
 - Five works to add to the CV: the Software Engineering Handbook, both
   ICSE'27 papers, and three technical reports.
+
+
+---
+
+## §M Closing state, 261221
+
+### §M.1 Rulings applied from published records
+
+James supplied the published metadata; several corrections followed that
+NEITHER source had right:
+
+- **J-1** was wrong in both. The article is *AI failures in the eyes of the
+  downstream developer: a first look at concerns, practices, and challenges*
+  in **EMSE vol 32 art 20 (2027)** — not *AI Safety in the Eyes of…* on
+  arXiv in 2025. Title, venue and year all corrected. It surfaced only
+  because the CV and site disagreed about the YEAR.
+- **J-9** EMSE vol 27 art 125 (2022); the ICSE'22 Journal-First mention was
+  a talk, not the venue. **Ps-15** is 2021.
+- **C-17** the accepted ISSTA'25 title is *Finding 709 Defects in 258
+  Projects…*; the CV was right and the site was stale.
+- **C-6** *with*, not *via*. **C-7** the ACM title has no "Large-Scale".
+- The **book** drops "Software": *Model-Based Agentic Engineering*. The
+  ASE-JAWs talk and its arXiv preprint KEEP it. Separating them fixed a real
+  defect — while they shared a title the mage site gave the JAWs paper the
+  BOOK's PDF.
+
+### §M.2 A ruling of mine that was wrong
+
+I ruled C-13 to the site's plain-text `ZTD-JAVA` for BOTH surfaces. James
+confirmed the LaTeX subscript is correct, so that would have silently
+dropped the subscript from the CV. The record now carries `title_tex`
+alongside `title`: the CV renders `ZTD$_{JAVA}$`, the website `ZTD-JAVA`.
+The same two-surface split already used for venue wording — worth
+remembering as a shape, because it recurs whenever one surface can express
+something the other cannot.
+
+### §M.3 Open
+
+1. **J-2** (Software Dependencies 2.0) — site 2025/arXiv, CV 2026.
+2. **Venue rank scheme for the packet.** Its `RANKS` list is a FOURTH
+   scheme beside `core2026` and the private `purdue` sheet. The exporter
+   must name which it consumes; nobody has reconciled them.
+3. **W-23/24** — "Hierarchical Neural Network" vs "Networks".
+4. **21 venues** still absent from the Purdue sheet (was 23; `ESEC/FSE` and
+   `D&T` resolved once James ruled FSE is Foundations).
+
+### §M.4 Phase 6 gaps closed
+
+Stable `key:` on all records (the schema declared one; nothing carried it),
+arXiv `eprint` on 67 (the packet RAISES without it), and structured patent
+numbers and ISO grant dates on 8 of 8 / 7 of 8. The G/U degree level the
+roster was reading and discarding is kept — 21 G, 47 U.
+
+Still needed by the packet: a venue RANK (see §M.3), and the journal issue
+number (0 of 146 records carry it; 9 bib entries do).
