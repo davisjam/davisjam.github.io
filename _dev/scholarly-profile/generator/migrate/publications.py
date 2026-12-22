@@ -117,11 +117,14 @@ def main(argv: list[str]) -> int:
     # reported, never silently merged.
     aliases: dict[str, str] = {}
     cv_canonical: set[str] = set()
+    alias_site_id: dict[str, str] = {}
     if a.title_aliases and a.title_aliases.is_file():
         doc = yaml.safe_load(a.title_aliases.read_text()) or {}
         for entry in (doc.get("same_work") or []):
             if entry.get("confirmed"):
                 aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
+                if entry.get("site_id"):
+                    alias_site_id[norm_title(entry["cv_title"])] = entry["site_id"]
                 # Which SPELLING is canonical is a separate human decision from
                 # whether the two are the same work, and the merge below cannot
                 # infer it: it took the site's "via Evolutionary Algorithms"
@@ -256,7 +259,15 @@ def main(argv: list[str]) -> int:
             if pm:
                 s = by_patent_site.get(re.sub(r"\D", "", pm.group(1)))
         if s is None and ct in aliases:
-            s = next((r for r in site if norm_title(r["title"]) == aliases[ct]), None)
+            # Prefer the row the alias NAMES. Three site rows share the title
+            # "Model-Based Agentic Software Engineering" -- the book under its
+            # former name, its tech report, and the ASE-JAWs workshop paper --
+            # so "first row with this title" picked whichever came first.
+            want_id = alias_site_id.get(ct)
+            s = (next((r for r in site if r["id"] == want_id), None) if want_id
+                 else None)
+            if s is None:
+                s = next((r for r in site if norm_title(r["title"]) == aliases[ct]), None)
             if s is not None:
                 # The site sometimes folds the VENUE into the title --
                 # "Machine Learning Supply Chain Security. 2023 Purdue CERIAS

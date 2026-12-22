@@ -300,3 +300,24 @@ def test_every_title_alias_is_confirmed_by_a_human() -> None:
     assert not unconfirmed, f"alias pairs awaiting confirmation: {unconfirmed}"
     unattributed = [e["cv_id"] for e in pairs if not str(e.get("confirmed_by") or "").strip()]
     assert not unattributed, f"confirmed with no evidence recorded: {unattributed}"
+
+
+def test_every_alias_declares_which_title_is_canonical() -> None:
+    """REGRESSION. `canonical_title` was DEFAULTED to "site" for pairs where it
+    had not been set, and the default silently reverted a retitle the user had
+    confirmed: J-1 went back to the preprint's "AI Safety in the Eyes of the
+    Downstream Developer" over the published "AI failures in the eyes of the
+    downstream developer".
+
+    Which spelling is canonical is a human ruling, the same as whether the two
+    are one work, so it has to be STATED. A default is a ruling nobody made.
+    """
+    path = PROFILE / "publications" / "title-aliases.yaml"
+    doc = yaml.safe_load(path.read_text()) or {}
+    pairs = doc.get("same_work") or []
+    assert pairs, "no alias pairs -- the file or its schema moved"
+    undeclared = [e["cv_id"] for e in pairs
+                  if e.get("canonical_title") not in ("cv", "site")]
+    assert not undeclared, (
+        f"alias pairs with no canonical_title ruling: {undeclared} -- "
+        f"declare 'cv' or 'site' rather than letting a default decide")

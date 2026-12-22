@@ -6,4 +6,8 @@ authors:
   name: J.C. Davis
 year: 2027
 pages: '441'
+venue_display_site: Under contract with MIT Press, expected
+venue_display: Under contract with MIT Press, expected
+paper_url: '{{landmark:book_pdf}}'
+_site_id: B-1
 _cv_id: B-1

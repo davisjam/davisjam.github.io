@@ -5,19 +5,23 @@ closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
 
 ## NOW — driving top to bottom
 
-- [ ] **R1. Reconcile the publications-page SECTION FILTER** — the last step
-  between the records and the live website. `install-site` is `--dry-run`
-  until it is settled.
+- [ ] **R1b. Drop `--dry-run` from install-site.** Every record now joins
+  (146 records, 0 site-only) and the only unrepresented site row is R-1, the
+  deliberately-omitted tech-report duplicate. What remains before installing:
+  regenerate the page from the installed data and confirm OBL-PUBS-001 passes
+  with the CURRENT record set. Earlier failures came from the data and the
+  page describing different generations, not from the section filter.
 - [ ] **S2-S5. Migrate service, awards, theses, people** to the website from
   records. Teaching stays authored prose (user's call).
 - [ ] **M3. Type the record model** — the remaining 55 pyright errors are all
-  consequences of records being `dict[str, Any]`: 22
-  `reportOptionalMemberAccess`, 15 `reportArgumentType`, 13
-  `reportAttributeAccessIssue`. TypedDict per record type, then strict.
+  consequences of records being `dict[str, Any]`.
 - [ ] **R2. `build_publications.py` must refuse to run** — a one-time
   migration whose re-run reverts the SSOT output; it cost four reverts.
-- [ ] **V2b. The EMSE tag disputes its year** (`EMSE'26` vs a 2027 record).
-  Flagged every build, left literal. One line of data to settle.
+- [ ] **V2b. The EMSE tag disputes its year** (`EMSE'26` vs a 2027 record) --
+  flagged every build, left literal. One line of data to settle.
+- [ ] **R3b. R-1 and W-37 are one work** -- the ASE-JAWs paper and its arXiv
+  report. Collapsing them into one record with the report as an `eprint` would
+  retire the `omit_site_ids` entry.
 
 ## NEXT — the SSOT work the user has scoped
 
@@ -63,6 +67,17 @@ closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
   Purdue sheet (covered by the `davis` fallback scheme).
 
 ## DONE
+
+- [x] **Identity resolution completed.** 146 records, **0 site-only**, every
+  work joined. Required four fixes, each found by the one before it: the
+  site-only filter was keyed by (title, section) so a work that MOVED sections
+  slipped through; `canonical_title` had to become a per-pair human ruling
+  because the merge took the site's spelling three times over confirmed CV
+  titles; its DEFAULT then silently reverted J-1 to the preprint title; and
+  the alias lookup matched by title alone where three site rows share
+  "Model-Based Agentic Software Engineering" -- the book under its former
+  name, its tech report, and the workshop paper -- so it now honours the
+  `site_id` the pair already records.
 
 - [x] **V1/V2. Venue tags derive their year.** `\VenueTag[track]{year}{ACRONYM}`;
   109 tags converted, pushed as `256f0e8`. Found and fixed three further

@@ -101,7 +101,10 @@ same_work:
   confirmed: true
   confirmed_by: 'user 261221-22: the CV now carries the published EMSE title ''AI failures in the eyes of the downstream developer'';
     the website still has the preprint title. Direction swapped when the CV was retitled.'
-  canonical_title: site
+  canonical_title: cv
+  canonical_title_why: 'user 261221 gave the formal title: ''AI failures in the eyes of the downstream developer: a first look at concerns,
+    practices, and challenges''. The website still carries the preprint''s ''AI Safety in the Eyes of the Downstream Developer''. Defaulting
+    this pair to the site reverted a retitle the user had confirmed.'
 - cv_id: C-38
   site_id: C-35
   cv_title: Low-Power Multi-Camera Object Re-Identification using Hierarchical Neural Networks
@@ -122,3 +125,13 @@ same_work:
     title; the site has 'via'.
   canonical_title: cv
   canonical_title_why: user 261221 confirmed 'with Evolutionary Algorithms'
+- cv_id: B-1
+  site_id: B-1
+  cv_title: Model-Based Agentic Engineering
+  site_title: Model-Based Agentic Software Engineering
+  similarity: 0.92
+  confirmed: true
+  confirmed_by: 'user 261221: ''We changed the title of the book to drop Software''. The website still carries the former name, which
+    collides with the ASE-JAWs workshop paper of that exact title -- hence the site_id on this pair.'
+  canonical_title: cv
+  canonical_title_why: the book was deliberately retitled
