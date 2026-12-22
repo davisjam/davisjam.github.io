@@ -24,58 +24,119 @@ So the record holds the **fact**, and each exporter owns its **rendering**.
 
 ## Architecture
 
+The diagram below is **generated from `STAGES` in `build.py`** — the same table
+the runner executes — so it cannot describe a pipeline the code does not have.
+It replaced a hand-drawn one, which for most of this project's life depicted
+two stages that `build.py` was not in fact running.
+
+<!-- BEGIN GENERATED: data-flow -->
+<!-- GENERATED from the STAGES table in build.py -- do not edit by hand.
+     Regenerate:  python3 build.py --write-diagram
+     A hand edit fails tests/test_pipeline_model.py. -->
+
 ```mermaid
 flowchart LR
-  subgraph sources["Sources (hand-authored)"]
-    CV["Overleaf CV<br/><code>.tex</code>"]
-    SITE["website YAML"]
-    TEN["tenure config<br/>roster, ranks"]
-    XLS["Purdue tiering<br/><code>.xlsx</code>"]
+  subgraph sources["Sources -- hand-authored"]
+    x_JamesDavis_CV_tex["JamesDavis_CV.tex<br/><i>external</i>"]
+    x_config_yaml["config.yaml<br/><i>external</i>"]
+    x__site_reference_publications_yaml["_site-reference/publications.yaml<br/><i>authored</i>"]
+    x__site_reference_funding_yaml["_site-reference/funding.yaml<br/><i>authored</i>"]
+    x_non_scholar_work_yaml["non-scholar-work.yaml<br/><i>external</i>"]
+    x_computer_engineering_tiering_2025_xlsx["computer_engineering_tiering-2025.xlsx<br/><i>external</i>"]
+    x_my_papers_full_bib["my_papers_full.bib<br/><i>external</i>"]
+    x_publications_title_aliases_yaml["publications/title-aliases.yaml<br/><i>authored</i>"]
+    x_data["data<br/><i>external</i>"]
+    x_davisjam_github_io["davisjam.github.io<br/><i>external</i>"]
   end
-
-  subgraph ingest["Ingest — faithful transcription, no matching"]
-    I1["cv_source"]
-    I2["grants"]
-    I3["activities"]
-    I4["purdue_tiering"]
+  subgraph ingest["ingest -- faithful transcription, no matching"]
+    s_cv["cv"]
+    s_venues["venues"]
+    s_activities["activities"]
+    s_roster["roster"]
+    s_grants["grants"]
+    s_tiering["tiering"]
+    s_aliases["aliases"]
+    s_reconcile["reconcile"]
   end
-
-  subgraph records["Records — the source of truth"]
-    R1["publications/"]
-    R2["grants/"]
-    R3["people/ roster"]
-    R4["venues/ registry"]
-    R5["talks, awards,<br/>teaching, supervision"]
+  subgraph migrate["migrate -- identity decided here"]
+    s_activity_records["activity-records"]
+    s_publications["publications"]
+    s_grant_records["grant-records"]
   end
-
-  subgraph exporters["Exporters — each owns its rendering"]
-    E1["site_publications"]
-    E2["site_funding"]
-    E3["cv_tex"]
-    E4["packet_bib"]
+  subgraph export["export -- each owns its rendering"]
+    s_site_pubs["site-pubs"]
+    s_site_funding["site-funding"]
+    s_packet_bib["packet-bib"]
+    s_cv_export["cv-export"]
+    s_install_site["install-site"]
   end
-
-  subgraph out["Outputs"]
-    O1["davisjam.github.io"]
-    O2["the CV's .tex"]
-    O3["packet BibTeX"]
+  subgraph gate["gate -- a clean run that lost data is a failure"]
+    s_coverage["coverage"]
+    s_privacy["privacy"]
   end
-
-  CV --> I1 & I2 & I3
-  SITE --> I1
-  TEN --> I3
-  XLS --> I4
-  I1 --> R1 & R4
-  I2 --> R2
-  I3 --> R3 & R5
-  I4 --> R4
-  R1 --> E1 & E3 & E4
-  R2 --> E2
-  R3 & R4 --> E1 & E3 & E4
-  E1 & E2 --> O1
-  E3 --> O2
-  E4 --> O3
+  subgraph check["check -- the build cannot pass while these are red"]
+    s_typecheck["typecheck"]
+    s_tests["tests"]
+  end
+  o_activity_records[/"talks/public<br/>teaching/public<br/>awards/public<br/>impact/public<br/>supervision/public"/]
+  s_activity_records --> o_activity_records
+  o_aliases[/"venues/private/venue_aliases.yaml"/]
+  s_aliases --> o_aliases
+  o_reconcile[/"build/reconcile.json"/]
+  s_reconcile --> o_reconcile
+  o_packet_bib[/"build/packet.bib"/]
+  s_packet_bib --> o_packet_bib
+  o_cv_export[/"build/cv-regenerated.tex"/]
+  s_cv_export --> o_cv_export
+  x_JamesDavis_CV_tex --> s_cv
+  x_JamesDavis_CV_tex --> s_activities
+  x_config_yaml --> s_roster
+  x__site_reference_publications_yaml --> s_roster
+  x_JamesDavis_CV_tex --> s_grants
+  x__site_reference_funding_yaml --> s_grants
+  x_non_scholar_work_yaml --> s_grants
+  x_computer_engineering_tiering_2025_xlsx --> s_tiering
+  x_config_yaml --> s_aliases
+  x__site_reference_publications_yaml --> s_reconcile
+  x_my_papers_full_bib --> s_reconcile
+  x__site_reference_publications_yaml --> s_publications
+  x_publications_title_aliases_yaml --> s_publications
+  x__site_reference_funding_yaml --> s_grant_records
+  x__site_reference_publications_yaml --> s_site_pubs
+  x__site_reference_funding_yaml --> s_site_funding
+  x_JamesDavis_CV_tex --> s_cv_export
+  x_data --> s_install_site
+  x_davisjam_github_io --> s_privacy
+  s_cv -->|"build/cv-records.json"| s_venues
+  s_cv -->|"build/cv-records.json"| s_roster
+  s_activities -->|"build/cv-activities.json"| s_roster
+  s_activities -->|"build/cv-activities.json"| s_activity_records
+  s_roster -->|"people/public/roster.yaml"| s_activity_records
+  s_tiering -->|"venues/private/purdue.yaml"| s_aliases
+  s_venues -->|"venues/public/registry.yaml"| s_aliases
+  s_cv -->|"build/cv-records.json"| s_reconcile
+  s_cv -->|"build/cv-records.json"| s_publications
+  s_roster -->|"people/public/roster.yaml"| s_publications
+  s_venues -->|"venues/public/registry.yaml"| s_publications
+  s_grants -->|"build/cv-grants.json"| s_grant_records
+  s_publications -->|"publications/public"| s_site_pubs
+  s_venues -->|"venues/public/registry.yaml"| s_site_pubs
+  s_grant_records -->|"grants/public"| s_site_funding
+  s_publications -->|"publications/public"| s_packet_bib
+  s_venues -->|"venues/public/registry.yaml"| s_packet_bib
+  s_publications -->|"publications/public"| s_cv_export
+  s_venues -->|"venues/public/registry.yaml"| s_cv_export
+  s_roster -->|"people/public/roster.yaml"| s_cv_export
+  s_site_pubs -->|"build/site-publications.yaml"| s_install_site
+  s_site_funding -->|"build/site-funding.yaml"| s_install_site
+  s_cv -->|"build/cv-records.json"| s_coverage
+  s_activities -->|"build/cv-activities.json"| s_coverage
+  s_grants -->|"build/cv-grants.json"| s_coverage
+  s_venues -->|"venues/public/registry.yaml"| s_coverage
+  s_roster -->|"people/public/roster.yaml"| s_coverage
 ```
+
+<!-- END GENERATED: data-flow -->
 
 Two rules shape the whole pipeline:
 

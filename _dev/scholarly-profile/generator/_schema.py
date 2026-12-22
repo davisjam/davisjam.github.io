@@ -107,6 +107,13 @@ class Author(TypedDict, total=False):
     `name` is the spelling used ON THIS WORK and is a fact about the
     publication, not about the person: the CV credits "P. Amusuo" on some
     papers and "P.C. Amusuo" on others, and no renderer can invent which.
+
+    `role`, by contrast, lives on the PERSON and is overridden here only when a
+    work really differs. Measured: of 294 people, 289 carry one role across
+    every paper, and the 5 that vary look like CV slips rather than real
+    changes -- `P. Jajal` is a mentee on 9 papers and a collaborator on 1. So
+    the roster holds the role, this field may override it, and those 5 are
+    review items rather than schema pressure.
     """
     person: PersonKey
     name: str
@@ -116,40 +123,93 @@ class Author(TypedDict, total=False):
 
 
 class Publication(TypedDict, total=False):
+    """One record per work, and every field is a fact ABOUT THE WORK.
+
+    Shaped against all three existing sources rather than designed in the
+    abstract -- 139 CV entries, 142 website records, 120 bib entries,
+    reconciled to 170 distinct works.
+
+    Two kinds of thing are deliberately absent. A claim about how the work
+    serves a NARRATIVE -- `projects`, `role_in_project`, `program_notes`,
+    `cluster`, `program_titles`, which 79 of the 142 website rows carry and
+    `SiteRefPublication` therefore still declares -- is editorial: it changes
+    when the narrative is re-argued and it means nothing to the CV or the
+    packet, so it lives in `website/programs/<id>.yaml`, which owns the
+    programme definition and its membership list. Anything CONFIDENTIAL lives
+    in a `private/` overlay.
+
+    Three more absences are retirements rather than relocations. `section` and
+    `not_yet_in_cv` were both workarounds for having no stable key, and `key`
+    retires them. `tier` has no single value to hold: a venue carries
+    assignments from several named schemes with different disclosure status
+    (`core2026` public, `purdue` private), so an exporter names the scheme it
+    consumes instead -- see `TieringScheme`.
+
+    `[C-N]` is not a field either. The CV numbers works positionally
+    (`\\begin{enumerate}[label={[C-\\arabic*]}]`), so `C-1` is whichever paper
+    currently sits first and EVERY conference paper renumbers when one is
+    added; the website's ids are a frozen snapshot of those positions and
+    already drift. The entry number is therefore DERIVED by the CV exporter at
+    render time, and `key` never moves.
+    """
     key: RecordKey
     type: PublicationType
     title: str
     title_tex: str
+    # ORDERED, and the order is a fact about the work. Person keys rather than
+    # a formatted string because three renderings are required from one fact --
+    # the CV underlines mentees and bolds Davis, the website bolds Davis and
+    # nothing else, the packet adds superscript G/U and `#` for advisors -- and
+    # a formatted string can produce exactly one of them. The CV is the only
+    # current source that encodes roles at all, which is why migration runs
+    # CV -> records.
     authors: list[Author]
     authors_raw: str
     year: Year
+    # A key into the venue registry, never a display string. The acceptance
+    # rate for a venue-year was retyped on every sibling paper; holding it once
+    # per venue-year made a new check possible, and across 126 works there are
+    # no disagreements -- which is only knowable once the fact has one home.
     venue: VenueKey
     venue_display: str
     venue_display_site: str
     venue_name: str
     venue_short: str
     venue_track: str
+    # Both: conference and workshop works, CV-only, 74 works.
     acceptance_rate: str
     acceptance_ratio: str
+    # Both: most types, from the CV plus 32 of the bib entries.
     pages: str
     page_range: str
+    # Both: journal and magazine works, CV-only.
     volume: str
     number: str
+    # NONE of the three sources carries a DOI -- it is fetched at packet build.
+    # Which is the migration's whole argument: no source is a superset, so a
+    # fact added to one is absent from the others until someone retypes it.
     doi: str
+    # All three: any type, website-only -- 119 URLs and 5 decks.
     paper_url: str
     slides: str
     links: dict[str, str]
+    # Any type; the CV (8 works) and the website (6), overlapping partially.
     award: str
     eprint: str
     eprint_archive: str
+    # All four: patents only, from the website and the CV.
     patent_number: str
     patent_number_digits: str
     patent_status: str
     patent_granted: str
+    # All three: book and book-chapter works, CV-only.
     publisher: str
     editors: str
     book_title: str
     why: str
+    # Underscored because they are PROVENANCE, not facts about the work: which
+    # source row this record was built from, so a reviewer can walk the
+    # derivation back. Positional and therefore unsafe to key anything on.
     _site_id: SiteId
     _cv_id: CvId
     _newer_on_site: bool
@@ -302,6 +362,20 @@ class VenueYear(TypedDict, total=False):
 
 
 class Venue(TypedDict, total=False):
+    """One venue, holding the facts every paper published there shares.
+
+    The registry exists because those facts were retyped per paper: the
+    acceptance rate for a venue-year appeared on every sibling work, so the
+    same number had as many homes as it had papers and no check could compare
+    them. One home per venue-year made the comparison possible --
+    `VenueStatConflict` is its by-product.
+
+    `names` is a LIST because a venue is spelled several ways across the CV,
+    the website and the bib, and the registry is what joins them. There is no
+    `tier` field: assignments come from several named schemes with different
+    disclosure status (`core2026` public, `purdue` private), so an exporter
+    names the scheme it consumes rather than reading a single blessed tier.
+    """
     key: VenueKey
     names: list[str]
     # `str | None`, not `str`: all 74 live venues carry the slot and 14 carry
@@ -347,6 +421,14 @@ class RetiredEntry(TypedDict, total=False):
 
 
 class EditorialOverlay(TypedDict, total=False):
+    """The deliberate exceptions, kept OUT of the records they apply to.
+
+    A record says what a work is; this says what a human decided to do about
+    one. Separating them is what makes the decision survive a re-migration --
+    an `omit` flag living on a regenerated record is a decision the next run
+    erases, and two works a human had hidden were in fact re-published exactly
+    that way.
+    """
     schema_version: int
     omit: list[OmitEntry]
     retired_site_ids: list[RetiredEntry]
@@ -807,6 +889,14 @@ class TieringVenue(VenueTranscription, VenueOverride):
 
 
 class TieringScheme(TypedDict):
+    """One named venue-tiering scheme, transcribed from its source document.
+
+    NAMED rather than blessed: there is no single tier for a venue, so a
+    scheme carries its own `scheme` name and `disclosure` status and an
+    exporter names the one it consumes. `purdue` is private and `core2026` is
+    public, which means publishing the wrong one is a confidentiality failure
+    rather than a formatting one.
+    """
     scheme: str
     disclosure: str
     source: str
