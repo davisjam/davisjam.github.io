@@ -28,6 +28,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_venues   # noqa: E402  (path set above)
+
 # The site's `type` vocabulary, which is not quite the records'.
 TYPE_OUT = {"conference": "conference", "journal": "journal",
             "workshop": "workshop", "magazine": "magazine", "report": "report",
@@ -68,8 +71,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args(argv)
 
-    venues = yaml.safe_load(a.venues.read_text())["venues"]
-    ref = yaml.safe_load(a.reference.read_text())
+    venues = load_venues(a.venues)
+    ref = load_mapping(a.reference)
     ref_by_id = {r["id"]: r for r in ref["publications"]}
 
     # Curated editorial overlay. A missing file is a HARD failure rather than a
@@ -81,14 +84,17 @@ def main(argv: list[str]) -> int:
         raise SystemExit(f"missing editorial overlay {omit_path} -- refusing to "
                          f"publish, because every deliberate omission would be "
                          f"silently re-published")
-    omit_doc = yaml.safe_load(omit_path.read_text()) or {}
+    omit_doc = load_mapping(omit_path) or {}
     omit_keys = {e["key"] for e in (omit_doc.get("omit") or [])}
-    omit_site_ids = {e["id"] for e in (omit_doc.get("omit_site_ids") or [])}
+    # RETIRED, not hidden: a report whose peer-reviewed version exists is
+    # removed from the data, because a hidden row still occupies an id and
+    # still shows up in anything reading the data directly.
+    retired_site_ids = {e["id"] for e in (omit_doc.get("retired_site_ids") or [])}
 
     out = []
     seen_ids = set()
     for f in sorted(a.records.glob("*.yaml")):
-        rec = yaml.safe_load(f.read_text())
+        rec = load_mapping(f)
         sid = rec.get("_site_id")
         if not sid:
             continue                       # CV-only work; not on the site yet
@@ -150,11 +156,14 @@ def main(argv: list[str]) -> int:
     missing = [r["id"] for r in ref["publications"] if r["id"] not in seen_ids]
     print(f"  {len(out)} records adapted; {len(missing)} site record(s) not "
           f"represented: {missing or 'none'}")
+    retired = sorted(sid for sid in missing if sid in retired_site_ids)
     for sid in missing:
-        row = dict(ref_by_id[sid])
-        if sid in omit_site_ids:
-            row["omit_from_page"] = True
-        out.append(row)
+        if sid in retired_site_ids:
+            continue
+        out.append(dict(ref_by_id[sid]))
+    if retired:
+        print(f"  {len(retired)} site row(s) RETIRED (peer-reviewed version "
+              f"supersedes them): {', '.join(retired)}")
 
     order = {r["id"]: i for i, r in enumerate(ref["publications"])}
     out.sort(key=lambda r: order.get(r["id"], 10_000))

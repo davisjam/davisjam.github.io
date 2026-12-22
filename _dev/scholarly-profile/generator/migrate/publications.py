@@ -36,6 +36,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_roster, load_venues   # noqa: E402  (path set above)
 from _titles import norm_title            # noqa: E402  (path set above)
 from _keys import compose, slug   # noqa: E402  (path set above)
 
@@ -68,9 +69,9 @@ def main(argv: list[str]) -> int:
     import roster as roster_mod
 
     cv = json.loads(a.cv_records.read_text())
-    site = yaml.safe_load(a.site_yaml.read_text())["publications"]
-    roster = yaml.safe_load(a.roster.read_text())["people"]
-    venues = yaml.safe_load(a.venues.read_text())["venues"]
+    site = load_mapping(a.site_yaml)["publications"]
+    roster = load_roster(a.roster)
+    venues = load_venues(a.venues)
 
     # Every spelling a roster key answers to, so an author resolves whichever
     # way the CV happened to write it.
@@ -119,7 +120,7 @@ def main(argv: list[str]) -> int:
     cv_canonical: set[str] = set()
     alias_site_id: dict[str, str] = {}
     if a.title_aliases and a.title_aliases.is_file():
-        doc = yaml.safe_load(a.title_aliases.read_text()) or {}
+        doc = load_mapping(a.title_aliases) or {}
         for entry in (doc.get("same_work") or []):
             if entry.get("confirmed"):
                 aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
@@ -137,7 +138,7 @@ def main(argv: list[str]) -> int:
     corrections: dict[str, dict] = {}
     cpath = a.out_dir.parent / "title-corrections.yaml"
     if cpath.is_file():
-        corrections = (yaml.safe_load(cpath.read_text()) or {}).get("by_site_id") or {}
+        corrections = (load_mapping(cpath) or {}).get("by_site_id") or {}
     flags: list[str] = []
     records: dict[str, dict] = {}
 

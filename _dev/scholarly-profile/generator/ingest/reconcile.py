@@ -39,6 +39,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping
 from _titles import norm_title            # noqa: E402  (path set above)
 
 
@@ -93,7 +94,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     cv = json.loads(a.cv_records.read_text())
-    site = yaml.safe_load(a.site_yaml.read_text())["publications"]
+    site = load_mapping(a.site_yaml)["publications"]
     bib = load_bib(a.bib)
 
     idx = {

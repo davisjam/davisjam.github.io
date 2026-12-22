@@ -31,6 +31,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 # (file, description, predicate over the loaded doc, minimum)
 FLOORS: list[tuple[str, str, str, int]] = [
     ("build/cv-records.json", "publication records", "len", 139),
@@ -90,7 +93,7 @@ def main(argv: list[str]) -> int:
         if not p.is_file():
             findings.append(f"MISSING  {rel}")
             continue
-        got = len(yaml.safe_load(p.read_text()).get(key) or {})
+        got = len(load_mapping(p).get(key) or {})
         checked += 1
         mark = "ok " if got >= floor else "LOW"
         print(f"  {mark}  {what:34s} {got:5d}  (floor {floor})")

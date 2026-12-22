@@ -30,6 +30,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 PRIVATE_DIR = re.compile(r"(^|/)private/")
 # Derived artifacts that are confidential by provenance rather than by path.
 PRIVATE_DERIVED = re.compile(r"(^|/)build-private/|\.private\.(pdf|rtf|docx|json|yaml)$")
@@ -64,7 +67,7 @@ def _has_key(path: pathlib.Path, key: str) -> bool:
     import yaml as _yaml
     try:
         doc = (_json.loads(path.read_text()) if path.suffix == ".json"
-               else _yaml.safe_load(path.read_text()))
+               else _load_mapping(path))
     except Exception:                          # noqa: BLE001 - unparseable is
         return False                           # not evidence of a leak
     stack, want = [doc], key.lower()
@@ -106,8 +109,7 @@ def check_taint(private_files: list[pathlib.Path],
         if p.suffix not in (".yaml", ".yml"):
             continue
         try:
-            import yaml
-            doc = yaml.safe_load(p.read_text()) or {}
+            doc = load_mapping(p) or {}
         except Exception:                       # noqa: BLE001 - a malformed
             continue                            # private file is not a leak
         if not isinstance(doc, dict) or doc.get("disclosure") != "private":

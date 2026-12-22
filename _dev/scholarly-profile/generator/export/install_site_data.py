@@ -27,6 +27,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 # staged artifact -> the live file it replaces
 INSTALL = {
     "build/site-publications.yaml": "publications.yaml",
@@ -39,7 +42,7 @@ def _entries(path: pathlib.Path) -> dict[str, dict]:
     count. A line diff on a re-serialised YAML file is noise."""
     if not path.is_file():
         return {}
-    doc = yaml.safe_load(path.read_text()) or {}
+    doc = load_mapping(path) or {}
     for field in ("publications", "grants"):
         if field in doc:
             return {str(r.get("id")): r for r in doc[field]}

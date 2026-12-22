@@ -26,6 +26,7 @@ import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
 import roster as roster_mod               # noqa: E402  (path set above)
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_roster   # noqa: E402  (path set above)
 from _keys import STOPWORDS, slug   # noqa: E402  (path set above)
 
 
@@ -60,7 +61,7 @@ def main(argv: list[str]) -> int:
                     default=pathlib.Path("profiles/davisjam"))
     a = ap.parse_args(argv)
 
-    roster = yaml.safe_load(a.roster.read_text())["people"]
+    roster = load_roster(a.roster)
     acts = json.loads(a.activities.read_text())
 
     buckets: dict[str, dict[str, dict]] = collections.defaultdict(dict)

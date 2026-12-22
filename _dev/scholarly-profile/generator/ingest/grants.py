@@ -33,6 +33,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 # "NSF #2526621: Collaborative Research: ..." -- sponsor acronym, award
 # number, then the real title. The colon after the number is the separator;
 # later colons belong to the title and must survive.
@@ -159,14 +162,14 @@ def main(argv: list[str]) -> int:
           f"({sum(1 for g in cv if 'my_share_usd' in g)} of {len(cv)} record a share)")
 
     if a.funding:
-        site = yaml.safe_load(a.funding.read_text())["grants"]
+        site = load_mapping(a.funding)["grants"]
         snum = {str(g.get("number")) for g in site if g.get("number")}
         cnum = {g["number"] for g in numbered}
         print(f"\n  website funding.yaml: {len(site)} grants, {len(snum)} numbered")
         print(f"    in CV only:      {sorted(cnum - snum)}")
         print(f"    in website only: {sorted(snum - cnum)}")
     if a.non_scholar:
-        ns = yaml.safe_load(a.non_scholar.read_text())
+        ns = load_mapping(a.non_scholar)
         buckets = {k: len(ns.get(k) or []) for k in
                    ("grants_as_pi", "grants_as_co_pi", "gifts", "internal_grants")}
         print(f"\n  tenure non-scholar-work.yaml: {buckets}  "

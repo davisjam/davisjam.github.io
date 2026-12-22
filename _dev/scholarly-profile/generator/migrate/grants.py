@@ -26,6 +26,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping
 from _titles import norm_title            # noqa: E402  (path set above)
 from _keys import compose, slug   # noqa: E402  (path set above)
 
@@ -47,7 +48,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     cv = json.loads(a.cv_grants.read_text())
-    site = yaml.safe_load(a.funding.read_text())["grants"]
+    site = load_mapping(a.funding)["grants"]
     by_number = {str(g["number"]): g for g in site if g.get("number")}
     by_title = {norm_title(g.get("title")): g for g in site}
 

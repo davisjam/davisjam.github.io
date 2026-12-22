@@ -38,6 +38,9 @@ import unicodedata
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 _SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
 
 
@@ -289,24 +292,24 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
 
     recs = json.loads(a.cv_records.read_text())
-    cfg = yaml.safe_load(a.config.read_text())
+    cfg = load_mapping(a.config)
     import json as _j
     acts = _j.loads(a.activities.read_text()) if a.activities.is_file() else []
-    prior_doc = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    prior_doc = load_mapping(a.out) if a.out.is_file() else {}
     decisions = {tuple(sorted(m["keys"])): {k: m[k] for k in ("same_person", "confirmed_by")
                                             if k in m}
                  for m in (prior_doc.get("proposed_merges_PENDING_REVIEW") or [])
                  if m.get("same_person") is not None}
     site_names: list[str] = []
     if a.site_yaml and a.site_yaml.is_file():
-        for r in yaml.safe_load(a.site_yaml.read_text())["publications"]:
+        for r in load_mapping(a.site_yaml)["publications"]:
             for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", str(r.get("authors") or "")):
                 nm = nm.replace("**", "").strip().rstrip("*")
                 if nm:
                     site_names.append(nm)
     data = build(recs, cfg, acts, decisions, site_names)
 
-    prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    prior = load_mapping(a.out) if a.out.is_file() else {}
     decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])
                if m.get("same_person") is not None}
     for m in data["proposed_merges_PENDING_REVIEW"]:

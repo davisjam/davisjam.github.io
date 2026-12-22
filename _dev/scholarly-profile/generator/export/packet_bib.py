@@ -37,6 +37,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_publication, load_venues   # noqa: E402  (path set above)
+
 # Record type -> BibTeX entry type, and which field holds the venue.
 ENTRY = {
     "conference": ("inproceedings", "booktitle"),
@@ -95,8 +98,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", type=pathlib.Path, default=pathlib.Path("build/packet.bib"))
     a = ap.parse_args(argv)
 
-    venues = yaml.safe_load(a.venues.read_text())["venues"]
-    recs = [yaml.safe_load(f.read_text()) for f in sorted(a.records.glob("*.yaml"))]
+    venues = load_venues(a.venues)
+    recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
 
     out, flags = [], []
     kinds: collections.Counter = collections.Counter()

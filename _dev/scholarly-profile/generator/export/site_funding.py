@@ -28,6 +28,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_publication   # noqa: E402  (path set above)
 from _titles import norm_title            # noqa: E402  (path set above)
 
 
@@ -39,12 +40,12 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args(argv)
 
-    ref = yaml.safe_load(a.reference.read_text())
+    ref = load_mapping(a.reference)
     by_id = {g["id"]: g for g in ref["grants"]}
     by_num = {str(g.get("number")): g for g in ref["grants"] if g.get("number")}
     by_title = {norm_title(g.get("title")): g for g in ref["grants"]}
 
-    recs = [yaml.safe_load(f.read_text()) for f in sorted(a.records.glob("*.yaml"))]
+    recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
     out, added = [], []
     used_ids = set()
     counters: dict[str, int] = {}

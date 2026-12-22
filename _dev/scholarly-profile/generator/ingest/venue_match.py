@@ -26,6 +26,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping   # noqa: E402  (path set above)
+
 # Venue spellings differ in punctuation and spacing far more than in letters:
 # `S&P` / `SP`, `USENIX Security` / `USENIX-Security`, `D&T` / `D & T`.
 # Stripping non-alphanumerics collapses exactly that class and nothing else.
@@ -189,10 +192,10 @@ def main(argv: list[str]) -> int:
 
     if "private" not in a.out.parts:
         raise SystemExit(f"refusing to write outside a private/ directory: {a.out}")
-    scheme = yaml.safe_load(a.scheme.read_text())
+    scheme = load_mapping(a.scheme)
 
     if a.venues_from_config:
-        cfg = yaml.safe_load(a.venues_from_config.read_text())
+        cfg = load_mapping(a.venues_from_config)
         venues = {v: rank for rank, lst in (cfg.get("ranks") or {}).items() for v in lst}
     else:
         raise SystemExit("--venues-from-config is required until publication "
@@ -204,14 +207,14 @@ def main(argv: list[str]) -> int:
     # short tag the registry already keys on (`icse`, `emse`).
     full_names: dict[str, list[str]] = {}
     if a.registry.is_file():
-        reg = yaml.safe_load(a.registry.read_text())["venues"]
+        reg = load_mapping(a.registry)["venues"]
         by_key = {k: v.get("names", []) for k, v in reg.items()}
         for name in venues:
             k = re.sub(r"[^a-z0-9]", "", name.lower())
             if k in by_key:
                 full_names[name] = by_key[k]
 
-    prior = yaml.safe_load(a.out.read_text()) if a.out.is_file() else {}
+    prior = load_mapping(a.out) if a.out.is_file() else {}
     fresh = propose(scheme, venues, full_names)
     for section in ("resolved", "tracks", "unmatched_PENDING_REVIEW"):
         for name, entry in (prior.get(section) or {}).items():

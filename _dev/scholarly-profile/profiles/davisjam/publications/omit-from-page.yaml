@@ -32,6 +32,17 @@ omit:
       "On the Impact and Defeat of Regex DoS" -- superseded by the journal
       version; listing both presents one piece of work as two.
 
+# POLICY (user 261221): when a technical report acquires a peer-reviewed
+# version, the R- entry is REMOVED and the work listed only as peer-reviewed.
+# Promotion normally also drops the eprint URL, because archival proceedings
+# carry the paper. The exception is a NON-ARCHIVAL venue -- ASE-JAWs and
+# ICSE-JAWs publish no proceedings -- where the arXiv URL is what lets a reader
+# reach the paper at all, so it stays on the peer-reviewed entry.
+#
+# `retired_site_ids` implements the removal half. Entries here are DROPPED from
+# the exported website data, not merely hidden from the page: a hidden row still
+# occupies an id and still appears in anything that reads the data directly.
+#
 # Rows that exist only in the website data and have NO record, so there is no
 # key to attach the decision to. They pass through the exporter wholesale, and
 # a positional id is all there is -- acceptable here precisely because the row
@@ -40,13 +51,11 @@ omit:
 # Listing these separately keeps the distinction visible: anything here is a
 # site row the SSOT does not yet own, which makes it a migration candidate
 # rather than a permanent arrangement.
-omit_site_ids:
+retired_site_ids:
   - id: R-1
     why: >-
-      The arXiv tech report of "Model-Based Agentic Software Engineering". The
-      same work is also the ASE-JAWs workshop paper, which DOES have a record
-      (davis2026model, site W-37) and IS the version the page shows. Hiding
-      R-1 is what stops one piece of work appearing as two.
-
-      Worth revisiting: these two rows are one work and should be one record
-      with the report as an eprint, which would remove the need for this entry.
+      The arXiv tech report of "Model-Based Agentic Software Engineering",
+      which is the SAME WORK as the ASE-JAWs paper at W-37. Per the promotion
+      policy the report entry is removed, and because JAWs is non-archival the
+      arXiv URL stays on W-37 -- where the record already carries it as
+      `eprint: 2608.25174`.

@@ -24,3 +24,8 @@ _site_id: J-2
 _cv_id: J-3
 eprint: '2509.06085'
 eprint_archive: arXiv
+volume: '31'
+number: '173'
+why: 'user 261221 supplied the EMSE page: volume 31, article 173. Neither the CV nor the website carries
+  journal volume data, so a ruling here is the only durable home -- it was lost once already when the
+  records were regenerated.'

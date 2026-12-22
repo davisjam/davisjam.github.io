@@ -31,6 +31,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import load_mapping, load_publication, load_roster, load_venues   # noqa: E402  (path set above)
+
 SECTION_RE = re.compile(r"(\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\*\]\}\])"
                         r"(.*?)(\\end\{enumerate\})", re.S)
 
@@ -222,9 +225,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args(argv)
 
-    venues = yaml.safe_load(a.venues.read_text())["venues"]
-    roster = yaml.safe_load(a.roster.read_text())["people"]
-    recs = [yaml.safe_load(f.read_text()) for f in sorted(a.records.glob("*.yaml"))]
+    venues = load_venues(a.venues)
+    roster = load_roster(a.roster)
+    recs = [load_publication(f) for f in sorted(a.records.glob("*.yaml"))]
 
     # Ordered as the CV orders them: newest first. The record's own CV id is
     # used only as a stable tie-break, never as the position.
