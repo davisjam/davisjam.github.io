@@ -3,6 +3,11 @@ title: Model-Based Agentic Engineering
 authors:
 - person: davis-jc
   name: J.C. Davis
-year: 2026
+year: 2027
 pages: '441'
+venue_display: Under contract with MIT Press, expected
+venue_name: Under contract with MIT Press, expected
+_newer_on_site: true
+paper_url: '{{landmark:book_pdf}}'
+_site_id: B-1
 _cv_id: B-1

@@ -1,5 +1,6 @@
 type: patent
-title: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance-to-Storage-Failure(s)
+title: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance
+  to Hardware Failures
 authors:
 - person: davis-jc
   name: J.C. Davis

@@ -1,0 +1,31 @@
+note: Canonical values where the CV and the website disagree. The record is the source of truth, so the ruling is stated ONCE
+  here and both exporters follow it. Ruled 261221.
+by_site_id:
+  C-46:
+    title: 'Node.fz: Fuzzing the Server-Side Event-Driven Architecture'
+  W-36:
+    title: 'The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture'
+  Pa-4:
+    title: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance to Hardware
+      Failures
+  Pa-5:
+    title: Performing Hierarchical Provenance Collection
+  Pa-6:
+    title: File Metadata Verification in a Distributed File System
+  Pa-7:
+    title: Testing of Lock Managers in Computing Environments
+  Pa-8:
+    title: Detection of File Corruption in a Distributed File System
+  J-4:
+    title: '“I see models being a whole other thing”: An Empirical Study of Pre-Trained Model Naming Conventions and a Tool
+      for Enhancing Naming Consistency'
+  W-32:
+    title: 'A Replication of “DeepBugs: A Learning Approach to Name-based Bug Detection”'
+  C-13:
+    title: 'ZTD-JAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
+  C-24:
+    title: An Exploratory Mixed-Methods Study on General Data Protection Regulation (GDPR) Compliance in Open-Source Software
+  B-2:
+    type: chapter
+  W-13:
+    award: Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)

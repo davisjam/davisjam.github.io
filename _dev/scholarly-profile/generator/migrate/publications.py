@@ -115,6 +115,11 @@ def main(argv: list[str]) -> int:
         for entry in (doc.get("same_work") or []):
             if entry.get("confirmed"):
                 aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
+
+    corrections: dict[str, dict] = {}
+    cpath = a.out_dir.parent / "title-corrections.yaml"
+    if cpath.is_file():
+        corrections = (yaml.safe_load(cpath.read_text()) or {}).get("by_site_id") or {}
     flags: list[str] = []
     records: dict[str, dict] = {}
 
@@ -220,6 +225,13 @@ def main(argv: list[str]) -> int:
                 rec["links"] = s["links"]
             rec["_site_id"] = s["id"]
         rec["_cv_id"] = c["cv_id"]
+
+        # Canonical rulings override BOTH sources. Where the CV and the site
+        # disagree on a title, a type or an award, the answer is stated once
+        # in title-corrections.yaml and both exporters follow it -- which is
+        # what makes this a single source of truth rather than a third copy.
+        if rec.get("_site_id") in corrections:
+            rec.update(corrections[rec["_site_id"]])
 
         if key in records:
             key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"
