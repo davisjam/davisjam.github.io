@@ -1,5 +1,5 @@
 type: conference
-title: 'A Musician''s Muse: Detecting Performance Errors with Transformers'
+title: Detecting Music Performance Errors with Transformers
 authors:
 - person: chou-bsh
   name: B.S.H. Chou
@@ -19,10 +19,15 @@ authors:
   name: K.Y.J. Yun
 - person: lu-yh
   name: Y.H. Lu
-venue_display: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence
+venue_display: Proceedings of the 39th Annual AAAI Conference on Artificial Intelligence (AAAI)
 venue: aaai
 year: 2025
 acceptance_rate: '23'
 acceptance_ratio: 3,032/12,957
 pages: '11'
+paper_url: https://arxiv.org/pdf/2501.02030
+links:
+  artifact: https://github.com/ben2002chou/Polytune
+  paper: https://arxiv.org/pdf/2501.02030
+_site_id: C-14
 _cv_id: C-14

@@ -1,5 +1,6 @@
 type: poster
-title: Plan for an evaluation of government cyber threat hunting processes
+title: Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium
+  (CERIAS’22)
 authors:
 - person: maxam-wp
   name: W. Maxam
@@ -8,4 +9,5 @@ authors:
 venue_display: 2022 Purdue CERIAS Symposium
 venue: cerias
 year: 2022
+_site_id: Ps-13
 _cv_id: Ps-13

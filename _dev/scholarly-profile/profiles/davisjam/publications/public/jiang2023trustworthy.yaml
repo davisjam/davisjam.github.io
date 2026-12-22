@@ -1,5 +1,5 @@
 type: poster
-title: Trustworthy Re-use of Pre-trained Neural Networks
+title: Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)
 authors:
 - person: jiang-w
   name: W. Jiang
@@ -10,4 +10,5 @@ authors:
 venue_display: 2023 Purdue CERIAS Symposium
 venue: cerias
 year: 2023
+_site_id: Ps-12
 _cv_id: Ps-12

@@ -1,5 +1,6 @@
 type: poster
-title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability'
+title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium
+  (CERIAS’25)'
 authors:
 - person: kalu-kg
   name: K.G. Kalu
@@ -11,4 +12,5 @@ venue_display: 2025 Purdue CERIAS Symposium
 venue: cerias
 year: 2025
 award: 'Award: Best Poster --- 1st-place'
+_site_id: Ps-6
 _cv_id: Ps-6

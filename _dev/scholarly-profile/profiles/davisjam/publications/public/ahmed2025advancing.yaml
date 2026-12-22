@@ -1,5 +1,6 @@
 type: poster
-title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities'
+title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing
+  Modern Defenses'
 authors:
 - person: ahmed-m
   name: M. Ahmed
@@ -13,7 +14,11 @@ authors:
   name: A. Park
 - person: davis-jc
   name: J.C. Davis
-venue_display: Poster Session of the IEEE Secure Development Conference
+venue_display: IEEE Secure Development Conference (SecDev) -- Poster Track
 venue: ieeesecdevposter
 year: 2025
+paper_url: https://arxiv.org/pdf/2506.21972
+links:
+  paper: https://arxiv.org/pdf/2506.21972
+_site_id: Ps-1
 _cv_id: Ps-1

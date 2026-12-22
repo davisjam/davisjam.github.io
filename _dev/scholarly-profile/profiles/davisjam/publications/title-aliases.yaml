@@ -1,0 +1,85 @@
+same_work:
+- cv_id: W-24
+  site_id: W-23
+  cv_title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Networks
+  site_title: Efficient Computer Vision on Edge Devices with Pipeline-Parallel Hierarchical Neural Network
+  similarity: 0.99
+  confirmed: null
+- cv_id: C-7
+  site_id: C-7
+  cv_title: 'Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded
+    in the NIST Phish Scale'
+  site_title: 'Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy
+    Grounded in the NIST Phish Scale'
+  similarity: 0.95
+  confirmed: null
+- cv_id: R-13
+  site_id: R-12
+  cv_title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case Study
+    Analysis'
+  site_title: 'Improving the Reproducibility of Deep Learning Software: An Initial Investigation through a Case
+    Study Analysis. https://arxiv.org/pdf/2505.03165. 2025'
+  similarity: 0.87
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-1
+  site_id: Ps-1
+  cv_title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities'
+  site_title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing
+    Modern Defenses'
+  similarity: 0.85
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-9
+  site_id: Ps-9
+  cv_title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection'
+  site_title: 'LeMix: Rehosting Embedded Systems as Linux Applications for Effective Vulnerability Detection. 2024
+    Purdue CERIAS Symposium (CERIAS’24)'
+  similarity: 0.83
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: C-14
+  site_id: C-14
+  cv_title: 'A Musician''s Muse: Detecting Performance Errors with Transformers'
+  site_title: Detecting Music Performance Errors with Transformers
+  similarity: 0.82
+  confirmed: true
+  confirmed_by: James 261221
+- cv_id: Ps-10
+  site_id: Ps-10
+  cv_title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing'
+  site_title: 'Navigating Software Supply Chain Risks: Practitioner Perspectives on Software Signing. 2024 Purdue
+    CERIAS Symposium (CERIAS’24)'
+  similarity: 0.82
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-6
+  site_id: Ps-6
+  cv_title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability'
+  site_title: 'Software Signing: Practical Adoption, Challenges, and Tooling Usability. 2025 Purdue CERIAS Symposium
+    (CERIAS’25)'
+  similarity: 0.79
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-13
+  site_id: Ps-13
+  cv_title: Plan for an evaluation of government cyber threat hunting processes
+  site_title: Plan for an evaluation of government cyber threat hunting processes. 2022 Purdue CERIAS Symposium
+    (CERIAS’22)
+  similarity: 0.78
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-12
+  site_id: Ps-12
+  cv_title: Trustworthy Re-use of Pre-trained Neural Networks
+  site_title: Trustworthy Re-use of Pre-trained Neural Networks. 2023 Purdue CERIAS Symposium (CERIAS’23)
+  similarity: 0.72
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'
+- cv_id: Ps-11
+  site_id: Ps-11
+  cv_title: Machine Learning Supply Chain Security
+  site_title: Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)
+  similarity: 0.67
+  confirmed: true
+  confirmed_by: 'mechanical: site title is the CV title plus an appended venue'

@@ -1,5 +1,5 @@
 type: poster
-title: Machine Learning Supply Chain Security
+title: Machine Learning Supply Chain Security. 2023 Purdue CERIAS Symposium (CERIAS’23)
 authors:
 - person: schorlemmer-tr
   name: T.R. Schorlemmer
@@ -11,4 +11,5 @@ venue_display: 2023 Purdue CERIAS Symposium
 venue: cerias
 year: 2023
 award: 'Award: Best Poster --- 2nd-place'
+_site_id: Ps-11
 _cv_id: Ps-11

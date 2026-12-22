@@ -70,6 +70,8 @@ def main(argv: list[str]) -> int:
                     default=pathlib.Path("profiles/davisjam/venues/public/registry.yaml"))
     ap.add_argument("--out-dir", type=pathlib.Path,
                     default=pathlib.Path("profiles/davisjam/publications/public"))
+    ap.add_argument("--title-aliases", type=pathlib.Path,
+                    default=pathlib.Path("profiles/davisjam/publications/title-aliases.yaml"))
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "ingest"))
@@ -99,6 +101,20 @@ def main(argv: list[str]) -> int:
     # poster (Ps-3) with the same title. Title alone gave both CV records the
     # same site id, so one of them silently overwrote the other downstream.
     by_title = {(norm_title(r["title"]), r["id"].split("-")[0]): r for r in site}
+
+    # Retitled works. A paper accepted under a new name appears in the CV
+    # under the old one and on the site under the new one, and an exact join
+    # then produces TWO records for ONE work -- 15 such pairs. Fuzzy matching
+    # is refused everywhere else in this pipeline for good reason, so the
+    # pairs are CURATED: proposed by the near-miss detector, confirmed by a
+    # human, recorded here. An unconfirmed pair stays two records and is
+    # reported, never silently merged.
+    aliases: dict[str, str] = {}
+    if a.title_aliases and a.title_aliases.is_file():
+        doc = yaml.safe_load(a.title_aliases.read_text()) or {}
+        for entry in (doc.get("same_work") or []):
+            if entry.get("confirmed"):
+                aliases[norm_title(entry["cv_title"])] = norm_title(entry["site_title"])
     flags: list[str] = []
     records: dict[str, dict] = {}
 
@@ -151,7 +167,13 @@ def main(argv: list[str]) -> int:
             if c.get(f):
                 rec[f] = c[f]
 
-        s = by_title.get((norm_title(c["title"]), c["cv_section"]))
+        ct = norm_title(c["title"])
+        s = by_title.get((ct, c["cv_section"]))
+        if s is None and ct in aliases:
+            s = next((r for r in site if norm_title(r["title"]) == aliases[ct]), None)
+            if s is not None:
+                # The confirmed canonical title is the site's.
+                rec["title"] = s["title"]
         if s:
             # Each surface keeps its own wording. The site writes
             # "...Software Engineering (ICSE)" and the CV writes
@@ -201,6 +223,7 @@ def main(argv: list[str]) -> int:
     extra = 0
     for s in site:
         if (norm_title(s["title"]), s["id"].split("-")[0]) in cv_titles \
+                or norm_title(s["title"]) in set(aliases.values()) \
                 or s.get("omit_from_page"):
             continue
         # Resolve the site's author STRING into slots, the same as the CV's.

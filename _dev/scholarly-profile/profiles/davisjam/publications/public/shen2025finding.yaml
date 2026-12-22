@@ -13,9 +13,15 @@ authors:
 - person: machiry-a
   name: A. Machiry
 venue_display: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis
+  (ISSTA)
 venue: issta
 year: 2025
 acceptance_rate: '21'
 acceptance_ratio: 115/553
 pages: '22'
+paper_url: https://arxiv.org/pdf/2310.00205
+links:
+  artifact: https://github.com/purs3lab/ISSTA-2025-EMBOSS-Artifact
+  paper: https://arxiv.org/pdf/2310.00205
+_site_id: C-17
 _cv_id: C-17

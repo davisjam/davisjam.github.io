@@ -878,13 +878,13 @@ venues:
   ieeespmagazine:
     key: ieeespmagazine
     names:
-    - IEEE Security & Privacy Magazine, special issue ``Secure Software Before Codeing''
+    - IEEE Security & Privacy Magazine, special issue “Secure Software Before Codeing”
     short: IEEE S&P Magazine'25
     sections:
     - M
     years:
       2025:
-        full_name: IEEE Security & Privacy Magazine, special issue ``Secure Software Before Codeing''
+        full_name: IEEE Security & Privacy Magazine, special issue “Secure Software Before Codeing”
         works:
         - M-1
   islped:
