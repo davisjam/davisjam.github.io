@@ -25,7 +25,5 @@ by_site_id:
     title: 'ZTD-JAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
   C-24:
     title: An Exploratory Mixed-Methods Study on General Data Protection Regulation (GDPR) Compliance in Open-Source Software
-  B-2:
-    type: chapter
   W-13:
     award: Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)

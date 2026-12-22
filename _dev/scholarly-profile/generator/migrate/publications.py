@@ -124,10 +124,15 @@ def main(argv: list[str]) -> int:
     records: dict[str, dict] = {}
 
     for c in cv:
-        rec: dict = {"type": {"C": "conference", "J": "journal", "W": "workshop",
-                              "R": "report", "B": "book", "Pa": "patent",
-                              "Ps": "poster", "M": "magazine"}.get(c["cv_section"], "other"),
-                     "title": c["title"]}
+        # The CV section says B- for both books and book CHAPTERS; the macro
+        # is what distinguishes them, and it already does. Mapping on section
+        # alone called a 4-page chapter in someone else's book a "book".
+        kind = {"C": "conference", "J": "journal", "W": "workshop",
+                "R": "report", "B": "book", "Pa": "patent",
+                "Ps": "poster", "M": "magazine"}.get(c["cv_section"], "other")
+        if c.get("macro") == "BookChapterEntry":
+            kind = "chapter"
+        rec: dict = {"type": kind, "title": c["title"]}
         key = make_key(c, roster)
 
         authors = []
