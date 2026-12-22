@@ -157,20 +157,27 @@ def _date_of(rec: AnyRecord) -> object:
 
 @pytest.mark.parametrize("kind", sorted(RECORD_DIRS))
 def test_records_carry_a_date(kind: str) -> None:
-    """Undated records sort last or get dropped by any date-ordered view, and
+    r"""Undated records sort last or get dropped by any date-ordered view, and
     `compose` gives them an `nd` key that collides with the next undated work
     by the same sponsor or author.
 
-    KNOWN GAP, asserted as a ceiling rather than zero: four gift-type grants
-    (Google, Intel, OpenAI, Socket) carry no dates in either the CV or the
-    website, so there is nothing to migrate. Lowering this number is a data task -- the
-    ceiling stops it RISING, which is what a regenerating exporter could do
-    silently.
+    The ceiling is 0, and the history of that number is the point. It was 4,
+    for the Google / Intel / OpenAI / Socket grants, recorded as "no dates in
+    either source, a data task". That was wrong. The CV carries all four as
+    `\AnnualReviewHighlight{2023}{2023}`, and the ingest lost them: `clean()`
+    concatenated the macro's two arguments into the 8-digit run "20232023",
+    which no four-digit-year regex can match.
+
+    So the accommodation I added for a supposed data gap was concealing a
+    parser bug, and would have gone on concealing it -- a ceiling set to the
+    current count always passes. Ceilings above zero need a reason that has
+    been CHECKED, not assumed; this one is now 0 because the cause was found
+    and fixed.
     """
     if kind == "impact":
         pytest.skip("impact statements are undated by nature -- "
                     "a CVE count or a press mention is not an event")
-    ceiling = {"grants": 4}.get(kind, 0)
+    ceiling = 0
     # `.get("key", "")` rather than `r["key"]`: narrowing on key presence here
     # would DROP a keyless undated record from the count, which is the one
     # thing this ceiling must not do. A keyless record is caught by

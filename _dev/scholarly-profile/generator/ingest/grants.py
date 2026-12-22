@@ -121,7 +121,7 @@ def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[CvGrant]
         # and missed its display-name mapping, because the key no longer
         # matched what the map expected.
         rec = parse_grant(cv_source.clean(raw["title"]), cv_source.clean(raw["role"]),
-                          cv_source.clean(raw["sponsor"]), cv_source.clean(raw.get("when", "")))
+                          cv_source.clean(raw["sponsor"]), cv_source.clean(cv_source.highlight_display(raw.get("when", ""))))
         rec["macro"] = m.group(1)
         for field in ("total_usd", "institution_share_usd", "my_share_usd"):
             if raw.get(field) and (v := _money(raw[field])) is not None:

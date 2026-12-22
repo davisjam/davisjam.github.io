@@ -166,6 +166,47 @@ _TEX = [(re.compile(r"---"), "\u2014"), (re.compile(r"(?<=\d)--(?=\d)"), "\u2013
         (re.compile(r"\\[a-zA-Z]+\s*"), ""), (re.compile(r"[{}]"), "")]
 
 
+def highlight_display(s: str) -> str:
+    r"""The DISPLAYED half of `\AnnualReviewHighlight{year}{text}`.
+
+    The macro always typesets its SECOND argument; the first only selects
+    whether to highlight. `clean()` strips macro names and braces indifferently,
+    so it CONCATENATES the two -- `{2023}{2023}` became the 8-digit run
+    "20232023", which `\b(\d{4})\b` cannot match at all. Four grants lost
+    their start_year that way, and the multi-year ones only survived by luck:
+    "{2025}{2025--2028}" cleaned to "20252025-2028", where the period regex
+    happened to find the right pair because the glued prefix repeats the year.
+
+    Second site for this knowledge -- the publication ingest already reads the
+    inner arguments for venue tags -- so it lives here, where both can reach it.
+    """
+    out: list[str] = []
+    i = 0
+    needle = r"\AnnualReviewHighlight"
+    while i < len(s):
+        j = s.find(needle, i)
+        if j < 0:
+            out.append(s[i:]); break
+        out.append(s[i:j])
+        k = j + len(needle)
+        args: list[str] = []
+        while k < len(s) and s[k] == "{" and len(args) < 2:
+            d, m = 0, k
+            while m < len(s):
+                if s[m] == "{":
+                    d += 1
+                elif s[m] == "}":
+                    d -= 1
+                    if d == 0:
+                        break
+                m += 1
+            args.append(s[k + 1:m]); k = m + 1
+        # Keep the second argument; drop the selector year that is never shown.
+        out.append(args[1] if len(args) > 1 else (args[0] if args else ""))
+        i = k
+    return "".join(out)
+
+
 def clean(s: str) -> str:
     import unicodedata
     s = _ACC_RE.sub(lambda m: unicodedata.normalize("NFC", m.group(2) + _ACCENT[m.group(1)]), s)
