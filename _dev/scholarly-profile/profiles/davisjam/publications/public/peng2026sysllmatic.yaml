@@ -1,3 +1,4 @@
+key: peng2026sysllmatic
 type: journal
 title: 'SysLLMatic: Large Language Models are Software System Optimizers'
 authors:
@@ -31,3 +32,5 @@ links:
   paper: https://arxiv.org/pdf/2506.01249
 _site_id: J-3
 _cv_id: J-3
+eprint: '2506.01249'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: dudhaiya2026agoss
 type: report
 title: 'AgOSS: A Dataset and Multi-Layer Characterization of Open-Source Agricultural Software'
 authors:
@@ -14,3 +15,5 @@ year: 2026
 paper_url: https://arxiv.org/pdf/2609.02591
 _site_id: R-6
 _cv_id: R-7
+eprint: '2609.02591'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: franke2024first
 type: poster
 title: A First Look at the General Data Protection Regulation (GDPR) in Open-Source Software
 authors:
@@ -20,3 +21,5 @@ links:
   paper: https://arxiv.org/pdf/2401.14629
 _site_id: Ps-8
 _cv_id: Ps-8
+eprint: '2401.14629'
+eprint_archive: arXiv

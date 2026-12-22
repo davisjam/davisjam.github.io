@@ -1,3 +1,4 @@
+key: singla2026software
 type: workshop
 title: 'Software Supply Chains are Dead: Use-Case-Oriented Regeneration'
 authors:
@@ -15,3 +16,5 @@ pages: '12'
 paper_url: https://arxiv.org/pdf/2607.13021
 _site_id: W-2
 _cv_id: W-3
+eprint: '2607.13021'
+eprint_archive: arXiv

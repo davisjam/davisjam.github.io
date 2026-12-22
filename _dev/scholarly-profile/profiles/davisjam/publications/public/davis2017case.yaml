@@ -1,3 +1,4 @@
+key: davis2017case
 type: workshop
 title: 'The Case of the Poisoned Event Handler: Weaknesses in the Node.js Event-Driven Architecture'
 authors:

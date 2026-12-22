@@ -1,3 +1,4 @@
+key: jiang2026confuguard
 type: conference
 title: 'ConfuGuard: Using Metadata to Detect Active and Stealthy Package Confusion Attacks Accurately
   and at Scale'
@@ -21,3 +22,5 @@ links:
   paper: https://arxiv.org/pdf/2502.20528
 _site_id: C-8
 _cv_id: C-8
+eprint: '2502.20528'
+eprint_archive: arXiv

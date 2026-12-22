@@ -1,3 +1,4 @@
+key: peng2026agents
 type: workshop
 title: How Do Agents Perform Code Optimization? An Empirical Study
 authors:
@@ -23,3 +24,5 @@ links:
   paper: https://arxiv.org/pdf/2512.21757
 _site_id: W-10
 _cv_id: W-11
+eprint: '2512.21757'
+eprint_archive: arXiv

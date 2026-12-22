@@ -1,3 +1,4 @@
+key: singla2026towards
 type: workshop
 title: Towards a Benchmark for Dependency Decision-Making
 authors:
@@ -18,3 +19,5 @@ links:
   paper: https://arxiv.org/pdf/2601.00205
 _site_id: W-7
 _cv_id: W-8
+eprint: '2601.00205'
+eprint_archive: arXiv

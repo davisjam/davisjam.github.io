@@ -1,3 +1,4 @@
+key: davis2026cheap
 type: conference
 title: 'Cheap Code, Costly Judgment: A Case Study on Governable Agentic Software Engineering'
 authors:
@@ -18,3 +19,5 @@ _newer_on_site: true
 paper_url: https://arxiv.org/pdf/2607.01087
 _site_id: R-2
 _cv_id: R-1
+eprint: '2607.01087'
+eprint_archive: arXiv

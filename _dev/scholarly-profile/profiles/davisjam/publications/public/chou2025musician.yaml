@@ -1,3 +1,4 @@
+key: chou2025musician
 type: conference
 title: Detecting Music Performance Errors with Transformers
 authors:
@@ -31,3 +32,5 @@ links:
   paper: https://arxiv.org/pdf/2501.02030
 _site_id: C-14
 _cv_id: C-14
+eprint: '2501.02030'
+eprint_archive: arXiv

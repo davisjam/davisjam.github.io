@@ -1,3 +1,4 @@
+key: davisndinjection
 type: patent
 title: Injection of Simulated Hardware Failure(s) in a File System for Establishing File System Tolerance
   to Hardware Failures
@@ -11,6 +12,8 @@ venue_display: US patent, held by IBM
 year: 2021
 venue_name: US patent, held by IBM
 _newer_on_site: true
-patent_number: US11023341B2
+patent_number: 11,023,341 B2
 _site_id: Pa-4
 _cv_id: Pa-4
+patent_number_digits: '110233412'
+patent_granted: '2021-06-01'

@@ -1,3 +1,4 @@
+key: davisndtesting
 type: patent
 title: Testing of Lock Managers in Computing Environments
 authors:
@@ -10,6 +11,8 @@ venue_display: US patent, held by IBM
 year: 2018
 venue_name: US patent, held by IBM
 _newer_on_site: true
-patent_number: US10061777B1
+patent_number: 10,061,777 B1
 _site_id: Pa-7
 _cv_id: Pa-7
+patent_number_digits: '100617771'
+patent_granted: '2018-08-28'

@@ -1,3 +1,4 @@
+key: jiangndmethod
 type: patent
 title: A method for identifying naming mismatches in neural networks based on their architectural properties
 authors:
@@ -18,3 +19,5 @@ venue_name: US provisional patent application, held by Purdue University
 _newer_on_site: true
 _site_id: Pa-1
 _cv_id: Pa-1
+patent_number: 813,549
+patent_number_digits: '813549'

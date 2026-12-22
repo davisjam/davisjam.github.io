@@ -1,3 +1,4 @@
+key: tanay2024exploratory
 type: workshop
 title: An Exploratory Study on Upper-Level Computing Students’ Use of Large Language Models as Tools in
   a Semester-Long Project
@@ -23,3 +24,5 @@ links:
   paper: https://arxiv.org/pdf/2403.18679
 _site_id: W-14
 _cv_id: W-15
+eprint: '2403.18679'
+eprint_archive: arXiv

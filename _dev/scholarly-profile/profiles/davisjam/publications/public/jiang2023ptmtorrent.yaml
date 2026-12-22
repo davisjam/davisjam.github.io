@@ -1,3 +1,4 @@
+key: jiang2023ptmtorrent
 type: workshop
 title: 'PTMTorrent: A Dataset for Mining Open-source Pre-trained Model Packages'
 authors:
@@ -33,3 +34,5 @@ links:
   paper: https://arxiv.org/pdf/2303.08934
 _site_id: W-19
 _cv_id: W-20
+eprint: '2303.08934'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: peng2026beyond
 type: workshop
 title: 'Beyond Local Code Optimization: Multi-Agent Reasoning for Software System Optimization'
 authors:
@@ -20,3 +21,5 @@ links:
   paper: https://arxiv.org/pdf/2603.14703
 _site_id: W-9
 _cv_id: W-10
+eprint: '2603.14703'
+eprint_archive: arXiv

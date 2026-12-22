@@ -1,3 +1,4 @@
+key: liu2026regular
 type: conference
 title: Regular Expression Denial of Service Induced by Backreferences
 authors:
@@ -24,3 +25,5 @@ links:
   paper: https://arxiv.org/pdf/2602.21459
 _site_id: C-4
 _cv_id: C-4
+eprint: '2602.21459'
+eprint_archive: arXiv

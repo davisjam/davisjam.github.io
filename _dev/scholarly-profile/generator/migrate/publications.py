@@ -235,6 +235,34 @@ def main(argv: list[str]) -> int:
         # disagree on a title, a type or an award, the answer is stated once
         # in title-corrections.yaml and both exporters follow it -- which is
         # what makes this a single source of truth rather than a third copy.
+        # The arXiv identifier, parsed from the URL rather than left for each
+        # consumer to re-derive. The packet RAISES MissingArxivId without it.
+        for u in (rec.get("paper_url"), (rec.get("links") or {}).get("paper")):
+            m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", str(u or ""))
+            if m:
+                rec["eprint"] = m.group(1)
+                rec["eprint_archive"] = "arXiv"
+                break
+
+        # The patent number and grant date, which live as prose in
+        # patent_status -- "IBM, U.S. patent 11,176,090 B2. Granted Nov. 16,
+        # 2021". The packet needs a display form AND a digits-only form.
+        if rec.get("patent_status"):
+            ps = rec["patent_status"]
+            m = re.search(r"\b([\d,]{7,}(?:\s*[A-Z]\d?)?)\b", ps)
+            if m:
+                rec["patent_number"] = m.group(1).strip()
+                rec["patent_number_digits"] = re.sub(r"\D", "", m.group(1))
+            m = re.search(r"Granted\s+([A-Z][a-z]{2})\w*\.?\s+(\d{1,2}),\s*(\d{4})", ps)
+            if m:
+                # ISO, not "2021-Nov-16": the packet parses this with a date
+                # formatter, and a month NAME is not a date.
+                months = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+                          "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+                mo = months.get(m.group(1))
+                if mo:
+                    rec["patent_granted"] = f"{m.group(3)}-{mo:02d}-{int(m.group(2)):02d}"
+
         if rec.get("_site_id") in corrections:
             rec.update(corrections[rec["_site_id"]])
 
@@ -294,6 +322,9 @@ def main(argv: list[str]) -> int:
         return 0
     a.out_dir.mkdir(parents=True, exist_ok=True)
     for key, rec in sorted(records.items()):
+        # schema/publication.md declares a `key:`; records only had it as the
+        # filename stem, so every consumer had to re-derive it from the path.
+        rec = {"key": key, **rec}
         (a.out_dir / f"{key}.yaml").write_text(
             yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=100))
     print(f"\n  wrote {len(records)} file(s) to {a.out_dir}")

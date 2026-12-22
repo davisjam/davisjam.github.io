@@ -1,3 +1,4 @@
+key: jiang2025see
 type: journal
 title: '“I see models being a whole other thing”: An Empirical Study of Pre-Trained Model Naming Conventions
   and a Tool for Enhancing Naming Consistency'
@@ -24,3 +25,5 @@ links:
   paper: https://arxiv.org/pdf/2310.01642
 _site_id: J-4
 _cv_id: J-4
+eprint: '2310.01642'
+eprint_archive: arXiv

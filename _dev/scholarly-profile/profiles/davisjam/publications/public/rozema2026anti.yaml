@@ -1,3 +1,4 @@
+key: rozema2026anti
 type: conference
 title: 'Anti-Phishing Training (Still) Does Not Work: A Reproduction of Phishing Training Inefficacy Grounded
   in the NIST Phish Scale'
@@ -19,3 +20,5 @@ links:
   paper: https://arxiv.org/pdf/2506.19899
 _site_id: C-7
 _cv_id: C-7
+eprint: '2506.19899'
+eprint_archive: arXiv

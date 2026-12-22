@@ -1,3 +1,4 @@
+key: jones2024know
 type: conference
 title: What do we know about Hugging Face? A systematic literature review and quantitative validation
   of qualitative claims
@@ -25,3 +26,5 @@ links:
   paper: https://arxiv.org/pdf/2406.08205
 _site_id: C-23
 _cv_id: C-23
+eprint: '2406.08205'
+eprint_archive: arXiv

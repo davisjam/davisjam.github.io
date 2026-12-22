@@ -1,3 +1,4 @@
+key: kalu2025industry
 type: conference
 title: An Industry Interview Study of Software Signing for Supply Chain Security
 authors:
@@ -24,3 +25,5 @@ links:
   paper: https://arxiv.org/pdf/2406.08198
 _site_id: C-16
 _cv_id: C-16
+eprint: '2406.08198'
+eprint_archive: arXiv

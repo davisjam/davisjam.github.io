@@ -1,3 +1,4 @@
+key: kalu2026johnny
 type: conference
 title: 'Why Johnny Adopts Identity-Based Software Signing: A Usability Case Study of Sigstore'
 authors:
@@ -25,3 +26,5 @@ links:
   paper: https://arxiv.org/pdf/2503.00271
 _site_id: C-3
 _cv_id: C-3
+eprint: '2503.00271'
+eprint_archive: arXiv

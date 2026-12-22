@@ -1,3 +1,4 @@
+key: jajal2026adaperceiver
 type: conference
 title: 'AdaPerceiver: Transformers with Adaptive Width, Depth, and Tokens'
 authors:
@@ -27,3 +28,5 @@ links:
   paper: https://arxiv.org/pdf/2511.18105
 _site_id: C-5
 _cv_id: C-5
+eprint: '2511.18105'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: cakar2025reuse
 type: report
 title: Is Reuse All You Need? A Systematic Comparison of Regular Expression Composition Strategies
 authors:
@@ -21,3 +22,5 @@ links:
   paper: https://arxiv.org/pdf/2503.20579
 _site_id: R-11
 _cv_id: R-12
+eprint: '2503.20579'
+eprint_archive: arXiv

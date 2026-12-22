@@ -1,3 +1,4 @@
+key: kalu2026arms
 type: workshop
 title: 'ARMS: A Vision for Actor Reputation Metric Systems in the Open-Source Software Supply Chain'
 authors:
@@ -24,3 +25,5 @@ links:
   paper: https://arxiv.org/pdf/2505.18760
 _site_id: W-6
 _cv_id: W-7
+eprint: '2505.18760'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: peng2026coding
 type: report
 title: How Do Coding Agents Optimize Software and Report Performance Validation? A Large-Scale Empirical
   Study of Open-Source Pull Requests
@@ -16,3 +17,5 @@ venue_display: arXiv
 paper_url: https://arxiv.org/pdf/2610.03969
 _site_id: R-19
 _cv_id: R-2
+eprint: '2610.03969'
+eprint_archive: arXiv

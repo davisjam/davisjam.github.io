@@ -1,3 +1,4 @@
+key: purohit2024partial
 type: report
 title: A Partial Replication of MaskFormer in TensorFlow on TPUs for the TensorFlow Model Garden
 authors:
@@ -17,3 +18,5 @@ links:
   paper: https://arxiv.org/pdf/2404.18801
 _site_id: R-14
 _cv_id: R-15
+eprint: '2404.18801'
+eprint_archive: arXiv

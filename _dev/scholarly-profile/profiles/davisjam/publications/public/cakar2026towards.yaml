@@ -1,3 +1,4 @@
+key: cakar2026towards
 type: workshop
 title: Towards the Systematic Testing of Regular Expression Engines
 authors:
@@ -16,3 +17,5 @@ links:
   paper: https://arxiv.org/pdf/2603.00311
 _site_id: W-4
 _cv_id: W-5
+eprint: '2603.00311'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: okafor2026context
 type: conference
 title: Context-Aware Trust Verification for Identity-Based Software Signing
 authors:
@@ -17,3 +18,5 @@ pages: '13'
 paper_url: https://arxiv.org/pdf/2406.15596v2
 _site_id: C-2
 _cv_id: C-2
+eprint: '2406.15596'
+eprint_archive: arXiv

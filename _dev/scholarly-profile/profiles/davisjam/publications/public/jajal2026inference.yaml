@@ -1,3 +1,4 @@
+key: jajal2026inference
 type: conference
 title: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms
 authors:
@@ -28,3 +29,5 @@ links:
   paper: https://arxiv.org/pdf/2506.00299
 _site_id: C-6
 _cv_id: C-6
+eprint: '2506.00299'
+eprint_archive: arXiv

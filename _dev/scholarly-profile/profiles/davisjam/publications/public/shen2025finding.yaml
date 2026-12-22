@@ -1,3 +1,4 @@
+key: shen2025finding
 type: conference
 title: 'Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded
   Software (Experience Paper)'
@@ -25,3 +26,5 @@ links:
   paper: https://arxiv.org/pdf/2310.00205
 _site_id: C-17
 _cv_id: C-17
+eprint: '2310.00205'
+eprint_archive: arXiv

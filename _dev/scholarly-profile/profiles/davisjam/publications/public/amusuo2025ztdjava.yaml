@@ -1,3 +1,4 @@
+key: amusuo2025ztdjava
 type: conference
 title: 'ZTD-JAVA: Mitigating Software Supply Chain Vulnerabilities via Zero-Trust Dependencies'
 authors:
@@ -30,3 +31,5 @@ links:
   paper: https://arxiv.org/pdf/2310.14117
 _site_id: C-13
 _cv_id: C-13
+eprint: '2310.14117'
+eprint_archive: arXiv

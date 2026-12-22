@@ -1,3 +1,4 @@
+key: schorlemmer2025establishing
 type: magazine
 title: 'Establishing Provenance Before Coding: Traditional and Next-Gen Software Signing'
 authors:
@@ -21,3 +22,5 @@ links:
   paper: https://arxiv.org/pdf/2407.03949
 _site_id: M-1
 _cv_id: M-1
+eprint: '2407.03949'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: muralee2025reactive
 type: report
 title: Reactive Bottom-Up Testing
 authors:
@@ -19,3 +20,5 @@ links:
   paper: https://arxiv.org/pdf/2509.03711
 _site_id: R-9
 _cv_id: R-10
+eprint: '2509.03711'
+eprint_archive: arXiv

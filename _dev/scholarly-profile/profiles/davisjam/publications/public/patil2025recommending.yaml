@@ -1,3 +1,4 @@
+key: patil2025recommending
 type: workshop
 title: Recommending Pre-Trained Models for IoT Devices
 authors:
@@ -33,3 +34,5 @@ links:
   paper: https://arxiv.org/pdf/2412.18972
 _site_id: W-12
 _cv_id: W-13
+eprint: '2412.18972'
+eprint_archive: arXiv

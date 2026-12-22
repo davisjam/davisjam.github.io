@@ -1,3 +1,4 @@
+key: parente2026measuring
 type: report
 title: 'Measuring Delivery Consistency in Practice: A DORA Extension from a Multi-Platform Release Setting'
 authors:
@@ -10,3 +11,5 @@ year: 2026
 paper_url: https://arxiv.org/pdf/2606.00364
 _site_id: R-5
 _cv_id: R-6
+eprint: '2606.00364'
+eprint_archive: arXiv

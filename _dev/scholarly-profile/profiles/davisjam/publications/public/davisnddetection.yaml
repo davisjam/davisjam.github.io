@@ -1,3 +1,4 @@
+key: davisnddetection
 type: patent
 title: Detection of File Corruption in a Distributed File System
 authors:
@@ -12,6 +13,8 @@ venue_display: US patent, held by IBM
 year: 2018
 venue_name: US patent, held by IBM
 _newer_on_site: true
-patent_number: US10025788B2
+patent_number: 10,025,788
 _site_id: Pa-8
 _cv_id: Pa-8
+patent_number_digits: '10025788'
+patent_granted: '2018-07-17'

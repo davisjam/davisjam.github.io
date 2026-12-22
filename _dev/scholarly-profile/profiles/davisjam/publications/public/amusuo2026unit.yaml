@@ -1,3 +1,4 @@
+key: amusuo2026unit
 type: conference
 title: Do Unit Proofs Work? An Empirical Study of Compositional Bounded Model Checking for Memory Safety
   Verification
@@ -25,3 +26,5 @@ links:
   paper: https://arxiv.org/pdf/2503.13762
 _site_id: C-10
 _cv_id: C-10
+eprint: '2503.13762'
+eprint_archive: arXiv

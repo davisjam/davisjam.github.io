@@ -1,3 +1,4 @@
+key: peng2024large
 type: report
 title: 'Large Language Models for Energy-Efficient Code: Emerging Results and Future Directions'
 authors:
@@ -31,3 +32,5 @@ links:
   paper: https://arxiv.org/pdf/2410.09241
 _site_id: R-13
 _cv_id: R-14
+eprint: '2410.09241'
+eprint_archive: arXiv

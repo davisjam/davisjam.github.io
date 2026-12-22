@@ -1,3 +1,4 @@
+key: amusuo2026lessons
 type: workshop
 title: Lessons from Mitigating False Positives in Google's OSS-Fuzz-Gen
 authors:
@@ -25,3 +26,5 @@ links:
   paper: https://arxiv.org/pdf/2510.02185
 _site_id: W-3
 _cv_id: W-4
+eprint: '2510.02185'
+eprint_archive: arXiv

@@ -1,3 +1,4 @@
+key: davis2026model-2
 type: workshop
 title: Model-Based Agentic Software Engineering
 authors:
@@ -19,3 +20,5 @@ paper_url: https://arxiv.org/pdf/2608.25174
 slides: DavisKaluPengPatil-MAGE-JAWs-ASE2026-slides.pptx
 _site_id: W-37
 _cv_id: W-1
+eprint: '2608.25174'
+eprint_archive: arXiv

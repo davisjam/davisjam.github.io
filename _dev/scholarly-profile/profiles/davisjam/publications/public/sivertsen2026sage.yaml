@@ -1,3 +1,4 @@
+key: sivertsen2026sage
 type: report
 title: 'SAGE: Structured Agentic Graph Editing for Software Diagrams'
 authors:
@@ -12,3 +13,5 @@ year: 2026
 paper_url: https://arxiv.org/pdf/2607.01102
 _site_id: R-7
 _cv_id: R-8
+eprint: '2607.01102'
+eprint_archive: arXiv

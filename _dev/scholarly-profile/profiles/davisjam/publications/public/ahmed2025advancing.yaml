@@ -1,3 +1,4 @@
+key: ahmed2025advancing
 type: poster
 title: 'Advancing Jailbreak Strategies: A Hybrid Approach to Exploiting LLM Vulnerabilities and Bypassing
   Modern Defenses'
@@ -22,3 +23,5 @@ links:
   paper: https://arxiv.org/pdf/2506.21972
 _site_id: Ps-1
 _cv_id: Ps-1
+eprint: '2506.21972'
+eprint_archive: arXiv

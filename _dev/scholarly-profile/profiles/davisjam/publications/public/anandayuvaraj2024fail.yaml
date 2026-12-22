@@ -1,3 +1,4 @@
+key: anandayuvaraj2024fail
 type: conference
 title: 'FAIL: Analyzing Software Failures from the News Using LLMs'
 authors:
@@ -23,3 +24,5 @@ links:
   paper: https://arxiv.org/pdf/2406.08221
 _site_id: C-21
 _cv_id: C-21
+eprint: '2406.08221'
+eprint_archive: arXiv
