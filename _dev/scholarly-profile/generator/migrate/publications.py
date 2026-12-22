@@ -209,30 +209,6 @@ def main(argv: list[str]) -> int:
             if c.get(f):
                 rec[f] = c[f]
 
-        # Split "CCS'26" into the acronym and the year it asserts, so the CV
-        # states the year ONCE -- in the year argument -- and the tag derives
-        # its suffix. The duplication was not hypothetical: one entry carried
-        # EMSE'26 beside a year argument of 2027, and nothing reconciled them.
-        #
-        # Where the embedded year DISAGREES with the record's year, the literal
-        # is kept and flagged rather than silently rewritten: which of the two
-        # is right is a question about the publication, not about parsing.
-        if rec.get("venue_short"):
-            vm = re.match(r"^(.*?)'(\d{2})(.*)$", rec["venue_short"])
-            if vm and rec.get("year"):
-                asserted, actual = vm.group(2), str(rec["year"])[2:]
-                if asserted == actual:
-                    rec["venue_short"] = vm.group(1)
-                    if vm.group(3):
-                        # The track follows the YEAR -- "VLDB'20--Industry
-                        # track" -- so it cannot just be glued onto the acronym.
-                        rec["venue_track"] = vm.group(3)
-                else:
-                    flags.append(
-                        f"{key}: venue tag {rec['venue_short']!r} asserts year "
-                        f"'{asserted} but the record says {rec['year']} -- tag "
-                        f"left literal, resolve by hand")
-
         ct = norm_title(c["title"])
         cross_section = False
         s = by_title.get((ct, c["cv_section"]))
@@ -419,6 +395,35 @@ def main(argv: list[str]) -> int:
 
         if rec.get("_site_id") in corrections:
             rec.update(corrections[rec["_site_id"]])
+
+        # AFTER corrections, deliberately. A ruling can REPLACE the tag --
+        # J-1's EMSE'26 became bare EMSE once the real bib arrived -- and
+        # splitting first meant the pre-correction value was judged, so a
+        # resolved disagreement still reported itself as unresolved.
+        # Split "CCS'26" into the acronym and the year it asserts, so the CV
+        # states the year ONCE -- in the year argument -- and the tag derives
+        # its suffix. The duplication was not hypothetical: one entry carried
+        # EMSE'26 beside a year argument of 2027, and nothing reconciled them.
+        #
+        # Where the embedded year DISAGREES with the record's year, the literal
+        # is kept and flagged rather than silently rewritten: which of the two
+        # is right is a question about the publication, not about parsing.
+        if rec.get("venue_short"):
+            vm = re.match(r"^(.*?)'(\d{2})(.*)$", rec["venue_short"])
+            if vm and rec.get("year"):
+                asserted, actual = vm.group(2), str(rec["year"])[2:]
+                if asserted == actual:
+                    rec["venue_short"] = vm.group(1)
+                    if vm.group(3):
+                        # The track follows the YEAR -- "VLDB'20--Industry
+                        # track" -- so it cannot just be glued onto the acronym.
+                        rec["venue_track"] = vm.group(3)
+                else:
+                    flags.append(
+                        f"{key}: venue tag {rec['venue_short']!r} asserts year "
+                        f"'{asserted} but the record says {rec['year']} -- tag "
+                        f"left literal, resolve by hand")
+
 
         if key in records:
             key = f"{key}-{sum(1 for k in records if k.startswith(key)) + 1}"

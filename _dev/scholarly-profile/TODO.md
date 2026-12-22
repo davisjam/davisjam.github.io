@@ -5,23 +5,18 @@ closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
 
 ## NOW — driving top to bottom
 
-- [ ] **R1b. Drop `--dry-run` from install-site.** Every record now joins
-  (146 records, 0 site-only) and the only unrepresented site row is R-1, the
-  deliberately-omitted tech-report duplicate. What remains before installing:
-  regenerate the page from the installed data and confirm OBL-PUBS-001 passes
-  with the CURRENT record set. Earlier failures came from the data and the
-  page describing different generations, not from the section filter.
+- [ ] **R1b. Drop `--dry-run` from install-site.** Every record joins (146, 0
+  site-only); regenerate the page from the installed data and confirm
+  OBL-PUBS-001 passes with the current record set. Earlier failures came from
+  the data and the page describing different generations, not the section
+  filter.
 - [ ] **S2-S5. Migrate service, awards, theses, people** to the website from
   records. Teaching stays authored prose (user's call).
-- [ ] **M3. Type the record model** — the remaining 55 pyright errors are all
-  consequences of records being `dict[str, Any]`.
+- [ ] **M3. Drive the pyright ceiling to 0.** 1210 now, all of it `Any`
+  reaching field access. `_schema.py` has the shapes; the work is adopting
+  them call site by call site. The ratchet makes every step permanent.
 - [ ] **R2. `build_publications.py` must refuse to run** — a one-time
   migration whose re-run reverts the SSOT output; it cost four reverts.
-- [ ] **V2b. The EMSE tag disputes its year** (`EMSE'26` vs a 2027 record) --
-  flagged every build, left literal. One line of data to settle.
-- [ ] **R3b. R-1 and W-37 are one work** -- the ASE-JAWs paper and its arXiv
-  report. Collapsing them into one record with the report as an `eprint` would
-  retire the `omit_site_ids` entry.
 
 ## NEXT — the SSOT work the user has scoped
 
@@ -67,6 +62,20 @@ closed them. Epic-level scope lives in `_dev/epics/`; this is the queue.
   Purdue sheet (covered by the `davis` fallback scheme).
 
 ## DONE
+
+- [x] **EMSE J-1 settled.** User supplied the bib 261222: online-first 07
+  August 2026, **volume 32 article 20 (2027)**. Both earlier values were right
+  about different things -- the `'26` tag was the online-first year, the 2027
+  field the volume year -- and the CV dates by VOLUME (its sibling at volume
+  31 is 2026). Synced to 2027 per the user; tag now bare `EMSE` like its seven
+  siblings, locator `32(20)`. The migration's tag-split moved AFTER
+  corrections, because splitting first judged the pre-correction value and
+  reported a resolved disagreement as unresolved.
+- [x] **Promotion policy enforced** (`test_promotion_policy.py`, 5 checks,
+  injection-verified) rather than listed as one `retired_site_ids` entry.
+- [x] **Strict pyright rig**: typed `_schema.py` with NewType join primitives
+  and TypedDict records, a ratchet that only falls, and FATAL pre-commit +
+  pre-push hooks installed through the repo's own tracked mechanism.
 
 - [x] **Identity resolution completed.** 146 records, **0 site-only**, every
   work joined. Required four fixes, each found by the one before it: the

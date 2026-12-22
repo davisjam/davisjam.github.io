@@ -32,9 +32,15 @@ by_site_id:
     award: Best Paper Award, Software Engineering Division (given to 1 out of 12 papers)
   J-1:
     title: 'AI failures in the eyes of the downstream developer: a first look at concerns, practices, and challenges'
-    why: user 261221 gave the formal published title. A canonical_title default of 'site' briefly put the preprint title back, that CV was pushed,
-      and the alias then could not correct it -- an alias keys on the CV title it EXPECTS, and the CV no longer had it. A ruling by site id does
-      not depend on the current CV text, which is why it is the right rung for a correction that has to survive its own mistake.
+    why: 'user 261221 gave the formal published title. A canonical_title default of ''site'' briefly put the preprint title back, that CV was
+      pushed, and the alias then could not correct it -- an alias keys on the CV title it EXPECTS, and the CV no longer had it. A ruling by site
+      id does not depend on the current CV text, which is why it is the right rung for a correction that has to survive its own mistake. EMSE
+      bib confirmed by the user 261222: online-first 07 August 2026, volume 32 article 20 (2027). BOTH earlier values were right about different
+      things -- the ''26 tag was the online-first year, the 2027 field the volume year, and the CV dates by volume (its sibling at volume 31 is
+      2026). The tag is now bare EMSE like its seven siblings, so the year is stated once and derived into the suffix.'
+    volume: '32'
+    number: '20'
+    venue_short: EMSE
   J-2:
     volume: '31'
     number: '173'
