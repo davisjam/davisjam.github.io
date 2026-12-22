@@ -1326,12 +1326,31 @@ def published_cv(e: Engine, m) -> None:
     # Only prefixes the records own. The CV also numbers impact items (I-) and
     # internal grants (IG-), which have no record here and are not evidence of
     # anything being wrong.
-    for prefix in sorted(rec):
-        want, got = rec[prefix], cv.get(prefix, 0)
-        if got != want:
-            o.fail(f"published CV lists {got} {prefix}- entries, the records hold "
-                   f"{want} -- a mismatch on every prefix is the signature of an "
-                   f"abridged or proposal-format CV rather than the full one")
+    # AT LEAST, not EXACTLY. The website carries a SUBSET of what the CV lists:
+    # a record reaches the site only once it has a site id, and five works
+    # currently have a CV id and none -- a book, a conference paper and three
+    # reports. `not_yet_in_cv` models the opposite direction only, so equality
+    # asserted something false by construction and passed purely because the
+    # two counts happened to coincide.
+    #
+    # They stopped coinciding when a report was retired from the CV, and the
+    # check then blamed the CV for a surplus that is its normal state. The
+    # failure it was written to catch -- somebody publishing the abridged or
+    # proposal-format CV -- is a SHORTFALL, and on every prefix at once, so the
+    # directional test still catches that while a legitimate surplus does not
+    # trip it.
+    #
+    # What this does NOT catch is a published PDF that is merely STALE: one a
+    # month out of date still clears every floor. Matching record titles
+    # against the PDF text was tried and rejected -- LaTeX typography and
+    # layout hyphenation produced 17 false misses against a PDF rendered from
+    # the current source, too noisy to gate on. Freshness is unchecked.
+    short = [(p, cv.get(p, 0), rec[p]) for p in sorted(rec) if cv.get(p, 0) < rec[p]]
+    for prefix, got, want in short:
+        o.fail(f"published CV lists {got} {prefix}- entries but the records hold "
+               f"{want} it should contain -- the CV is MISSING work, which on "
+               f"several prefixes at once is the signature of an abridged or "
+               f"proposal-format CV rather than the full one")
 
 
 def structure(e: Engine, m) -> None:
