@@ -3,3 +3,8 @@ _site/
 *.swp
 _publications/
 rebuildPubs.sh
+
+# Python bytecode. 36 .pyc files were tracked before this line existed; they
+# churn on every run and can mask a source edit that was never committed.
+__pycache__/
+*.pyc
