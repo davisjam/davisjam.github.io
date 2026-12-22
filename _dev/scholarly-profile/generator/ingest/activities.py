@@ -21,9 +21,20 @@ import json
 import pathlib
 import re
 import sys
+from typing import Literal
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import CvActivity   # noqa: E402  (path set above)
+
+# What an argument can MEAN -- closed, for the same reason as
+# `cv_source.CvField`: `extract` writes these names straight into a
+# `CvActivity`, so a typo here would store a field nothing reads. Every member
+# must be a string-valued field of `CvActivity`.
+ActivityField = Literal["who", "when", "title", "year", "organization",
+                        "course", "institution", "award", "detail", "degree"]
 
 # macro -> field names, read from the \newcommand bodies and their comments.
-SIGS: dict[str, list[str]] = {
+SIGS: dict[str, list[ActivityField]] = {
     "ShortMentoringEntry": ["who", "when"],
     "FullTalkEntryRenderedShort": ["title", "year", "organization"],
     "FullTalkEntry": ["title", "year", "organization"],
@@ -39,12 +50,12 @@ _PART = re.compile(r"\\(NewPart|NewSubPart)\{([^}]*)\}")
 _HIGHLIGHT = re.compile(r"\\AnnualReviewHighlight\{([^{}]*)\}\{([^{}]*)\}")
 
 
-def extract(tex: str) -> list[dict]:
+def extract(tex: str) -> list[CvActivity]:
     import cv_source
-    tex = cv_source._COMMENT.sub("", tex)
+    tex = cv_source.COMMENT.sub("", tex)
 
     # Where each \NewPart starts, so an entry can name the section it is in.
-    parts = [(m.start(), m.group(1), cv_source._clean(m.group(2)))
+    parts = [(m.start(), m.group(1), cv_source.clean(m.group(2)))
              for m in _PART.finditer(tex)]
 
     def section_at(pos: int) -> tuple[str, str]:
@@ -62,7 +73,7 @@ def extract(tex: str) -> list[dict]:
                 sub = label
         return part, sub
 
-    out = []
+    out: list[CvActivity] = []
     # These macros are used DIRECTLY in the document body, not inside
     # enumerate lists -- unlike publications and grants. Requiring a leading
     # \item found 13 of ~100 records and reported a clean run; only the
@@ -72,19 +83,19 @@ def extract(tex: str) -> list[dict]:
         kind = m.group(1)
         if tex[max(0, m.start() - 12):m.start()].rstrip().endswith("newcommand{"):
             continue                       # the macro's own definition
-        got = cv_source._args_at(tex, m.end(), len(SIGS[kind]))
+        got = cv_source.args_at(tex, m.end(), len(SIGS[kind]))
         if got is None:
             continue
         args, _ = got
         part, sub = section_at(m.start())
-        rec = {"kind": kind, "section": part, "subsection": sub}
+        rec: CvActivity = {"kind": kind, "section": part, "subsection": sub}
         for field, val in zip(SIGS[kind], args):
             # \AnnualReviewHighlight{2023}{S23} wraps a year and the label to
             # display. Generic cleaning strips the macro and both braces and
             # concatenates the arguments, so a teaching entry came out as
             # "2023S23". Keep the label; the year is recoverable from it.
             val = _HIGHLIGHT.sub(r"\2", val)
-            cleaned = cv_source._clean(val)
+            cleaned = cv_source.clean(val)
             if cleaned:
                 rec[field] = cleaned
         out.append(rec)
@@ -94,7 +105,8 @@ def extract(tex: str) -> list[dict]:
     # the whole record, which is what distinguishes a duplicate rendering from
     # two genuinely similar entries (two talks of the same title in different
     # years differ in `year`).
-    seen, unique = set(), []
+    seen: set[str] = set()
+    unique: list[CvActivity] = []
     for r in out:
         k = json.dumps(r, sort_keys=True)
         if k in seen:
@@ -116,11 +128,12 @@ def main(argv: list[str]) -> int:
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(recs, indent=1, ensure_ascii=False))
 
-    by_kind = collections.Counter(r["kind"] for r in recs)
+    by_kind = collections.Counter(r.get("kind", "") for r in recs)
     print(f"  {len(recs)} records from {a.tex.name}")
     for k, n in by_kind.most_common():
         print(f"    {k:30s} {n:4d}")
-    by_section = collections.Counter(r["section"] for r in recs if r["section"])
+    by_section = collections.Counter(r.get("section", "") for r in recs
+                                     if r.get("section"))
     print(f"  across {len(by_section)} CV section(s):")
     for s, n in by_section.most_common(8):
         print(f"    {s[:52]:54s} {n:4d}")

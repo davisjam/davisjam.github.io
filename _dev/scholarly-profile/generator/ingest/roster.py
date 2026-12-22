@@ -30,17 +30,20 @@ from __future__ import annotations
 
 import argparse
 import collections
-import json
 import pathlib
 import re
 import sys
 import unicodedata
+from typing import Any, TypedDict
 
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import (PersonKey, SupervisionRelationship,   # noqa: E402
-                     load_mapping)
+from _schema import (CvActivity, CvId, CvRecord, MergeProposal,   # noqa: E402
+                     PersonKey, RosterDocument, RosterDraft, RosterPerson,
+                     SupervisionRelationship, load_cv_activities,
+                     load_cv_records, load_mapping, load_roster_document,
+                     load_site_reference)
 
 _SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
 
@@ -89,27 +92,51 @@ def supervision_relationship(subsection: str) -> SupervisionRelationship | None:
     return None
 
 
-def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = None,
-          decisions: dict | None = None, site_authors: list[str] | None = None) -> dict:
+class _Spelling(TypedDict):
+    """One spelling of one name, with the works it was seen on.
+
+    A working shape, not a record: it never reaches disk, so it is total --
+    every field is written at the one site that constructs it.
+    """
+    spelling: str
+    roles: set[str]
+    works: list[CvId]
+
+
+def build(cv_records: list[CvRecord],
+          # The tenure packet's own `config.yaml` -- another repo's schema.
+          # Deliberately `dict[str, Any]`; see `docs/type-system-design.md` §2,
+          # "the surfaces that stay dict[str, Any]".
+          cfg: dict[str, Any],
+          activities: list[CvActivity] | None = None,
+          decisions: dict[tuple[PersonKey, ...], MergeProposal] | None = None,
+          site_authors: list[str] | None = None) -> RosterDraft:
     # Every spelling seen, with where it was seen -- so a reviewer deciding a
     # proposed merge can look at the actual papers rather than guess.
-    seen: dict[str, dict] = {}
+    seen: dict[str, _Spelling] = {}
     for r in cv_records:
+        cv_id = r.get("cv_id")
+        if cv_id is None:
+            continue
         for a in r.get("authors") or []:
-            e = seen.setdefault(a["name"], {"spelling": a["name"], "roles": set(), "works": []})
-            if a.get("role"):
-                e["roles"].add(a["role"])
-            e["works"].append(r["cv_id"])
+            name = a.get("name")
+            if not name:
+                continue
+            e = seen.setdefault(name, {"spelling": name, "roles": set(), "works": []})
+            role = a.get("role")
+            if role:
+                e["roles"].add(role)
+            e["works"].append(cv_id)
 
-    people: dict[str, dict] = {}
+    people: dict[PersonKey, RosterPerson] = {}
     for spelling, info in seen.items():
         k = key_for(spelling)
         p = people.setdefault(k, {"key": k, "spellings": [], "role": None, "works": []})
-        p["spellings"].append(spelling)
-        p["works"] += info["works"]
+        p.setdefault("spellings", []).append(spelling)
+        p.setdefault("works", []).extend(info["works"])
         for role in info["roles"]:
             # self wins over mentee: Davis is never his own mentee.
-            if role == "self" or p["role"] is None:
+            if role == "self" or p.get("role") is None:
                 p["role"] = role
 
     # Authors who appear ONLY on the website. The roster was built from the
@@ -129,7 +156,13 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
     # in the CV" and carries no degree level, and `relationship` distinguishes
     # committee chair from member. 72 names carry it; without this the packet
     # could mark only 55 of 107 mentees.
-    for group, names in (cfg.get("students") or {}).items():
+    # Named locals rather than `(cfg.get(...) or {})` inline: the bare `{}` and
+    # `[]` fallbacks have no expected type, so they would re-introduce
+    # `dict[Unknown, Unknown]` into an otherwise-`Any` read. The `Any` is the
+    # §2 decision about the tenure config, not a widening.
+    students: dict[str, Any] = cfg.get("students") or {}
+    advisors: list[Any] = cfg.get("advisors") or []
+    for group, names in students.items():
         for full in names:
             k = key_for(full)
             if group in ("G", "U"):
@@ -141,7 +174,7 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
                 people[k] = {"key": k, "spellings": [], "role": "mentee",
                              "full_name": full, "works": [],
                              "note": "in the student roster, no CV authorship found"}
-    for full in cfg.get("advisors") or []:
+    for full in advisors:
         # The tenure config stores advisors "Surname, First".
         norm = " ".join(reversed([x.strip() for x in full.split(",")])) if "," in full else full
         people.setdefault(key_for(norm), {"key": key_for(norm), "spellings": [],
@@ -149,19 +182,21 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
 
     # Proposed merges: same surname, one initial set a prefix of the other.
     # `K. Davis` / `K.A. Davis` lands here. `J.C. Davis` / `W. Davis` does not.
-    by_surname: dict[str, list[str]] = collections.defaultdict(list)
+    by_surname: collections.defaultdict[str, list[PersonKey]] = \
+        collections.defaultdict(list)
     for k in people:
         by_surname[k.rsplit("-", 1)[0]].append(k)
-    merges = []
+    merges: list[MergeProposal] = []
     for surname, keys in by_surname.items():
         for i, a in enumerate(sorted(keys)):
             for b in sorted(keys)[i + 1:]:
                 ia, ib = a.rsplit("-", 1)[1], b.rsplit("-", 1)[1]
                 if ia and ib and (ia.startswith(ib) or ib.startswith(ia)):
                     merges.append({"keys": [a, b],
-                                   "spellings": sorted(set(people[a]["spellings"]
-                                                           + people[b]["spellings"])),
-                                   "works": {a: people[a]["works"][:4], b: people[b]["works"][:4]},
+                                   "spellings": sorted(set((people[a].get("spellings") or [])
+                                                           + (people[b].get("spellings") or []))),
+                                   "works": {a: (people[a].get("works") or [])[:4],
+                                             b: (people[b].get("works") or [])[:4]},
                                    "same_person": None})
 
     # Supervision relationships, from the CV subheading each entry sits under.
@@ -179,14 +214,19 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         p = people.setdefault(k, {"key": k, "spellings": [], "role": None,
                                   "full_name": who, "works": []})
         p["relationship"] = rel
-        p["supervision"] = {"degree": a.get("degree"), "when": a.get("when"),
-                            "subsection": a.get("subsection")}
+        # All 30 live `CurrentThesisSupervision` rows carry all three fields,
+        # so the `""` fallbacks never fire today; they are here because
+        # `CvActivity` is `total=False` and a null in the evidence slot would
+        # be indistinguishable from a null the CV actually wrote.
+        p["supervision"] = {"degree": a.get("degree", ""),
+                            "when": a.get("when", ""),
+                            "subsection": a.get("subsection", "")}
 
     # Prior decisions, keyed by the pair. Restored BEFORE the apply step:
     # build() recomputes proposals from scratch every run, so a confirmation
     # restored afterwards would arrive too late to merge anything.
     for m in merges:
-        d = (decisions or {}).get(tuple(sorted(m["keys"])))
+        d = (decisions or {}).get(tuple(sorted(m.get("keys") or [])))
         if d is not None:
             m.update(d)
 
@@ -195,12 +235,18 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
     # list. If they never co-occur, that is consistent with one person whose
     # name is spelled two ways. This settles cases that name similarity and
     # paper counts cannot.
-    key_authors: dict[str, set[str]] = collections.defaultdict(set)
+    key_authors: collections.defaultdict[CvId, set[PersonKey]] = \
+        collections.defaultdict(set)
     for r in cv_records:
+        cv_id = r.get("cv_id")
+        if cv_id is None:
+            continue
         for au in r.get("authors") or []:
-            key_authors[r["cv_id"]].add(key_for(au["name"]))
+            name = au.get("name")
+            if name:
+                key_authors[cv_id].add(key_for(name))
     for m in merges:
-        a, b = m["keys"]
+        a, b = m.get("keys") or []
         together = sorted(w for w, ks in key_authors.items() if a in ks and b in ks)
         if together:
             m["same_person"] = False
@@ -213,14 +259,14 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
     # another. That is stronger evidence than the name similarity that
     # nominated the pair, and it is what a reviewer actually wants to see.
     for m in merges:
-        a, b = m["keys"]
+        a, b = m.get("keys") or []
         pa, pb = people[a], people[b]
-        notes = []
+        notes: list[str] = []
         for x, y, xk, yk in ((pa, pb, a, b), (pb, pa, b, a)):
             if x.get("relationship") and not x.get("works") and y.get("works"):
                 notes.append(f"{xk} holds the supervision record "
-                             f"({x['relationship']}) with no papers; {yk} holds "
-                             f"{len(y['works'])} papers with no relationship")
+                             f"({x.get('relationship')}) with no papers; {yk} holds "
+                             f"{len(y.get('works') or [])} papers with no relationship")
         if notes:
             m["evidence"] = notes
             m["confidence"] = "split identity -- supervision and papers are under different keys"
@@ -236,9 +282,9 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
     if confirmed:
         # Union-find, because the Chou identity spans three keys and merging
         # them pairwise in sequence would leave a dangling key behind.
-        parent: dict[str, str] = {}
+        parent: dict[PersonKey, PersonKey] = {}
 
-        def find(x):
+        def find(x: PersonKey) -> PersonKey:
             parent.setdefault(x, x)
             while parent[x] != x:
                 parent[x] = parent[parent[x]]
@@ -246,19 +292,20 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
             return x
 
         for m in confirmed:
-            a, b = (find(k) for k in m["keys"])
+            a, b = (find(k) for k in m.get("keys") or [])
             if a != b:
                 # Canonical = the MORE specific spelling (more initials), so
                 # `chou-bsh` wins over `chou-b` and the key keeps its meaning.
                 keep, drop = sorted((a, b), key=lambda k: -len(k.rsplit("-", 1)[1]))
                 parent[drop] = keep
 
-        groups: dict[str, list[str]] = collections.defaultdict(list)
+        groups: collections.defaultdict[PersonKey, list[PersonKey]] = \
+            collections.defaultdict(list)
         for k in list(people):
             groups[find(k)].append(k)
-        merged: dict[str, dict] = {}
+        merged: dict[PersonKey, RosterPerson] = {}
         for keep, members in groups.items():
-            base = dict(people[keep])
+            base = people[keep].copy()
             base["key"] = keep
             for other in members:
                 if other == keep:
@@ -276,14 +323,19 @@ def build(cv_records: list[dict], cfg: dict, activities: list[dict] | None = Non
         people = merged
 
     for p in people.values():
-        p["spellings"] = sorted(set(p["spellings"]))
-        p["works"] = sorted(set(p["works"]))
-        p["role"] = p["role"] or "collaborator"
+        p["spellings"] = sorted(set(p.get("spellings") or []))
+        p["works"] = sorted(set(p.get("works") or []))
+        p["role"] = p.get("role") or "collaborator"
         # Merging two people with no relationship writes an explicit None,
         # which reads as "known to have none" rather than "not recorded".
-        for k in ("relationship", "supervision", "full_name"):
-            if p.get(k) is None:
-                p.pop(k, None)
+        # Unrolled rather than looped over a field-name tuple: a TypedDict
+        # cannot be popped through a variable key.
+        if p.get("relationship") is None:
+            p.pop("relationship", None)
+        if p.get("supervision") is None:
+            p.pop("supervision", None)
+        if p.get("full_name") is None:
+            p.pop("full_name", None)
     return {"people": dict(sorted(people.items())),
             "proposed_merges_PENDING_REVIEW": merges}
 
@@ -299,44 +351,58 @@ def main(argv: list[str]) -> int:
                     default=pathlib.Path("profiles/davisjam/people/public/roster.yaml"))
     a = ap.parse_args(argv)
 
-    recs = json.loads(a.cv_records.read_text())
+    recs = load_cv_records(a.cv_records)
+    # The tenure packet's `config.yaml` -- see the note on `build`'s parameter
+    # and `docs/type-system-design.md` §2.
     cfg = load_mapping(a.config)
-    import json as _j
-    acts = _j.loads(a.activities.read_text()) if a.activities.is_file() else []
-    prior_doc = load_mapping(a.out) if a.out.is_file() else {}
-    decisions = {tuple(sorted(m["keys"])): {k: m[k] for k in ("same_person", "confirmed_by")
-                                            if k in m}
-                 for m in (prior_doc.get("proposed_merges_PENDING_REVIEW") or [])
-                 if m.get("same_person") is not None}
+    acts = load_cv_activities(a.activities) if a.activities.is_file() else []
+    prior_doc = load_roster_document(a.out) if a.out.is_file() else RosterDocument()
+    decisions: dict[tuple[PersonKey, ...], MergeProposal] = {}
+    for m in prior_doc.get("proposed_merges_PENDING_REVIEW") or []:
+        if m.get("same_person") is None:
+            continue
+        d: MergeProposal = {"same_person": m.get("same_person")}
+        if "confirmed_by" in m:
+            d["confirmed_by"] = m["confirmed_by"]
+        decisions[tuple(sorted(m.get("keys") or []))] = d
     site_names: list[str] = []
     if a.site_yaml and a.site_yaml.is_file():
-        for r in load_mapping(a.site_yaml)["publications"]:
-            for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", str(r.get("authors") or "")):
+        site_doc = load_site_reference(a.site_yaml)
+        if "publications" not in site_doc:
+            raise SystemExit(f"{a.site_yaml}: no `publications:` list")
+        for r in site_doc["publications"]:
+            for nm in re.split(r",\s*(?:and\s+)?|\s+and\s+", r.get("authors") or ""):
                 nm = nm.replace("**", "").strip().rstrip("*")
                 if nm:
                     site_names.append(nm)
     data = build(recs, cfg, acts, decisions, site_names)
+    people = data.get("people") or {}
+    proposals = data.get("proposed_merges_PENDING_REVIEW") or []
 
-    prior = load_mapping(a.out) if a.out.is_file() else {}
-    decided = {tuple(m["keys"]): m for m in (prior.get("proposed_merges_PENDING_REVIEW") or [])
-               if m.get("same_person") is not None}
-    for m in data["proposed_merges_PENDING_REVIEW"]:
-        if tuple(m["keys"]) in decided:
-            m["same_person"] = decided[tuple(m["keys"])]["same_person"]
+    decided: dict[tuple[PersonKey, ...], MergeProposal] = {
+        tuple(m.get("keys") or []): m
+        for m in prior_doc.get("proposed_merges_PENDING_REVIEW") or []
+        if m.get("same_person") is not None}
+    for m in proposals:
+        pair = tuple(m.get("keys") or [])
+        if pair in decided:
+            m["same_person"] = decided[pair].get("same_person")
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
 
-    rels = collections.Counter(p.get("relationship", "-") for p in data["people"].values())
+    rels = collections.Counter(p.get("relationship") or "-" for p in people.values())
     print(f"  supervision: " + "  ".join(f"{k}:{v}" for k, v in rels.most_common() if k != "-"))
-    roles = collections.Counter(p["role"] for p in data["people"].values())
+    roles = collections.Counter(p.get("role") or "" for p in people.values())
     print(f"  {a.out}")
-    print(f"  {len(data['people'])} people   " + "  ".join(f"{k}:{v}" for k, v in roles.most_common()))
-    print(f"  {sum(1 for p in data['people'].values() if len(p['spellings']) > 1)} with multiple spellings")
-    pend = [m for m in data["proposed_merges_PENDING_REVIEW"] if m["same_person"] is None]
+    print(f"  {len(people)} people   " + "  ".join(f"{k}:{v}" for k, v in roles.most_common()))
+    print(f"  {sum(1 for p in people.values() if len(p.get('spellings') or []) > 1)}"
+          " with multiple spellings")
+    pend = [m for m in proposals if m.get("same_person") is None]
     print(f"  {len(pend)} proposed merge(s) pending review:")
     for m in pend[:12]:
-        print(f"    {m['keys'][0]:18s} vs {m['keys'][1]:18s}  {m['spellings']}")
+        keys = m.get("keys") or []
+        print(f"    {keys[0]:18s} vs {keys[1]:18s}  {m.get('spellings') or []}")
     return 0
 
 

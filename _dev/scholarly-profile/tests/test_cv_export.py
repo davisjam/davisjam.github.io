@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import pytest
 
+from _schema import Year
 from conftest import PROJECT
-from cv_tex import _year_slot
+from cv_tex import year_slot
 
 
 # --------------------------------------------------------------------------
@@ -21,14 +22,14 @@ def test_venue_tag_derives_its_year_suffix() -> None:
     argument, with LaTeX deriving the suffix. The literal `{2026}{CCS'26}` form
     stated it twice and the two drifted: one entry carried EMSE'26 beside a
     year argument of 2027."""
-    assert _year_slot({"year": 2026, "venue_short": "CCS"}) == r"\VenueTag{2026}{CCS}"
+    assert year_slot({"year": Year(2026), "venue_short": "CCS"}) == r"\VenueTag{2026}{CCS}"
 
 
 def test_venue_tag_carries_a_track_as_an_optional_argument() -> None:
     """The track follows the YEAR -- "VLDB'20--Industry track" -- so it cannot
     be glued onto the acronym."""
-    got = _year_slot({"year": 2020, "venue_short": "VLDB",
-                      "venue_track": "--Industry track"})
+    got = year_slot({"year": Year(2020), "venue_short": "VLDB",
+                     "venue_track": "--Industry track"})
     assert got == r"\VenueTag[--Industry track]{2020}{VLDB}"
 
 
@@ -36,7 +37,7 @@ def test_a_tag_that_disputes_the_year_is_left_literal() -> None:
     """REGRESSION guard. Where the acronym still carries a year, the migration
     could not reconcile it with the record's -- which of the two is right is a
     question about the publication. Rewriting it would pick an answer."""
-    got = _year_slot({"year": 2027, "venue_short": "EMSE'26"})
+    got = year_slot({"year": Year(2027), "venue_short": "EMSE'26"})
     assert got == r"\AnnualReviewHighlight{2027}{EMSE'26}"
     assert "VenueTag" not in got
 
@@ -46,18 +47,18 @@ def test_no_acronym_renders_the_year_and_invents_nothing() -> None:
     the venue registry put tags on 35 entries where the author had written a
     plain year, and `\\AnnualReviewHighlight` always typesets its second
     argument -- so the derived tags changed the rendered CV."""
-    assert _year_slot({"year": 2026}) == r"\AnnualReviewHighlight{2026}{2026}"
+    assert year_slot({"year": Year(2026)}) == r"\AnnualReviewHighlight{2026}{2026}"
 
 
 def test_no_year_renders_nothing() -> None:
-    assert _year_slot({"venue_short": "CCS"}) == ""
+    assert year_slot({"venue_short": "CCS"}) == ""
 
 
 @pytest.mark.parametrize("short", ["CCS", "ESEC/FSE", "USENIX Security", "AAAI"])
 def test_acronyms_survive_tex_escaping_unchanged(short: str) -> None:
     """None of the real acronyms contain a TeX special, so escaping must be a
     no-op on them. A `/` escaped into `\\/` would silently corrupt ESEC/FSE."""
-    assert _year_slot({"year": 2026, "venue_short": short}) == \
+    assert year_slot({"year": Year(2026), "venue_short": short}) == \
         r"\VenueTag{2026}{" + short + "}"
 
 

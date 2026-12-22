@@ -24,6 +24,22 @@ import json
 import pathlib
 import re
 import sys
+from typing import Literal
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from _schema import Author, CvId, CvRecord, Year   # noqa: E402  (path set above)
+
+# What a positional argument can MEAN. A closed vocabulary rather than `str`
+# because `_parse_block` writes these names straight into a `CvRecord`: a typo
+# here -- `acceptance_ration` -- would store a field no consumer reads and
+# still report a clean parse, which is the defect class `_schema` exists for.
+# Every member must be a string-valued field of `CvRecord`; `authors` and
+# `year` are handled by their own branches and are typed there.
+CvField = Literal[
+    "title", "authors", "venue", "year", "acceptance_rate", "acceptance_ratio",
+    "pages", "award", "patent_status", "editors", "book_title", "publisher",
+    "note", "url",
+]
 
 # Macro -> the meaning of each positional argument, read from the \newcommand
 # bodies rather than guessed. `None` marks an argument we do not store.
@@ -32,7 +48,7 @@ import sys
 # every other macro here. Assuming one uniform order would silently swap the
 # title and author list on exactly those records and still look like a clean
 # parse -- which is why each signature below was pinned against a real entry.
-SIGNATURES: dict[str, list[str | None]] = {
+SIGNATURES: dict[str, list[CvField | None]] = {
     "PeerReviewedConferenceEntry":
         ["title", "authors", "venue", "year", "acceptance_rate", "acceptance_ratio", "pages"],
     "PeerReviewedConferenceEntryNoAcceptanceStats":
@@ -69,7 +85,7 @@ SIGNATURES: dict[str, list[str | None]] = {
 # entries commented in place: the R section has 16 live entries and 3
 # commented ones. Parsing without stripping comments ingests all 19 and
 # reports a clean run, which is how a deleted paper comes back to life.
-_COMMENT = re.compile(r"(?<!\\)%.*$", re.MULTILINE)
+COMMENT = re.compile(r"(?<!\\)%.*$", re.MULTILINE)
 
 # Each publication section is an auto-numbered list, so an item's POSITION is
 # its CV number: the first [C-N] item is C-1. That is both the record's type
@@ -77,10 +93,10 @@ _COMMENT = re.compile(r"(?<!\\)%.*$", re.MULTILINE)
 _SECTION = re.compile(r"\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\*\]\}\]")
 
 
-def _args_at(text: str, i: int, n: int) -> tuple[list[str], int] | None:
+def args_at(text: str, i: int, n: int) -> tuple[list[str], int] | None:
     """Read `n` brace-delimited arguments starting at `i`. Returns None if the
     text does not actually have them (a macro used in a different arity)."""
-    out = []
+    out: list[str] = []
     for _ in range(n):
         while i < len(text) and text[i] in " \t\n":
             i += 1
@@ -150,7 +166,7 @@ _TEX = [(re.compile(r"---"), "\u2014"), (re.compile(r"(?<=\d)--(?=\d)"), "\u2013
         (re.compile(r"\\[a-zA-Z]+\s*"), ""), (re.compile(r"[{}]"), "")]
 
 
-def _clean(s: str) -> str:
+def clean(s: str) -> str:
     import unicodedata
     s = _ACC_RE.sub(lambda m: unicodedata.normalize("NFC", m.group(2) + _ACCENT[m.group(1)]), s)
     for pat, rep in _TEX:
@@ -158,14 +174,15 @@ def _clean(s: str) -> str:
     return " ".join(s.split())
 
 
-def parse_authors(arg: str) -> list[dict]:
+def parse_authors(arg: str) -> list[Author]:
     """Ordered authors, each with the role the CV marks it with."""
     # Split on top-level commas AND on a top-level " and ". Splitting on
     # commas alone leaves a two-author paper as ONE author named
     # "A. Rozema and J.C. Davis" -- which also made the whole string test as
     # `self`, because it contains the \textbf. Eleven papers were affected.
     # Markup is stripped after splitting so `\ul{A}, \ul{B}` does not merge.
-    parts, depth, cur, i = [], 0, "", 0
+    parts: list[str] = []
+    depth, cur, i = 0, "", 0
     while i < len(arg):
         ch = arg[i]
         if ch == "{":
@@ -185,7 +202,7 @@ def parse_authors(arg: str) -> list[dict]:
         i += 1
     parts.append(cur)
 
-    authors = []
+    authors: list[Author] = []
     for raw in parts:
         raw = raw.strip()
         if not raw:
@@ -196,10 +213,10 @@ def parse_authors(arg: str) -> list[dict]:
         name = _unwrap(_unwrap(raw, "textbf"), "ul")
         # A LONE trailing asterisk marks equal contribution, not emphasis.
         equal = name.rstrip().endswith("*")
-        name = _clean(name.rstrip().rstrip("*"))
+        name = clean(name.rstrip().rstrip("*"))
         if not name:
             continue
-        a = {"name": name}
+        a: Author = {"name": name}
         if is_self:
             a["role"] = "self"
         elif is_mentee:
@@ -210,19 +227,20 @@ def parse_authors(arg: str) -> list[dict]:
     return authors
 
 
-def _parse_block(body: str, prefix: str) -> list[dict]:
-    records = []
+def _parse_block(body: str, prefix: str) -> list[CvRecord]:
+    records: list[CvRecord] = []
     macro = re.compile(r"\\item\s*\\(" +
                        "|".join(sorted(SIGNATURES, key=len, reverse=True)) + r")\b")
     for m in macro.finditer(body):
         sig = SIGNATURES[m.group(1)]
-        got = _args_at(body, m.end(), len(sig))
+        got = args_at(body, m.end(), len(sig))
         if got is None:
             continue
         args, _ = got
         # Position in the list IS the CV's number for this work.
-        rec: dict = {"macro": m.group(1), "cv_id": f"{prefix}-{len(records) + 1}",
-                     "cv_section": prefix}
+        rec: CvRecord = {"macro": m.group(1),
+                         "cv_id": CvId(f"{prefix}-{len(records) + 1}"),
+                         "cv_section": prefix}
         for field, val in zip(sig, args):
             if field is None or val.strip() == "":
                 continue
@@ -252,25 +270,25 @@ def _parse_block(body: str, prefix: str) -> list[dict]:
                 tags = [x for x in src if x.strip()
                         and not re.fullmatch(r"\d{4}", x.strip())]
                 if nums:
-                    rec["year"] = int(nums[0])
+                    rec["year"] = Year(int(nums[0]))
                 elif tags:
                     m2 = re.search(r"['’](\d{2})\b", tags[0])
                     if m2:
                         n = int(m2.group(1))
                         # No publications before 1990; '22 is 2022, '99 is 1999.
-                        rec["year"] = 1900 + n if n >= 90 else 2000 + n
+                        rec["year"] = Year(1900 + n if n >= 90 else 2000 + n)
                 if tags:
-                    rec["venue_short"] = _clean(tags[0])
+                    rec["venue_short"] = clean(tags[0])
             else:
-                rec[field] = _clean(val)
+                rec[field] = clean(val)
         if "title" in rec:
             records.append(rec)
     return records
 
 
-def parse(tex: str) -> list[dict]:
-    tex = _COMMENT.sub("", tex)
-    out = []
+def parse(tex: str) -> list[CvRecord]:
+    tex = COMMENT.sub("", tex)
+    out: list[CvRecord] = []
     for m in _SECTION.finditer(tex):
         prefix = m.group(1)
         if prefix in ("G", "IG", "GK"):      # grants, not publications
@@ -287,18 +305,19 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     recs = parse(a.tex.read_text())
 
-    by_macro = collections.Counter(r["cv_section"] for r in recs)
+    by_macro = collections.Counter(r.get("cv_section", "") for r in recs)
     roles = collections.Counter(x.get("role", "collaborator")
-                                for r in recs for x in r["authors"])
+                                for r in recs for x in r.get("authors", []))
     print(f"  parsed {len(recs)} entries from {a.tex.name}")
     for k, n in by_macro.most_common():
         print(f"    {k:46s} {n:4d}")
-    print(f"  authors: {sum(len(r['authors']) for r in recs)} "
+    print(f"  authors: {sum(len(r.get('authors', [])) for r in recs)} "
           f"({roles['self']} self, {roles['mentee']} mentee, {roles['collaborator']} collaborator)")
-    noauth = [r["title"][:50] for r in recs if not r["authors"]]
+    noauth = [r.get("title", "")[:50] for r in recs if not r.get("authors")]
     if noauth:
         print(f"  WARNING {len(noauth)} entries parsed with NO authors: {noauth[:3]}")
-    noself = [r["title"][:46] for r in recs if not any(x.get("role") == "self" for x in r["authors"])]
+    noself = [r.get("title", "")[:46] for r in recs
+              if not any(x.get("role") == "self" for x in r.get("authors", []))]
     if noself:
         print(f"  WARNING {len(noself)} entries do not list Davis: {noself[:3]}")
     if a.out:

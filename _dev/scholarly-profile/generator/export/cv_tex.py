@@ -29,10 +29,10 @@ import pathlib
 import re
 import sys
 
-import yaml
-
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping, load_publication, load_roster, load_venues   # noqa: E402  (path set above)
+from _schema import (Person, PersonKey, Publication, Venue,   # noqa: E402  (path set above)
+                     VenueKey, VenueYear, load_publication, load_roster,
+                     load_venues)
 
 SECTION_RE = re.compile(r"(\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\*\]\}\])"
                         r"(.*?)(\\end\{enumerate\})", re.S)
@@ -41,12 +41,17 @@ SECTION_RE = re.compile(r"(\\begin\{enumerate\}\[label=\{\[([A-Za-z]+)-\\arabic\
 # A chapter sits in the BOOKS section -- the CV already has
 # \BookChapterEntry there. Falling through to the report default put
 # "Epilogue: The Computer Engineer as Tool-User" among the technical reports.
-SECTION_OF = {"conference": "C", "journal": "J", "workshop": "W", "report": "R",
-              "book": "B", "chapter": "B", "patent": "Pa", "poster": "Ps",
-              "magazine": "M"}
+#
+# Keyed by bare `str`, not `PublicationType`: the lookup is deliberately open
+# -- an unrecognised type falls through to the "R" default rather than raising,
+# and `tests/test_records.py` derives its closed vocabulary from this table's
+# keys as a `set[str]`.
+SECTION_OF: dict[str, str] = {"conference": "C", "journal": "J", "workshop": "W",
+                              "report": "R", "book": "B", "chapter": "B",
+                              "patent": "Pa", "poster": "Ps", "magazine": "M"}
 
 
-def tex_escape(s: str) -> str:
+def tex_escape(s: object) -> str:
     """Only what LaTeX actually requires in a text argument."""
     # The full set LaTeX reserves. `$` was missing on the first pass and the
     # CV failed to compile at all: an award string carrying "$50" opened math
@@ -59,17 +64,23 @@ def tex_escape(s: str) -> str:
     return out.replace("~", r"\textasciitilde{}").replace("^", r"\textasciicircum{}")
 
 
-def author_tex(rec: dict, roster: dict) -> str:
+def author_tex(rec: Publication, roster: dict[PersonKey, Person]) -> str:
     """`\\ul{mentee}`, `\\textbf{self}`, plain otherwise -- the CV's own marks."""
-    if not (rec.get("authors") or []) and rec.get("authors_raw"):
+    raw = rec.get("authors_raw")
+    if not (rec.get("authors") or []) and raw:
         # Better an unmarked author list than none: an entry with no authors
         # at all is worse in a CV than one missing its underlines.
-        return tex_escape(str(rec["authors_raw"]).replace("**", ""))
-    out = []
+        return tex_escape(str(raw).replace("**", ""))
+    out: list[str] = []
     for a in rec.get("authors") or []:
         name = tex_escape(a.get("name") or "")
-        role = (roster.get(a.get("person")) or {}).get("role")
-        if a.get("role"):
+        pk = a.get("person")
+        # `or {}` kept, not replaced by an `in` test: a roster entry that
+        # parses to null is a mapping key with no mapping, and the old
+        # expression tolerated it.
+        person: Person = (roster.get(pk) or {}) if pk is not None else {}
+        role = person.get("role")
+        if "role" in a and a["role"]:
             role = a["role"]
         if role == "self":
             name = r"\textbf{" + name + "}"
@@ -97,7 +108,7 @@ def author_tex(rec: dict, roster: dict) -> str:
 # `{year}{year}` form preserves it.
 
 
-def _year_slot(rec: dict) -> str:
+def year_slot(rec: Publication) -> str:
     r"""The CV's year argument: a venue tag where one is known, else the year.
 
     `\VenueTag{2026}{CCS}` renders "CCS'26", deriving the suffix from the year
@@ -130,14 +141,16 @@ def _year_slot(rec: dict) -> str:
     return r"\VenueTag" + opt + "{" + str(year) + "}{" + tex_escape(short) + "}"
 
 
-def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
+def entry_tex(rec: Publication, venues: dict[VenueKey, Venue],
+              roster: dict[PersonKey, Person]) -> str:
     """One `\\item \\Macro{...}` line, macro chosen by populated fields."""
     # A record may carry a TeX-specific rendering the plain title cannot
     # express -- C-13 is "ZTD" with a subscript "JAVA", which flattens to
     # "ZTD-JAVA" in plain text. Emitted verbatim: it is already LaTeX.
-    title = rec["title_tex"] if rec.get("title_tex") else tex_escape(rec.get("title"))
+    title_tex = rec.get("title_tex")
+    title = title_tex if title_tex else tex_escape(rec.get("title"))
     authors = author_tex(rec, roster)
-    sec = SECTION_OF.get(rec.get("type"), "R")
+    sec = SECTION_OF.get(rec.get("type", ""), "R")
 
     vk = rec.get("venue")
     # The CV's OWN wording. `venue_display` is the CV's; the website's lives in
@@ -155,19 +168,22 @@ def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
     venue = rec.get("venue_display") or rec.get("venue_name") or ""
     if not venue and vk and vk in venues:
         yrs = venues[vk].get("years") or {}
-        venue = (yrs.get(rec.get("year")) or {}).get("full_name") or ""
+        ryear = rec.get("year")
+        vy: VenueYear = (yrs.get(ryear) or {}) if ryear is not None else {}
+        venue = vy.get("full_name") or ""
     venue = tex_escape(venue)
 
-    yr = _year_slot(rec)
+    yr = year_slot(rec)
 
     if sec in ("C", "W"):
         rate = tex_escape(rec.get("acceptance_rate") or "")
         ratio = tex_escape(rec.get("acceptance_ratio") or "")
         pages = tex_escape(rec.get("pages") or "")
-        if rec.get("award"):
+        award = rec.get("award")
+        if award:
             return (r"\item \AwardPeerReviewedConferenceEntry{" + title + "}{" + authors +
                     "}{" + venue + "}{" + yr + "}{" + rate + "}{" + ratio + "}{" + pages +
-                    "}{" + tex_escape(rec["award"]) + "}")
+                    "}{" + tex_escape(award) + "}")
         macro = ("PeerReviewedConferenceEntry" if rate
                  else "PeerReviewedConferenceEntryNoAcceptanceStats")
         return (r"\item " + "\\" + macro + "{" + title + "}{" + authors + "}{" + venue +
@@ -196,9 +212,10 @@ def entry_tex(rec: dict, venues: dict, roster: dict) -> str:
         return (r"\item \PatentEntry{" + title + "}{" + authors + "}{" +
                 tex_escape(rec.get("patent_status") or "") + "}")
     if sec == "Ps":
-        macro = ("ShortAwardPeerReviewedPublicationEntry" if rec.get("award")
+        poster_award = rec.get("award")
+        macro = ("ShortAwardPeerReviewedPublicationEntry" if poster_award
                  else "ShortPeerReviewedPublicationEntry")
-        tail = "{" + tex_escape(rec["award"]) + "}" if rec.get("award") else ""
+        tail = "{" + tex_escape(poster_award) + "}" if poster_award else ""
         return (r"\item " + "\\" + macro + "{" + title + "}{" + authors + "}{" + venue +
                 "}{" + yr + "}" + tail)
     if rec.get("type") == "chapter":
@@ -231,9 +248,9 @@ def main(argv: list[str]) -> int:
 
     # Ordered as the CV orders them: newest first. The record's own CV id is
     # used only as a stable tie-break, never as the position.
-    by_section: dict[str, list[dict]] = {}
+    by_section: dict[str, list[Publication]] = {}
     for r in recs:
-        by_section.setdefault(SECTION_OF.get(r.get("type"), "R"), []).append(r)
+        by_section.setdefault(SECTION_OF.get(r.get("type", ""), "R"), []).append(r)
     for sec in by_section:
         # Newest first, ties broken by the STABLE record key.
         #
@@ -253,7 +270,7 @@ def main(argv: list[str]) -> int:
     text = a.tex.read_text()
     rewritten, kept = 0, 0
 
-    def replace(m: re.Match) -> str:
+    def replace(m: re.Match[str]) -> str:
         nonlocal rewritten, kept
         head, prefix, body, tail = m.group(1), m.group(2), m.group(3), m.group(4)
         if prefix not in by_section:
@@ -270,7 +287,7 @@ def main(argv: list[str]) -> int:
     # simply disappears where it does not. James sanctioned the exporter
     # owning the macros (261221).
     guarded = 0
-    def guard(m: re.Match) -> str:
+    def guard(m: re.Match[str]) -> str:
         nonlocal guarded
         guarded += 1
         return (r"\ifx\relax" + m.group(1) + r"\relax\else " +

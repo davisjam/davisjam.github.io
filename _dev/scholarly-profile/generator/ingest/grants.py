@@ -34,7 +34,8 @@ import sys
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from _schema import load_mapping   # noqa: E402  (path set above)
+from _schema import (CvGrant, Year,   # noqa: E402  (path set above)
+                     load_mapping, load_site_reference)
 
 # "NSF #2526621: Collaborative Research: ..." -- sponsor acronym, award
 # number, then the real title. The colon after the number is the separator;
@@ -46,8 +47,9 @@ _PERIOD = re.compile(r"(\d{4})\s*(?:--|–|-|to)\s*(\d{4})")
 _YEAR = re.compile(r"\b(\d{4})\b")
 
 
-def parse_grant(title: str, role: str, sponsor: str, when: str) -> dict:
-    rec: dict = {"role": " ".join(role.split()), "sponsor": " ".join(sponsor.split())}
+def parse_grant(title: str, role: str, sponsor: str, when: str) -> CvGrant:
+    rec: CvGrant = {"role": " ".join(role.split()),
+                    "sponsor": " ".join(sponsor.split())}
     m = _PREFIX.match(title)
     if m:
         rec["sponsor_short"] = m.group(1).strip()
@@ -60,7 +62,7 @@ def parse_grant(title: str, role: str, sponsor: str, when: str) -> dict:
         # Only stripped when the prefix actually names the sponsor, so a
         # title that merely contains a colon is left alone.
         head, sep, tail = title.partition(":")
-        sponsor_words = set(re.findall(r"[a-z]+", rec["sponsor"].lower()))
+        sponsor_words = set(re.findall(r"[a-z]+", rec.get("sponsor", "").lower()))
         if sep and tail.strip() and len(head) < 32 and \
                 set(re.findall(r"[a-z]+", head.lower())) & sponsor_words:
             rec["sponsor_short"] = head.strip()
@@ -72,9 +74,9 @@ def parse_grant(title: str, role: str, sponsor: str, when: str) -> dict:
         rec["amount_usd"] = int(float(a.group(1).replace(",", "")))
     p = _PERIOD.search(when)
     if p:
-        rec["start_year"], rec["end_year"] = int(p.group(1)), int(p.group(2))
+        rec["start_year"], rec["end_year"] = Year(int(p.group(1))), Year(int(p.group(2)))
     elif (y := _YEAR.search(when)):
-        rec["start_year"] = int(y.group(1))
+        rec["start_year"] = Year(int(y.group(1)))
     return rec
 
 
@@ -98,39 +100,43 @@ def _money(v: str) -> int | None:
     return int(m.group(1).replace(",", "")) if m else None
 
 
-def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[dict]:
+def from_cv(tex: str, section_of: dict[int, str] | None = None) -> list[CvGrant]:
     import cv_source
-    tex = cv_source._COMMENT.sub("", tex)
-    out = []
+    tex = cv_source.COMMENT.sub("", tex)
+    out: list[CvGrant] = []
     pat = re.compile(r"\\item\s*\{?\s*\\(" + "|".join(GRANT_SIGS) + r")\b")
     for m in pat.finditer(tex):
         sig = GRANT_SIGS[m.group(1)]
-        got = cv_source._args_at(tex, m.end(), len(sig))
+        got = cv_source.args_at(tex, m.end(), len(sig))
         if got is None:
             continue
         args, _ = got
+        # The loose SOURCE of the copy loop below -- see
+        # `docs/type-system-design.md` C-4. Keyed by signature name, all values
+        # raw TeX.
         raw = dict(zip(sig, args))
         # Every field goes through _clean, not just the title. The SPONSOR
         # was passed raw, so "OpenAI --- Cybersecurity Grant Program" kept
         # LaTeX's triple-dash all the way into the website's funders rail --
         # and missed its display-name mapping, because the key no longer
         # matched what the map expected.
-        rec = parse_grant(cv_source._clean(raw["title"]), cv_source._clean(raw["role"]),
-                          cv_source._clean(raw["sponsor"]), cv_source._clean(raw.get("when", "")))
+        rec = parse_grant(cv_source.clean(raw["title"]), cv_source.clean(raw["role"]),
+                          cv_source.clean(raw["sponsor"]), cv_source.clean(raw.get("when", "")))
         rec["macro"] = m.group(1)
         for field in ("total_usd", "institution_share_usd", "my_share_usd"):
             if raw.get(field) and (v := _money(raw[field])) is not None:
                 rec[field] = v
         if raw.get("personnel"):
-            rec["personnel"] = cv_source._clean(raw["personnel"])
+            rec["personnel"] = cv_source.clean(raw["personnel"])
         out.append(rec)
 
     # The CV renders its grant list THREE times behind \\ifAnnualReview
     # conditionals, so every grant is parsed once per block. Dedupe on the
     # award number where there is one, else the title.
-    seen, unique = set(), []
+    seen: set[str] = set()
+    unique: list[CvGrant] = []
     for g in out:
-        k = g.get("number") or g["title"].lower()
+        k = g.get("number") or g.get("title", "").lower()
         if k in seen:
             continue
         seen.add(k)
@@ -153,22 +159,27 @@ def main(argv: list[str]) -> int:
 
     numbered = [g for g in cv if g.get("number")]
     print(f"  {len(cv)} grants from {a.tex.name}   {len(numbered)} with an award number")
-    print(f"  roles: {dict(collections.Counter(g['role'] for g in cv))}")
+    print(f"  roles: {dict(collections.Counter(g.get('role', '') for g in cv))}")
     import collections as _c
-    print(f"  macros: {dict(_c.Counter(g['macro'] for g in cv))}")
+    print(f"  macros: {dict(_c.Counter(g.get('macro', '') for g in cv))}")
     tot = sum(g.get("total_usd", 0) for g in cv)
     mine = sum(g.get("my_share_usd", 0) for g in cv)
     print(f"  total awarded ${tot:,}   my share ${mine:,}  "
           f"({sum(1 for g in cv if 'my_share_usd' in g)} of {len(cv)} record a share)")
 
     if a.funding:
-        site = load_mapping(a.funding)["grants"]
-        snum = {str(g.get("number")) for g in site if g.get("number")}
-        cnum = {g["number"] for g in numbered}
+        site = load_site_reference(a.funding).get("grants", [])
+        # `str(...)` is not redundant with `number: str`: the file is
+        # hand-edited YAML, and an UNQUOTED award number parses as an `int`,
+        # which would silently stop matching the CV's string side.
+        snum = {str(g.get("number", "")) for g in site if g.get("number")}
+        cnum = {g.get("number", "") for g in numbered}
         print(f"\n  website funding.yaml: {len(site)} grants, {len(snum)} numbered")
         print(f"    in CV only:      {sorted(cnum - snum)}")
         print(f"    in website only: {sorted(snum - cnum)}")
     if a.non_scholar:
+        # Another repo's schema -- `dict[str, Any]` by decision, not omission;
+        # see `docs/type-system-design.md` §2.
         ns = load_mapping(a.non_scholar)
         buckets = {k: len(ns.get(k) or []) for k in
                    ("grants_as_pi", "grants_as_co_pi", "gifts", "internal_grants")}

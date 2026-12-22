@@ -225,15 +225,22 @@ class RosterPerson(TypedDict, total=False):
     `role` is `str | None` here and `str` in the persisted shape. Two shapes
     under one name is how a pipeline ends up asserting a field is populated
     three stages before it is.
+
+    `full_name` / `relationship` / `supervision` are `| None` for the same
+    reason and from the same code: the merge step writes
+    `base["relationship"] = base.get("relationship") or o.get("relationship")`,
+    which lands an explicit `None` when neither key held one, and the final
+    pass pops exactly those three back out. The persisted `Person` therefore
+    never carries a null in them and this shape has to.
     """
     key: PersonKey
-    full_name: str
+    full_name: str | None
     role: str | None
     spellings: list[str]
     works: list[CvId]
     degree_level: Literal["G", "U"]
-    relationship: SupervisionRelationship
-    supervision: PersonSupervision
+    relationship: SupervisionRelationship | None
+    supervision: PersonSupervision | None
     merged_from: list[PersonKey]
     note: str
 
@@ -263,6 +270,19 @@ class RosterDocument(TypedDict, total=False):
     prior decisions. This is the type that covers both halves.
     """
     people: dict[PersonKey, Person]
+    proposed_merges_PENDING_REVIEW: list[MergeProposal]
+
+
+class RosterDraft(TypedDict, total=False):
+    """The whole roster document WHILE `ingest/roster.py` is building it.
+
+    The in-flight twin of `RosterDocument`, needed for the same reason
+    `RosterPerson` is the in-flight twin of `Person`: `build()` returns people
+    that still carry `role: None`, and `dict[PersonKey, RosterPerson]` is not
+    assignable to `dict[PersonKey, Person]`. Naming the draft is what lets the
+    builder stay honest without a `cast` in a stage file.
+    """
+    people: dict[PersonKey, RosterPerson]
     proposed_merges_PENDING_REVIEW: list[MergeProposal]
 
 

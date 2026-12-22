@@ -1,5 +1,5 @@
 {
-  "max_findings": 1168,
-  "note": "lowered from 1210",
+  "max_findings": 663,
+  "note": "lowered from 1168",
   "_": "Written by tools/typecheck.py. Lower only; a rise is a failure."
 }
