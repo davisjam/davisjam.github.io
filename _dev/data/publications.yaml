@@ -123,7 +123,7 @@ publications:
 
   - id: C-6
     type: conference
-    title: "Inference-Time Alignment of Diffusion Models via Evolutionary Algorithms"
+    title: "Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms"
     authors: "P. Jajal*, N. Eliopoulos*, B.S.H. Chou, G.K. Thiruvathukal, J.C. Davis, and Y.H. Lu"
     slides: "JajalEliopoulosChouThiruvathukalDavisLu-DiffusionAlignment-CVPR2026-poster.pdf"
     venue: "The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track (CVPR-Findings)"
@@ -288,7 +288,7 @@ publications:
 
   - id: C-17
     type: conference
-    title: "Usage and Effectiveness of Static Analysis in Open-Source Embedded Software: CodeQL Finds Hundreds of Defects"
+    title: "Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded Software (Experience Paper)"
     authors: "M. Shen, A. Pillai, B.A. Yuan, J.C. Davis, and A. Machiry"
     venue: "Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)"
     year: 2025

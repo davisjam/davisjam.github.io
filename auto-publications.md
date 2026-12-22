@@ -56,11 +56,11 @@ To see them organized approximately by project, see [here](/research).
  The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track (CVPR-Findings) 2026.  
  <a href="https://arxiv.org/pdf/2511.18105" aria-label="PDF: AdaPerceiver: Transformers with Adaptive Width, Depth, and Tokens"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
  <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/JajalEliopoulosChouThiruvathukalLuDavis-AdaPerceiver-CVPR2026-poster.pptx" aria-label="Poster: AdaPerceiver: Transformers with Adaptive Width, Depth, and Tokens"><i class="fas fa-file-image" aria-hidden="true"></i></a>
-1. *Inference-Time Alignment of Diffusion Models via Evolutionary Algorithms*.  
+1. *Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms*.  
  P. Jajal\*, N. Eliopoulos\*, B.S.H. Chou, G.K. Thiruvathukal, **Davis**, and Y.H. Lu.  
  The IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 -- Findings Track (CVPR-Findings) 2026.  
- <a href="https://arxiv.org/pdf/2506.00299" aria-label="PDF: Inference-Time Alignment of Diffusion Models via Evolutionary Algorithms"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
- <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/JajalEliopoulosChouThiruvathukalDavisLu-DiffusionAlignment-CVPR2026-poster.pdf" aria-label="Poster: Inference-Time Alignment of Diffusion Models via Evolutionary Algorithms"><i class="fas fa-file-image" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2506.00299" aria-label="PDF: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="{{ site.url }}{{ site.baseurl }}/{{ site.filesurl }}/publications/JajalEliopoulosChouThiruvathukalDavisLu-DiffusionAlignment-CVPR2026-poster.pdf" aria-label="Poster: Inference-Time Alignment of Diffusion Models with Evolutionary Algorithms"><i class="fas fa-file-image" aria-hidden="true"></i></a>
 1. *Anti-Phishing Training (Still) Does Not Work: A Large-Scale Reproduction of Phishing Training Inefficacy Grounded in the NIST Phish Scale*.  
  A. Rozema and **Davis**.  
  Proceedings of the ACM Web Conference (WWW) 2026.  
@@ -95,10 +95,10 @@ To see them organized approximately by project, see [here](/research).
  K. Kalu, T. Singla, C. Okafor, S. Torres-Arias, and **Davis**.  
  Proceedings of the 34th USENIX Security Symposium (SECURITY) 2025.  
  <a href="https://arxiv.org/pdf/2406.08198" aria-label="PDF: An Industry Interview Study of Software Signing for Supply Chain Security"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
-1. *Usage and Effectiveness of Static Analysis in Open-Source Embedded Software: CodeQL Finds Hundreds of Defects*.  
+1. *Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded Software (Experience Paper)*.  
  M. Shen, A. Pillai, B.A. Yuan, **Davis**, and A. Machiry.  
  Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA) 2025.  
- <a href="https://arxiv.org/pdf/2310.00205" aria-label="PDF: Usage and Effectiveness of Static Analysis in Open-Source Embedded Software: CodeQL Finds Hundreds of Defects"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
+ <a href="https://arxiv.org/pdf/2310.00205" aria-label="PDF: Finding 709 Defects in 258 Projects: An Experience Report on Applying CodeQL to Open-Source Embedded Software (Experience Paper)"><i class="fas fa-file-pdf" aria-hidden="true"></i></a>
 1. *SoK: A Literature and Engineering Review of Regular Expression Denial of Service*.  
  M.H.M. Bhuiyan\*, B. Çakar\*, E. Burmane, **Davis**, and C.A. Staicu.  
  Proceedings of the 20th ACM ASIA Conference on Computer and Communications Security (AsiaCCS) 2025.  
