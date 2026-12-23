@@ -30,7 +30,7 @@ from typing import Any
 
 import pytest
 
-from conftest import PROFILE
+from conftest import PROFILE, record_key_ever_existed
 from _schema import (EditorialOverlay, Publication, RetiredCvRecord,
                      RetiredEntry, load_mapping, load_overlay, load_records)
 from _titles import norm_title
@@ -151,15 +151,31 @@ def _retired_cv() -> list[RetiredCvRecord]:
     return _overlay().get("retired_cv_records") or []
 
 
-def test_every_cv_retirement_resolves_to_a_record() -> None:
-    """A key that no longer resolves is a silent no-op: the retirement stops
-    firing and the work comes back to the CV with nobody told."""
-    keys = {str(r.get("key")) for r in _records()}
-    missing = [str(e.get("key")) for e in _retired_cv()
-               if str(e.get("key")) not in keys]
-    assert not missing, (
-        f"retired CV keys matching no record: {missing} -- a stale key stops "
-        f"retiring anything, so the work silently returns to the CV")
+def test_every_cv_retirement_key_is_real() -> None:
+    """A retirement must name a record that EXISTS or that once did.
+
+    The obvious check -- the key must resolve to a live record -- was wrong
+    about this mechanism, and the way it was wrong is worth keeping. A declared
+    retirement is load-bearing for exactly ONE regeneration cycle: it keeps the
+    work out of the CV export, the CV ships without it, and because records are
+    ingested FROM the CV the record then disappears. From that point the
+    retirement covers nothing, which the first version of this check reported
+    as a stale key.
+
+    "Covers nothing" is the intended end state, so it cannot be the failure.
+    The failure is a key that never named anything -- a typo, which looks
+    identical from the current tree and is the thing that would let a work
+    quietly return. Git separates them exactly: a real key has a record file in
+    history, a typo has none. The archive is used as the archive instead of
+    being inferred from the live tree.
+    """
+    unknown = [str(e.get("key")) for e in _retired_cv()
+               if not record_key_ever_existed(str(e.get("key")))]
+    assert not unknown, (
+        f"retired CV keys that name no record and never did: {unknown} -- a key "
+        f"that never resolved retires nothing, so the work it was meant to "
+        f"remove is still in the CV. Check the spelling against "
+        f"profiles/*/publications/public/.")
 
 
 def test_every_cv_retirement_names_a_peer_reviewed_successor() -> None:

@@ -25,19 +25,6 @@ venues:
         full_name: 2021 Annual Colloquium for International Engineering Education (ACIEE)
         works:
         - Ps-14
-  acmsigsoftinternationalsymposiumonsoftwaretestin:
-    key: acmsigsoftinternationalsymposiumonsoftwaretestin
-    names:
-    - Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)
-    short: null
-    sections:
-    - C
-    years:
-      2025:
-        full_name: Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and
-          Analysis (ISSTA)
-        works:
-        - C-23
   arxiv:
     key: arxiv
     names:
@@ -54,18 +41,18 @@ venues:
       2025:
         full_name: arXiv
         works:
+        - R-11
         - R-12
         - R-13
-        - R-14
       2024:
         full_name: arXiv
         works:
+        - R-15
         - R-16
-        - R-17
       2021:
         full_name: arXiv
         works:
-        - R-18
+        - R-17
   ase:
     key: ase
     names:
@@ -88,22 +75,22 @@ venues:
         full_name: Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering
           (ASE)
         works:
-        - C-25
+        - C-24
         acceptance_rate: '26'
         acceptance_ratio: 154/587
       2023:
         full_name: Proceedings of the 38th IEEE/ACM International Conference on Automated Software Engineering
           (ASE)
         works:
-        - C-33
+        - C-32
         acceptance_rate: '21'
         acceptance_ratio: 134/629
       2019:
         full_name: Proceedings of the 34th IEEE/ACM International Conference on Automated Software Engineering
           (ASE)
         works:
-        - C-44
-        - C-46
+        - C-43
+        - C-45
         acceptance_rate: '21'
         acceptance_ratio: 91/435
   asee:
@@ -381,21 +368,21 @@ venues:
         full_name: Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference
           and Symposium on the Foundations of Software Engineering (ESEC/FSE)
         works:
-        - C-41
+        - C-40
         acceptance_rate: '28'
         acceptance_ratio: 101/360
       2019:
         full_name: Proceedings of the 27th ACM Joint Meeting on European Software Engineering Conference
           and Symposium on the Foundations of Software Engineering (ESEC/FSE)
         works:
-        - C-43
+        - C-42
         acceptance_rate: '24'
         acceptance_ratio: 97/371
       2018:
         full_name: Proceedings of the 26th ACM Joint Meeting on European Software Engineering Conference
           and Symposium on the Foundations of Software Engineering (ESEC/FSE)
         works:
-        - C-48
+        - C-47
         acceptance_rate: '21'
         acceptance_ratio: 61/289
   esecfseivr:
@@ -439,8 +426,8 @@ venues:
         full_name: Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering
           and Measurement (ESEM)
         works:
-        - C-27
-        - C-30
+        - C-26
+        - C-29
         acceptance_rate: '24'
         acceptance_ratio: 34/139
   esemervr:
@@ -484,7 +471,7 @@ venues:
       2017:
         full_name: Proceedings of the European Conference on Computer Systems (EuroSys)
         works:
-        - C-50
+        - C-49
         acceptance_rate: '21'
         acceptance_ratio: 41/200
   firstplacegraduatestudentdivision:
@@ -524,7 +511,7 @@ venues:
       2024:
         full_name: Proceedings of the ACM on Software Engineering (PACMSE), Issue FSE 2024 (FSE)
         works:
-        - C-26
+        - C-25
         acceptance_rate: '26'
         acceptance_ratio: 121/474
   fseindustry:
@@ -567,7 +554,7 @@ venues:
       2025:
         full_name: https://arxiv.org/pdf/2505.03165
         works:
-        - R-15
+        - R-14
   httpsarxivorgpdf260317133:
     key: httpsarxivorgpdf260317133
     names:
@@ -616,18 +603,6 @@ venues:
         full_name: https://arxiv.org/pdf/2607.01102
         works:
         - R-10
-  httpsarxivorgpdf260818180:
-    key: httpsarxivorgpdf260818180
-    names:
-    - https://arxiv.org/pdf/2608.18180
-    short: null
-    sections:
-    - R
-    years:
-      2026:
-        full_name: https://arxiv.org/pdf/2608.18180
-        works:
-        - R-11
   httpsarxivorgpdf260902591:
     key: httpsarxivorgpdf260902591
     names:
@@ -694,13 +669,13 @@ venues:
       2023:
         full_name: Proceedings of the ACM/IEEE 45th International Conference on Software Engineering (ICSE)
         works:
-        - C-35
+        - C-34
         acceptance_rate: '26'
         acceptance_ratio: 208/796
       2022:
         full_name: Proceedings of the ACM/IEEE 44th International Conference on Software Engineering (ICSE)
         works:
-        - C-36
+        - C-35
         acceptance_rate: '26'
         acceptance_ratio: 197/751
   icsedree:
@@ -777,7 +752,7 @@ venues:
       2019:
         full_name: Proceedings of the 17th International Conference on Service-Oriented Computing (ICSOC)
         works:
-        - C-47
+        - C-46
         acceptance_rate: '15'
         acceptance_ratio: 28/183
   ieeeacminternationalconferenceonsoftwareengineer:
@@ -833,19 +808,19 @@ venues:
       2024:
         full_name: Proceedings of the 45th IEEE Symposium on Security and Privacy (S&P)
         works:
-        - C-32
+        - C-31
         acceptance_rate: '18'
         acceptance_ratio: 261/1463
       2023:
         full_name: Proceedings of the 44th IEEE Symposium on Security and Privacy (S&P)
         works:
-        - C-34
+        - C-33
         acceptance_rate: '17.1'
         acceptance_ratio: 196/1,147
       2021:
         full_name: IEEE Security & Privacy (S&P)
         works:
-        - C-39
+        - C-38
         acceptance_rate: '12'
         acceptance_ratio: 115/952
   ieeespmagazine:
@@ -871,13 +846,13 @@ venues:
       2022:
         full_name: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)
         works:
-        - C-37
+        - C-36
         acceptance_rate: '24'
         acceptance_ratio: 23/96
       2021:
         full_name: ACM/IEEE International Symposium on Low Power Electronics and Design (ISLPED)
         works:
-        - C-40
+        - C-39
         acceptance_rate: '26.1'
         acceptance_ratio: 23/88
   issta:
@@ -900,7 +875,7 @@ venues:
         full_name: Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and
           Analysis (ISSTA)
         works:
-        - C-28
+        - C-27
         acceptance_rate: '21'
         acceptance_ratio: 143/694
   jiee:
@@ -976,7 +951,7 @@ venues:
       2024:
         full_name: Proceedings of the 21st Annual Conference on Mining Software Repositories (MSR)
         works:
-        - C-29
+        - C-28
         acceptance_rate: '29'
         acceptance_ratio: 42/146
   msrdata:
@@ -1024,7 +999,7 @@ venues:
         full_name: Proceedings of the 29th IEEE International Conference on Software Analysis, Evolution
           and Reengineering (SANER)
         works:
-        - C-38
+        - C-37
         acceptance_rate: '36'
         acceptance_ratio: 72/199
   scored:
@@ -1166,7 +1141,7 @@ venues:
       2019:
         full_name: Proceedings of the 2019 USENIX Annual Technical Conference (USENIX ATC)
         works:
-        - C-45
+        - C-44
         acceptance_rate: '20'
         acceptance_ratio: 71/356
   usenixsecurity:
@@ -1192,19 +1167,19 @@ venues:
         full_name: Proceedings of the 34th USENIX Security Symposium (SECURITY)
         works:
         - C-20
-        - C-24
+        - C-23
         acceptance_rate: '17.1'
         acceptance_ratio: 407/2,385
       2024:
         full_name: Proceedings of the 33rd USENIX Security Symposium (SECURITY)
         works:
-        - C-31
+        - C-30
         acceptance_rate: '18'
         acceptance_ratio: 382/2176
       2018:
         full_name: Proceedings of the 27th USENIX Security Symposium (SECURITY)
         works:
-        - C-49
+        - C-48
         acceptance_rate: '19'
         acceptance_ratio: 100/520
   usenixsecurityposter:
@@ -1231,7 +1206,7 @@ venues:
         full_name: 'Proceedings of the 46th International Conference on Very Large Databases: Industry
           track (VLDB-Industry)'
         works:
-        - C-42
+        - C-41
         acceptance_rate: '20.6'
         acceptance_ratio: 241/1,172
   wacv:

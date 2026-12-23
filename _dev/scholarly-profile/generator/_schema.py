@@ -427,14 +427,22 @@ class DuplicateDeclaration(TypedDict, total=False):
     two different papers at one venue in one year. So an undeclared group is
     treated as a defect and this is where a group is accounted for.
 
-    `resolution` is a CLOSED set rather than free text, because the two states
-    are not the same and a single "approved" flag would hide the difference:
+    `resolution` is a CLOSED set rather than free text, because the states are
+    not the same and a single "approved" flag would hide the difference:
 
         distinct-works   checked, and they really are two papers
+        same-work        one paper entered twice; all but the survivor are
+                         retired via `retired_cv_records`
         awaiting-ruling  a question nobody has answered yet
 
     An unresolved duplicate therefore stays greppable instead of being
     laundered into an allowlist that reads like a decision.
+
+    `same-work` is the only resolution that makes a further claim the tests can
+    check: it asserts a retirement EXISTS for every key but one. Declaring the
+    verdict without performing the retirement would leave the CV still listing
+    the work twice while the overlay said the question was settled -- the
+    failure mode an allowlist invites, so the check closes it.
     """
     keys: list[RecordKey]
     resolution: str

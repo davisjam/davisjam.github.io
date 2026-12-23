@@ -47,29 +47,32 @@ project's own queue file.
   because the CV's blocks are generated from records ingested from the CV --
   a hand deletion is undone by the next run.
 
-- [ ] **ISSTA'25 duplicate -- NEEDS THE AUTHOR'S RULING.** The CV lists two
-  entries with the same five authors in the same proceedings:
+- [x] **ISSTA'25 duplicate -- RULED 261222.** One work, published as "Finding
+  709 Defects in 258 Projects: An Experience Report on Applying CodeQL to
+  Open-Source Embedded Software (Experience Paper)"; only the published title
+  is listed. The stub (no pages, no acceptance figures, no identifiers) is
+  retired via `retired_cv_records` naming the published entry as its
+  successor. The CV loses one line; the website does not change, because the
+  stub never had a site id.
 
-      C-22  "Finding 709 Defects in 258 Projects: An Experience Report on
-             Applying CodeQL to Open-Source Embedded Software (Experience
-             Paper)"  -- 22 pages, acceptance 21% (115 of 553)
-      C-23  "Usage and Effectiveness of Static Analysis in Open-Source
-             Embedded Software: CodeQL Finds Hundreds of Defects"
-             -- no pages, no acceptance figures, no identifiers
+  `resolution: same-work` was added to the closed set, and it is the only
+  resolution that makes a further checkable claim -- that a retirement exists
+  for every key but one, each naming the survivor. Declaring the verdict
+  without performing the retirement would leave the CV listing the work twice
+  under an overlay asserting the question was settled, which is how an
+  allowlist rots.
 
-  C-23 having no numbers at all is what suggests one paper entered twice
-  rather than two papers. Only the author knows which title ISSTA published.
-  The website has carried the "Finding 709" wording since publication, so the
-  reference and site id C-17 are pinned to the complete entry and the published
-  page is unchanged; C-23 is CV-only. If "Finding 709" is right, retire C-23
-  via `retired_cv_records`; if the paper was retitled, the fields belong on one
-  entry and the other goes. Either way the CV currently lists one publication
-  more than exists.
-
-  Declared `awaiting-ruling` in `omit-from-page.yaml` and checked by
-  `tests/test_duplicate_records.py`, which groups records by venue, year and
-  author list -- the signal the title and eprint checks do not use. It accuses
-  exactly this one group across 146 records.
+  **Mechanism finding while applying it.** A declared retirement is
+  load-bearing for exactly ONE regeneration cycle. It keeps the work out of
+  the CV export, the CV ships without it, and because records are ingested
+  FROM the CV the record file is then DELETED -- so from that point the
+  retirement covers nothing. The first version of the check called that a
+  stale key and failed on the solarin retirement one commit after it worked.
+  "Covers nothing" is the intended end state and cannot be the failure; the
+  failure is a key that never named anything, which looks identical from the
+  live tree. Git separates them exactly -- a real key has a record file in
+  history, a typo has none -- so the check now consults the archive. Verified
+  by injecting a one-letter typo and confirming it fires.
 
 - [ ] **The published CV PDF has no freshness check.** It was a month stale
   (27 November) and nothing caught it; OBL-RECORD-004 only fired because the

@@ -72,6 +72,25 @@ retired_site_ids:
 # Deleting an entry by hand is undone by the next regeneration -- the pair is a
 # fixpoint. A declared retirement is the only edit that survives it.
 retired_cv_records:
+  - key: shen2025usage
+    successor: shen2025finding
+    why: >-
+      The same ISSTA'25 paper as "Finding 709 Defects in 258 Projects: An
+      Experience Report on Applying CodeQL to Open-Source Embedded Software
+      (Experience Paper)", which is what ISSTA actually published. Confirmed by
+      the author 261222: one work, and only the published title should be
+      listed.
+
+      The CV carried both titles with the same five authors in the same
+      proceedings. This entry was the stub -- no pages, no acceptance figures,
+      no identifiers -- while the published one carries 22 pages and 21%
+      (115 of 553), which is what made "one paper entered twice" the likelier
+      reading before the ruling confirmed it.
+
+      Nothing is lost: the surviving entry is the complete one, and the website
+      has shown the published title since publication, so the page does not
+      change. This record held no site id, so there is no site-side retirement
+      to pair with it.
   - key: solarin2026reproducibility
     successor: solarin2027ambiguous
     why: >-
@@ -100,7 +119,7 @@ retired_cv_records:
 # treated as near-conclusive and why `resolution` is a closed set.
 duplicate_declarations:
   - keys: [shen2025finding, shen2025usage]
-    resolution: awaiting-ruling
+    resolution: same-work
     why: >-
       The CV lists two ISSTA'25 entries with the same five authors and the
       same proceedings, under different titles: "Finding 709 Defects in 258
@@ -114,11 +133,14 @@ duplicate_declarations:
       figures and no identifiers at all. A second paper at the same venue
       would have its own numbers.
 
-      Unresolved because only the author knows which title ISSTA actually
-      published. The website has carried the "Finding 709" wording since
-      publication, so the site reference and the site id C-17 are both pinned
-      to the complete entry and the published page is unchanged; the stub is
-      CV-only. If "Finding 709" is right, C-23 should be retired via
-      `retired_cv_records`. If the paper was retitled, the fields belong on
-      ONE entry and the other goes. Either way the CV currently lists 1
-      publication more than exists.
+      RULED by the author 261222: one work, published as "Finding 709 Defects
+      in 258 Projects", and only the published title is to be listed. So
+      `shen2025usage` is retired above and `shen2025finding` survives -- which
+      is also the complete entry and the one the website has always shown, so
+      neither the page nor the site id C-17 moves.
+
+      The declaration STAYS after the ruling rather than being deleted with it.
+      The two records still collide on venue, year and authors, because a
+      retirement removes a work from the CV export and leaves it on disk; a
+      deleted declaration would make the group undeclared again and the check
+      would re-accuse it every run.

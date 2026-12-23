@@ -176,6 +176,15 @@ def test_coverage_gate_fails_when_a_field_empties_while_the_row_count_holds(
     regressed the year fallback, 129 -> 103, and both runs reported success).
     """
     rows = _rows(coverage_root, "build/cv-records.json")
+    # Both numbers are LOOKED UP, not pinned. This read "fell to 128, floor is
+    # 129" until retiring one record moved the count to 127, and the test then
+    # failed for a reason that had nothing to do with the gate. The count comes
+    # from the fixture and the floor from the gate's own FLOORS table, so
+    # neither is a snapshot this file has to keep in step by hand.
+    before = sum(1 for r in rows if r.get("year"))
+    floor = next(f for path, label, _field, f in coverage_gate.FLOORS
+                 if path == "build/cv-records.json"
+                 and label == "records with a year")
     dropped = 0
     for row in rows:
         if dropped == 10:
@@ -186,7 +195,9 @@ def test_coverage_gate_fails_when_a_field_empties_while_the_row_count_holds(
     _write_rows(coverage_root, "build/cv-records.json", rows)
     code, out = _run_coverage(coverage_root, capsys)
     assert f"publication records               {len(rows):7d}" not in out  # count held
-    _assert_refused(code, out, names="records with a year fell to 128, floor is 129")
+    _assert_refused(code, out,
+                    names=f"records with a year fell to {before - dropped}, "
+                          f"floor is {floor}")
 
 
 def test_coverage_gate_does_not_count_an_author_list_that_became_a_string(
