@@ -717,10 +717,19 @@ def main(argv: list[str]) -> int:
     retired_entries: list[RetiredCvRecord] = overlay.get("retired_cv_records") or []
     retired: set[str] = {str(e.get("key")) for e in retired_entries if e.get("key")}
     if retired:
+        # Reported as "N of M still had a record to drop", because a retirement
+        # STOPS having one. It holds the work out of this export, the CV ships
+        # without it, and since records are ingested FROM the CV the record is
+        # then gone -- so a settled retirement filters nothing. Printing only
+        # the filtered count read as a contradiction: "0 record(s) retired from
+        # the CV: shen2025usage, solarin2026reproducibility".
         before = len(recs)
         recs = [r for r in recs if r.get("key") not in retired]
-        print(f"  {before - len(recs)} record(s) retired from the CV: "
-              f"{', '.join(sorted(retired))}")
+        dropped = before - len(recs)
+        print(f"  {dropped} of {len(retired)} declared retirement(s) still had a "
+              f"record to drop; {len(retired) - dropped} already applied in an "
+              f"earlier cycle")
+        print(f"      retired: {', '.join(sorted(retired))}")
 
     # Ordered as the CV orders them: newest first. The record's own CV id is
     # used only as a stable tie-break, never as the position.

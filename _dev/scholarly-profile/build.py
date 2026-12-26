@@ -264,6 +264,16 @@ STAGES = [
            HERE / "build/cv-grants.json", PROFILE / "venues/public/registry.yaml",
            PROFILE / "people/public/roster.yaml"],
           []),
+    # The only check that looks at the artifact a VISITOR downloads. Everything
+    # else reads the .tex or the records, which is how the served PDF came to be
+    # a month out of date with nothing reporting it.
+    Stage("published-cv", "the served CV PDF matches the CV this project builds",
+          ["generator/gate/published_cv_current.py",
+           "--published", str(SITE_REPO / "files/professional/JamesDavis-CV.pdf"),
+           "--records", "build/cv-records.json"],
+          [SITE_REPO / "files/professional/JamesDavis-CV.pdf",
+           HERE / "build/cv-records.json"],
+          []),
     Stage("privacy", "confidentiality gate (must pass before publishing)",
           ["generator/gate/no_private_tracked.py", "--repo", str(SITE_REPO)],
           [SITE_REPO],

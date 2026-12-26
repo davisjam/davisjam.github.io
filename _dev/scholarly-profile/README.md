@@ -46,6 +46,7 @@ flowchart LR
     x_my_papers_full_bib["my_papers_full.bib<br/><i>external</i>"]
     x_publications_title_aliases_yaml["publications/title-aliases.yaml<br/><i>authored</i>"]
     x_data["data<br/><i>external</i>"]
+    x_JamesDavis_CV_pdf["JamesDavis-CV.pdf<br/><i>external</i>"]
     x_davisjam_github_io["davisjam.github.io<br/><i>external</i>"]
   end
   subgraph ingest["ingest -- faithful transcription, no matching"]
@@ -72,6 +73,7 @@ flowchart LR
   end
   subgraph gate["gate -- a clean run that lost data is a failure"]
     s_coverage["coverage"]
+    s_published_cv["published-cv"]
     s_privacy["privacy"]
   end
   subgraph check["check -- the build cannot pass while these are red"]
@@ -106,6 +108,7 @@ flowchart LR
   x__site_reference_funding_yaml --> s_site_funding
   x_JamesDavis_CV_tex --> s_cv_export
   x_data --> s_install_site
+  x_JamesDavis_CV_pdf --> s_published_cv
   x_davisjam_github_io --> s_privacy
   s_cv -->|"build/cv-records.json"| s_venues
   s_cv -->|"build/cv-records.json"| s_roster
@@ -135,6 +138,7 @@ flowchart LR
   s_grants -->|"build/cv-grants.json"| s_coverage
   s_venues -->|"venues/public/registry.yaml"| s_coverage
   s_roster -->|"people/public/roster.yaml"| s_coverage
+  s_cv -->|"build/cv-records.json"| s_published_cv
 ```
 
 <!-- END GENERATED: data-flow -->
